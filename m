@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045973;
-	b=Fa2j7Zx70uf+fQF+aSZoVMz92gGDD4T3c5K9+VyBC6IXWg/XWfdicRj9eP/dOI7IEZ/S
-	 qYmI0R6IFvOEsbFWt5UipX0qWnAem1wcPH8Vx8BwP+rJ8Yu7nSC0Rgs1u7Ar5i9t3fy24
-	 S2I1qTawvPjPY3F7HyF8T3xfL9J9+LxACgrgEXbSLoGn3o2NEFapLDdCoLn1jgyYYlhdO
-	 ricQfUGWVR9X8UA0/73PsEHdSd1/hn8fLvg+GwJXOjpShlczR43v+0sqch6nzeV+CiFbf
-	 YOTD5FjY0+sCm1vUb80u6sUayR+aAYfboCDrT09aEgyd+lzxQkefeajpFuDi+8LlF5A==
+	t=1796045974;
+	b=Nslg1f1xPDnHj+SEpMUVBYRyqd0DcFsrurgGntZDp03aDT/GY1XpkSZiV27JiaI2CIcL
+	 H83yiLmK9Hm1SngRsvT2uSltdiuVWKvnEB+wki80QepQ5/9yun9z+phWayO74NbB6y2f6
+	 WpFLvZFrccBpIzcIR3r/5RN7rMonGyBWlGn2O6u4Ra4fPSGOjlKmViNV+9+apm4jg9XJ+
+	 runLY0Z8K48ukVBqrzG3Ku+TgiRtVdwXqX6FKtKXe6dBOeRzucA9Zi5cWXmJMnEXx/7Sv
+	 ln7hp+JNSk7tB1Y6k+T4L77nFm2S8ovx5XDp5NKD3ASkqn9itzF2+94nwyaKVldaAKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045973;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045974;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=EgpbDnMAIHUrT1Pvs/qybcXI11K7ctYEyTOxH9OyB9k=;
-	b=1kdd/j6B7nZqL0EpuG7j+JS7T4ZcpCoRmZWROwCje52l+J73p93+a/syC5RK+azeVYJ2
-	 hny1yFasC4Es0VCxSNCEVbw6fHjID6Df6bFTI1Nqf61BRaPtayM9z2kjdDm8olOg5Rqm7
-	 2CSCyK4wvEZN6pU49Q2Z39JKoPR/9U0M2brUiRO+r8Rh9h0SjZrIDW+wqhaXuaKre012l
-	 7B6biTtrXdqk5zGKTmcH7QKyJIYiYp/vsaqzXxu5H9Nx6UHqbTIHYtmPZ63TRR2Jzolk3
-	 GVmRHuA/N5W26Y6Ywdg3CXBr4BbD4Ywsgud2QqIBowYC9L3y3Hx+d+bDJwpTlE9PFEA==
+	bh=3uSC37T/0STS2xUa/f7iEVCucXgwNAjvRL/TkFfUGNk=;
+	b=bkxvbZzoqS1cR5KTFC9Tf6hDD2rL8YlfsZQ+mdFnGb19HjNLPiif0nraA5VFuIQ5BKaI
+	 QJ/NcwtzgYCA59xD2maYz3bPaGAplGgFme1lRjzvY/6vd7wEL5ZuTehNBmNYBlVEvVIM3
+	 KzUFDM876ED3VXabVQcv8cVmSkUP0wzsJhAoHGSnH002euL7ERAkiN3LJlIGjGzmilFbv
+	 kVWKUDyvGd7riPzWx8ABr/YdfZUCm2lxe8HeTa3Pnz//1pX5hvr828W3TJL5zcE56DLyn
+	 FtpajTqLUjrwh0Vo4Tu494WqQuezVUg/A6j83rRH2ugxPvVSzeSQzxEZHOemv+ffx8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GEMLcv0e;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=J3Oi4myz;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2607606A325;
-	Mon, 30 Nov 2026 13:39:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2607606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E6A8606A31C;
+	Mon, 30 Nov 2026 13:39:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E6A8606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GEMLcv0e
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=J3Oi4myz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Eg
-	pbDnMAIHUrT1Pvs/qybcXI11K7ctYEyTOxH9OyB9k=; b=GEMLcv0e+z7JlaGPZp
-	jBx68tEGt3lHE4EwHtCW7Vbrv+LDsNOmh2PRHogxY6CvwtrsF8T4KKlA3sWHecKK
-	RD6cypOlnP+STcxeAm8zvCC+yXf8YpdCWNu9fxHZiaXu+RV0UUFPdlsg5KgBs/GG
-	LjdMFkhFTAlFlswPkhVu0l30g=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=3u
+	SC37T/0STS2xUa/f7iEVCucXgwNAjvRL/TkFfUGNk=; b=J3Oi4myzstNpJQU1El
+	fi/1n8xpNtcKuOPKRCaOzZULl7D+tSXatdouZJe4uYZEd55UjRCW0YDlKP0SxuOd
+	IFTtS3pFbZDU1PguOOX3Jbb2DT6AnEaFJlz48ZPtmk7DY9kcEk+ctzOetFPIZAuB
+	bhhVaYCV3K+4S8/WwZYGTXkcw=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgA36glvfA1rETcpIg--.36820S4;
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgA36glvfA1rETcpIg--.36820S3;
 	Mon, 30 Nov 2026 21:38:56 +0800 (CST)
 From: Pengpeng Hou <hppiscas@163.com>
 To: alexandre.belloni@bootlin.com
@@ -51,9 +51,9 @@ Cc: linux-rtc@vger.kernel.org,
 	linux-watchdog@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	hppiscas@163.com
-Subject: [PATCH 2/2] rtc: m41t93: select the watchdog core when enabled
-Date: Mon, 30 Nov 2026 21:38:53 +0800
-Message-ID: <20261130133853.87210-3-hppiscas@163.com>
+Subject: [PATCH 1/2] rtc: m41t93: select REGMAP_SPI
+Date: Mon, 30 Nov 2026 21:38:52 +0800
+Message-ID: <20261130133853.87210-2-hppiscas@163.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261130133853.87210-1-hppiscas@163.com>
 References: <20261130133853.87210-1-hppiscas@163.com>
@@ -67,27 +67,25 @@ List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgA36glvfA1rETcpIg--.36820S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Jr1ftw1rWr43Aw18JrW8Zwb_yoW8JF1Upa
-	n5C34UCrnFkF4rJFyDJay8Wa4fu3ZrZrW7Ar18Xw1a9as8Aa47Kw18tay3Ga4DXFZ7Jr12
-	gF97GrZxWay7A37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRUKsUUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RFZImsNfHHWRwAA39
+X-CM-TRANSID:PSgvCgA36glvfA1rETcpIg--.36820S3
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Xr13uF4rJw4xWryDWFW3Wrg_yoWDCFcEka
+	yvqr1xAanI9rWqkr12vF4xZF92y3Wkury7Aw4aqFn3Z347ZFnag3909FyvvrnrG3y7XF9a
+	qryvv34rWr17JjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sR_Apn7UUUUU==
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RBZImsNfHDWNgAA3M
 
-The M41T93 driver compiles its watchdog data, operations and
-registration under CONFIG_WATCHDOG. That top-level switch does not
-ensure that WATCHDOG_CORE is linked at the level required by the RTC
-driver. RTC_DRV_M41T93=y with WATCHDOG_CORE=m therefore leaves an
-unresolved devm_watchdog_register_device() reference.
+rtc-m41t93.c initializes an SPI regmap using devm_regmap_init_spi(),
+but RTC_DRV_M41T93 does not select REGMAP_SPI. The driver can
+therefore be enabled without the required register-transport
+implementation and fail to build.
 
-Select WATCHDOG_CORE when WATCHDOG is enabled. This preserves
-watchdog registration when requested, rather than silently omitting
-it from a built-in RTC driver. The DS1307, ABX80X and PCF2127 RTC
-drivers already use the same conditional selection.
+Select REGMAP_SPI so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 15ec2ce19962 ("rtc: m41t93: Add watchdog support")
+Fixes: d86e8682593c ("rtc: m41t93: migrate to regmap api for register access")
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
 AI assistance: gpt 5 (patch preparation and review).
@@ -96,14 +94,14 @@ AI assistance: gpt 5 (patch preparation and review).
  1 file changed, 1 insertion(+)
 
 diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-index 8f9e59a..bfbe7e4 100644
+index 73ec923..8f9e59a 100644
 --- a/drivers/rtc/Kconfig
 +++ b/drivers/rtc/Kconfig
-@@ -817,6 +817,7 @@ if SPI_MASTER
+@@ -816,6 +816,7 @@ if SPI_MASTER
+ 
  config RTC_DRV_M41T93
  	tristate "ST M41T93"
- 	select REGMAP_SPI
-+	select WATCHDOG_CORE if WATCHDOG
++	select REGMAP_SPI
  	help
  	  If you say yes here you will get support for the
  	  ST M41T93 SPI RTC chip.
