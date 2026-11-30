@@ -1,77 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051807;
-	b=cdK+sNObm+RRgMuclxllaXu5kyKaTnsLZg6DVJmICDnc1/+YWKmo5IxnBSSCtzX8F3d7
-	 ZASt31Ahj2c/ITnISRFQV2fTAtuIG1vr9oYDOirBN/z/gHsyEmtiYQDd7AS+SOO9bp3SS
-	 kvUEBchigBUY9+goWvbRI5V4uGE/y5HAzdcobXUjvsNAiMesvNJq6+6P4htPvNLodXUHs
-	 Cc1Pvg2O+gQGq3m9JE6Pjb/D79mrRICLUOhQ2izz+3KapcjbUn3KBcr1k8FEqeu3muN/+
-	 Ix2qC9un+7gGVyLIhFkkfhN5+ov0uucgiQ5ydtuVOnJB/sC5kezp3Lkgx7kdjseJfRw==
+	t=1796079256;
+	b=KBAjx9UWDKw4Aia0R5f3nAB5q9R0vSRk9LTVzGN732ofWoBmiHiNLHM7t+zs3SXPCD19
+	 j2YiOa4oPAc2UYC9zNu6ZfochawleizQir8a9QTsIN1nf7sobq/z8cgQ34BY3A5r9r96a
+	 Keu/VFZoEKyEoVNXq0zp/bAvnvQkTOv7DkiBk7nyd1lCNebeKlcGYRCDRP59pz9vQpc4D
+	 Nd3o0Qiyvc+RLD7V2RuRW6QYDeuLYfQpWeQXfnhgaMZK45/2LZEUhsQchPNspfXRvY29u
+	 CQLz08u4HgUp7fbLRe8GhFM07LNrB+Xg6JrKD9AutlanOePzl7eCq3g084utevUaPJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051807;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=TfQc2uDH+cpa7pjUqps6f0xDOwhZ0+LxzkuktyValuo=;
-	b=ock6TVa7IGqXICH0rV3JAu8UfhxBp1Vv4qlwVKsJ/XSsMvvFV09Y0jg4QlSP5RcEa9Di
-	 7TNc93G9Vdy0x/CRf99ZvNDiBXhj4NrMxzMdjO7n44ck2TuRF+WRW2Xo78CPNm6y2dBSy
-	 PyYGVUTaYHeSRWzIhj1Rrk43nULWdKRCX0OZls7v8C3ezNrFm0aNGQEO9LfjXwhb/rawP
-	 TDfiNA9eMDIPFIv2AGmy3JJYuW1RW2YTzwVtUuC/4YEAB5bcXR0jIhaTSofE/TZAE7DfG
-	 rzU8/HCG7cTQzmecMfewzbYs3ombnHMEU7dMzPNLe0kY7U5LKHEixggw638++jlBGxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079256;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=UCxs/5jF6p5kf2V4cs1Rh46C25rKLVM1ALIu40YuKiI=;
+	b=Z2b2w9pkAYisbWr22XI8FQL//AOB6cqzFiQPm+eSgB0DTnetDPY9SbG6Wy+F9Q/BZOZk
+	 RiPrSu73O2IanV+RGBkeiAflmPccxi6wiwmEerZ1deVc42WCjemiB5BXJ+xJRlXN8uBKv
+	 mvl7Q9JxNCj6Ymc2eG+87mgk6KssIh5DK3D3e2raZpPad9OHZAkS9XJUBIH8NkprrRXP4
+	 QznGEraMpqHcg6C4ZtExdo+sJY+vUfwy0n1u1OVszdhIGZ21sSm7eFYVn9imUMRsY0dpQ
+	 iXwVGWSjwQov1kXC4hhrSO7qfsnkPtXCMleE2Lmlt87XPzyiQJBl3qO87HQGF3xNhXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=gvYPLq1G;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="RZ/anhKk";
+	arc=none smtp.remote-ip=209.85.161.69
+Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89FE7606A320
-	for <linux-watchdog@vger.kernel.org>; Mon, 30 Nov 2026 15:16:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89FE7606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC7E606A329
+	for <linux-watchdog@vger.kernel.org>; Mon, 30 Nov 2026 22:54:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEC7E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=gvYPLq1G
-Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
-	by cmsmtp with ESMTPS
-	id Y014xPklaRiNxY37RxInDy; Mon, 30 Nov 2026 15:16:41 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id Y375xFJ5idRrRY375xLqIX; Mon, 30 Nov 2026 15:16:20 +0000
-X-Authority-Analysis: v=2.4 cv=LOhmQIW9 c=1 sm=1 tr=0 ts=6b0d9358
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=M0FbrtG7MMAA:10 a=Byx-y9mGAAAA:8
- a=Yhi1oHZ5zbdxLsb3pL0A:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=TfQc2uDH+cpa7pjUqps6f0xDOwhZ0+LxzkuktyValuo=; b=gvYPLq1GwOlMILK+sYvNJwfI+g
-	LrCjCEDWrvL0gLc/MPkP37Ejg8W8PxJbKwE/RBF7aSBcfjWN4wSMqxULPwx/83JC//z15uiPCn77B
-	LshUYGUNBmqlDnq+OUxsXRoSiHkH9VF/zoZCc/i1EiZe9T28wZABJwkaN5U2IJCtse1jvM31J0mVI
-	ozpmTHmq71yp5k9uK9W66X3XX62/9iN1s1T8ak5wHdUPlXgATusAfYiHnyJq9O6/6di/A2pcQRiQ2
-	3sjIj6SzHqfUud2G8ZnaiiAGry3Ryxk3ncoXKLajvuAAyFulO3Q9yb3+7GVurmWd3VPrYW4fswWPj
-	72h5yhGA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60122 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xY375-000000026cv-1C1X;
-	Mon, 30 Nov 2026 20:46:19 +0530
-Date: Mon, 30 Nov 2026 07:16:18 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: wim@linux-watchdog.org, cl634@andestech.com,
-	linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] watchdog: atcwdt200: select REGMAP_MMIO
-Message-ID: <daed29af-01e4-4b82-9bc3-2f9b2b918c89@roeck-us.net>
-References: <20261130130243.78456-1-hppiscas@163.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RZ/anhKk
+Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-71b793871dcso6215084eaf.2
+        for <linux-watchdog@vger.kernel.org>; Mon, 30 Nov 2026 14:54:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796079255; x=1796684055; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UCxs/5jF6p5kf2V4cs1Rh46C25rKLVM1ALIu40YuKiI=;
+        b=RZ/anhKkJHaMevL24r9RNh7fz3rGRKkG4CO3qmqcuN3SRBPOcDguJIElbem7StLifD
+         hOgWhb+afvE0yWaDdvBTkjyZfdmUM4LbVtkPBcTSTYvqz7w/Kp2nVk7f769ZOhQcBbMf
+         W+PkpRNbJzjoGjE8MR41Z3A7riIPFc9UZGk0LOWBCKtj5O0v1VBkMgaRgeapC9mP3J8T
+         IhS+ZRebpGMJaxkg/tp2IiWVaq3o4BJ1fha/OCssDQWnPFQlmiEIRs12HmpYsRgoEKXk
+         14KHkICmkBNE9jv/M4AabcP5b6So8vMoo4ltsEMoF3ZmIPONcEig/maHmFcLLvLs/Gtx
+         f4gg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796079255; x=1796684055;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UCxs/5jF6p5kf2V4cs1Rh46C25rKLVM1ALIu40YuKiI=;
+        b=rSnmvT2unNEXzXXtmweCfLtb51sU6cw2gIj4pTHm2Y8tUcVLwy287f36ROFqABF2gf
+         aRkTc6lDkbqxRDAfTD+opV5WjQ2KLEomFlo0t0uhNA1t5/MbjuVt7sXJNnSK8uQUZKW2
+         DTGqAWvf4uB160ybYZ8hzeecR2QnXo+rsbuplVSpB3+VBGeN2mf2LX7Nct4vPsDOMvcA
+         ecX3pcd0FmtsjTljRHrAwsaK51+SqZ/0JdtwlJPdEefJB80yDWLDfMYUNj5UVwlWCuCM
+         6+tSjDTIrxOOJqd/K/6l2CItICEXh5qif0hhekUCz/vfxZNyNyrHcU8eTDuiWossx14Q
+         sEdQ==
+X-Forwarded-Encrypted: i=1; AL+hErEndoAyZ/NPED62ddm/23baXWo/lrbdIw9SyxGl5GxNW2S7TIbYb24gDyzYApkn6+XEt2aq+4Oo7EKvMVqA6w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Ca3+SVI9EtmHZZmefOYZcBzuCZ074uKsP3SykAgWOcJQ7/igF
+	RxuPhUKQk+0Y7YYf6de7e+pXBv+IC3ZdpyPMrxFbz+emJlzWr5GZu2UVyz9kbPQLQ9SqlRQJTfZ
+	AYzd1M6AT2w==
+X-Received: from oobep8.prod.google.com ([2002:a05:6820:f48:b0:71a:e5ef:129])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:418c:b0:71b:36d:65b4
+ with SMTP id 006d021491bc7-71b395cbaa7mr26188606eaf.54.1796079254678; Mon, 30
+ Nov 2026 14:54:14 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:54:04 -0800
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -80,47 +75,44 @@ List-Subscribe: <mailto:linux-watchdog+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130130243.78456-1-hppiscas@163.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xY375-000000026cv-1C1X
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:60122
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 2
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfDUpUp74if0cNFDhkuaOoBiLGQ7ge1kiFRqokgsqu6yr250hs9/G1+gyhpTOP0sOYzVpuHVTuFlpz9wZwiEFzYak7SnZpRe7pFmKKqSbq0haO55gS+Sr
- yTYc5mzk/RmQqZMFZ5X1dw/+MWPUDwdhgfPz3fE97qjF4FZaXo3x8Z75r6UIPAllTMPlKGyp8D10Wvxo2GwckkyHujKGWYpYzEwbWRfaQiotxi5CBS0SeeJi
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130225410.98349-1-irogers@google.com>
+Subject: [PATCH 0/5] watchdog: Set missing .owner = THIS_MODULE in watchdog_ops
+From: Ian Rogers <irogers@google.com>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
+Cc: Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 30, 2026 at 09:02:43PM +0800, Pengpeng Hou wrote:
-> atcwdt200_wdt.c initializes an MMIO regmap using
-> devm_regmap_init_mmio(), but ATCWDT200_WATCHDOG does not select
-> REGMAP_MMIO. The driver can therefore be enabled without the
-> required register-transport implementation and fail to build.
-> 
-> Select REGMAP_MMIO so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
-> 
-> Fixes: e4e0848ad046 ("watchdog: atcwdt200: Add driver for Andes ATCWDT200")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+watchdog_open() calls try_module_get(wdd->ops->owner) so a modular
+watchdog driver cannot be unloaded while /dev/watchdog is open. Five
+modular watchdog drivers omit .owner = THIS_MODULE in their const struct
+watchdog_ops definitions, leaving wdd->ops->owner NULL.
 
-Applied.
+Split per driver to simplify review and stable backporting.
 
-Thanks,
-Guenter
+Tooling note: Found using Clang's require_explicit_initialization
+attribute; an AI coding assistant helped audit call sites, verify Fixes
+commits, and draft the changelogs. All five drivers were build-tested as
+modules (-DMODULE) with LLVM=1.
+
+Ian Rogers (5):
+  watchdog: arm_smc_wdt: Set .owner = THIS_MODULE in watchdog_ops
+  watchdog: bd96801_wdt: Set .owner = THIS_MODULE in watchdog_ops
+  watchdog: ebc-c384_wdt: Set .owner = THIS_MODULE in watchdog_ops
+  watchdog: max77620: Set .owner = THIS_MODULE in watchdog_ops
+  watchdog: meson_gxbb_wdt: Set .owner = THIS_MODULE in watchdog_ops
+
+ drivers/watchdog/arm_smc_wdt.c    | 2 ++
+ drivers/watchdog/bd96801_wdt.c    | 1 +
+ drivers/watchdog/ebc-c384_wdt.c   | 1 +
+ drivers/watchdog/max77620_wdt.c   | 1 +
+ drivers/watchdog/meson_gxbb_wdt.c | 1 +
+ 5 files changed, 6 insertions(+)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.1.839.g22a8290db9-goog
+
