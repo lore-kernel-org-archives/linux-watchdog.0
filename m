@@ -1,63 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796104789;
-	b=j8B0nQzE1MKr3kNKW14AdX2Qld7hM6/KcTcQ+YkcIqM97bLZv9F7pVzl6+/IfLnU5P1Y
-	 rcmHLHep0MRdbohaUj43pBF3J2afqWA/xk6uINwrevkZtGt3KjqKh8S3MeCR5VTcV0WTH
-	 Y+8P17ufxKShkKSIYWkva3ktRi3WL8FsxJMNh+Ms9nH5bRLcxNojPUYJoS1Z9AcJFGFH+
-	 Wj7Gl6Xme89DNWHBVJrd6+ohYD1HZm4NwdqtgYtDGvdkKCuIisW8j05KrYQVkj3VQXkpx
-	 WBpTAJHXhYwDZ+tkqaekAKiHpS+XSZV3wcTVNAEEVGT7rWzipZgntrSvwX98QtlPp1Q==
+	t=1796112226;
+	b=qGHaAujVxbZqsMNUNRIvizCWAoyb+8skepl8mQ8hcdCfdup8zhLY9OWszMDr4YqSRwlK
+	 OehXuejimFVvAMAGPYXptqlvOZyucWEodtplevbSPqWNSCQUxS/IrlpqzHmLH1WtlTXrX
+	 c0eBGY/X2n5d7Wf5xrPywzi4LV9GhNt/SOmuaw2snDMpjP8YaCBMFv3henBcj5zDZ2TMs
+	 DQLfFq4gcpixZD0nugZsyOtD9jfQl7XpinT5EtJsIlfxJeuufQ6CsxQIBu8kkiESHGLX4
+	 +jFTZpb1qZH6C0OaVtLS1WUGd3OSqohhK7NCoIJ/zcPeucS79kV7weCYjUdaxWSP77g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796104789;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=REmvgGMg6D+Gj5tauBzE5U5NnQDr0h1EEff5mftOOQg=;
-	b=DdMfPtBqL1uOb92DgiRxefYfRPWxmPRVJQk6dPbA4y/Kq6wDWg4K8uxRjPAWiEKxomu8
-	 30+Ovkhgvd4UsoDJOngG8yDPUvNg5K9uTN8N1KpgnuRl/Cw5dLQgIQP3ZWqNFvUfVagHj
-	 7gh8AjQqkFEiKta0YxFmscEaFAaA4kvcUW9oQyAWd51vCyC6xutmFRY35Xy0SKVPp/YUC
-	 e2RtsagLRYpAytKIyBLWON7ZbphSe5DM5Cg963lbt1wBtM+cilx9yL3Du5etzcB7ryK89
-	 v7hdgs9ZqF7M3UdEeMZAnw58ldqqYut9URJfoyikoGLd7nxDZ8QoOk2LQhFjEzOfmnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112226;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OTPgVGbyo65+k6QhiJRqwcHoQS2PVit2yLd9+GxEbEY=;
+	b=zYfD2Y3sVZHU14gcRhRT5GoAxy4b+aeW7nz6tGG9T2hZc00bHymD2NghOFpj5O+qAAK0
+	 dfQp2Dabih/FCBCU9RA0vrkkrletISMAUX95NW9N4qHe5j4W7dqJ9vXYXmGlwzR2XrE9S
+	 18LKf+yoBG4Nue2e7PHjgYBBto1k4xiTLjuiHcn6JgHJJgFybbbwQ17LvcJZiNpQ1V+l9
+	 307x+RNE/suPfe7tcY/TXs2v+QSlzsqmDlfsAUwo+VnKe5NvgWOqcxKmSz6kDpwVtR4rg
+	 f6uEa3s3VCfmj/9sScyDGa58gL0st/8PQ2ou+w7wIktFl0g44+cyn6VvKlxM3kaMy1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQZFpGZK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uw3CcCy+;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 275D2606A31A;
-	Tue,  1 Dec 2026 05:59:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1A03606A325
+	for <linux-watchdog@vger.kernel.org>; Tue,  1 Dec 2026 08:03:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1A03606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQZFpGZK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A3AF1F00893;
-	Tue,  1 Dec 2026 05:59:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796104789;
-	bh=REmvgGMg6D+Gj5tauBzE5U5NnQDr0h1EEff5mftOOQg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mQZFpGZKooUrX8Cs0p5X2C5/OrHtJZAb8FNuXFRgTkjOKEBvwDeVmxtwYq5sO7sUA
-	 N88mGat0xHxRhon/In+l+evDxO2oRnsC1eMhpAj1oWeqWwK4n+EIXL/uUv/QclgMZ3
-	 Gl+csyISmZbRQsL96ozxAhWAavUR+hmuS7Ei49iLp8yEYDLz5RjO0E6VmHr8STiMGR
-	 ryG/clFoM97uqpjyhIA+CwV0UPGyf9x4vWGmYjvS7yJFcnGsrsftt9TRAIKtG1VhYp
-	 UFjzBkc3CxDEZbVlnmgqbF8sJAfK8XASQlTLjC6f7rV+M4BWhYHrW625eFhnX5658U
-	 ZXnsTjTgPom7Q==
-Date: Tue, 1 Dec 2026 06:59:45 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Josef Schlehofer <pepe.schlehofer@gmail.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, 
-	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>, Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>, 
-	Tzung-Bi Shih <tzungbi@kernel.org>, Marc Zyngier <maz@kernel.org>, Linus Walleij <linusw@kernel.org>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
-	linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 1/3] dt-bindings: watchdog: maxim,max63xx: Add
- wdi-gpios
-Message-ID: <20261201-heavenly-vivacious-coucal-e9efb4@quoll>
-References: <20261124050118.87944-1-pepe.schlehofer@gmail.com>
- <20261124050118.87944-2-pepe.schlehofer@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uw3CcCy+
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5127c7abd5so1752674266b.3
+        for <linux-watchdog@vger.kernel.org>; Tue, 01 Dec 2026 00:03:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796112224; x=1796717024; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OTPgVGbyo65+k6QhiJRqwcHoQS2PVit2yLd9+GxEbEY=;
+        b=Uw3CcCy+uPUoGD1o3AunRO7AEiL2a+lc/NwvN3yzTQpZdHMHtNxquL44C+L/wss/SI
+         A8YpXOPQt9hjFxTVCGxWLDLBnmz6b4PUpyAMKo5CW33oYZWPEI0ZHuRTJA9/tGNK6dPt
+         s8A/7vCP7H2s6sAsNaJU/+Nx0iw7wOYCiOTh/S8e/B7D4AidNHTydlDAThFAmvItbkxW
+         DmMUCqzl5w8ctwvUAXyzrdNYWoJhLRlz4lEQoEyz0SoG0SrtVfAZRaF03Q851dixEV61
+         59twq0ELQ2wTG8qKLv1DWzWtYquDman1psiNzNIRiQSktTtn7XPWqE35pSUkt/g9pfqr
+         llWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796112224; x=1796717024;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OTPgVGbyo65+k6QhiJRqwcHoQS2PVit2yLd9+GxEbEY=;
+        b=G+fvNGMe9/eJcF+E9L1rfuwFN/0h77P5SpBGlte1CIcBFmMO9tqRtGdJN8T6vkB8aW
+         Ra1p0XsaTvdKd+RqqcGhTYUo+1y4B1Iv4JBKhIu0RCkmPS+x58rK4r6Zgmaf18C8CEE+
+         ubysVc6y6MriDnibh72ji96ZkFyr8h5Me+T3mA4EiBrpZrt4MceWz74z7/ZevxjIU5VZ
+         Pd1X4joti08I+vfOt7w9nsfWaGz3+xHZjS2xhMvkJazeQWzlR6/78ceidbfwT3CExISb
+         pnEfYKeIXM+CnQwFolJX1itK8t9cjfU985+S2QXV85MTluXryORFCu0vol55tNIb2d0X
+         U4/w==
+X-Forwarded-Encrypted: i=1; AL+hErGrHKblR0fmZ7F+XoAuEgls0ja3Y4Ze8eoidF9monSsDAVIAXpX32Xu7DmXS3xDkDeWK6OVXmHTG8TVtezCTg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+yrGCzIczUKPYtwovd4WvrjGRApjNbV00ns/54kdCatxClHtDt
+	lbEexxJyc83CSPIi+VWtPkZZgsrMAVj0unLAMiZMkF6f7AnQxgsYlrmG
+X-Gm-Gg: AZFdTZcpTIVBetJH9bMi3coyKtFA9JHkekBjAVHbDdZVj57lCymEoW47A26E2CQT1go
+	Ljh4IJBcW/JBOQPwvJUur6XXNzwDyDHy1Tv78JRN57WjN95OC35W6pD96biuGBGrbcpKkBTsZL2
+	IRcyxrdoQrmgwgco2m89LLFyeGMZsV8iR5/U3rGlYl7daqEvuLE3c718+UURqe2fOjJ1MMyR/G1
+	LUIJ6d6SSQZiF0sFMLogoj5kp7ZHXZyPhW8dIZmLHToK1JLFBnh2WpKvkyTxrJMwHfs33/zurf/
+	DDba4JKMDdG8eBdikqtU0a9M7JkqFcRZGhMmB2QU6aPTGE/MHIW2Lpsb4zXYaLmnHp8ohbvmG1f
+	rKrFHtOWMwNXkP5hOSEKtjMcqbM5cTHbfW+Z/8CwTjHY2kuJDuk9yP3uEcIcbG328dfN4/Awm/s
+	imTI9L61CAVDQzMrXOysR87f6Rsa0xvh6gy+2MXD3AV2jFQ3tjx9FeA3cZCq0gBsgAQIpDbvK3+
+	ep/5yv+vXt36+tkigkcLsIUWxhrY2tV082+r6aaC3snikzkomJZFVJfQ15qdU8E1K4rD7UG1RzL
+	q9zh+SIbu+DQyHGmWf64y3BYBG0lAmfIRUh1
+X-Received: by 2002:a17:907:9283:b0:c51:b3bf:14da with SMTP id a640c23a62f3a-c51b3bf1f93mr1531402266b.39.1796112224076;
+        Tue, 01 Dec 2026 00:03:44 -0800 (PST)
+Received: from [10.38.18.54] ([213.255.186.37])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae688f8sm1264613166b.25.2026.12.01.00.03.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 00:03:43 -0800 (PST)
+Message-ID: <91a23265-b2ae-4ed0-9593-d31d19a62b72@gmail.com>
+Date: Tue, 1 Dec 2026 10:03:42 +0200
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -67,28 +92,50 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261124050118.87944-2-pepe.schlehofer@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/5] watchdog: bd96801_wdt: Set .owner = THIS_MODULE in
+ watchdog_ops
+To: Ian Rogers <irogers@google.com>, Wim Van Sebroeck
+ <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
+Cc: Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org,
+ llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Lee Jones <lee@kernel.org>
+References: <20261130225410.98349-1-irogers@google.com>
+ <20261130225410.98349-3-irogers@google.com>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <20261130225410.98349-3-irogers@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Nov 24, 2026 at 06:01:16AM +0100, Josef Schlehofer wrote:
-> From: Pali Roh=C3=A1r <pali@kernel.org>
->=20
-> On some boards only the SET pins of the watchdog are mapped to the
-> register, and its WDI (watchdog input) pin is connected to a GPIO. The
-> CZ.NIC Turris 1.x routers are wired this way.
->=20
-> Add an optional wdi-gpios property for that GPIO.
->=20
-> Signed-off-by: Pali Roh=C3=A1r <pali@kernel.org>
-> [pepe.schlehofer@gmail.com: rename gpios to wdi-gpios, reword the descrip=
-tion]
-> Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
-> ---
+On 01/12/2026 00:54, Ian Rogers wrote:
+> watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
+> watchdog driver module from being unloaded while /dev/watchdog is open,
+> and watchdog_release() calls module_put(wdd->ops->owner). Because
+> try_module_get(NULL) succeeds without incrementing any module reference
+> count, omitting .owner = THIS_MODULE allows the module to be unloaded
+> while the watchdog character device is open.
+> 
+> Set .owner = THIS_MODULE in bd96801_wdt_ops, found with Clang's
+> require_explicit_initialization attribute.
+> 
+> Fixes: 09dad69757b6 ("watchdog: ROHM BD96801 PMIC WDG driver")
+> Signed-off-by: Ian Rogers <irogers@google.com>
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
 
-Best regards,
-Krzysztof
+Thanks a lot!
 
+This made me wonder, would it be possible to do some macro-magic so the 
+.owner was automatically set upon driver registration to wdg-core, when 
+driver is built as a module?
+
+Yours,
+	-- Matti
+
+-- 
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
+
+~~ When things go utterly wrong vim users can always type :help! ~~
