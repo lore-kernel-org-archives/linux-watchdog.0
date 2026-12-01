@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796145582;
-	b=L5BaE/z/ZIKmDZDcO3tX09626ViZkCCn9tNDUEH0BDzcVcI1gggWodTEU6Za9NY2If16
-	 FxSMuHiPKUvXOtV2gNMVWoy1AOQerWoOBNHd/OQQFTlGh3rlBlwgpX7/mDndyimDvJU8Q
-	 DJzc6Mo2Fmh+uHHx+ar8XGYLLX9PuENjkCx+VizmeRW5WkW9AKNhoP2dHU6yMu3paoA9s
-	 92PK4QE8G9WvID1H7Z938dq5VzUq2PcrO0z0aJceYE8KzIRma2NT1/CL4sqcwZaZf/t1u
-	 oc/f/IZp5BRoAwKswIcQKHgDcgZbYM9bjtFPuuZVohRk2Y+Xz3p2dIZHv7lZiDGMXAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145582;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796147041;
+	b=tcOfp5NvGfAg0IeTKZxtBja3moDfqb9YAyCT22hN3nFwcmR5pHFKi8/xp6CRS4u9k65b
+	 YNxpzEk+/ocZa1cllzBZt4Ch+T8/66fgbirjf4QmQ7sl/wsTRYRxucDMfkaeWWMCA9VY9
+	 rBXwwPjYKnQSlmuv9X4Pl1X3iVYLZYowhvDr++VBuamxtcXvJ4RPlz+Sp8xyOHOScyLDb
+	 vpIROkNoIHwTe+zv9zB5OnFbqCwObKyFYUGspQ/G59OJ296xljSd89HwnHNtXGi14cc8R
+	 cnJhmsSEkJ2EBd+Aoun/x5qETIrIq1ycRtYxaKni+QIwbqVY+UIDoRFS4AkMPivtxbQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147041;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=aYEEZWKWWsI7b/6Uxc3sdJVqARJ4vsE/vuqIJ16bOeQ=;
-	b=Ss42OLK8ir9K50C53BiC8LbvB1TG+o1Zm7vB3SFHNRyOb6HzjwLY3SA+7oB21bRxA/R/
-	 OJx38RvX9r67f2BFE8QTlY0d+pNxJ9lvfwN0auBB84x3bChNsykv5ExYgUBIfUKRqKVOd
-	 i35mzERJw3UUMPuf/9P0X2ao53yZGZvy8yw59SJBP6Q6YFJniDtzHnIZZeuJelY8zHdGP
-	 xwp44OTuhO7bTfL4z1eu9O+qPzcw+yymiOQFkoCZIli5bT460cmoZXx3jbvOXA3nOXE4w
-	 ihcPEykh18SjtzeZWnrygme6Y7jET426faw8jtA9bJw7Asgq9fIyHOdJRv6UXGig08A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tw6BFTlf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=F2PJFf4WfqXxB1k0B05Txy6f1J8jTGdt+SmEEMsG0AY=;
+	b=zsLeKiNBmaxeTVkMjIId6OQpp/ZuPAxMdGA6J9C7RWy7C3MfPSkxYpFHbyEWxk+/UPEj
+	 mXirhnRT/0HfeUgDtkcJA9fMkurvbVeLH8CrMWEyt4ta+XoX8O22bxtHc88aqQupdgjJo
+	 8YzNBAwuACaJ/0BxbLtIs+99MFwGnrZRdugE4EA+uh6+YJfUYD4ctnEZm89UNmNTxtaPe
+	 8NdcKcdBu/KFwwap9B/gz4EdeDwzbXoBXNqfVHjqhp+IQmF8oE55CkQLqn3ATv8DgN2mo
+	 FdBaqBrsD+kr4JEc/raG75azotjgn8DblK0gXlmSroLZ3kthlLGgZ3bvzNmSrtlkecg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NzGx3W2J;
+	arc=none smtp.remote-ip=209.85.167.45
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41027606A682
-	for <linux-watchdog@vger.kernel.org>; Tue,  1 Dec 2026 17:19:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41027606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C5C1606A68F
+	for <linux-watchdog@vger.kernel.org>; Tue,  1 Dec 2026 17:43:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C5C1606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tw6BFTlf
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-54492d8a988so3025231cf.0
-        for <linux-watchdog@vger.kernel.org>; Tue, 01 Dec 2026 09:19:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796145580; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BR611df6lysf7+/SjDLBkDbWEokiQQqc43O4KH2uI3/n86c6/oRw2CRb7fJ4TZfx9n
-         jJg/vHQW5pjI/9hmvIx0rXT+0RRsPqLqfsP+eX5WsmwuPQ+1bUlkXG0GGWh3cW0VA3iY
-         wQVdCgxPYLeMYLZpvzFehktS+Wkqb9Oh4AhVP6beXwni49sYstT278Hvpuvh6zC2l4Ac
-         VIQLPPZ9KdlP8y8ZhWKqqjzXlOCzW9InVvMRF2+L5CC4eBhNZfFPbg6aES9rrEmUNKIw
-         PaKegLM4BYI9r/5QLmgBbmJ0sv+AobQqwz4Kl9scl0B/ht+7ZYa+zCSZJCoC2Vb+Kr8q
-         zl7A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=aYEEZWKWWsI7b/6Uxc3sdJVqARJ4vsE/vuqIJ16bOeQ=;
-        fh=ldHPj0/FKxphNjdy5w3J21g7xdB9hV1IGTRLkbwLFQI=;
-        b=Wo9vxpbzzTevnxePxLAkdd0dGSvR2kj0BTttzuuI8xAYjYNoZt1j1YsasgErH6MW/8
-         oEtQzwAJsxYb2QEeLX1rnPrGFowRrbXNDbj+Bj5rs+K487JNn5uU0v7O740y7CA1VG2m
-         d9Ut0LYAilmqws5E465N8Y2BOgdwjTL1tDbuInyH1fcQrdv3FBPPDMRKajykHErgVhvk
-         WIE5oNLNgXqX/TTkltiS8JU7bqekpv6rboEQXbXU0evsN5Lsb949H0OHQWlGJp1Hy0l2
-         hB1kB4i3mM9CKg5Ej8/uyIAhKxIsPaD8GIgcN2fQySuKDXca1ffw/T0iYAsjktGetI43
-         eitQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NzGx3W2J
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5be3d5927ceso1616633e87.3
+        for <linux-watchdog@vger.kernel.org>; Tue, 01 Dec 2026 09:43:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796145580; x=1796750380; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aYEEZWKWWsI7b/6Uxc3sdJVqARJ4vsE/vuqIJ16bOeQ=;
-        b=Tw6BFTlfrJUbEagccpLsFGi9gMlJl6kcRnC5XqxTWwfFv3E3KD/OBGNia+5d2F0GuB
-         tk19vH9+q1SNqBD1clCGPzBoZOGtamrdTckRdnuX4z/kN2fCzefHDth7kcEty0TexjUc
-         y+Qz5uwp3r2oMN3qGQLXCVeFjVQrRnwAld7ZJer608CPhcxG+scZ/cxWVgZD6Rv/4/We
-         vVipQvZU1lPqmKt+FEi/FLBoNjqWo9yjNdSy8lMBV/FC31MowLO83tOe2jM69UPjTKgh
-         GZFrS7t8OK8bHwm0t5HovP+8YloHGFPp7RmmVRoAV9mMTaBhlpKytokVIKaLDyAt07eN
-         u5aA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796145580; x=1796750380;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796147038; x=1796751838; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aYEEZWKWWsI7b/6Uxc3sdJVqARJ4vsE/vuqIJ16bOeQ=;
-        b=YhmM/SoBRWBIfyuaW7A6F7I5uGkvQbp/PIs/OEwnr+jyEYYoUk8otqG8UgtpeuPEY/
-         0oxLRL49wk+F4kwOzkPtvO/zL3ZfB97zXvbT5S8lwGrH+zorNEeFZzihxPfXRWFKzf9M
-         9dqXvTTSPwKgXY289/DUIaygTrnzEkeaB1U4WDiPcCJ3vfHVIcO9JkqN8fh/SQ8SXjsd
-         0mK5xMJFiB8ZyaSQBPMQvjhZITiLHH3vNbsHIAf1eV1n/vhbZwc1d+P1IC+1lrnsJWeW
-         ctp/I+QRCc5zulub7w0FzqxBPdeMBc4FMTm8zNCPIiGO9y3BInKBuSO/StllT4vSjq7v
-         LT3A==
-X-Forwarded-Encrypted: i=1; AL+hErEpFwtU7CPwCUN30xqJoWG5hLxoeD4AOmMPS2msQS+rHrQV+bmrcLbU3F+t3dA1NxZMEqzKKwf/+y6nb/50hA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/KyEmV39jDnhl97n8VNV3RiHW5Rg31p+nX7hmjhGySO1iLVO2R
-	kREsSN3cP27iC49cqh1CDkZvVMMN2PgqogaF/dsSBI9lvQ5Pz6ZsF/U1Afo37VamZh0krCCRqtK
-	gtcTXrQgESXdD5TTDyVZpJee4VFCpD++QsT0UfQ6x
-X-Gm-Gg: AZFdTZcdMCUc6PE3r1JJBDbyy2ieVde5czEea1Nf+O98p3rWJjVxnjQT6k5gF7zqZ7/
-	WrChc4H7I9TeOHR3hT3dvWDxWJtNisfDa7flrfiG5rUok8UbU1B9iGBKTIZNTXhAzxEZpY1/ziX
-	odBJgr//FxI4oi+mLsjA8xNLwqg4CsHsBm7TZ7CP6gywzUJ3heZUNzhnZ7YjYZc16tleAeBhSOP
-	5c7n+bkHHKsskKC0Sqp/FM6b9sv45NtAyUE4LR5uKJb5BiezlLtd0HigpqHR7um7Sq+uh5Mykc5
-	PNTL7YSwnOa1fJBt+pNldZ/1H5JK8QyhXxddsnnufvRW3rGxYWMj3B6YCtVf2lgAl2CnhD/uBOS
-	JU2KeA7e6kdTz02rl7bLQKnb0Mz6ran9xrwqk6JEZHfrstZQAEW1oK4hZ8ycCWurAnCc=
-X-Received: by 2002:a05:622a:4010:b0:532:9220:a9ae with SMTP id
- d75a77b69052e-55d8818abdbmr175650201cf.6.1796145579573; Tue, 01 Dec 2026
- 09:19:39 -0800 (PST)
+        bh=F2PJFf4WfqXxB1k0B05Txy6f1J8jTGdt+SmEEMsG0AY=;
+        b=NzGx3W2JtARQlv5rz5YG93xNaW0DTVsyicUBci2tPfZaM3xey7+qqdeoD1h2ciE31S
+         sgraMAlgkfhFxUaBlV5go283WAxpPHFlcGp3W+5IGj5zpeeDuuDSLzuMPKlxJkWQQbdv
+         aZRL5LU7ORhuP02YbsSskKZc+D0QWC9QrK5nW6wS56GGrKOTviLIQizR89bwP96caDD5
+         Qws7YshYEnlDem3BDEkiHrTI204lj2e879V+jff+kkGRvVt9/CBCkit/EleqX3aHeSXZ
+         mfJFYoNwqKVLg9uMXj89owHNm+iEHLkSQKHAszc0FqKDwwqTO9mACYB9B7IjTX/0CM8P
+         VdmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796147038; x=1796751838;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=F2PJFf4WfqXxB1k0B05Txy6f1J8jTGdt+SmEEMsG0AY=;
+        b=geG+hjTOqToc4dAet+2A4z32pJfY5BSXlwojLgXhfWtflLPXsd0sJdrW+PR8F7G3iA
+         46dII0tlGXE4JDAb6ElmKU0RRJweMrzmSMfVI9ozZTJdLnfD1Az6sqMmOxNdRzCBGiQ6
+         Z8//kZ0VQxoYfkdYEoulJ274hfKjtzbh53lPi4b3oaYg6kIlYV6Wsacnu/VfHLoPofRE
+         mZCXlma2lYm56LI7qiF/IqmwrvN/td9VQSMqLytso1BgyjhrD24J7U8bmjLU/iDdEPnb
+         UQ4VYkv7+h7KRAZreXL+Yn9jS9qxJ2TST8uJb8uoF5fU4Dx48WmPyQdBXwXsx8RTLcKH
+         nlNg==
+X-Forwarded-Encrypted: i=1; AL+hErEEW/PuOhSWWxpMzZXSfVex8rOc7aR5SP47OeACXbKsG7UFAwWQMKziH9lssTUCRlQbzcMdsZdxxd2dFrCpfg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/nJAGY7SBZEcERlh/psvqCr2JQXX27BTjK0UHYZDFkvx9u6Wi7
+	7en0Fdl3KFWc5ok2gdQwxga2XvLgj4JZVje9iMRVv+haX+A7/uwatgyF
+X-Gm-Gg: AZFdTZdzO2HBrD6mEryduHbXQ/bFfRvD9+jJhajeJ2Zkqb5AJm9BgMyZe5dvLMhb5n6
+	LK6EuG22Rlun9nCl7ISS5+bT2NC0nmQJa4f78UfDkccY3cu8Mo9iw3oBC+W6aFB+EIFe4tou2Yr
+	Fe8CTEt3oTiiZD3ce9bEi4jE0K0WYzP76YgOdwdcwZDCtE7hXok+BWbUPyUCY256wGVhomLRZ77
+	KfoqnMMxY/Bd0tkp+3+ivopfxL9sz8Z62mllnLTHiwEABT+iHENoZdq7D2CNez6QTOfGgxyzUPb
+	QQtaAt2hmIcZKkIeV0xsaffk1oAtKQZKv4Zyq7VRHrBY5c6LjA+BSRY1KZGzqyvjBVpQfdsyFgn
+	bpGOxtGUXJumIPWvK77GXKhX7n9I8HnH8uVkhb2vDCUhxTGbVrJi2qezGN3LqP2cS3MBU+g2/sX
+	jNbWSVjm0uN4IRSbiqiwlxT9k5dEh3F3BcKkykNDVqQ2U4eHafPEPK6ToeDc8SERY9VZYR1GZ2b
+	fAKIhsydvmqmJu3l1/yycbF4Tngzy/6MBQTpWocbz3cB9s699/8wkuUiKO+RV1xFNdEb9vNgxTA
+	97cP1isc+ahrZc/pURFA1dIBRE7OO7YDI56U0sBVciviSEmzKCfVNaMRvI0A34AZ0t8iYdVBoOG
+	hkkUdodMekzzJsw/5hhO9SvUt9AsBLA==
+X-Received: by 2002:a05:6512:a819:20b0:5c3:182f:bad2 with SMTP id 2adb3069b0e04-5c3182fbc8fmr5664836e87.0.1796147037399;
+        Tue, 01 Dec 2026 09:43:57 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd0419c2sm8962364e87.52.2026.12.01.09.43.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 09:43:56 -0800 (PST)
+Message-ID: <58ddcba6-d1be-4c4c-987d-eb7170dc716b@gmail.com>
+Date: Tue, 1 Dec 2026 19:43:55 +0200
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -104,78 +93,102 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130225410.98349-1-irogers@google.com> <20261130225410.98349-3-irogers@google.com>
- <91a23265-b2ae-4ed0-9593-d31d19a62b72@gmail.com> <122533eb-1d79-44d9-85c2-5b7977f02f08@roeck-us.net>
-In-Reply-To: <122533eb-1d79-44d9-85c2-5b7977f02f08@roeck-us.net>
-From: Ian Rogers <irogers@google.com>
-Date: Tue, 1 Dec 2026 09:19:27 -0800
-X-Gm-Features: Aa3M54qQuW7fPW-XSLnyrQfpjO10sirIHFlO-PEK6CGIINy1zzqcAtZYE7uG7mA
-Message-ID: <CAP-5=fW841OMppUnPFhQHruMJdgJvKQtbCN9SPCp_kDrwu3z5g@mail.gmail.com>
-Subject: Re: [PATCH 2/5] watchdog: bd96801_wdt: Set .owner = THIS_MODULE in watchdog_ops
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Matti Vaittinen <mazziesaccount@gmail.com>, Wim Van Sebroeck <wim@linux-watchdog.org>, 
-	Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Lee Jones <lee@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/5] watchdog: bd96801_wdt: Set .owner = THIS_MODULE in
+ watchdog_ops
+To: Ian Rogers <irogers@google.com>, Guenter Roeck <linux@roeck-us.net>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org,
+ llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Lee Jones <lee@kernel.org>
+References: <20261130225410.98349-1-irogers@google.com>
+ <20261130225410.98349-3-irogers@google.com>
+ <91a23265-b2ae-4ed0-9593-d31d19a62b72@gmail.com>
+ <122533eb-1d79-44d9-85c2-5b7977f02f08@roeck-us.net>
+ <CAP-5=fW841OMppUnPFhQHruMJdgJvKQtbCN9SPCp_kDrwu3z5g@mail.gmail.com>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <CAP-5=fW841OMppUnPFhQHruMJdgJvKQtbCN9SPCp_kDrwu3z5g@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 1, 2026 at 8:19=E2=80=AFAM Guenter Roeck <linux@roeck-us.net> w=
-rote:
->
-> On 12/1/26 00:03, Matti Vaittinen wrote:
-> > On 01/12/2026 00:54, Ian Rogers wrote:
-> >> watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
-> >> watchdog driver module from being unloaded while /dev/watchdog is open=
-,
-> >> and watchdog_release() calls module_put(wdd->ops->owner). Because
-> >> try_module_get(NULL) succeeds without incrementing any module referenc=
-e
-> >> count, omitting .owner =3D THIS_MODULE allows the module to be unloade=
-d
-> >> while the watchdog character device is open.
-> >>
-> >> Set .owner =3D THIS_MODULE in bd96801_wdt_ops, found with Clang's
-> >> require_explicit_initialization attribute.
-> >>
-> >> Fixes: 09dad69757b6 ("watchdog: ROHM BD96801 PMIC WDG driver")
-> >> Signed-off-by: Ian Rogers <irogers@google.com>
-> >
-> > Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
-> >
-> > Thanks a lot!
-> >
-> > This made me wonder, would it be possible to do some macro-magic so the=
- .owner was automatically set upon driver registration to wdg-core, when dr=
-iver is built as a module?
-> >
->
-> Possibly, either by defining a macro such as DEFINE_WATCHDOG_OPS,
-> or by moving ownership out of watchdog_ops (no idea though if/how
-> that might work, and it sounds complicated).
->
-> It might be simpler to just add a check into the watchdog core
-> and ensure that the owner is set when a watchdog is registered.
+On 01/12/2026 19:19, Ian Rogers wrote:
+> On Tue, Dec 1, 2026 at 8:19 AM Guenter Roeck <linux@roeck-us.net> wrote:
+>>
+>> On 12/1/26 00:03, Matti Vaittinen wrote:
+>>> On 01/12/2026 00:54, Ian Rogers wrote:
+>>>> watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
+>>>> watchdog driver module from being unloaded while /dev/watchdog is open,
+>>>> and watchdog_release() calls module_put(wdd->ops->owner). Because
+>>>> try_module_get(NULL) succeeds without incrementing any module reference
+>>>> count, omitting .owner = THIS_MODULE allows the module to be unloaded
+>>>> while the watchdog character device is open.
+>>>>
+>>>> Set .owner = THIS_MODULE in bd96801_wdt_ops, found with Clang's
+>>>> require_explicit_initialization attribute.
+>>>>
+>>>> Fixes: 09dad69757b6 ("watchdog: ROHM BD96801 PMIC WDG driver")
+>>>> Signed-off-by: Ian Rogers <irogers@google.com>
+>>>
+>>> Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
+>>>
+>>> Thanks a lot!
+>>>
+>>> This made me wonder, would it be possible to do some macro-magic so the .owner was automatically set upon driver registration to wdg-core, when driver is built as a module?
+>>>
+>>
+>> Possibly, either by defining a macro such as DEFINE_WATCHDOG_OPS,
+>> or by moving ownership out of watchdog_ops (no idea though if/how
+>> that might work, and it sounds complicated).
 
-Hi Matti, Guenter,
+I was thinking something like renaming
+devm_watchdog_register_device() to
+__devm_watchdog_register_device()
 
-Thanks for the review and for applying the series (and fixing up the
-extra Fixes tag on patch 1)!
+and adding a macro
+#define devm_watchdog_register_device(...)
 
-For preventing missing .owner in struct watchdog_ops going forward:
-__must_init (wrapping Clang's require_explicit_initialization attribute)
-just landed in driver-core-next / linux-next for v7.5:
-https://lore.kernel.org/lkml/20261119192520.1983406-1-irogers@google.com/
+which fills the .owner with THIS_MODULE and calls the 
+__devm_watchdog_register_device().
 
-Once that reaches v7.5-rc1, adding __must_init to
-struct watchdog_ops::owner will catch any driver that omits .owner at
-compile time on Clang 20+, including built-in or unprobed drivers where
-a runtime check on registration wouldn't catch a NULL owner. I can send
-that one-line follow-up patch once the macro is in mainline.
+Not sure how big of a hassle that would be though.
 
-Thanks,
-Ian
+>>
+>> It might be simpler to just add a check into the watchdog core
+>> and ensure that the owner is set when a watchdog is registered.
 
+I was considering this but if I understand it right, omitting setting 
+the .owner is legitimate when driver is built-in. I couldn't figure out 
+how the core could check if driver doing the registration was built as a 
+module.
 
-> Thanks,
-> Guenter
->
+> 
+> Hi Matti, Guenter,
+> 
+> Thanks for the review and for applying the series (and fixing up the
+> extra Fixes tag on patch 1)!
+> 
+> For preventing missing .owner in struct watchdog_ops going forward:
+> __must_init (wrapping Clang's require_explicit_initialization attribute)
+> just landed in driver-core-next / linux-next for v7.5:
+> https://lore.kernel.org/lkml/20261119192520.1983406-1-irogers@google.com/
+> 
+> Once that reaches v7.5-rc1, adding __must_init to
+> struct watchdog_ops::owner will catch any driver that omits .owner at
+> compile time on Clang 20+, including built-in or unprobed drivers where
+> a runtime check on registration wouldn't catch a NULL owner. I can send
+> that one-line follow-up patch once the macro is in mainline.
+
+Does this work if there are drivers which can't be build as modules, and 
+which are omitting the initialization (assuming that's allowed)? If yes, 
+I am all for it. Do you know if there is a gcc equivalent?
+
+Yours,
+	-- Matti
+
+-- 
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
+
+~~ When things go utterly wrong vim users can always type :help! ~~
