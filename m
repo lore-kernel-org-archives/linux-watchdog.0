@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319090;
-	b=XSvb2j7XCrkqCQLhSRKxsqGJxXpeTnAKkyS8kigjjyi1xhmMzgyFPYSjYoY6xTkkY1ID
-	 cwVdeT31aDd5e9MN0B3fLKWaihGkVBjSCnYrFau4MyQracMVSBsL9P4ss1KbLiGQBS0a7
-	 hEJi1MCmWAymDmptIFXNAhFhUV9kjFdHxKNf+oq2T6qvLXUpFumV3H9IJoejePJFTwBjM
-	 xFcco+zeW/7+9JAGBq8+a92ETd0ueUcKzCwqInh2bENnyvTAxQL5MFbMArNFme10EPgCf
-	 RoMDgBHJyxm+/e881pQ0ZNCfbOjV8qf/YISeZ6x6Y+xD8N9jaSJfznJPGcJUNvT0+ag==
+	t=1796322701;
+	b=z+ZanKfahe1YORSXn721Bm9E326L++OLyT3GKJ17tbbZ9p+F3ApgHYoSwRQfs8Ui+NxD
+	 OF2VuEAvdqusFblxtEjr1qpanEbkbG6DSlAUj5FRk5emSO3sNSkgjudGU2ePc6xZxPDph
+	 2nEeOhTtHvp82fZ1F9yMtCWdduVyBF8+JdNyCeQI+nouL7TZjoJH/g2rOhuyrYUdf/Pf5
+	 dBtS9afllG5qp3PbZcv1z8w70dKFpcLK/kSd+WLteS8Qa+pgeiyj6ExhAs8XV9bglxxAV
+	 fOt8tzCWLJwGw81VbBMdnELFB9mISsnkl92RNwJtySWx1Pny+9g6vZz9GLT2wNznBag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319090;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7PWPBhXiDH1WyTMdYG5aIYo9zVIXVcgAu4gp3r2wWLA=;
-	b=TWdDWFCcen+0x06Dl1MIv6K6tfBPvraL8bQky4ptRxWrV9DNd6qh/eKEIwGTvwiTvFY2
-	 41Rn7W5xqFdNmpCOuIJId8T5a/4jjPQNeKn2POjalKWqQrJyHFYUd+nAlzDCN7e+e9MdK
-	 7BP/iyVSlWpGZiEBd+bbK6HC5G0d98oKCexbY7mFnzjVBkomn41gQ0wVLidUeaFJ+v0Yd
-	 A6XBDzpJEin7fKfXQKzN27HMrSQLyn+whtom+HfAEUrRJDg/b9mXQn3fcNVHhdWJfDaFP
-	 tJik66VUIrJax7l1C0w2VZIht37SZinFj0XxPDpBJ5T9ZPrWv3JDdAZkKLO6Ad20z7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322701;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=FO8A0lwVOA/yqnbbpf8ZK+ni/UEPtZ1h3pC4G2MFtsU=;
+	b=0Ha6JjZew0UGgZvXEdYs/JSnIm6fUhJIdurTb4AX0AKz1dvzRC0D1CRyZIYZgwxhv4xn
+	 FGGKiA0aFN8/CdPs0URQICWH4i11MtYo49VdRbMY+z0MBJOqnPMHJoZPxJkGILYoPAKND
+	 SDcJwWDrE3Zc5KUWQNeL6RPPz8eikHhoxnnMIZuX+gmtolfZNS9vyZlkUtx0cXerNM2yL
+	 M7oO2AITLlitA4a8wmz0Q8iLxSIlnTPnLQWLK9P/8qQr2RkgCIqE/EA10bVCdbw6sNiXW
+	 fk7fzY+1Kg4Gey3762l4PXNX9yIs6VYwhso/l82szAvIKoxaK2y/m8PwJD1LmHYQTMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJMPnn0h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lt9lGlgg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172F1606A685;
-	Thu,  3 Dec 2026 17:31:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD2E606A332
+	for <linux-watchdog@vger.kernel.org>; Thu,  3 Dec 2026 18:31:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJMPnn0h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FF0D1F00898;
-	Thu,  3 Dec 2026 17:31:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lt9lGlgg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1699F1F00896;
+	Thu,  3 Dec 2026 18:31:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796319089;
-	bh=7PWPBhXiDH1WyTMdYG5aIYo9zVIXVcgAu4gp3r2wWLA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kJMPnn0h328nmagS4cGtNIaXBu+Km0YmAQ29tq23vN9wetEoMdejLTRG5sXcLjTNg
-	 Hg/unqjz4vu71GUTDPwy54SMQU7UHAnlvreJROrv5OjKs/WtUsOp+/Ea8A3ZuwB0t5
-	 Cr9xIf0/96HxUKtEaJw3ZYQNkFccb2EDMxjtFudgHoeNc32j0FImrJMdC7LfYpliR8
-	 S3v51vrITUh+PhAIngG6XrTAH8PjGgvCvcFykQi4aAD1uUuDdSoUMKn+PaRH4aVt6K
-	 S0+kyZBu//07yah0f057uErwMJ9l/e2qiNCjrUFvu/rzC5Iq4IM9PAFZp6sHXCD3rd
-	 dh7zOM4WF2lCg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	linux-watchdog@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Subject: [PATCH 6/6] watchdog: rzv2h: Avoid 32-bit overflow in max_hw_heartbeat_ms calculation
-Date: Thu,  3 Dec 2026 17:30:09 +0000
-Message-ID: <20261203173039.1142495-7-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <20261203173039.1142495-1-lee@kernel.org>
+	s=k20260515; t=1796322701;
+	bh=FO8A0lwVOA/yqnbbpf8ZK+ni/UEPtZ1h3pC4G2MFtsU=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Lt9lGlggE0o1554pUcFaII1V7LrTq8TKY341h9B1CB/OZO26sc1F7pAowGgWx9f8l
+	 BlkhhwAqhHrMxVbhM5qvrxW63tORFKH3GCu6LWC7JPGPwWUR/dTLUUZnrTP1TNuxR5
+	 lx8ALoCE2TBBIziDTuAvETmMP/cKVSeNgq7lOEy5vYnKhvWA86D3Nx/5+DS2besctA
+	 h8E/Y/Jaa+3dwFqn7ZdpWcVGmZ9EXccTA0yQAQbJpTCk4mnP1CUzXbV1QfG3rU1koM
+	 1GGAIVSNGlYlRw+OgC+DscIQqM4qq8Bj42v//PPV9mGPItXh2zWAoEYb4goO88mNi7
+	 9FJ30pAFsBhvw==
+Message-ID: <sashiko-outbox-248398@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/6] watchdog: da9063: Stop ping worker on system
+ suspend
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lee Jones" <lee@kernel.org>, linux-watchdog@vger.kernel.org
+In-Reply-To: <20261203173039.1142495-2-lee@kernel.org>
 References: <20261203173039.1142495-1-lee@kernel.org>
+ <20261203173039.1142495-2-lee@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 18:31:40 +0000
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -61,46 +59,57 @@ List-Subscribe: <mailto:linux-watchdog+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-For RZ/T2H SoCs, MILLI * timeout_cycles * cks_div equals 33,554,432,000,
-which overflows 32-bit unsigned long on 32-bit builds.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] watchdog: da9063: watchdog_dev_resume() ping violates 256 ms
+  reset window
+--
 
-Perform the multiplication in 64-bit arithmetic and divide using
-div64_ul().
+commit 49cf28fc9c5d60090a84633d01c89c66ae0ab80c
+Author: Lee Jones <lee@kernel.org>
 
-Fixes: 2b2069763527 ("watchdog: rzv2h: Add support for RZ/T2H")
-Closes: https://sashiko.dev/#/bug/linux-441577c6-bf0c-46ed-bc43-676afdcc85bf
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/watchdog/rzv2h_wdt.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+watchdog: da9063: Stop ping worker on system suspend
 
-diff --git a/drivers/watchdog/rzv2h_wdt.c b/drivers/watchdog/rzv2h_wdt.c
-index 67869468edd8..81bf6a36b139 100644
---- a/drivers/watchdog/rzv2h_wdt.c
-+++ b/drivers/watchdog/rzv2h_wdt.c
-@@ -8,6 +8,7 @@
- #include <linux/delay.h>
- #include <linux/io.h>
- #include <linux/kernel.h>
-+#include <linux/math64.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
-@@ -310,8 +311,9 @@ static int rzv2h_wdt_probe(struct platform_device *pdev)
- 	if (!rate)
- 		return dev_err_probe(dev, -EINVAL, "Invalid clock rate\n");
- 
--	priv->wdev.max_hw_heartbeat_ms = (MILLI * priv->of_data->timeout_cycles *
--					  priv->of_data->cks_div) / rate;
-+	priv->wdev.max_hw_heartbeat_ms =
-+		div64_ul((u64)MILLI * priv->of_data->timeout_cycles *
-+			 priv->of_data->cks_div, rate);
- 	dev_dbg(dev, "max hw timeout of %dms\n", priv->wdev.max_hw_heartbeat_ms);
- 
- 	ret = devm_pm_runtime_enable(dev);
--- 
-2.56.1.911.g883d8bcb20-goog
+This commit calls watchdog_stop_ping_on_suspend() in da9063_wdt_probe()
+before registering the watchdog device so the watchdog ping worker stops
+during system suspend.
 
+> diff --git a/drivers/watchdog/da9063_wdt.c b/drivers/watchdog/da9063_wdt.c
+> index ca901a755b3a2..7ebf8d9e04ac1 100644
+> --- a/drivers/watchdog/da9063_wdt.c
+> +++ b/drivers/watchdog/da9063_wdt.c
+> @@ -260,6 +260,8 @@ static int da9063_wdt_probe(struct platform_device *p=
+dev)
+>  		set_bit(WDOG_HW_RUNNING, &wdd->status);
+>  	}
+> =20
+> +	watchdog_stop_ping_on_suspend(wdd);
+> +
+>  	return devm_watchdog_register_device(dev, wdd);
+>  }
+
+[Severity: High]
+Can this trigger a DA9063 hardware reset on resume when dlg,use-sw-pm is
+enabled?
+
+Setting WDOG_NO_PING_ON_SUSPEND registers watchdog_pm_notifier(), so
+PM_POST_SUSPEND now runs watchdog_dev_resume() -> __watchdog_ping()
+shortly after dpm_resume_end() calls da9063_wdt_resume().
+
+When the watchdog is active or running from boot, da9063_wdt_resume()
+restarts the timer via da9063_wdt_start() without updating
+wd_data->last_hw_keepalive, starting a fresh 256 ms reset-protection
+window.
+
+Because __watchdog_ping() checks min_hw_heartbeat_ms against the stale
+pre-suspend last_hw_keepalive, it invokes da9063_wdt_ping() within 256 ms
+of the restart and causes the PMIC to reset the system.
+
+Calling watchdog_set_last_hw_keepalive(wdd, 0) after da9063_wdt_start()
+in da9063_wdt_resume() would record the restart timestamp so
+watchdog_dev_resume() defers the ping until the 256 ms window expires.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203173039.1142=
+495-1-lee@kernel.org?part=3D1
