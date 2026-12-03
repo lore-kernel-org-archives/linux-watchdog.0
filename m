@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324433;
-	b=nmq6kf7Mpd8kRg/S7XUAHRpG2I7VLvFbeSYxnXY8VDQaeZ4/PhzpPrN473VRmV/kTp7P
-	 fP22dutM/BUOHOWW91FJiPboZy17YUC9GKmHEbQ1RBRoP8ICY1CMwMQ++Yn00LIj6tDMG
-	 4XHVcax0HWoHh+cWUtkUa0w9IlSCLga+pv7ur1RU+aX/Dh5Ejtdvdu6R1naSCBbZRmlil
-	 tefRVUq4FHgihTvDRFHFdl/dkpVkwJkg1QNfNj0M1m5alvAJDQf5RdBtfq0QuNVe4Ik3k
-	 S84t8Fnhz0gW6lEq7jrHWarFfejrGs9f5oeBJnatlx8LNGaW+2Fzz2MYFbYAI4WZvPQ==
+	t=1796327120;
+	b=pBTaWk7aHDmrY/RHVnDf2FL2gjNDf92oXJ3kT1Cw+EOCdDmwvbjbSPcr6m8LF1ry06WJ
+	 uHaFqyuA9t6OYZ+3el+WD2B6XeWGW7qlHXmyp9/MRrcwj7GhD73njpDsKNHuGfe+rwX7g
+	 XVrRImpDU3gX7IhZLHmqqEL6WA9LJHxWY/w2VJdjlvqY0F9xdS+EYAuO2rqmyDMqGepku
+	 nBdzJkIk06bMrYrPEqgc4yU5G2COC3XY+wkyd1Scw3AYJLGemn13hojGitk1P8vkl7RYY
+	 QUkd7qGb3ZhfDtR3o7JKBm4vqki103kFz1ArEAUvMQXP7Wd1GQiPxxekpETqh8wVEQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327120;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=VABvrj+LmMm8vSeTSrJA0NdDX0Vhs0N8/Xq+SjM30x4=;
-	b=fkiNTrvCrYz1PD6qtLutnp5J+Ps11OW4DUxn0zxdLnBEQ7jHfMb/P/XGWgZGb3gtA3Em
-	 CdqQuyY/fMkOxu8fub8riSV9LLinf8ffjeabxwSBvNXH4yBiL3mnk/f2G5gPz9oqwMdkj
-	 frG5OZpDYks1E8scEIB2zzcNf/ZBUie5XEYvXqV3gtBxfYeoNXauzFHlb4lD0UhcVr7HI
-	 MD3D84+LXt2iw2bFWAVbk5h+heux5hiQMyeItjm21yrucD6qE0x0+g2oIQ9kyU6GRfuba
-	 xI2WZTgs7NbIBNv/ELuXDx11sgNZIV86FF77goR0uK47qUzLh0NsX0z8RM1PefxTeBA==
+	bh=gvNe5vhFEIVmJZIbib9eJVn0WM9uKKOnLvmUeecLfTI=;
+	b=pOKmMbUrh5BhV/YQ2ZmK8idrNf8FPUewdjWSBQy8q81aX/K1RCUdiw6nG0zss69XlQrN
+	 +3bUVRQjVbulZAEcQE+S0drsSdvlMqsEnqrxvJMu/liLmkQGu2aBJw0VgrIVDb0ofyo79
+	 GfQNkZYGLvYujcrUx2UbVsKz8/jJufV/D02K99sSwG54HJxHJ/4VqphBm8LSdVFqTY/cP
+	 nObOI3lcVaOvvSD7lpKMaUkO5/dJxtoa2EQrQAhCLfT8hNVoRfAKhT4mp1QUDiOUj7UpW
+	 epFWwnJaiXxmaXTP7+u8IMOXz3U754nnDJec9ed7Eo+krS2w63fXplaI8itPVS+cvtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fod1LNaY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1ocSm4N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D259C60A262B
-	for <linux-watchdog@vger.kernel.org>; Thu,  3 Dec 2026 19:00:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A5AB606A32C
+	for <linux-watchdog@vger.kernel.org>; Thu,  3 Dec 2026 19:45:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fod1LNaY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991591F000C2;
-	Thu,  3 Dec 2026 19:00:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1ocSm4N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E7301F000C2;
+	Thu,  3 Dec 2026 19:45:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796324433;
-	bh=VABvrj+LmMm8vSeTSrJA0NdDX0Vhs0N8/Xq+SjM30x4=;
+	s=k20260515; t=1796327119;
+	bh=gvNe5vhFEIVmJZIbib9eJVn0WM9uKKOnLvmUeecLfTI=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Fod1LNaY90cP1v5ary7icg4SxZrXctpP+zQ4aOVi9Jxl6NR01E1Dygnuv3NuZs9do
-	 //WmzwWOyItNS5oaeasLC/PoTIZYJuMJun6C2WiuWOmkKEi+ecnNM9omOoQJBa2pJR
-	 W8JPis8hSYOgo9ibkae2mtYD7VBICJg7mNCOvtQsHxGI1OBoWa+2IGeRFLzxToPIZf
-	 BnTr5BtVpI6uypt9+vhspPWiyelZlOEmuCh2kVi5AMFnec7ipH8tp/l/pFb62aEmqB
-	 29Rh6E0iK+fFQ8JpzAQpjF0ZIvY9aZjskP52eAfWlRB6OKmWWtqilVMUaXqeHhnPvS
-	 dNHHmgRU1//CQ==
-Message-ID: <sashiko-outbox-248454@kernel.org>
+	b=D1ocSm4NTBxgTJ7KZ5kUyXTvkqMjEyr1qDGELTctSxSbiCl2Uw+xBtvft+MQJXwsW
+	 TXWVAIXmJ3Mu6v6EYJfoNFHpbG8wpR5vH8Vv4cgS0wFL4iAGIJcAZ54bB2q5c0tNU1
+	 syNV9K3ZCEfjfdEtbtQ4XP6hKRpYV8MrkzE/ypQc41C5+DqDbdBQ1Ja8GFyo1MIe8x
+	 8so93kx5l9QWZJ4FSF5QDATQYXhEmI0UdKVpCpPg6zi49e1FbQ4twKBObPS8jHFsEj
+	 H1svLuBCotgCqjuxHyoB3kMBYW2gwqHIuZUYJqJh65HExHbq89oQ9iSgneBsV5Wmjv
+	 0E3j2JuPd1mLQ==
+Message-ID: <sashiko-outbox-248548@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/6] watchdog: dw_wdt: Guard shared IRQ handler during
- system suspend and resume
+Subject: Re: [PATCH 5/6] watchdog: octeon-wdt: Serialise countdown and IRQ
+ state with raw spinlock
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lee Jones" <lee@kernel.org>, linux-watchdog@vger.kernel.org
-In-Reply-To: <20261203173039.1142495-3-lee@kernel.org>
+In-Reply-To: <20261203173039.1142495-6-lee@kernel.org>
 References: <20261203173039.1142495-1-lee@kernel.org>
- <20261203173039.1142495-3-lee@kernel.org>
+ <20261203173039.1142495-6-lee@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:00:33 +0000
+Date: Thu, 03 Dec 2026 19:45:19 +0000
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -62,70 +62,88 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] watchdog: dw_wdt: smp_store_release() in dw_wdt_resume() does
-  not order MMIO
+- [Medium] watchdog: octeon-wdt: global raw spinlock serializes
+  octeon_wdt_poke_irq()
 --
 
-commit f1633c3b40a2644c283cea9e5ef06c0e803b416b
+commit c797d96678c4de1cdb3cdde1add8e9de6e19ad20
 Author: Lee Jones <lee@kernel.org>
 
-watchdog: dw_wdt: Guard shared IRQ handler during system suspend and resume
+watchdog: octeon-wdt: Serialise countdown and IRQ state with raw spinlock
 
-This commit tracks suspend state in struct dw_wdt with acquire/release
-operations and calls synchronize_irq() in dw_wdt_suspend() so the shared
-dw_wdt_irq() handler avoids accessing watchdog registers while clocks are
-gated or reset is asserted.
+This commit adds a global raw spinlock to serialise access to
+per_cpu_countdown[], irq_enabled_cpus, and do_countdown across the
+watchdog IRQ handler, ping, start, stop, and CPU hotplug callbacks, and
+guards the online-CPU loop in octeon_wdt_ping() with cpus_read_lock().
 
-> diff --git a/drivers/watchdog/dw_wdt.c b/drivers/watchdog/dw_wdt.c
-> index b9a34857810b5..3bf3f54b9356c 100644
-> --- a/drivers/watchdog/dw_wdt.c
-> +++ b/drivers/watchdog/dw_wdt.c
+> diff --git a/drivers/watchdog/octeon-wdt-main.c b/drivers/watchdog/octeon=
+-wdt-main.c
+> index d29a638998475..7186174375421 100644
+> --- a/drivers/watchdog/octeon-wdt-main.c
+> +++ b/drivers/watchdog/octeon-wdt-main.c
 
 [ ... ]
 
-> @@ -416,6 +429,9 @@ static int dw_wdt_resume(struct device *dev)
+> @@ -85,6 +86,7 @@ static unsigned int countdown_reset;
+>  static unsigned int per_cpu_countdown[NR_CPUS];
 > =20
->  	dw_wdt_ping(&dw_wdt->wdd);
+>  static cpumask_t irq_enabled_cpus;
+> +static DEFINE_RAW_SPINLOCK(octeon_wdt_lock);
 > =20
-> +	/* Pairs with smp_load_acquire() in dw_wdt_irq(). */
-> +	smp_store_release(&dw_wdt->suspended, false);
+>  #define WD_TIMO 60			/* Default heartbeat =3D 60 seconds */
+> =20
+> @@ -138,7 +140,10 @@ static irqreturn_t octeon_wdt_poke_irq(int cpl, void=
+ *dev_id)
+>  	int cpu =3D raw_smp_processor_id();
+>  	unsigned int core =3D cpu2core(cpu);
+>  	int node =3D cpu_to_node(cpu);
+> +	unsigned long flags;
+> +	bool should_panic =3D false;
+> =20
+> +	raw_spin_lock_irqsave(&octeon_wdt_lock, flags);
+>  	if (do_countdown) {
+>  		if (per_cpu_countdown[cpu] > 0) {
+>  			/* We're alive, poke the watchdog */
+> @@ -148,13 +153,17 @@ static irqreturn_t octeon_wdt_poke_irq(int cpl, voi=
+d *dev_id)
+>  			/* Bad news, you are about to reboot. */
+>  			disable_irq_nosync(cpl);
+>  			cpumask_clear_cpu(cpu, &irq_enabled_cpus);
+> -			if (panic_on_timeout)
+> -				panic("Watchdog timeout");
+> +			should_panic =3D panic_on_timeout;
+>  		}
+>  	} else {
+>  		/* Not open, just ping away... */
+>  		cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(core), 1);
+>  	}
+> +	raw_spin_unlock_irqrestore(&octeon_wdt_lock, flags);
 > +
->  	return 0;
-> =20
->  unprepare_pclk:
+> +	if (should_panic)
+> +		panic("Watchdog timeout");
+> +
+>  	return IRQ_HANDLED;
+>  }
 
 [Severity: Medium]
-Does smp_store_release(&dw_wdt->suspended, false) order the preceding
-MMIO writes in dw_wdt_resume() before dw_wdt_irq() can observe
-suspended =3D=3D false on another CPU?
+Can the single global octeon_wdt_lock introduce periodic hardirq latency
+spikes across all online CPUs?
 
-smp_store_release() only orders normal shared memory, not device I/O.
-On RISC-V, writel()'s mmiowb_set_pending() is a no-op outside a spinlock
-and __smp_store_release() emits RISCV_FENCE(rw, w) without the device
-output bit o; on 32-bit ARM SMP, it emits dmb(ish) instead of dsb(st).
+octeon_wdt_poke_irq() is registered with IRQF_NO_THREAD and acquires
+octeon_wdt_lock unconditionally, even before /dev/watchdog is opened, while
+holding it across the uncached cvmx_write_csr_node() write and the MIPS
+mmiowb() in queued_spin_release().
 
-Because resume_device_irqs() runs before dw_wdt_resume(), a shared
-interrupt on another CPU can race as follows:
+Because all per-CPU watchdogs share io_clock and timeout_cnt and are armed
+or poked back-to-back, their interrupts are phase-locked to fire together
+every 1-5 seconds.  On high-core-count OCTEON systems (32-core CN68XX or
+multi-node CN78XX), this forms an O(N) hardirq lock convoy across all CPUs.
 
-CPU0                              CPU1
-dw_wdt_resume()
-  writel(..., WDOG_TIMEOUT...)
-  writel(..., WDOG_CONTROL...)
-  dw_wdt_ping()
-  smp_store_release(&suspended, false)
-                                  dw_wdt_irq()
-                                    smp_load_acquire(&suspended)
-                                    readl(WDOG_INTERRUPT_STATUS...)
-                                      <-- reads before ping reaches HW
-
-When dw_wdt->rst is absent or shared and a pretimeout status bit was
-pending before dw_wdt_ping(), dw_wdt_irq() can read a stale non-zero
-status and trigger a spurious watchdog_notify_pretimeout(), which panics
-the kernel when CONFIG_WATCHDOG_PRETIMEOUT_GOV_PANIC is enabled.
-
-A read-back readl() or an explicit wmb() before smp_store_release()
-would ensure the MMIO writes are ordered before suspended is cleared.
+Since per_cpu_countdown[] and the IRQ-enabled state are per-CPU and
+octeon_wdt_ping() already locks per CPU iteration, a per-CPU raw_spinlock_t
+with per-CPU state would avoid global hardirq serialisation and false
+sharing.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203173039.1142=
-495-1-lee@kernel.org?part=3D2
+495-1-lee@kernel.org?part=3D5
