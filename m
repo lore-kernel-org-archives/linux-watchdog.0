@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319076;
-	b=ie/OtoGRMddGbem8BCj+vhOtQkmvLmMpd+kJas8dn6uryT+GqgoL+N2jZsnaRou2LRuw
-	 rA5l7fKnfd8oM7r61CHAkTbwX+DB1YT62VmdBftK+8nNpuuNCpjauQp3kZeW2sCwo4iFa
-	 qTSoSaoVYv/H59h2zNjGVi91PXS06Z3muyCKJRGa4qz877H7x8cbw50GuMiTP+LKK9pVm
-	 9p6teChXPCp6IQnvBl4s+xbAAjw+u6jQU2dkiEYoRmqKy9GTUVSkEyDcIznrqOdZDkqmL
-	 5tZXiCkdj+NB2veagtSEEqv7y/0N1RS4hSkGM1Cm4crKzXxgxyJ8b6dSNwjjdid5LxA==
+	t=1796319083;
+	b=mHkUjUm5yGlev7Vc/ozbF/l1GOp/90/7SaH9/ype1YW2myni1IHQ39Pe0sbVCGuOMfzS
+	 g2egb0JiynOkgD+kiKU/SIJ0n7+RN6xOqdefn5mUOkaCV4e77dCV+3qcSDlhi3uMgGkoW
+	 BQVw3JzQcucihihteHLFAkcDUSstHGeVFNSCHVNo6NYdFM/NGr6DPIqXDWHkWla/5sGtf
+	 Jhrc9d1pT65MTUS24yer77jb5h5wwuvjcj+OV2YvCwRNVdNHaNFPBLoQtOVD07nxGbOUY
+	 tAfRWk3JGugz14kQ1icWLJ5AepMhD3x+h1II8i+7qY6oTEiX++HhJpQqCdszCw4ruYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319076;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319083;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=i84lU1AFDyq1keFOXZm/bHtZc/soMuBnrIrZNZvSqok=;
-	b=RR5L/Vau/TorrS8Z7bsjkUosfqLrBW/WAhKKp+aageZ1IknUNqPN7JrfYcFwGJ6inmPG
-	 fGWsc7GO3f8DsxctMiPxvFKKGsX+o44L6bU+0HL+243LCBLLUQCCYJ17NMdnUzU5KZzHv
-	 u6OKpgLpGBubgaAv9XvyJoFo/4OlPJFEF21I81tjXv5ueBSMLRyst9u/+eQZZv8S1vd1Y
-	 sCRelhqXex+E5zJOQfRdKqaZhJbmwC+0GnT9xF7Pj6sAsEn+0kNiA4pA7GH8c0mH09JeR
-	 dVLfSbt/IfJ4pibRRcQG5IJ+LKP98Kz1PeTv8OBs2dq/nOwZOrO2hidakUJvUl0rq1A==
+	bh=+VHBzWEIjqFIY7gWCBttFI8czOPVYjkHXpXzdFErnwo=;
+	b=dIn7po8NrOcImLaSKPFDw1+5TmpsDls6BfuzxFk/LyUhXs4AVh7ckcuDQaE+Bav0Mq6v
+	 pMMKDLzomziTC7TKtsPZyriXXJLqGHqqRPCiHsNBwGyfS2FcwHQC2Dhxj99R97ArmENr0
+	 91Ul6wV9RPOCltmWmeXh/niVh0iW5hxKarNq2JoNoFwbFU3phszMdeYWKyds7iqwituL3
+	 5QKnnhhXBTtatQ6ErFojKOsyRUYIJ5R4zeV3Rdw2rLujCEn6SCzn61rizwTRt3pDSjANK
+	 LFZ0aoHNdq4e2cyMcPmD8+lBmTIiTXfb+xayeF3B74fHwpbZFs68VESms/IgekKB2zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwmGxdHs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dT9xgoa/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E92606A336;
-	Thu,  3 Dec 2026 17:31:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C5A606A32F;
+	Thu,  3 Dec 2026 17:31:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwmGxdHs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1AE21F00893;
-	Thu,  3 Dec 2026 17:31:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dT9xgoa/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 555F61F00893;
+	Thu,  3 Dec 2026 17:31:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796319075;
-	bh=i84lU1AFDyq1keFOXZm/bHtZc/soMuBnrIrZNZvSqok=;
+	s=k20260515; t=1796319083;
+	bh=+VHBzWEIjqFIY7gWCBttFI8czOPVYjkHXpXzdFErnwo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dwmGxdHsvVLuJ/laLlgv2APaQgY7GxOucnfF37TvMoUIemsC5skyB+H9hbivnqJV8
-	 NLMpxMCVhk+vhSm8oD3qBqoT+wohydl27HH2+thSzqo3z1MebLOPuI5wxfsvjt0s5K
-	 gmPFAmujtSOz+SdRJVBGRzF6HEQF0F2OzMPCYmlJX4tRxUNt8fx2zQdlda3wRThxGD
-	 LV58tAZdi0rbWaWMDJZSAVJsVZedAiPYo8k/3F2IYBitVpfv8tVItycR+OKTXQej1w
-	 H1UBd+pUJOppxYEB6gT9nQI2Sbuati1iik4hBGOb2KPMcq/5kkISFnpVrbHdRdFDFp
-	 A7XL3UsQ0pwnQ==
+	b=dT9xgoa/CC64gCrKHPORhf8qkb1DcTlDQV+tjdztUidEC0mHsElmpVCqUbXbqN6+n
+	 x5/DubHCNl+bjWR4pjVvPoRcBT4QU1ukVfj+7qbDmRAuyw9y9wckVcLX3HtD9aChPc
+	 UsbsgKo7Rx6MNThiLfOmKQ1TLci6ffu9eu/Jp6hqpQBpzaPEuydVj8qJWPhvW/ex+2
+	 7Z/o1OUBmP3KIvUn2WRK3W2a6Sdk2b1T5hVe3k6sFiiu3E0gJ+N5gbfn1c7k5DzcCa
+	 h+jGg+xxgpOd/9oVVO2LTzbhBT0ZAf5EAUqLdNzMWQ5P/2FJ8G5Kh28WYurejR0E4Z
+	 I5vLyupnjMjpw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Guenter Roeck <linux@roeck-us.net>,
-	Fu Wei <fu.wei@linaro.org>,
-	Suravee Suthikulpanit <Suravee.Suthikulpanit@amd.com>,
-	Al Stone <al.stone@linaro.org>,
-	Timur Tabi <timur@codeaurora.org>,
-	Aaron Plattner <aplattner@nvidia.com>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Alan Cox <alan@lxorguk.ukuu.org.uk>,
+	Cavium Inc <support@cavium.com>,
+	David Daney <ddaney@caviumnetworks.com>,
 	linux-watchdog@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 4/6] watchdog: sbsa: Evaluate MediaTek WS0 workaround after IRQ fallback
-Date: Thu,  3 Dec 2026 17:30:07 +0000
-Message-ID: <20261203173039.1142495-5-lee@kernel.org>
+Subject: [PATCH 5/6] watchdog: octeon-wdt: Serialise countdown and IRQ state with raw spinlock
+Date: Thu,  3 Dec 2026 17:30:08 +0000
+Message-ID: <20261203173039.1142495-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <20261203173039.1142495-1-lee@kernel.org>
 References: <20261203173039.1142495-1-lee@kernel.org>
@@ -68,72 +67,177 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sbsa_gwdt_probe() calls sbsa_gwdt_get_version() and applies the
-MediaTek WS0 race workaround before attempting to request the WS0
-interrupt.  If platform_get_irq() or devm_request_irq() fails and the
-driver falls back to single-stage mode (action = 0), neither
-need_ws0_race_workaround nor wdd->min_timeout is updated, leaving
-MediaTek rev 0 hardware without the workaround.
+octeon_wdt_poke_irq() runs in hardirq context (IRQF_NO_THREAD) and
+updates per_cpu_countdown[], disables the watchdog IRQ, and clears
+irq_enabled_cpus without locking.  Concurrently, octeon_wdt_ping()
+writes per_cpu_countdown[] and tests irq_enabled_cpus in process
+context.  This allows octeon_wdt_ping() to miss the cleared bit and
+leave the watchdog IRQ permanently disabled, or lose a countdown reset.
 
-Move sbsa_gwdt_get_version(), max_hw_heartbeat_ms initialisation, and the
-need_ws0_race_workaround check after the IRQ setup block.
+Protect per_cpu_countdown[], irq_enabled_cpus, and do_countdown with a
+raw_spinlock_t across the IRQ handler, ping, start, stop, and CPU
+hotplug callbacks, deferring enable_irq() and panic() until after the
+lock is released, and guard octeon_wdt_ping()'s online-CPU iteration
+with cpus_read_lock().
 
-Fixes: 48defdf6b083 ("watchdog: sbsa: Adjust keepalive timeout to avoid MediaTek WS0 race condition")
-Closes: https://sashiko.dev/#/bug/linux-01e7e345-bbe4-47e2-a2be-00d65eb15869
+Fixes: 4c076fb41ac9 ("WATCHDOG: Add watchdog driver for OCTEON SOCs")
+Closes: https://sashiko.dev/#/bug/linux-1d98fa88-4055-42e9-b51b-69f0073793a8
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/watchdog/sbsa_gwdt.c | 30 ++++++++++++++++--------------
- 1 file changed, 16 insertions(+), 14 deletions(-)
+ drivers/watchdog/octeon-wdt-main.c | 43 ++++++++++++++++++++++++++----
+ 1 file changed, 38 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/watchdog/sbsa_gwdt.c b/drivers/watchdog/sbsa_gwdt.c
-index 537c48b883b3..82ffeeadb871 100644
---- a/drivers/watchdog/sbsa_gwdt.c
-+++ b/drivers/watchdog/sbsa_gwdt.c
-@@ -340,20 +340,6 @@ static int sbsa_gwdt_probe(struct platform_device *pdev)
- 	wdd->timeout = DEFAULT_TIMEOUT;
- 	watchdog_set_drvdata(wdd, gwdt);
- 	watchdog_set_nowayout(wdd, nowayout);
--	sbsa_gwdt_get_version(wdd);
--	if (gwdt->version == 0)
--		wdd->max_hw_heartbeat_ms = U32_MAX / gwdt->clk * 1000;
--	else
--		wdd->max_hw_heartbeat_ms = GENMASK_ULL(47, 0) / gwdt->clk * 1000;
--
--	if (gwdt->need_ws0_race_workaround) {
--		/*
--		 * A timeout of 3 seconds means that WOR will be set to 1.5
--		 * seconds and the heartbeat will be scheduled every 2.5
--		 * seconds.
--		 */
--		wdd->min_timeout = 3;
--	}
+diff --git a/drivers/watchdog/octeon-wdt-main.c b/drivers/watchdog/octeon-wdt-main.c
+index d29a63899847..718617437542 100644
+--- a/drivers/watchdog/octeon-wdt-main.c
++++ b/drivers/watchdog/octeon-wdt-main.c
+@@ -55,6 +55,7 @@
+ #include <linux/cpu.h>
+ #include <linux/irq.h>
+ #include <linux/irqdomain.h>
++#include <linux/spinlock.h>
+ #include <linux/stringify.h>
  
- 	status = readl(cf_base + SBSA_GWDT_WCS);
- 	if (status & SBSA_GWDT_WCS_WS1) {
-@@ -384,6 +370,22 @@ static int sbsa_gwdt_probe(struct platform_device *pdev)
- 		if (!action)
- 			dev_warn(dev, "falling back to single stage mode.\n");
+ #include <asm/mipsregs.h>
+@@ -85,6 +86,7 @@ static unsigned int countdown_reset;
+ static unsigned int per_cpu_countdown[NR_CPUS];
+ 
+ static cpumask_t irq_enabled_cpus;
++static DEFINE_RAW_SPINLOCK(octeon_wdt_lock);
+ 
+ #define WD_TIMO 60			/* Default heartbeat = 60 seconds */
+ 
+@@ -138,7 +140,10 @@ static irqreturn_t octeon_wdt_poke_irq(int cpl, void *dev_id)
+ 	int cpu = raw_smp_processor_id();
+ 	unsigned int core = cpu2core(cpu);
+ 	int node = cpu_to_node(cpu);
++	unsigned long flags;
++	bool should_panic = false;
+ 
++	raw_spin_lock_irqsave(&octeon_wdt_lock, flags);
+ 	if (do_countdown) {
+ 		if (per_cpu_countdown[cpu] > 0) {
+ 			/* We're alive, poke the watchdog */
+@@ -148,13 +153,17 @@ static irqreturn_t octeon_wdt_poke_irq(int cpl, void *dev_id)
+ 			/* Bad news, you are about to reboot. */
+ 			disable_irq_nosync(cpl);
+ 			cpumask_clear_cpu(cpu, &irq_enabled_cpus);
+-			if (panic_on_timeout)
+-				panic("Watchdog timeout");
++			should_panic = panic_on_timeout;
+ 		}
+ 	} else {
+ 		/* Not open, just ping away... */
+ 		cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(core), 1);
  	}
++	raw_spin_unlock_irqrestore(&octeon_wdt_lock, flags);
 +
-+	sbsa_gwdt_get_version(wdd);
-+	if (gwdt->version == 0)
-+		wdd->max_hw_heartbeat_ms = U32_MAX / gwdt->clk * 1000;
-+	else
-+		wdd->max_hw_heartbeat_ms = GENMASK_ULL(47, 0) / gwdt->clk * 1000;
++	if (should_panic)
++		panic("Watchdog timeout");
 +
-+	if (gwdt->need_ws0_race_workaround) {
-+		/*
-+		 * A timeout of 3 seconds means that WOR will be set to 1.5
-+		 * seconds and the heartbeat will be scheduled every 2.5
-+		 * seconds.
-+		 */
-+		wdd->min_timeout = 3;
-+	}
+ 	return IRQ_HANDLED;
+ }
+ 
+@@ -333,6 +342,7 @@ static int octeon_wdt_cpu_to_irq(int cpu)
+ static int octeon_wdt_cpu_pre_down(unsigned int cpu)
+ {
+ 	unsigned int core;
++	unsigned long flags;
+ 	int node;
+ 	union cvmx_ciu_wdogx ciu_wdog;
+ 
+@@ -348,6 +358,10 @@ static int octeon_wdt_cpu_pre_down(unsigned int cpu)
+ 	cvmx_write_csr_node(node, CVMX_CIU_WDOGX(core), ciu_wdog.u64);
+ 
+ 	free_irq(octeon_wdt_cpu_to_irq(cpu), octeon_wdt_poke_irq);
 +
- 	/*
- 	 * In the single stage mode, The first signal (WS0) is ignored,
- 	 * the timeout is (WOR * 2), so the maximum timeout should be doubled.
++	raw_spin_lock_irqsave(&octeon_wdt_lock, flags);
++	cpumask_clear_cpu(cpu, &irq_enabled_cpus);
++	raw_spin_unlock_irqrestore(&octeon_wdt_lock, flags);
+ 	return 0;
+ }
+ 
+@@ -355,6 +369,7 @@ static int octeon_wdt_cpu_online(unsigned int cpu)
+ {
+ 	unsigned int core;
+ 	unsigned int irq;
++	unsigned long flags;
+ 	union cvmx_ciu_wdogx ciu_wdog;
+ 	int node;
+ 	struct irq_domain *domain;
+@@ -369,7 +384,10 @@ static int octeon_wdt_cpu_online(unsigned int cpu)
+ 	ciu_wdog.u64 = 0;
+ 	cvmx_write_csr_node(node, CVMX_CIU_WDOGX(core), ciu_wdog.u64);
+ 
++	raw_spin_lock_irqsave(&octeon_wdt_lock, flags);
+ 	per_cpu_countdown[cpu] = countdown_reset;
++	cpumask_set_cpu(cpu, &irq_enabled_cpus);
++	raw_spin_unlock_irqrestore(&octeon_wdt_lock, flags);
+ 
+ 	if (octeon_has_feature(OCTEON_FEATURE_CIU3)) {
+ 		/* Must get the domain for the watchdog block */
+@@ -392,8 +410,6 @@ static int octeon_wdt_cpu_online(unsigned int cpu)
+ 		irq_set_affinity(irq, cpumask_of(cpu));
+ 	}
+ 
+-	cpumask_set_cpu(cpu, &irq_enabled_cpus);
+-
+ 	/* Poke the watchdog to clear out its state */
+ 	cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(core), 1);
+ 
+@@ -415,18 +431,27 @@ static int octeon_wdt_ping(struct watchdog_device __always_unused *wdog)
+ 	if (disable)
+ 		return 0;
+ 
++	cpus_read_lock();
+ 	for_each_online_cpu(cpu) {
++		unsigned long flags;
++		bool need_enable = false;
++
+ 		coreid = cpu2core(cpu);
+ 		node = cpu_to_node(cpu);
++		raw_spin_lock_irqsave(&octeon_wdt_lock, flags);
+ 		cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(coreid), 1);
+ 		per_cpu_countdown[cpu] = countdown_reset;
+ 		if ((countdown_reset || !do_countdown) &&
+ 		    !cpumask_test_cpu(cpu, &irq_enabled_cpus)) {
+ 			/* We have to enable the irq */
+-			enable_irq(octeon_wdt_cpu_to_irq(cpu));
+ 			cpumask_set_cpu(cpu, &irq_enabled_cpus);
++			need_enable = true;
+ 		}
++		raw_spin_unlock_irqrestore(&octeon_wdt_lock, flags);
++		if (need_enable)
++			enable_irq(octeon_wdt_cpu_to_irq(cpu));
+ 	}
++	cpus_read_unlock();
+ 	return 0;
+ }
+ 
+@@ -488,14 +513,22 @@ static int octeon_wdt_set_timeout(struct watchdog_device *wdog,
+ 
+ static int octeon_wdt_start(struct watchdog_device *wdog)
+ {
++	unsigned long flags;
++
+ 	octeon_wdt_ping(wdog);
++	raw_spin_lock_irqsave(&octeon_wdt_lock, flags);
+ 	do_countdown = 1;
++	raw_spin_unlock_irqrestore(&octeon_wdt_lock, flags);
+ 	return 0;
+ }
+ 
+ static int octeon_wdt_stop(struct watchdog_device *wdog)
+ {
++	unsigned long flags;
++
++	raw_spin_lock_irqsave(&octeon_wdt_lock, flags);
+ 	do_countdown = 0;
++	raw_spin_unlock_irqrestore(&octeon_wdt_lock, flags);
+ 	octeon_wdt_ping(wdog);
+ 	return 0;
+ }
 -- 
 2.56.1.911.g883d8bcb20-goog
 
