@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319068;
-	b=kFtUGEyDCUty5BXOSaZ+5rSc62lwkvR58EmkbUkOBwcsTl0Zt7Ook6hAZLpk2YMmYLB7
-	 66SgJC5wGEJTdJzTtukg4C1jh8QA6okX5Iq6TjNpPonukCmyq2HJ2m7T90skAPQbsSOJY
-	 YqvzDOrL6KgSqQuSc3q/Xk/Nh/pV70LnNH8G+QLyWybfj2aiye5OBiLfjmW1eLjsFWWdW
-	 eDUssoMnYuEGoJGqJLpvfVjID3FFCT2D2/gdUfN7yRvISDf9++I41Iwb1Skea2V9pspri
-	 DAHqX8XBmX5vGGKTYDAfCnuLZ934A56cjztnsHAQaXjn6FWq/HsMs5kgZZ8StJ21IoA==
+	t=1796319076;
+	b=ie/OtoGRMddGbem8BCj+vhOtQkmvLmMpd+kJas8dn6uryT+GqgoL+N2jZsnaRou2LRuw
+	 rA5l7fKnfd8oM7r61CHAkTbwX+DB1YT62VmdBftK+8nNpuuNCpjauQp3kZeW2sCwo4iFa
+	 qTSoSaoVYv/H59h2zNjGVi91PXS06Z3muyCKJRGa4qz877H7x8cbw50GuMiTP+LKK9pVm
+	 9p6teChXPCp6IQnvBl4s+xbAAjw+u6jQU2dkiEYoRmqKy9GTUVSkEyDcIznrqOdZDkqmL
+	 5tZXiCkdj+NB2veagtSEEqv7y/0N1RS4hSkGM1Cm4crKzXxgxyJ8b6dSNwjjdid5LxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319068;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319076;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gvVNka/tCXVPNAbTSDE3djE9X4kYO0PWg5pnBXGvUGs=;
-	b=NlpMexYMryntCBn917+vS3vYbhCPPvVg/y/S6VGsdazmWwJwi/vyFh0tim+WnLJ4fB97
-	 uoyJxPkcm1HwDB8qcn7q5fgvvvq5VdLuii7kID+CIRjk6jKxFj+jsaGMRBLbOIlCegSCb
-	 5EAz/sSHJG3+CMa7uYsqKLu2Ol1xpAmZcyZdE1Ho63m4InX7qZEWajTkfIW2kccoi9VFE
-	 ter+siw725ssbDU/EAiLgXs4Hgm2Vxt9l95Y9rvpRwdGOLQdvnA+frFP+i6rc477YVBEg
-	 WSBmx9x8TTbL+mvLxhYRyuF3vtexCW2nRZFnSPQTe19kGwyFe9W/8hdu6fiwt1fSeOw==
+	bh=i84lU1AFDyq1keFOXZm/bHtZc/soMuBnrIrZNZvSqok=;
+	b=RR5L/Vau/TorrS8Z7bsjkUosfqLrBW/WAhKKp+aageZ1IknUNqPN7JrfYcFwGJ6inmPG
+	 fGWsc7GO3f8DsxctMiPxvFKKGsX+o44L6bU+0HL+243LCBLLUQCCYJ17NMdnUzU5KZzHv
+	 u6OKpgLpGBubgaAv9XvyJoFo/4OlPJFEF21I81tjXv5ueBSMLRyst9u/+eQZZv8S1vd1Y
+	 sCRelhqXex+E5zJOQfRdKqaZhJbmwC+0GnT9xF7Pj6sAsEn+0kNiA4pA7GH8c0mH09JeR
+	 dVLfSbt/IfJ4pibRRcQG5IJ+LKP98Kz1PeTv8OBs2dq/nOwZOrO2hidakUJvUl0rq1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R/ahsPLR";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwmGxdHs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A4F606A32D;
-	Thu,  3 Dec 2026 17:31:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E92606A336;
+	Thu,  3 Dec 2026 17:31:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R/ahsPLR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDA6F1F00893;
-	Thu,  3 Dec 2026 17:31:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwmGxdHs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1AE21F00893;
+	Thu,  3 Dec 2026 17:31:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796319068;
-	bh=gvVNka/tCXVPNAbTSDE3djE9X4kYO0PWg5pnBXGvUGs=;
+	s=k20260515; t=1796319075;
+	bh=i84lU1AFDyq1keFOXZm/bHtZc/soMuBnrIrZNZvSqok=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R/ahsPLRSR1xz4RJVkR4MCOqWdQgioijtqGyR9uyHqtNgbsP++HItX5hP84HSmAGr
-	 2CxMJTOsNVQC7wwZDk9Rhg/PpZcl8MW+5aIWCnJwRJK2xpZ1w1T+aoznlm9NXcQUEo
-	 KOWnZu8Ux0+72fvLOPp60/8Mv6i73ZOFsScC1XWIL+MZeP0cH3krgN3RvID2gti5MY
-	 20DwTC1Jk1LwgU3K9MBXT2vY2V9IJX4hBKDK1QIsuqKE1qRvkVR3IRKDu1vxIV28Jk
-	 JP1tOrr+rccoN6wR/r5jIxhvJGCJJSMj1kY/0HZSdjzI0dAwN19MjmnRf7N80AXBt7
-	 fGlxmaMRj+VZA==
+	b=dwmGxdHsvVLuJ/laLlgv2APaQgY7GxOucnfF37TvMoUIemsC5skyB+H9hbivnqJV8
+	 NLMpxMCVhk+vhSm8oD3qBqoT+wohydl27HH2+thSzqo3z1MebLOPuI5wxfsvjt0s5K
+	 gmPFAmujtSOz+SdRJVBGRzF6HEQF0F2OzMPCYmlJX4tRxUNt8fx2zQdlda3wRThxGD
+	 LV58tAZdi0rbWaWMDJZSAVJsVZedAiPYo8k/3F2IYBitVpfv8tVItycR+OKTXQej1w
+	 H1UBd+pUJOppxYEB6gT9nQI2Sbuati1iik4hBGOb2KPMcq/5kkISFnpVrbHdRdFDFp
+	 A7XL3UsQ0pwnQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>,
-	Patrick Venture <venture@google.com>,
-	Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
 	Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Guenter Roeck <linux@roeck-us.net>,
-	=?UTF-8?q?Jonathan=20Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
-	openbmc@lists.ozlabs.org,
+	Fu Wei <fu.wei@linaro.org>,
+	Suravee Suthikulpanit <Suravee.Suthikulpanit@amd.com>,
+	Al Stone <al.stone@linaro.org>,
+	Timur Tabi <timur@codeaurora.org>,
+	Aaron Plattner <aplattner@nvidia.com>,
 	linux-watchdog@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 3/6] watchdog: npcm: Enable clock before checking running state in probe
-Date: Thu,  3 Dec 2026 17:30:06 +0000
-Message-ID: <20261203173039.1142495-4-lee@kernel.org>
+Subject: [PATCH 4/6] watchdog: sbsa: Evaluate MediaTek WS0 workaround after IRQ fallback
+Date: Thu,  3 Dec 2026 17:30:07 +0000
+Message-ID: <20261203173039.1142495-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <20261203173039.1142495-1-lee@kernel.org>
 References: <20261203173039.1142495-1-lee@kernel.org>
@@ -72,68 +68,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-npcm_wdt_probe() obtains the watchdog clock via
-devm_clk_get_optional_prepared() and immediately calls
-npcm_is_running(), reading the watchdog register before clk_enable() has
-been invoked.  On platforms with a gated peripheral clock, this causes
-an unclocked MMIO access during probe.
+sbsa_gwdt_probe() calls sbsa_gwdt_get_version() and applies the
+MediaTek WS0 race workaround before attempting to request the WS0
+interrupt.  If platform_get_irq() or devm_request_irq() fails and the
+driver falls back to single-stage mode (action = 0), neither
+need_ws0_race_workaround nor wdd->min_timeout is updated, leaving
+MediaTek rev 0 hardware without the workaround.
 
-Enable the clock before calling npcm_is_running(), start the watchdog
-via __npcm_wdt_start() if it is already running (disabling the clock
-otherwise), and disable the clock on subsequent probe error paths if it
-was left enabled.
+Move sbsa_gwdt_get_version(), max_hw_heartbeat_ms initialisation, and the
+need_ws0_race_workaround check after the IRQ setup block.
 
-Fixes: af084fdccfaf ("watchdog: npcm: Enable clock if provided")
-Closes: https://sashiko.dev/#/bug/linux-119dbba3-5231-4944-9d7e-e954378626c9
+Fixes: 48defdf6b083 ("watchdog: sbsa: Adjust keepalive timeout to avoid MediaTek WS0 race condition")
+Closes: https://sashiko.dev/#/bug/linux-01e7e345-bbe4-47e2-a2be-00d65eb15869
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/watchdog/npcm_wdt.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ drivers/watchdog/sbsa_gwdt.c | 30 ++++++++++++++++--------------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/watchdog/npcm_wdt.c b/drivers/watchdog/npcm_wdt.c
-index df7f66e77965..7a05673da4fc 100644
---- a/drivers/watchdog/npcm_wdt.c
-+++ b/drivers/watchdog/npcm_wdt.c
-@@ -448,24 +448,35 @@ static int npcm_wdt_probe(struct platform_device *pdev)
+diff --git a/drivers/watchdog/sbsa_gwdt.c b/drivers/watchdog/sbsa_gwdt.c
+index 537c48b883b3..82ffeeadb871 100644
+--- a/drivers/watchdog/sbsa_gwdt.c
++++ b/drivers/watchdog/sbsa_gwdt.c
+@@ -340,20 +340,6 @@ static int sbsa_gwdt_probe(struct platform_device *pdev)
+ 	wdd->timeout = DEFAULT_TIMEOUT;
+ 	watchdog_set_drvdata(wdd, gwdt);
+ 	watchdog_set_nowayout(wdd, nowayout);
+-	sbsa_gwdt_get_version(wdd);
+-	if (gwdt->version == 0)
+-		wdd->max_hw_heartbeat_ms = U32_MAX / gwdt->clk * 1000;
+-	else
+-		wdd->max_hw_heartbeat_ms = GENMASK_ULL(47, 0) / gwdt->clk * 1000;
+-
+-	if (gwdt->need_ws0_race_workaround) {
+-		/*
+-		 * A timeout of 3 seconds means that WOR will be set to 1.5
+-		 * seconds and the heartbeat will be scheduled every 2.5
+-		 * seconds.
+-		 */
+-		wdd->min_timeout = 3;
+-	}
  
- 	npcm_get_reset_status(wdt, dev, data, start);
- 
-+	ret = clk_enable(wdt->clk);
-+	if (ret)
-+		return ret;
-+
- 	if (npcm_is_running(&wdt->wdd)) {
- 		/* Restart with the default or device-tree specified timeout */
--		npcm_wdt_start(&wdt->wdd);
-+		__npcm_wdt_start(&wdt->wdd);
- 		set_bit(WDOG_HW_RUNNING, &wdt->wdd.status);
-+	} else {
-+		clk_disable(wdt->clk);
+ 	status = readl(cf_base + SBSA_GWDT_WCS);
+ 	if (status & SBSA_GWDT_WCS_WS1) {
+@@ -384,6 +370,22 @@ static int sbsa_gwdt_probe(struct platform_device *pdev)
+ 		if (!action)
+ 			dev_warn(dev, "falling back to single stage mode.\n");
  	}
- 
- 	ret = devm_request_irq(dev, irq, npcm_wdt_interrupt, 0, "watchdog",
- 			       wdt);
- 	if (ret)
--		return ret;
-+		goto err_disable_clk;
- 
- 	ret = devm_watchdog_register_device(dev, &wdt->wdd);
- 	if (ret)
--		return ret;
-+		goto err_disable_clk;
- 
- 	dev_info(dev, "NPCM watchdog driver enabled\n");
- 
- 	return 0;
 +
-+err_disable_clk:
-+	if (watchdog_hw_running(&wdt->wdd))
-+		clk_disable(wdt->clk);
-+	return ret;
- }
- 
- #ifdef CONFIG_OF
++	sbsa_gwdt_get_version(wdd);
++	if (gwdt->version == 0)
++		wdd->max_hw_heartbeat_ms = U32_MAX / gwdt->clk * 1000;
++	else
++		wdd->max_hw_heartbeat_ms = GENMASK_ULL(47, 0) / gwdt->clk * 1000;
++
++	if (gwdt->need_ws0_race_workaround) {
++		/*
++		 * A timeout of 3 seconds means that WOR will be set to 1.5
++		 * seconds and the heartbeat will be scheduled every 2.5
++		 * seconds.
++		 */
++		wdd->min_timeout = 3;
++	}
++
+ 	/*
+ 	 * In the single stage mode, The first signal (WS0) is ignored,
+ 	 * the timeout is (WOR * 2), so the maximum timeout should be doubled.
 -- 
 2.56.1.911.g883d8bcb20-goog
 
