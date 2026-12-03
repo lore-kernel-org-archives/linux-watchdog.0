@@ -1,111 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215068;
-	b=NZvBcz3z3WYxGMpxtt4HQaIw8Yo7s61p0WYcWjH2RGs6YVNgjp/iqW8BNCGjXvbmDUJF
-	 DlfXXDae99y3rIfbBIwbXv9VYtz6uxxZI5aC5laNKQ4hJcmicYtF1hBvyW0xDKsH8P04k
-	 O7w6V7lqB0hn7kyNnv+pIlptL72FWwi6kCkHiIToPMvIW6JgBjMfJLr3lQ6hhSCZwt9/n
-	 Z9tzIK4EBanuvrNkrrfrvJTLZZoiOzvYCHkWFHmUj30Eqwy97JI3ZHPQGPQQOXb2cz1hz
-	 rfwO4icKCn/k4EA1kmME5yNvAFSbugZlOStXnAy/GXmrBGut2qR3h4OxB1jM7fJRrLA==
+	t=1796319047;
+	b=EB94pSty8OFZXFl2Qf1duKCRupCBezUvbHdHtkkSmQcVQnOre9Wwed5Hjq2dsiRpC5YO
+	 CbY4Wny7HL+ya8CF4OzdgAXgDjj34nB965MZOg9rqGv/owOSpAOXIL/u7BcHIVnHN9ZbF
+	 FQPb0gIohElNiXECBodKSxoDVc3drrg4RlKxz4oe6/fwF094D+NWVUfeOPIZlpLPzYVIK
+	 RjDbelr9ME9wFqlGQQ49x3XikJVX8Xe6WjJd5VMIEcMMAS/BSXkskbaDG0Lqecg+Zjp8z
+	 jHPzoDYyIE7xVC9tiKyWBZmhQ/qmD8l56aIbGY1Jiv31HEJbWjpgEb7VBJA0LTACKMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215068;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=PUD83f2XttBrtXSdnorWWckogWhOKTEArquvqO850wU=;
-	b=zctV9OUM+C2l062KH3Pa4qBV/YlMkq43SbTV7sg3VQwDbCjrZPA+Dk7nd6Y1+CfNqEyx
-	 u0XSktthCah08xLdaC0n/zebNwjOjEPsowgzgn8SQGxur9CoxHOZEaAv+KJ1hEnDjhTBA
-	 mKA12ikfiXyoBwMqJlR5RCGjZPHS0rwy3C57zAJHP4f0XpNpsxcdfyyK0X/6/0S2dZNOF
-	 E4eeLDx7NsWEzgxF9GtrHC2DtRMXaZx4vgJ6TKeNIRTVtyaaM9Jvk5Xlv/6J+QmOnQ9Mj
-	 gHbnuuN7PqOlE4o1uXDCADvzBB7bY8IY/LMsSdIJfuaftLDJQ6D7DrdWlmrTfu58GoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319047;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=qJG/dMb0eKBtrpuWxVYcE/tLM3cIBa/RvuSsba7GmBo=;
+	b=jUhAMXhEXiRMAAuB5GJGIYVYOFccPRZ9D62lbPIChd5dKJpMqM0cIfQnlDAli0wREbSw
+	 sNbVWekcWP5+9FBeM/7HTkB8oCvuwfTeYOcFGYJCVb+UxZe3fmbiiz+t0dgRFH+SevkQp
+	 MHJpIkeINxFRhOUzoz3Ch+TWAK5qf0OEIzmyQIbLAM5D8Vy5HVEzSKReUwcrQqUW0weOa
+	 YjILpmCdMF5qghUE2Hryda+RQFZoi9fX67Ua0kJYfpedWlTqzUA2gms1uCsLBx4GHW2QS
+	 EPFoUVMm1e9f8mKwM7GUeEUPo3XRd4OJbP7sPHTGc/LHEJuyI92W4tisxENFWJtJs9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flygoat.com;
-	spf=pass smtp.mailfrom=flygoat.com;
-	dkim=pass header.d=flygoat.com header.i=@flygoat.com header.a=rsa-sha256 header.s=fm1 header.b=FeP6TH6m;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=nC8qyjn7;
-	arc=none smtp.remote-ip=103.168.172.152
-Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bq9mQFme;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D03E7606A332
-	for <linux-watchdog@vger.kernel.org>; Wed,  2 Dec 2026 12:37:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D03E7606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=flygoat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flygoat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B4D9606A32C;
+	Thu,  3 Dec 2026 17:30:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flygoat.com header.i=@flygoat.com header.a=rsa-sha256 header.s=fm1 header.b=FeP6TH6m;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=nC8qyjn7
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id EDF1B14000EA
-	for <linux-watchdog@vger.kernel.org>; Wed,  2 Dec 2026 07:37:46 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 07:37:47 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flygoat.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796215059;
-	 x=1796301459; bh=PUD83f2XttBrtXSdnorWWckogWhOKTEArquvqO850wU=; b=
-	FeP6TH6mSdw9Vao7Fb2fXsTlsjLvtNW+ea2ZVWHX/vQZIVFWhI2VtU9y4nqpBM65
-	ukKDGrpHM89jkh2aZWkUBwQcA3wejDKTBO+7/n1VW1rFDFTLOkaB6wYHopJfbWIB
-	/zwGcxjKmP/+g35C88rQ54W/cAjdw/ETLtDswLvt7IyNjgpA9UaZfC3eTLWu74RJ
-	Oaen6fEjEvkjiCnqP4ZdsBdaTsBv3af27uWohHoFk19KIz2EgK4g+CIatN/tvikY
-	dA0qvqdupcBBj23lNAR/CBWNZleKxIHYGSz+2QfJuuJyr60cDBYoNIsTV4OSKBpc
-	p/BEhVdsRvq49JdYT6lo5w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796215059; x=
-	1796301459; bh=PUD83f2XttBrtXSdnorWWckogWhOKTEArquvqO850wU=; b=n
-	C8qyjn7IMMaqpKasaoAkFjaAidamjzq0IKcDs+wj4PJ5GURZXxwbQy3DKM34f6VQ
-	ByeVy0NaqHQo2qmdIV1KAQ4+me8ISa9K+tj0jmdM7dz5JPc7SrpsIlF69Gz0dRvb
-	ThcncmiXdnG5uN+idmkFqu1vJkjqEVniJo00g5xiqSGobidUuyvsx2fN9RS8f69v
-	58VLboUorBF/IRYPTFmJPdIDPJp9wimgh83YjVST8bcLs9X8I3NLoubVuEF5HgaG
-	FnI0+Xacb5oeiJcmQCZsbg3+y4HLqWyW6UYPxATUA6lRtrguGDtAztWuA/lPE2xc
-	3xXwVWOXKZTpZNFGVKNeQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flygoat.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796215059; d=flygoat.com;
-	mf=PGppYXh1bi55YW5nQGZseWdvYXQuY29tPg==;
-	rt=PGxpbnV4LXdhdGNoZG9nQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:nU2xWSdV8XcKSpeDAlmegXRdGKX3PDv9Uw6rvapqqYeYCWe
-	FGf/Q5Y2o87pVG64rva4Kxpi6gWj8ZqYzceehWlwIw61uYUzepJYFSK0NnITvlgs
-	JrK7/ttYcnUFtWpuQCylp9pfz7pYbxqazBeMMVczO+4fEiV/zS0kkh8i4TrHPY6p
-	tbV5QderUE7x1rXUaJwrwA+Wh3o0EXOeX8ZCUQ3FTMP5yQj1z7atsRzxj5Tegy7/
-	BtBKnSQ0mZ/VhbHnIgKFGTuUt3HlFj1XzMAvqwxi98Us5d7NQwzAKl/8ssQzpUYX
-	6bN2WCdkzRkOeVolCpmmqg2V95iVe07wt0G7JWw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:TuMA72abL+UiZ+q+J8256pRArhSv6JH+Bk+YhT2D0hg=:yYJTw17BPwEgAURcUNWf2cyWinT2lQM4w1XEZpZJlZo=;
-X-ME-Sender: <xms:CxEQa0glRXnUnZQRU54Y4B_95xVB3ouIIWRlvLow61GumvYwSAjmlw>
-    <xme:CxEQa31j3muLktIlKEGlHlo9dl8M8hfchDu1mmzLAK8TcGbKfHM0x0Kzz6HCVQtPH
-    LufPsbNa41OxBCSjCl3c0HGVmdH_lmRGk-dG34wLC17DxXMxCpSvvn0>
-X-ME-Proxy-Cause: dmFkZTEbQr+OtH6Zig2EbpubS5BaUePfsv6czcsC/WFVhYncdjGe4CTYc0Pbhq8YsSBS2x
-    /WVp4U79kPxTTewmw7kZ52loXEWLfNSqqDKQBssGLyXZCpKDcKMcCMT5XJxfuOWgBKW+pQ
-    ZOQ5Krrl9TxwB+bwTlS28ViTSS0IUznbU45tXoRhz1KIGkUnh1H9YvL8HeuVpK418lt5/P
-    fjpCM52SfUzYGbQ2O/0q06kBQlCvnIjC9mtL6/ZUrpuQ6vTFMKY1AetMJySfcF5Mh41/EX
-    0m2yjnhixtZFioEkofEdSUHBMn/7pewyUnNhrtHKT9ql6Lv3eGo+wScsUUXU1cUnMO1UAx
-    SAJdLohV9OTnkYT/SZv5BQ3qdEUga9BJoysKEptGDLyQKyYW4q9/Ggg93CTegj+IjT9JTX
-    s7zBYYtt7QNoHmaTDm2XXk1G6PZouK/+fI5NEHqtB2f3sAwL0hnb7y4CC+e6xZwYHEkCoq
-    r7w0c3ZaWeqEjEV3ottrC0reymAT3PrDOB6UItha4NwQsHdV6PtsqDCTx/jm1l0Q0FOV4d
-    CG0M3dWUdCQ1p8iF+TLBPRNrFdNvkpQGu2G1dkJsPFtAU41dXypJoc1NPoQZTbWk0TcH0Q
-    EvfxxL3tw9c+2qLK24aR1Atp1ei0OEshS031Dy65gWlrv3zUw2I5YI9c5bUA
-X-ME-Proxy: <xmx:DhEQa3GQ7J9q2YRukc4N0iqK7LFhI61fEq0d2UrjKzxvQHp9jkqo7w>
-    <xmx:DhEQa9Gh02QMv8Tm6BpgU9T2nAd45qV_O8w3hJ3tM9N1CZbsAwq28A>
-    <xmx:DhEQa33LyMZ3BILvG6m5H5Ue-eZ1ayq_-PrBCZ4LxSxUzci8nOAT3g>
-    <xmx:DhEQa3eJp2l0K2xW9UtlNfaELEAO21cS5dp4zWPGjkKQ5j1qz0d9ng>
-    <xmx:ExEQa1ocoqCCWxZBvd2AaB4fRhQLMh09bD_PYg-zP62yn5m6My-PSxjf>
-Feedback-ID: ifd894703:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 95EAC2F8005B; Wed,  2 Dec 2026 07:37:31 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bq9mQFme
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60D141F000C1;
+	Thu,  3 Dec 2026 17:30:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796319046;
+	bh=qJG/dMb0eKBtrpuWxVYcE/tLM3cIBa/RvuSsba7GmBo=;
+	h=From:To:Cc:Subject:Date;
+	b=Bq9mQFmeSWXyFfOvY15U1R+uSze7jHmY//qnq2LsGlKthIEJuz2rU5kZ08QRj6DYR
+	 ecAX/zi1LTQcS3qdaCiABZVADHpvWfAGCVv3+xCEjgjtOlJUPVDggB388n5Oiw4ol7
+	 IDcMG08ptWnwH2X//PfrMg7VxIteTLyYqbbrOcLwPcD0NT/3lTmkEd3f/yKENdBHRC
+	 ZXSJkhm+/1Qu/HJwFFrsnTpXywYXI3MKQ6GxKL5WY3HLrRE9cKBQ1nvSE2PZg7jzeN
+	 Opvf6DEZdvJ0MvQp6++aq0zOwi4aYHYU/BJKpGyPJT/HaV1L+h0LLqV0wVWwJHf0k/
+	 sccH6hOFX7Uxw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Jonathan=20Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Aaron Plattner <aplattner@nvidia.com>,
+	Adam Thomson <DLG-Adam.Thomson.Opensource@dm.renesas.com>,
+	Al Stone <al.stone@linaro.org>,
+	Alan Cox <alan@lxorguk.ukuu.org.uk>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	Cavium Inc <support@cavium.com>,
+	David Daney <ddaney@caviumnetworks.com>,
+	Fu Wei <fu.wei@linaro.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	linux-watchdog@vger.kernel.org,
+	Mariusz Wojtasik <mariusz.wojtasik@diasemi.com>,
+	Nancy Yuen <yuenn@google.com>,
+	openbmc@lists.ozlabs.org,
+	Patrick Venture <venture@google.com>,
+	Primoz Fiser <primoz.fiser@norik.com>,
+	Serge Semin <Sergey.Semin@baikalelectronics.ru>,
+	Support Opensource <support.opensource@diasemi.com>,
+	Suravee Suthikulpanit <Suravee.Suthikulpanit@amd.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Timur Tabi <timur@codeaurora.org>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>
+Subject: [PATCH 0/6] watchdog: Fix High issues reported by Sashiko
+Date: Thu,  3 Dec 2026 17:30:03 +0000
+Message-ID: <20261203173039.1142495-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -115,59 +83,59 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AWZluF2aSLz-
-Date: Wed, 02 Dec 2026 12:37:11 +0000
-From: "Jiaxun Yang" <jiaxun.yang@flygoat.com>
-To: "Rong Zhang" <rongrong@oss.cipunited.com>,
- "Kelvin Cheung" <keguang.zhang@gmail.com>,
- "Wim Van Sebroeck" <wim@linux-watchdog.org>,
- "Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>,
- "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- "Huacai Chen" <chenhuacai@kernel.org>
-Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>,
- "Icenowy Zheng" <uwu@icenowy.me>,
- "linux-mips@vger.kernel.org" <linux-mips@vger.kernel.org>,
- linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, "Conor Dooley" <conor@kernel.org>
-Message-Id: <b0541def-c5f0-4207-b0e5-8eef20e331ec@app.fastmail.com>
-In-Reply-To: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
-References: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
-Subject: Re: [PATCH v4 0/7] MIPS: Loongson64: Add Loongson-7A watchdog support
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+These issues were reported by Sashiko.
 
+Cc: "Jonathan Neuschäfer" <j.neuschaefer@gmx.net>
+Cc: Aaro Koskinen <aaro.koskinen@iki.fi>
+Cc: Aaron Plattner <aplattner@nvidia.com>
+Cc: Adam Thomson <DLG-Adam.Thomson.Opensource@dm.renesas.com>
+Cc: Al Stone <al.stone@linaro.org>
+Cc: Alan Cox <alan@lxorguk.ukuu.org.uk>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Avi Fishman <avifishman70@gmail.com>
+Cc: Benjamin Fair <benjaminfair@google.com>
+Cc: Cavium Inc <support@cavium.com>
+Cc: David Daney <ddaney@caviumnetworks.com>
+Cc: Fu Wei <fu.wei@linaro.org>
+Cc: Guenter Roeck <linux@roeck-us.net>
+Cc: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Cc: linux-watchdog@vger.kernel.org
+Cc: Mariusz Wojtasik <mariusz.wojtasik@diasemi.com>
+Cc: Nancy Yuen <yuenn@google.com>
+Cc: openbmc@lists.ozlabs.org
+Cc: Patrick Venture <venture@google.com>
+Cc: Primoz Fiser <primoz.fiser@norik.com>
+Cc: Serge Semin <Sergey.Semin@baikalelectronics.ru>
+Cc: Support Opensource <support.opensource@diasemi.com>
+Cc: Suravee Suthikulpanit <Suravee.Suthikulpanit@amd.com>
+Cc: Tali Perry <tali.perry1@gmail.com>
+Cc: Timur Tabi <timur@codeaurora.org>
+Cc: Tomer Maimon <tmaimon77@gmail.com>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-On Wed, 2 Dec 2026, at 11:19 AM, Rong Zhang wrote:
-> The Loongson-7A has a watchdog compatible with the one on Loongson
-> 2K0300. It uses an internal 50MHz clock source of the PCH, which is also
-> shared among other miscellaneous peripherals in the PCH.
->
-> Add a 50MHz fixed-clock node with label "pch_misc_clk" to represent the
-> miscellaneous clock, and migrate existing miscellaneous peripherals
-> (namely, ls7a_uart*) to use it rather than clock-frequency.
->
-> With that, add "loongson,ls7a-wdt" compatible to dt-bindings and the
-> corresponding watchdog node to ls7a-pch.dtsi. Afterward, enable
-> LOONGSON1_WDT in defconfig to make it work by default.
->
-> Tested on Loongson-LS3A4000-7A1000-NUC-SE and Lenovo KaiTian M530Z.
->
-> Since the series modifies ls7a-pch.dtsi here and there, it also fixes
-> the weird semi-dec-semi-hex style in ranges and reg properties and add
-> the missing #address-cells = <0> properties to interrupt-controller
-> nodes.
->
-> Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
+Lee Jones (6):
+  watchdog: da9063: Stop ping worker on system suspend
+  watchdog: dw_wdt: Guard shared IRQ handler during system suspend and
+    resume
+  watchdog: npcm: Enable clock before checking running state in probe
+  watchdog: sbsa: Evaluate MediaTek WS0 workaround after IRQ fallback
+  watchdog: octeon-wdt: Serialise countdown and IRQ state with raw
+    spinlock
+  watchdog: rzv2h: Avoid 32-bit overflow in max_hw_heartbeat_ms
+    calculation
 
-For the whole series:
+ drivers/watchdog/da9063_wdt.c      |  2 ++
+ drivers/watchdog/dw_wdt.c          | 21 +++++++++++++--
+ drivers/watchdog/npcm_wdt.c        | 17 +++++++++---
+ drivers/watchdog/octeon-wdt-main.c | 43 ++++++++++++++++++++++++++----
+ drivers/watchdog/rzv2h_wdt.c       |  6 +++--
+ drivers/watchdog/sbsa_gwdt.c       | 30 +++++++++++----------
+ 6 files changed, 93 insertions(+), 26 deletions(-)
 
-Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
-
-Thanks a lot for your effort!
-
-[...]
 -- 
-- Jiaxun
+2.56.1.911.g883d8bcb20-goog
+
