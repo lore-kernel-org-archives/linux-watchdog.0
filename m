@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319060;
-	b=krxp0Oc+eUTy2sxOBMrGVG8gth7NUQxzQ5fnjucQP+7tKHm3kfpQIsO+zg8y5u3UbRIf
-	 yQkC9VWsDtKzp/sB7EigjhJDnD8OYv6W7FWtUOAiohfRCxCru2Bt5ADjfIbZcxYdsRUox
-	 P+gInGPLwArxGaUlO9hz9D8ZoXsdnniGu3OWcFMlmaa0VV5PPsRvW/XwHRPcZ4rGeK8TI
-	 m8JXtHZblGMWXvJLpO0l86R3/xYcdviUVWgOaPxfvxNxYnfYgD0qiQzl++QdXMDxIfORF
-	 gHKdLt3c2/pjDReog5tEqDcbmp7B9Zgd9TMuH9XDtAh6uBJD02wEmpmVqIzntA9NJvg==
+	t=1796319068;
+	b=kFtUGEyDCUty5BXOSaZ+5rSc62lwkvR58EmkbUkOBwcsTl0Zt7Ook6hAZLpk2YMmYLB7
+	 66SgJC5wGEJTdJzTtukg4C1jh8QA6okX5Iq6TjNpPonukCmyq2HJ2m7T90skAPQbsSOJY
+	 YqvzDOrL6KgSqQuSc3q/Xk/Nh/pV70LnNH8G+QLyWybfj2aiye5OBiLfjmW1eLjsFWWdW
+	 eDUssoMnYuEGoJGqJLpvfVjID3FFCT2D2/gdUfN7yRvISDf9++I41Iwb1Skea2V9pspri
+	 DAHqX8XBmX5vGGKTYDAfCnuLZ934A56cjztnsHAQaXjn6FWq/HsMs5kgZZ8StJ21IoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319068;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZfrdwRvMI+aIdVBzpfr/eiEB13wvDTP98mLHxN+GAcE=;
-	b=BF+d5yp4r0pqLGefj1SstTRUcWfNPIUN+jEhTnHiBqWhuZZsoJ2x8GYBE+vRjabKMqDJ
-	 znQ5c5vsJHHGgOylLnFHn4DtZlXJK6YAXsZPZwxn5zdnEpv+C28AvBxlIXKJlKGw1Esvb
-	 g/pebVKRlznlgEXGD4BLH2LTTjJ9mkU2bqICmj2UNYurEEvpzPUsJu1tOps6Yw4ElgL6R
-	 zX5sltZPP0yaGlVvJplFZSnqrl8ILjPQTj9MjDatP67djUMtZQdmQDhgNYrciDit6aKED
-	 87hf1x6OziOlSy8bEdNaWQYn/vKD4g+dSvXtrWyP05GYSDxnCOtqo9zrGVdM+/mvgjQ==
+	bh=gvVNka/tCXVPNAbTSDE3djE9X4kYO0PWg5pnBXGvUGs=;
+	b=NlpMexYMryntCBn917+vS3vYbhCPPvVg/y/S6VGsdazmWwJwi/vyFh0tim+WnLJ4fB97
+	 uoyJxPkcm1HwDB8qcn7q5fgvvvq5VdLuii7kID+CIRjk6jKxFj+jsaGMRBLbOIlCegSCb
+	 5EAz/sSHJG3+CMa7uYsqKLu2Ol1xpAmZcyZdE1Ho63m4InX7qZEWajTkfIW2kccoi9VFE
+	 ter+siw725ssbDU/EAiLgXs4Hgm2Vxt9l95Y9rvpRwdGOLQdvnA+frFP+i6rc477YVBEg
+	 WSBmx9x8TTbL+mvLxhYRyuF3vtexCW2nRZFnSPQTe19kGwyFe9W/8hdu6fiwt1fSeOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUlojsCS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R/ahsPLR";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9DCF606A322;
-	Thu,  3 Dec 2026 17:31:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A4F606A32D;
+	Thu,  3 Dec 2026 17:31:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUlojsCS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C83F1F000C1;
-	Thu,  3 Dec 2026 17:30:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R/ahsPLR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDA6F1F00893;
+	Thu,  3 Dec 2026 17:31:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796319060;
-	bh=ZfrdwRvMI+aIdVBzpfr/eiEB13wvDTP98mLHxN+GAcE=;
+	s=k20260515; t=1796319068;
+	bh=gvVNka/tCXVPNAbTSDE3djE9X4kYO0PWg5pnBXGvUGs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oUlojsCSYbkOTgHfkPzgCdzEPa7VencC/N2OuRxswQIObvjvbEZgax5BeE95jtvIW
-	 aeioqZ9RhoPxJI5X3f8YGAhYuSZMtHIP0UD0GJuI0c5UnUDk6qMK0O6gZk7LMq22YY
-	 QJICtUFCJ1FFtjpBEEbFdlfPa9IC0gWvn9YO5J4jPog3y3OI15cCo5tb1wxL4LAWpz
-	 iHNZUPHufRu1yvFXRlBWBrYmDlhaaVewe/yTLwHB3SgHDoCtehSpbQea8sTdeA4l7A
-	 QKffdJ5zcGlCY73iByUyxxOAKJM0GHjWATV82sARGNF+6mY7WuggnZgWEmLSrNeRF7
-	 mO8V+IrmGfAVA==
+	b=R/ahsPLRSR1xz4RJVkR4MCOqWdQgioijtqGyR9uyHqtNgbsP++HItX5hP84HSmAGr
+	 2CxMJTOsNVQC7wwZDk9Rhg/PpZcl8MW+5aIWCnJwRJK2xpZ1w1T+aoznlm9NXcQUEo
+	 KOWnZu8Ux0+72fvLOPp60/8Mv6i73ZOFsScC1XWIL+MZeP0cH3krgN3RvID2gti5MY
+	 20DwTC1Jk1LwgU3K9MBXT2vY2V9IJX4hBKDK1QIsuqKE1qRvkVR3IRKDu1vxIV28Jk
+	 JP1tOrr+rccoN6wR/r5jIxhvJGCJJSMj1kY/0HZSdjzI0dAwN19MjmnRf7N80AXBt7
+	 fGlxmaMRj+VZA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Patrick Venture <venture@google.com>,
+	Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
 	Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Guenter Roeck <linux@roeck-us.net>,
-	Serge Semin <Sergey.Semin@baikalelectronics.ru>,
+	=?UTF-8?q?Jonathan=20Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
+	openbmc@lists.ozlabs.org,
 	linux-watchdog@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 2/6] watchdog: dw_wdt: Guard shared IRQ handler during system suspend and resume
-Date: Thu,  3 Dec 2026 17:30:05 +0000
-Message-ID: <20261203173039.1142495-3-lee@kernel.org>
+Subject: [PATCH 3/6] watchdog: npcm: Enable clock before checking running state in probe
+Date: Thu,  3 Dec 2026 17:30:06 +0000
+Message-ID: <20261203173039.1142495-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <20261203173039.1142495-1-lee@kernel.org>
 References: <20261203173039.1142495-1-lee@kernel.org>
@@ -64,87 +72,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dw_wdt_irq() is registered with IRQF_SHARED and unconditionally reads
-WDOG_INTERRUPT_STATUS_REG_OFFSET.  Because dw_wdt_suspend() asserts
-reset and disables the clocks during normal dpm_suspend() before
-suspend_device_irqs() runs (and resume_device_irqs() runs before
-dw_wdt_resume() re-enables them), a shared interrupt firing in either
-window causes an unclocked register read while the watchdog is in reset.
+npcm_wdt_probe() obtains the watchdog clock via
+devm_clk_get_optional_prepared() and immediately calls
+npcm_is_running(), reading the watchdog register before clk_enable() has
+been invoked.  On platforms with a gated peripheral clock, this causes
+an unclocked MMIO access during probe.
 
-Track suspended state with acquire/release ordering and synchronise
-with any in-flight IRQ handler via synchronize_irq() before asserting
-reset and gating clocks in dw_wdt_suspend().
+Enable the clock before calling npcm_is_running(), start the watchdog
+via __npcm_wdt_start() if it is already running (disabling the clock
+otherwise), and disable the clock on subsequent probe error paths if it
+was left enabled.
 
-Fixes: 46a1946314bf ("watchdog: dw_wdt: Add pre-timeouts support")
-Closes: https://sashiko.dev/#/bug/linux-f2a43bc3-4f5e-47b2-8d47-8fd4d6ed485f
+Fixes: af084fdccfaf ("watchdog: npcm: Enable clock if provided")
+Closes: https://sashiko.dev/#/bug/linux-119dbba3-5231-4944-9d7e-e954378626c9
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/watchdog/dw_wdt.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+ drivers/watchdog/npcm_wdt.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/watchdog/dw_wdt.c b/drivers/watchdog/dw_wdt.c
-index b9a34857810b..3bf3f54b9356 100644
---- a/drivers/watchdog/dw_wdt.c
-+++ b/drivers/watchdog/dw_wdt.c
-@@ -89,6 +89,8 @@ struct dw_wdt {
- 	struct dw_wdt_timeout	timeouts[DW_WDT_NUM_TOPS];
- 	struct watchdog_device	wdd;
- 	struct reset_control	*rst;
-+	int			irq;
-+	bool			suspended;
- 	/* Save/restore */
- 	u32			control;
- 	u32			timeout;
-@@ -363,6 +365,10 @@ static irqreturn_t dw_wdt_irq(int irq, void *devid)
- 	struct dw_wdt *dw_wdt = devid;
- 	u32 val;
+diff --git a/drivers/watchdog/npcm_wdt.c b/drivers/watchdog/npcm_wdt.c
+index df7f66e77965..7a05673da4fc 100644
+--- a/drivers/watchdog/npcm_wdt.c
++++ b/drivers/watchdog/npcm_wdt.c
+@@ -448,24 +448,35 @@ static int npcm_wdt_probe(struct platform_device *pdev)
  
-+	/* Pairs with smp_store_release() in dw_wdt_resume() and error path. */
-+	if (smp_load_acquire(&dw_wdt->suspended))
-+		return IRQ_NONE;
+ 	npcm_get_reset_status(wdt, dev, data, start);
+ 
++	ret = clk_enable(wdt->clk);
++	if (ret)
++		return ret;
 +
- 	/*
- 	 * We don't clear the IRQ status. It's supposed to be done by the
- 	 * following ping operations.
-@@ -384,9 +390,16 @@ static int dw_wdt_suspend(struct device *dev)
- 	dw_wdt->control = readl(dw_wdt->regs + WDOG_CONTROL_REG_OFFSET);
- 	dw_wdt->timeout = readl(dw_wdt->regs + WDOG_TIMEOUT_RANGE_REG_OFFSET);
+ 	if (npcm_is_running(&wdt->wdd)) {
+ 		/* Restart with the default or device-tree specified timeout */
+-		npcm_wdt_start(&wdt->wdd);
++		__npcm_wdt_start(&wdt->wdd);
+ 		set_bit(WDOG_HW_RUNNING, &wdt->wdd.status);
++	} else {
++		clk_disable(wdt->clk);
+ 	}
  
-+	WRITE_ONCE(dw_wdt->suspended, true);
-+	if (dw_wdt->irq > 0)
-+		synchronize_irq(dw_wdt->irq);
-+
- 	err = reset_control_assert(dw_wdt->rst);
--	if (err)
-+	if (err) {
-+		/* Pairs with smp_load_acquire() in dw_wdt_irq(). */
-+		smp_store_release(&dw_wdt->suspended, false);
- 		return err;
-+	}
+ 	ret = devm_request_irq(dev, irq, npcm_wdt_interrupt, 0, "watchdog",
+ 			       wdt);
+ 	if (ret)
+-		return ret;
++		goto err_disable_clk;
  
- 	clk_disable_unprepare(dw_wdt->pclk);
- 	clk_disable_unprepare(dw_wdt->clk);
-@@ -416,6 +429,9 @@ static int dw_wdt_resume(struct device *dev)
+ 	ret = devm_watchdog_register_device(dev, &wdt->wdd);
+ 	if (ret)
+-		return ret;
++		goto err_disable_clk;
  
- 	dw_wdt_ping(&dw_wdt->wdd);
+ 	dev_info(dev, "NPCM watchdog driver enabled\n");
  
-+	/* Pairs with smp_load_acquire() in dw_wdt_irq(). */
-+	smp_store_release(&dw_wdt->suspended, false);
-+
  	return 0;
++
++err_disable_clk:
++	if (watchdog_hw_running(&wdt->wdd))
++		clk_disable(wdt->clk);
++	return ret;
+ }
  
- unprepare_pclk:
-@@ -619,7 +635,8 @@ static int dw_wdt_drv_probe(struct platform_device *pdev)
- 	 */
- 	ret = platform_get_irq_optional(pdev, 0);
- 	if (ret > 0) {
--		ret = devm_request_irq(dev, ret, dw_wdt_irq,
-+		dw_wdt->irq = ret;
-+		ret = devm_request_irq(dev, dw_wdt->irq, dw_wdt_irq,
- 				       IRQF_SHARED | IRQF_TRIGGER_RISING,
- 				       pdev->name, dw_wdt);
- 		if (ret)
+ #ifdef CONFIG_OF
 -- 
 2.56.1.911.g883d8bcb20-goog
 
