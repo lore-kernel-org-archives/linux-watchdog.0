@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407901;
-	b=Qjt57j9qBARxihWEF2tNj+JOC/Umw8L+Vx//YDAYv0/GdDpEIcQ0hxig1yMQU7h6SUOH
-	 OHYg50W6V/CaELUYX8cQPh1M7jVqITDyPfu5cx9IiwhlbPxy4TqIToZsjOQJkV6ED4lAJ
-	 20GR9ARTzGwLkNqjqykO89v7tslFTQDPw+SOSil5bJR3gHpktrv5S6JBbJDs3zdG+GNxG
-	 hUI2TU/ObNyaLrW2tNP2EVR4uZinxGbc3PSeUiqxWf1Q+nPSJzLIKdDXvLOq/VM9hIELa
-	 WyOIIJnsNMDT42xL1vrTXRpj6hQy3UPx4gxnpnl8vX5Y7MfmPiF3QbWvcqPp93amuPw==
+	t=1796409282;
+	b=SSGNTgLtGeYbiGDgrwD+lS8aqpkB404Ayu+yuQK8hB1cpmIhvmh3lcAes/z4hSds0S0u
+	 eSkXMAiyS+teVZ8M0slx+ZMN+vd+D3ioQNHIcvceNKifeazQz57+1chWPNFI3Ofsj+zbM
+	 Gf/ocpbkwdIjzzzKBTqCmX7yOO8X5tLe1sWLP1RW99o0RFRgGBoPlIGj/Qz6bEd10maNM
+	 j4512q9/qAwNAbqs5Nxzy1mQzNsJoBQfvBpoA2vdOIPCG7JenbPLhz9rmTGx7Lan16bws
+	 wQIFvPjtsGsllt1gZbKqVawzLamy7ELORQYlfiDssdTo3n29G0OGNhXYZaM82nqEf1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407901;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=tgfG+3bKdxQR5zHuBWpUGIKXlbipbPue0g+9Qks3JNQ=;
-	b=UTld2kQQysm2d/x+r9qpBGMF04JgCJRZmNQmz9ftXc2iiy6+zF0pdjPHyUfqznIle06N
-	 Tqi30HY0SH92rktZ+pfA/W1zOoLlNc4yWIOx1f4wmSkQshy9Z0+RC3Cm7Ih8Z6a2snVZC
-	 sWKWWgQV5Kao8SOsEbCURC7FCvUFv/fmOczgOfkbUKdF1XX2nDgiGPSGEzVqwDPp7fgRP
-	 1SWo8v2RsfQl3UekOhZPVWMDokI6WBPUkYhN8VSznTSF4aen1+HqxDxHBugTe6r6eDFts
-	 M9cSQ+IAJGPrLT134kqaQZdKobQnfRiPbaXxZ9+bYTr2n01NDrt8Ujz/1t5s0a9aaaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409282;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=8rN4rAUEEKLgDSAA6FtwOV2rqGMESQNw7UbQbDn/Sp8=;
+	b=qQGcU9uaT/4/xdmf6M4SNHoY+k3EEG50c6jOO0nlzw2OYH8pwue6Y7QUw2qMtUMVFUlA
+	 xaajbFGUR6NSDmi/pC6CkI1/Kj5n28zBkhBMLJLn4v1XJF6tKiVIgepMm/xp1PiRPD01W
+	 PpQz7kFttTG0lj8lHcGXCviWjVlCgP7q/D+QyMD9o7ktAAFLre17BkYRLBUhFcpixJdnV
+	 DdAEPCdl/OnXZp0YtWXv7SzcxkTFzLLHcYlRFtagQ+5YE/gBEWuXkWIKFxBKX/JAU+prb
+	 XEVoukXF/4+zUm+x+AdZ3gerbrbJrq541OA+bmCLIE73Vll9kvsxuF1p7q7rcCbdPiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LYEny7/S";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pPfTF2GQ;
+	arc=none smtp.remote-ip=91.218.175.198
+Received: from mta0.migadu.com (out-198.mta0.migadu.com [91.218.175.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CFEF606A337;
-	Fri,  4 Dec 2026 18:11:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8594606A682
+	for <linux-watchdog@vger.kernel.org>; Fri,  4 Dec 2026 18:34:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8594606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYEny7/S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E8701F00A07;
-	Fri,  4 Dec 2026 18:11:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796407900;
-	bh=tgfG+3bKdxQR5zHuBWpUGIKXlbipbPue0g+9Qks3JNQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LYEny7/S1iVZ56ILT16qp1AltIoIrq5iUlXqTbsreu25s0YRxZM1CVfK0Dpfn2ZZx
-	 cF9dCLfpCXUGe2J919xxAOxKOj/HPVquq6NOoeAYs+HGuRWTOBLvoS11dCuFEd5WeQ
-	 UtFkyrYiG895UB8B8zysc9a1NArzAP30zDJBFj/bpjrHVzXt1/VTxL8C9G75qsXosQ
-	 dik7GUF3JvjP2f/Fx91JeuqSC0fhOcDXlwuG0qW1C52KtPjRr1IND0ukkA1hCQmwTp
-	 ot5Nx8Qoq0OAfPqrd5RG7HNne+NVgxidHdOxHboR7ktkuzv+WrUndWSwhzL0lAjz7a
-	 VbeMfqNdjC0sA==
-Message-ID: <sashiko-outbox-250389@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] watchdog: s3c2410_wdt: Add Exynos7885 support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Paul Menzel" <pmenzel@molgen.mpg.de>
-Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204174814.453359-3-pmenzel@molgen.mpg.de>
-References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
- <20261204174814.453359-3-pmenzel@molgen.mpg.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 18:11:39 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pPfTF2GQ
+X-Envelope-To: linux-watchdog@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=4SQijGedIXf/YGtPDDt3LIp+2SVTaMUCm8YCAD4SMV4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796409279; v=1; x=1797014079;
+ b=pPfTF2GQMZe4Iz2BW+xoCK8k9XFYSUkryT7llbOXjcqk5nXytF15kqs1k9jW2JuYZBK/j5WM
+ qaLPQH5A9nwTvheOY81QfCJNCZiIbHPD5JMSS3u7meiwGpZRdW9bC8JNRJzEEghC6fgrALngXn+
+ /dyF6F1OpHZvx0imJRSgla6Q=
+X-Envelope-To: linux-watchdog@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c73395f64fd49c80;
+	Fri, 04 Dec 2026 18:34:38 +0000
+X-Mizu-Trace-ID: c73395f64fd49c80
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9e0ef9cd-b180-44b2-b80c-045a028e0a8a@linux.dev>
+Date: Sat, 5 Dec 2026 00:04:21 +0530
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -59,66 +57,96 @@ List-Subscribe: <mailto:linux-watchdog+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+ Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org,
+ Linus Torvalds <torvalds@linux-foundation.org>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
+ <axLL5X8wA-DULZgY@ashevche-desk.local>
+ <70a1e05f-af45-46d0-ad03-8592e0ca0342@linux.dev>
+ <axL3E7vRIqERv4J6@ashevche-desk.local>
+Content-Language: en-US
+From: Aditya Garg <aditya.garg@linux.dev>
+In-Reply-To: <axL3E7vRIqERv4J6@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] watchdog: s3c2410_wdt: Exynos7885 lacks cluster-index for
-  dual-cluster WDT
---
 
-commit 7a5a0506c679738f236f832bf5f15a5fb7bbbdcb
-Author: Paul Menzel <pmenzel@molgen.mpg.de>
 
-watchdog: s3c2410_wdt: Add Exynos7885 support
+On 04-Dec-26 10:53 PM, Andy Shevchenko wrote:
+> On Fri, Dec 04, 2026 at 08:22:52PM +0530, Aditya Garg wrote:
+>> On 04-Dec-26 07:49 PM, Andy Shevchenko wrote:
+>>> On Fri, Dec 04, 2026 at 08:12:42AM -0500, Atharva Tiwari wrote:
+> 
+> ...
+> 
+>>>> +static const struct acpi_device_id apple_smc_acpi_ids[] = {
+>>>> +	{"APP0001", 0},
+>>>> +	{}
+>>>> +};
+>>>
+>>> Where have you been last half a year?
+>>
+>> He is a new kernel dev. Not your fault for assuming he is a seasoned one.
+> 
+> Oh, sorry for that. Do you have any internal mailing list to discuss patches
+> before sending, or is it just this mailing list for the fully open discussion?
 
-This commit adds Exynos7885 variant data and the samsung,exynos7885-wdt
-compatible entry to the s3c2410 watchdog driver, using the Exynos5 PMU
-register offsets with bit 24.
+There has been an internal discussion. Infact an RFC was also sent for this series.
+> 
+>> Can the maintainers be friendly and point out code errors rather than the
+>> RTFM thing for LKML as well? Or atleast point out some examples rather than
+>> just ranting.
+> 
+> Sure. The C99 initialisers is a requirement nowadays for the ID tables.
+> As well as common style. I highly recommend to check with Git history
+> for each of the subsystem and check the last contributions. AI actually
+> may be helpful with collecting and summarising such an info.
+> 
+> The above should be
+> 
+> static const struct acpi_device_id apple_smc_acpi_ids[] = {
+> 	{ .id = "APP0001" },
+> 	{ }
+> };
 
-> diff --git a/drivers/watchdog/s3c2410_wdt.c b/drivers/watchdog/s3c2410_wd=
-t.c
-> index ab04ae9374d25..67d4e55093b9b 100644
-> --- a/drivers/watchdog/s3c2410_wdt.c
-> +++ b/drivers/watchdog/s3c2410_wdt.c
-> @@ -259,6 +259,16 @@ static const struct s3c2410_wdt_variant drv_data_exy=
-nos7 =3D {
->  		  QUIRK_HAS_PMU_RST_STAT | QUIRK_HAS_PMU_AUTO_DISABLE,
->  };
-> =20
-> +static const struct s3c2410_wdt_variant drv_data_exynos7885 =3D {
-> +	.disable_reg =3D EXYNOS5_WDT_DISABLE_REG_OFFSET,
-> +	.mask_reset_reg =3D EXYNOS5_WDT_MASK_RESET_REG_OFFSET,
-> +	.mask_bit =3D 24,
-> +	.rst_stat_reg =3D EXYNOS5_RST_STAT_REG_OFFSET,
-> +	.rst_stat_bit =3D 24,
-> +	.quirks =3D QUIRK_HAS_WTCLRINT_REG | QUIRK_HAS_PMU_MASK_RESET |
-> +		  QUIRK_HAS_PMU_RST_STAT | QUIRK_HAS_PMU_AUTO_DISABLE,
-> +};
-> +
->  static const struct s3c2410_wdt_variant drv_data_exynos850_cl0 =3D {
->  	.mask_reset_reg =3D EXYNOS850_CLUSTER0_NONCPU_INT_EN,
->  	.mask_bit =3D 2,
+Thank you very much for this. I appreciate it.
+> 
+> P.S. Sorry for my tone, I'm so grumpy on the later AI slop here and there,
+> especially when people do not read anything.
 
-[Severity: Medium]
-Should Exynos7885 use per-cluster variant data selected via
-samsung,cluster-index in s3c2410_get_wdt_drv_data() instead of a single
-variant hardcoded to bit 24?
-
-In-tree Exynos7885 code shows a dual-cluster SoC with two watchdog clock
-gates: exynos7885.dtsi defines both cluster0 and cluster1, and
-clk-exynos7885.c defines CLK_GOUT_WDT0_PCLK and CLK_GOUT_WDT1_PCLK.  Other
-dual-cluster Exynos SoCs in s3c2410_wdt.c select variants by cluster index.
-
-Together with commit "dt-bindings: watchdog: samsung-wdt: Add Exynos7885
-compatible" forbidding samsung,cluster-index, hardcoding a single PMU bit
-locks in a single-instance DT ABI.  Supporting the second cluster watchdog
-later would then break backwards compatibility or need a new compatible.
-
-Unless the cluster 0 watchdog is absent or unusable in hardware and
-documented as such, supporting samsung,cluster-index here would avoid locki=
-ng
-in an incompatible binding.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204174814.4533=
-59-1-pmenzel@molgen.mpg.de?part=3D2
+I understand your feeling here. I myself am frustrated because of a pile load of slop PRs on my projects xD.
