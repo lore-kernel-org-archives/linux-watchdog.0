@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796395196;
-	b=fifTFfQQiCqe0TaVpjBkM5o9S9xrYR86hrKDCBnZiWoFhcHXSuAsSiME0U4obxgosJYr
-	 lIk48vdKT7GmmN6WGsswppBu44b3UiQ9lVaiy9kVCtzlpSo7uAXZV7QrXLcEyGYnCYYmY
-	 azNuPKdZC/CWElVFWC4oR1Myb9iruSjyFT6u4U2gqWWQ83VoOzD+d8i/Exx3IJjHs4uNO
-	 S01M5YzDN7NH9/4QukCVORNpd9ZKp38y+M7GhWLZfgJYnhomFaoK5srNIwgdsJ5HdmwZI
-	 rShKOZGDRwmIUr+/Nic1TwjvkYE/BdsL1IjBfJoPRM7Xho6r/1lNhr/1gv0/8qEvhUA==
+	t=1796395731;
+	b=slVet1kF/2I5zbrtwO8rTDIyn8hmtHiXpjjBlUxTkl/DsS1FourXANsYwFlJS9Eo/v12
+	 exyNZ7rPlxgSCtEzKnrQ786bKnNSlUqscbvcFiGdI0YEFr3Qo/dj8W6TXUcxXUqv1oaGr
+	 wG73+QgjgC44ga5fPEySAPJCa/u7niLfYoprX0xlcZhEFZtZZwaCDDSFyCRXFcUBxXNNt
+	 0RBCJG/M8QVoUeN0BtheL/3rXmTyKg2turqNc4251KaD2F9AsddHQ7ueefsbHnxuIZ5wq
+	 aSnKEHxxESapJztoud8msc/BKBAWaTghutnjwUPEKqMoNvIpmgjvO2gTTjRtczqHH4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796395196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395731;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Njln5u3ZuaRu6gymg8/cilvuzqz2WtN2WO8yR+/7ETU=;
-	b=bkio7yy4NHiIEWOERiMDzrZsZ+/ea34oJfFH/ZtdjRYb4rZG61db23zKTcIycYaErbL1
-	 FI0iTPr7VtgO031BxuhArxrx6DapiHzc5gzaM0A2Fa5Z+xpkQtPjLRNPbQFrVFbb2kV1+
-	 KUgJ4XIRvH+QDZWt7lSbnTjA6vDMUjFyts1TyR1Af51hD9S2RLHjGC2gKLCDLU1XHqGmO
-	 0Bnhk68gO9XJHgkV3so2N/XzrGWAadVeRDBybk1Vt+1PlBtxiLEnKIFeg0Q/90gsjyaAj
-	 qAe0sQJb6gYHRX2M5x40721CaSnjJWq+DoUEjdxiMjP9VTyYcxKvo+7K9nuL+yC6tOA==
+	bh=P45RPifaTZPHinPUf4AW6j6t2I5UebcW1W9Jehatdr4=;
+	b=fq+fSXucz6ory7bgGwjBQON3KK0u0pXTPPoGAPjuugV//lWCngqSwc+XJ/Gkg4CjWQL/
+	 NteeP3EORXx5CmO8H/svZ8IzSgta6bb8Q7VMS9NwN0KOVLPQj8xI/f5hvkNGFq3wLuAAu
+	 dszSDvM4m5bsPXV1R3MrmtFuXf3h5OV1CtQeJGkkgmMV+wRF6UYaychii3+WZUfmdtvHo
+	 hEs0MRKYYD4oGFNMomNKTlF+Oo4f5mL0oLghzEhkAYZIGfhXu7EdTBr+fQ4PcEjh+7TyW
+	 Iy8rDhcnJ/WcbBu/VDssSKtJUV++CBuB+volyZY1Kz18IZIJMNrzxHjyzRApdz1Qo1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDifR1Dm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2Xf3DSS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A44606A322;
-	Fri,  4 Dec 2026 14:39:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 737FF606A322;
+	Fri,  4 Dec 2026 14:48:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDifR1Dm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8261F000C2;
-	Fri,  4 Dec 2026 14:39:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2Xf3DSS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AAF01F000C2;
+	Fri,  4 Dec 2026 14:48:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796395196;
-	bh=Njln5u3ZuaRu6gymg8/cilvuzqz2WtN2WO8yR+/7ETU=;
+	s=k20260515; t=1796395731;
+	bh=P45RPifaTZPHinPUf4AW6j6t2I5UebcW1W9Jehatdr4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kDifR1Dm+l/IEMaJKPWqWhCLihv1pKziRfx9P0h3hyMUoj8zcV48gDaOxhgxmvsah
-	 mZ/syHUq/HnT7rnh3CZT5qvXvzi0pIjPgFBQDwudLHz4dII35GbIvzhDKRPoHJyAPO
-	 4SnGwANeWgAgm4XW3Oe5vq5jIb0+DiGNd8aYk6+VDwwS/6MbsX3rHYaZ4X9E3DnuQz
-	 09sYdP6+Zavx++OFRVmlxXwnVK1vj3d0MubQWe4jMFXttYDJOGsO66urJet1pPfG35
-	 X8MHhvW6nEyfbPwTA07rQj+ZrRLF+eDQRSQ5KfxU829rNAAd48azch9ssEvAoKAZGn
-	 WbQV0L667N1jA==
-Message-ID: <sashiko-outbox-249994@kernel.org>
+	b=k2Xf3DSSyJoKMmzxuxHDbHG9iMSECVBoUg3pDIet9BMaw9MV72qVFm9SaWrDkBw2D
+	 UZChlXE8SQqdRujHckf5PnTUKnjHnUWwxNfZaMVVthsdqM0IHzZhVqk7r/2O2EOUFG
+	 DjOsv57s1ODAA7y939hhigM/aqS3rIXWzk/OYOq3UdAqe1/3c6/b3QydIAVEKqWIym
+	 yM/Rt5HiH4nWAtyka7+Bbnxki/i9kFPBhkXrIbp+TUozuaJO2BP6bIJer3tl7jHEVg
+	 c03XRbq0jykIZdvx+CBkg5UBa6B6mxk/3i/psXoMWcg0v+VhnwGoXuwAX6x5jdttgg
+	 O4eo4ELbHqy0A==
+Message-ID: <sashiko-outbox-250013@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 10/14] power/supply: add support for x86 macs in
- macsmc-power
+Subject: Re: [PATCH 14/14] mfd/macsmc: add ioctl to access smc keys
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Atharva Tiwari" <atharvatiwarilinuxdev@gmail.com>
 Cc: "Ihor Odainyi" <pv4k@odayny.com>, "Antoine Sidem" <sidemantoine@gmail.com>, "Aditya
- Garg" <aditya.garg@linux.dev>, "Andre Eikmeyer" <dev@deq.rocks>, "Bjorn
- Helgaas" <bhelgaas@google.com>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
+ Garg" <aditya.garg@linux.dev>, "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
+ Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
  Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Len
  Brown" <lenb@kernel.org>, "Linus Walleij" <linusw@kernel.org>, "Bartosz
  Golaszewski" <brgl@kernel.org>, "Sven Peter" <sven@kernel.org>, "Janne
@@ -64,12 +63,12 @@ Cc: "Ihor Odainyi" <pv4k@odayny.com>, "Antoine Sidem" <sidemantoine@gmail.com>, 
  Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul
  Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
  Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261204131619.5059-11-atharvatiwarilinuxdev@gmail.com>
+In-Reply-To: <20261204131619.5059-15-atharvatiwarilinuxdev@gmail.com>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-11-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-15-atharvatiwarilinuxdev@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:39:54 +0000
+Date: Fri, 04 Dec 2026 14:48:48 +0000
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -79,404 +78,346 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 12 potential
+Thank you for your contribution! Sashiko AI review found 17 potential
 issues to consider:
-- [High] power: supply: macsmc: NULL deref of power->adapter in
-  macsmc_power_probe()
-- [Medium] power: supply: macsmc: build failure when CONFIG_ACPI is
-  disabled
-- [Medium] power: supply: macsmc: premature acpi_dev_put() in
-  macsmc_power_remove()
-- [Medium] power: supply: macsmc: signed 64-bit overflow via BIT() in
-  mult_frac()
-- [Medium] power: supply: macsmc: ENERGY_FULL* uses live B0AV instead of
-  nominal voltage
-- [Medium] power: supply: macsmc: missing swab16() for B0TE on ACPI Macs
-- [Medium] power: supply: macsmc: AC properties registered without SMC
-  key checks
-- [Medium] power: supply: macsmc: reversed OR probes non-existent CHIS
-  on Intel Macs
-- [Low] power: supply: macsmc: duplicate float decoder in macsmc-power
-- [Low] power: supply: macsmc: sparse __be16 mismatch in
-  macsmc_battery_acpi_read()
-- [Low] power: supply: macsmc: uninitialized voltage read on B0AV
-  failure
-- [Low] power: supply: macsmc: repeated apple_smc_get_key_info() on
-  runtime reads
+- [High] mfd: macsmc: use-after-free in apple_smc_fops_ioctl() after
+  device unbind
+- [Medium] mfd: macsmc: IOCTL_SMC_WRITE ignores FMODE_WRITE on /dev/smc
+  fd
+- [Medium] mfd: macsmc: missing APPLE_SMC_WRITABLE check and late
+  allowlist validation
+- [Medium] mfd: macsmc: raw /dev/smc ioctl UAPI in MFD core with
+  undocumented allowlist
+- [Medium] mfd: macsmc: commit message mischaracterizes 6-key write
+  allowlist
+- [Medium] mfd: macsmc: Missing index bounds check in
+  IOCTL_SMC_GET_KEY_INDEX
+- [Medium] mfd: macsmc: apple_smc_probe() omits OSWD and NATi for
+  macsmc-wdt
+- [Medium] mfd: macsmc: kernel-only BIT() macro used in UAPI header
+- [Medium] mfd: macsmc: UAPI ioctl structs have implicit padding and
+  32-byte key cap
+- [Medium] mfd: macsmc: unconditional /dev/smc registration and
+  unfiltered key reads
+- [Low] mfd: macsmc: return -ENOTTY for unknown cmd in
+  apple_smc_fops_ioctl()
+- [Low] mfd: macsmc: implicit padding holes in new UAPI ioctl structs
+- [Low] mfd: macsmc: commit subject violates MFD prefix and
+  capitalization rules
+- [Low] mfd: macsmc: invalid SPDX license expression in UAPI header
+- [Low] mfd: macsmc: apple_smc_fops_ioctl() returns -EINVAL for unknown
+  commands
+- [Low] mfd: macsmc: ioctl magic 'S' conflicts and lacks
+  ioctl-number.rst entry
+- [Low] mfd: macsmc: commit message misdescribes IOCTL_SMC_WRITE key
+  allowlist
 --
 
-commit 82e1fded22961a0b758f2413ade4066e910b5ff5
+commit 4104c5546b08cdfee61eacef164c47b7d69ce901
 Author: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
-power/supply: add support for x86 macs in macsmc-power
+mfd/macsmc: add ioctl to access smc keys
 
-This commit adds Intel x86 Mac support to the macsmc-power driver using
-ACPI adapter status and notifications along with big-endian and
-fixed-point SMC keys, exposing battery charge thresholds and AC power
-telemetry.
+This commit registers a /dev/smc miscdevice in macsmc-core and adds a
+UAPI header exposing ioctls to read keys, write a fixed set of keys,
+enumerate keys by index, and query key metadata.
 
-> diff --git a/drivers/power/supply/macsmc-power.c b/drivers/power/supply/m=
-acsmc-power.c
-> index ced37a7019981..2ebf620a22c9c 100644
-> --- a/drivers/power/supply/macsmc-power.c
-> +++ b/drivers/power/supply/macsmc-power.c
-
-[ ... ]
-
-> @@ -195,6 +204,41 @@ static int macsmc_battery_get_status(struct macsmc_p=
-ower *power)
->  	return POWER_SUPPLY_STATUS_CHARGING;
->  }
-> =20
-> +static int macsmc_battery_acpi_get_status(struct macsmc_power *power)
-> +{
-
-[ ... ]
-
-> +	status =3D acpi_evaluate_integer(power->adapter->handle, "_PSR", NULL, =
-&adapter_status);
-
-[Severity: Medium]
-Does this build when CONFIG_ACPI is disabled?
-
-CONFIG_MACSMC_POWER only depends on MFD_MACSMC_CORE, which does not depend
-on ACPI (for example on DeviceTree-only Apple Silicon ARM64 kernels).  When
-CONFIG_ACPI is disabled, struct acpi_device is only forward-declared and
-acpi_evaluate_integer(), acpi_dev_install_notify_handler(), and
-acpi_dev_remove_notify_handler() have no stubs in include/acpi/acpi_bus.h.
-The same unguarded ACPI calls also appear in macsmc_ac_get_property(),
-macsmc_power_probe(), and macsmc_power_remove().
-
-[ ... ]
-
-> @@ -322,6 +366,210 @@ static int macsmc_battery_get_capacity_level(struct=
- macsmc_power *power)
-
-[ ... ]
-
-> +static int macsmc_battery_acpi_read_f32_scaled(struct apple_smc *smc, sm=
-c_key key,
-> +	int *p, int scale)
+> mfd/macsmc: add ioctl to access smc keys
 
 [Severity: Low]
-Can macsmc_battery_acpi_read_f32_scaled() and the fixed-point decoders in
-macsmc_battery_acpi_read() be shared in macsmc-core instead of duplicating
-macsmc_hwmon_read_f32_scaled() and the fixed-point decoding from
-drivers/hwmon/macsmc-hwmon.c?
+This isn't a bug, but MFD commit subjects use the format
+"mfd: <driver>: <Capitalized description>", e.g.
+"mfd: macsmc: Add ioctl to access SMC keys".
 
-Keeping separate copies has already led to drift between the two drivers,
-such as the unsigned BIT() divisor issue below.
+> Keys already managed by kernel drivers can't be written this
+> way, to avoid conflicts.
+
+[Severity: Medium]
+Does this accurately describe the write restriction?  The changelog
+describes a denylist of driver-managed keys, whereas
+apple_smc_fops_ioctl() enforces a strict hardcoded allowlist of six
+keys (HE0N, HE2N, HI0N, MSTS, MSPC, QENA) and rejects every other key
+with -EPERM.
+
+> diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
+> index bc4200f574bd5..a53df6f6cd3f2 100644
+> --- a/drivers/mfd/macsmc-core.c
+> +++ b/drivers/mfd/macsmc-core.c
 
 [ ... ]
 
-> +static int macsmc_battery_acpi_read(struct apple_smc *smc, smc_key key, =
-int *val,
-> +	int scale)
+> @@ -112,6 +115,129 @@ static void apple_smc_disable_notifications(void *d=
+ata)
+>  	smc->be->disable_notifications(smc->be_cookie);
+>  }
+> =20
+> +static long apple_smc_fops_ioctl(struct file *file, unsigned int cmd, un=
+signed long arg)
 > +{
-> +	int ret;
-> +	struct apple_smc_key_info info;
+
+[ ... ]
+
+> +	case IOCTL_SMC_WRITE: {
+> +		struct ioctl_smc_rw_payload payload;
+> +		struct apple_smc_key_info info;
 > +
-> +	ret =3D apple_smc_get_key_info(smc, key, &info);
+> +		if (copy_from_user(&payload, argp, sizeof(payload)))
+> +			return -EFAULT;
+
+[Severity: Medium]
+Can an O_RDONLY file descriptor write SMC keys here?  vfs_ioctl() does
+not enforce FMODE_WRITE on behalf of drivers, so IOCTL_SMC_WRITE should
+reject callers whose file->f_mode lacks FMODE_WRITE.
+
+> +		ret =3D apple_smc_get_key_info(smc, payload.key, &info);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		if (payload.size !=3D info.size)
+> +			return -EINVAL;
+> +
+> +		if (payload.size > 32)
+> +			return -EINVAL;
+> +
+> +		switch (payload.key) {
+> +		case __SMC_KEY('H', 'E', '0', 'N'):
+> +		case __SMC_KEY('H', 'E', '2', 'N'):
+> +		case __SMC_KEY('H', 'I', '0', 'N'):
+> +		case __SMC_KEY('M', 'S', 'T', 'S'):
+> +		case __SMC_KEY('M', 'S', 'P', 'C'):
+> +		case __SMC_KEY('Q', 'E', 'N', 'A'):
+> +			break;
+> +		default:
+> +			return -EPERM;
+> +		}
+
+[Severity: Medium]
+Should IOCTL_SMC_WRITE check (info.flags & APPLE_SMC_WRITABLE) before
+writing, and validate payload.size and the key allowlist before calling
+apple_smc_get_key_info()?
+
+Unlike IOCTL_SMC_READ, IOCTL_SMC_WRITE omits the writability flag check;
+on the ACPI PIO backend, apple_smc_acpi_port_write() does not read back
+a firmware error status, so a write to a read-only key can silently
+succeed.  Running apple_smc_get_key_info() before the static size and
+allowlist checks also acquires smc->mutex and performs hardware IPC for
+disallowed or oversized requests (and on ACPI PIO, a nonexistent key
+stalls for 1000 ms and clears smc->interrupt_enabled).
+
+[Severity: Low]
+Neither the commit message nor comments here explain what these six
+allowlisted keys control or why userspace needs write access to them;
+the changelog only mentions excluding driver-managed keys.
+
+[ ... ]
+
+> +	case IOCTL_SMC_GET_KEY_INDEX: {
+> +		struct ioctl_smc_index_payload payload;
+> +
+> +		if (copy_from_user(&payload, argp, sizeof(payload)))
+> +			return -EFAULT;
+> +
+> +		ret =3D apple_smc_get_key_by_index(smc, payload.index, &payload.key);
+
+[Severity: Medium]
+Does IOCTL_SMC_GET_KEY_INDEX need to check payload.index >=3D smc->key_count
+before calling apple_smc_get_key_by_index()?
+
+Because the UAPI documents sequential enumeration with increasing index
+values, normal callers will pass payload.index =3D=3D smc->key_count to find
+the end of the table.  On ACPI PIO Intel Macs, an out-of-range query
+stalls apple_smc_acpi_port_wait() for up to 2 seconds while holding
+smc->mutex and permanently clears smc->interrupt_enabled =3D 0, reverting
+subsequent SMC PIO transactions to polling.
+
+[ ... ]
+
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+
+[Severity: Low]
+Should unrecognized ioctl commands return -ENOTTY instead of -EINVAL?
+Returning -EINVAL breaks standard userspace ioctl probing such as
+isatty() / TCGETS on /dev/smc.
+
+[Severity: Low]
+Per Documentation/driver-api/ioctl.rst, unlocked_ioctl handlers should
+return -ENOTTY (or -ENOIOCTLCMD) for unknown command numbers so
+userspace can distinguish unsupported ioctls from invalid payload
+arguments (-EINVAL).
+
+[ ... ]
+
+> @@ -150,6 +276,20 @@ int apple_smc_probe(struct device *dev, const struct=
+ apple_smc_backend_ops *ops,
+>  	if (ret)
+>  		return ret;
+> =20
+> +	smc->miscdev.minor =3D MISC_DYNAMIC_MINOR;
+> +	smc->miscdev.name =3D "smc";
+> +	smc->miscdev.fops =3D &apple_smc_fops;
+> +	smc->miscdev.parent =3D dev;
+> +	smc->miscdev.mode =3D 0600;
+> +
+> +	ret =3D misc_register(&smc->miscdev);
 > +	if (ret)
 > +		return ret;
-
-[Severity: Low]
-Can the key info for these SMC keys be cached at probe time instead of
-calling apple_smc_get_key_info() on every property read?
-
-apple_smc_get_key_info() is uncached and performs a full synchronous SMC
-transaction under smc->mutex, doubling the hardware IPC round-trips for
-each runtime read of B0AP, TB0T, and the AC telemetry keys.
-
-[ ... ]
-
-> +	/* 3.13 fixed point decimal */
-> +	case __SMC_KEY('f', 'p', '3', 'd'): {
-> +		u16 fp3d;
 > +
-> +		ret =3D apple_smc_read_u16(smc, key, &fp3d);
-> +		if (ret)
-> +			return ret;
+> +	ret =3D devm_add_action_or_reset(dev, apple_smc_misc_unregister, &smc->=
+miscdev);
+> +	if (ret)
+> +		return ret;
 > +
-> +		*val =3D mult_frac((s64)be16_to_cpu(fp3d), scale, BIT(13));
-> +		break;
-> +	}
-
-[Severity: Low]
-Will sparse warn about passing host-endian u16 and s16 values to
-be16_to_cpu() across all nine fixed-point cases in
-macsmc_battery_acpi_read()?
-
-be16_to_cpu() expects __be16, whereas fp3d through sp87 are declared as
-plain u16 or s16.
-
-[ ... ]
-
-> +	/* 3.12 signed fixed point decimal */
-> +	case __SMC_KEY('s', 'p', '3', 'c'): {
-> +		s16 sp3c;
-> +
-> +		ret =3D apple_smc_read_s16(smc, key, &sp3c);
-> +		if (ret)
-> +			return ret;
-> +
-> +		*val =3D mult_frac((s64)(s16)be16_to_cpu(sp3c), scale, BIT(12));
-> +		break;
-> +	}
-
-[Severity: Medium]
-Can BIT(12) as the divisor in mult_frac() trigger signed 64-bit overflow
-when sp3c is negative?
-
-BIT(12) has type unsigned long (64-bit on x86_64), so inside mult_frac()
-the division x_ / d_ converts negative s64 x_ to unsigned 64-bit and
-produces a quotient around 4.5e15.  Multiplying that by scale =3D 1000000 in
-s64 overflows S64_MAX (triggering UBSAN under CONFIG_UBSAN_SIGNED_WRAP).
-The remaining signed fixed-point cases (sp4b through sp87) similarly pass
-unsigned BIT() divisors to mult_frac(), forcing unsigned division on
-negative s16 values.  Using a signed divisor such as (1 << 12) avoids the
-unsigned promotion.
-
-[ ... ]
-
-> @@ -418,27 +734,64 @@ static int macsmc_battery_get_property(struct power=
-_supply *psy,
-
-[ ... ]
-
->  	case POWER_SUPPLY_PROP_ENERGY_FULL_DESIGN:
->  		ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0DC), &vu16);
-> -		val->intval =3D vu16 * power->nominal_voltage_mv;
-> +		if (power->smc->is_acpi) {
-> +			if (ret < 0)
-> +				return ret;
-> +
-> +			u16 voltage;
-> +
-> +			ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &voltage);
-> +			val->intval =3D vu16 * swab16(voltage);
-> +		} else
-> +			val->intval =3D vu16 * power->nominal_voltage_mv;
->  		break;
->  	case POWER_SUPPLY_PROP_ENERGY_FULL:
->  		ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0FC), &vu16);
-> -		val->intval =3D vu16 * power->nominal_voltage_mv;
-> +		if (power->smc->is_acpi) {
-> +			if (ret < 0)
-> +				return ret;
-> +
-> +			u16 voltage;
-> +
-> +			ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &voltage);
-> +			val->intval =3D swab16(vu16) * swab16(voltage);
-> +		} else
-> +			val->intval =3D vu16 * power->nominal_voltage_mv;
->  		break;
-
-[Severity: Medium]
-Should ENERGY_FULL_DESIGN and ENERGY_FULL on ACPI Macs use
-power->nominal_voltage_mv instead of the live battery voltage B0AV?
-
-Multiplying B0DC and B0FC by live B0AV makes the reported design and full
-energy fluctuate with state of charge and load sag, distorting userspace
-battery wear calculations.  macsmc_power_probe() already sets
-power->num_cells on ACPI Macs, so power->nominal_voltage_mv can be
-computed the same way as on Apple Silicon.
-
->  	case POWER_SUPPLY_PROP_ENERGY_NOW:
->  		ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0RM), &vu16);
-> -		val->intval =3D macsmc_swap_b0rm(power, vu16) * power->nominal_voltage=
-_mv;
-> +		if (power->smc->is_acpi) {
-> +			if (ret < 0)
-> +				return ret;
-> +
-> +			u16 voltage;
-> +
-> +			ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &voltage);
-> +			val->intval =3D swab16(vu16) * swab16(voltage);
-> +		} else
-> +			val->intval =3D macsmc_swap_b0rm(power, vu16) * power->nominal_voltag=
-e_mv;
->  		break;
-
-[Severity: Low]
-Does this read an uninitialized stack variable voltage if reading B0AV
-fails?
-
-In all three ENERGY_* cases, ret is not checked after
-apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &voltage), so an SMC I/O
-error leaves voltage uninitialized when passed to swab16().
-
-[ ... ]
-
-> @@ -667,18 +1093,23 @@ static int macsmc_power_probe(struct platform_devi=
-ce *pdev)
-
-[ ... ]
-
-> -	if (apple_smc_key_exists(smc, SMC_KEY(CHIS)))
-> +	if (apple_smc_key_exists(smc, SMC_KEY(CHIS)) || smc->is_acpi)
->  		has_ac_adapter =3D true;
-
-[Severity: Medium]
-Should smc->is_acpi be checked before apple_smc_key_exists(smc, SMC_KEY(CHI=
-S))?
-
-With CHIS on the left side of ||, every PIO-mode Intel Mac probes the
-Apple-Silicon-only CHIS key and discards the result.  When CHIS is
-missing, apple_smc_acpi_port_wait() stalls for 1-2 seconds while holding
-smc->mutex and clears smc->interrupt_enabled, forcing all subsequent SMC
-commands to fall back to 1 ms polling.
-
-[ ... ]
-
-> @@ -694,118 +1125,161 @@ static int macsmc_power_probe(struct platform_de=
-vice *pdev)
-
-[ ... ]
-
-> +			if (apple_smc_key_exists(smc, SMC_KEY(B0TE)))
-> +				props[nprops++] =3D POWER_SUPPLY_PROP_TIME_TO_EMPTY_NOW;
-
-[Severity: Medium]
-Is POWER_SUPPLY_PROP_TIME_TO_EMPTY_NOW missing a swab16() conversion for
-ACPI Macs?
-
-macsmc_battery_get_property() was updated to byte-swap B0TF for
-TIME_TO_FULL_NOW, but B0TE was left unchanged:
-
-drivers/power/supply/macsmc-power.c:macsmc_battery_get_property() {
-	case POWER_SUPPLY_PROP_TIME_TO_EMPTY_NOW:
-		ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0TE), &vu16);
-		val->intval =3D vu16 =3D=3D 0xffff ? 0 : vu16 * 60;
-		break;
-}
-
-On Intel ACPI Macs where B0TE is big-endian, reading time_to_empty_now
-returns corrupted byte-swapped values whenever B0TE is not 0xffff.
-
-[ ... ]
-
-> @@ -829,16 +1303,27 @@ static int macsmc_power_probe(struct platform_devi=
-ce *pdev)
-
-[ ... ]
-
-> +		if (smc->is_acpi) {
-> +			props[nprops++] =3D POWER_SUPPLY_PROP_CURRENT_NOW;
-> +			props[nprops++] =3D POWER_SUPPLY_PROP_POWER_NOW;
-> +			if (apple_smc_key_exists(power->smc, SMC_KEY(PD0R)))
-> +				power->has_pd0r =3D true;
-> +			/* MacBookPro5,x and 7,x dosent have VD0R key or any equivalent */
-> +			if (!power->has_battery || apple_smc_key_exists(power->smc, SMC_KEY(V=
-D0R)))
-> +				props[nprops++] =3D POWER_SUPPLY_PROP_VOLTAGE_NOW;
-
-[Severity: Medium]
-Can registering CURRENT_NOW, POWER_NOW, and desktop VOLTAGE_NOW without
-checking for their backing SMC keys break macsmc-ac uevents?
-
-If ID0R/ID2R, PDTR/PD2R, or VD2R is absent (for example on a laptop with
-its battery disconnected where power->has_battery is false and
-macsmc_ac_get_property() queries desktop keys ID2R, PD2R, and VD2R),
-apple_smc_get_key_info() returns -EIO.  Because add_prop_uevent() in
-drivers/power/supply/power_supply_sysfs.c only ignores -ENODEV, -ENODATA,
-and -EINVAL, returning -EIO fails power_supply_uevent() for the entire
-macsmc-ac device.
-
-[ ... ]
-
-> @@ -858,9 +1343,22 @@ static int macsmc_power_probe(struct platform_devic=
-e *pdev)
->  	if (!power->batt && !power->ac)
->  		return -ENODEV;
-> =20
-> -	power->nb.notifier_call =3D macsmc_power_event;
-> -	blocking_notifier_chain_register(smc->event_handlers, &power->nb);
-> +	if (!smc->is_acpi) {
-> +		power->nb.notifier_call =3D macsmc_power_event;
-> +		blocking_notifier_chain_register(smc->event_handlers, &power->nb);
-> +	} else if (power->has_battery) {
-> +		power->adapter =3D acpi_dev_get_first_match_dev("ACPI0003", NULL, -1);
-> +		if (!power->adapter)
-> +			return -ENODEV;
-> =20
-> +		ret =3D acpi_dev_install_notify_handler(power->adapter, ACPI_DEVICE_NO=
-TIFY,
-> +					macsmc_power_acpi_notify, power);
-> +		if (ret) {
-> +			acpi_dev_put(power->adapter);
-> +			power->adapter =3D NULL;
-> +			return ret;
-> +		}
-> +	}
->  	return 0;
->  }
+>  	if (smc->is_acpi) {
+>  		ret =3D devm_mfd_add_devices(dev, -1, apple_smc_acpi_common,
+>  			ARRAY_SIZE(apple_smc_acpi_common), NULL, 0, NULL);
 
 [Severity: High]
-Can power->adapter be dereferenced while NULL during macsmc_power_probe()?
+Can apple_smc_fops_ioctl() hit a use-after-free when the SMC device is
+unbound or a backend module is unloaded while /dev/smc is open?
 
-Both power->batt and power->ac are registered with
-devm_power_supply_register() before power->adapter is acquired.  As soon
-as device_add() emits KOBJ_ADD, userspace (such as udevd or upowerd) or
-deferred_register_work can read status or online before power->adapter is
-assigned:
+struct apple_smc and its backend context are devm-allocated,
+apple_smc_fops_open() caches a raw pointer to smc in file->private_data
+with no reference counting or revocation lock, and apple_smc_fops.owner
+pins only macsmc-core rather than the loadable macsmc-acpi or
+macsmc-rtkit backend modules.  misc_deregister() does not revoke open
+file descriptors or wait for in-flight ioctls:
 
 CPU0                              CPU1
-macsmc_power_probe()
-  devm_power_supply_register(batt)
-                                  sysfs read: macsmc-battery/status
-                                    macsmc_battery_acpi_get_status()
-                                      power->adapter->handle <-- NULL deref
-  power->adapter =3D acpi_dev_get_first_match_dev(...)
+sysfs unbind / rmmod macsmc-acpi  open("/dev/smc")
+  devres_release_all()              file->private_data =3D smc
+    misc_deregister()
+    kfree(smc) & backend teardown
+                                  ioctl(fd, IOCTL_SMC_READ, ...)
+                                    apple_smc_fops_ioctl()
+                                      mutex_lock(&smc->mutex) <-- UAF
+                                      smc->be->read(...)
 
-The same NULL pointer dereference happens if acpi_dev_get_first_match_dev()
-or acpi_dev_install_notify_handler() fails and leaves power->adapter NULL
-until devres unregisters the power supplies.  Acquiring power->adapter
-with a devm cleanup action before calling devm_power_supply_register()
-avoids both windows.
-
-> @@ -868,7 +1366,13 @@ static void macsmc_power_remove(struct platform_dev=
-ice *pdev)
->  {
->  	struct macsmc_power *power =3D dev_get_drvdata(&pdev->dev);
-> =20
-> -	blocking_notifier_chain_unregister(power->smc->event_handlers, &power->=
-nb);
-> +	if (!power->smc->is_acpi)
-> +		blocking_notifier_chain_unregister(power->smc->event_handlers, &power-=
->nb);
-> +	else if (power->has_battery) {
-> +		acpi_dev_remove_notify_handler(power->adapter, ACPI_DEVICE_NOTIFY,
-> +				macsmc_power_acpi_notify);
-> +		acpi_dev_put(power->adapter);
-> +	}
->  }
+The same race also exists if devm_mfd_add_devices() fails after
+misc_register() exposes /dev/smc.  Registering the miscdevice after MFD
+child registration, refcounting the open-file context independently of
+devm, and synchronizing deregistration with a lock (such as an
+rw_semaphore) before tearing down backend resources would prevent this.
 
 [Severity: Medium]
-Does calling acpi_dev_put(power->adapter) in macsmc_power_remove() drop
-the reference before power->batt and power->ac are unregistered?
+As reported by Jonathan Cameron on RFC [1], should a raw firmware
+pass-through miscdevice and custom ioctl UAPI live in drivers/mfd/?
 
-__device_release_driver() runs macsmc_power_remove() before
-devres_release_all() unregisters devm-managed power supplies, leaving a
-window where sysfs reads still dereference power->adapter->handle without
-a reference:
+Core MFD drivers normally handle only shared resources and child
+registration, and exposing a permanent opaque ioctl interface for six
+undocumented keys bypasses standard kernel subsystems (or fwctl) without
+explaining what those keys do or why standard interfaces cannot be used.
 
-CPU0                            CPU1
-__device_release_driver()
-  macsmc_power_remove()
-    acpi_dev_put(power->adapter)
-                                sysfs read: macsmc-battery/status
-                                  macsmc_battery_acpi_get_status()
-                                    power->adapter->handle <-- use-after-put
-  devres_release_all()
-    power_supply_unregister(...)
+[Severity: Medium]
+As reported by Sasha Finkelstein on RFC [2], why is /dev/smc registered
+unconditionally here instead of being restricted to T2 Macs, and why
+does IOCTL_SMC_READ allow reading arbitrary readable keys?
 
-Releasing power->adapter via a devm_add_action_or_reset() callback
-registered before devm_power_supply_register() guarantees both power
-supplies are unregistered before acpi_dev_put().
+Because misc_register() runs before checking smc->is_acpi or
+has_apple_t2_chip (added in commit "treewide: Add a flag to detect the
+Apple T2 chip"), /dev/smc is exposed on Apple Silicon RTKit and non-T2
+Intel Macs as well.  On the read path, IOCTL_SMC_READ only checks
+APPLE_SMC_READABLE and size <=3D 32, without a read allowlist or
+filtering read-sensitive keys such as APPLE_SMC_FUNCTION or
+APPLE_SMC_PRIVATE_READ.
+
+[Severity: Medium]
+In the smc->is_acpi branch right below, apple_smc_probe() gates
+apple_smc_acpi_wdt registration solely on SMC_KEY(NATJ).
+
+macsmc_wdt_probe() in drivers/watchdog/macsmc_wdt.c supports newer SMCs
+via SMC_KEY(OSWD) and otherwise requires both SMC_KEY(NATJ) and
+SMC_KEY(NATi).  Checking only NATJ leaves the watchdog unregistered on
+OSWD-only Macs and registers it even when NATi is absent.
+
+> diff --git a/include/uapi/linux/macsmc.h b/include/uapi/linux/macsmc.h
+> new file mode 100644
+> index 0000000000000..ef784539d3252
+> --- /dev/null
+> +++ b/include/uapi/linux/macsmc.h
+> @@ -0,0 +1,119 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only OR MIT WITH Linux-syscall-note =
+*/
+
+[Severity: Low]
+Is this SPDX expression valid?  WITH binds more tightly than OR, so this
+attaches Linux-syscall-note to MIT (which scripts/spdxcheck.py rejects)
+and leaves GPL-2.0-only without the syscall note.  It should be
+"(GPL-2.0-only WITH Linux-syscall-note) OR MIT".
+
+[ ... ]
+
+> +#define APPLE_SMC_READABLE		BIT(7)
+> +#define APPLE_SMC_WRITABLE		BIT(6)
+> +#define APPLE_SMC_FUNCTION		BIT(4)
+> +#define APPLE_SMC_CONST		BIT(3)
+> +#define APPLE_SMC_ATOMIC		BIT(2)
+> +#define APPLE_SMC_PRIVATE_READ		BIT(1)
+> +#define APPLE_SMC_PRIVATE_WRITE		BIT(0)
+
+[Severity: Medium]
+Does this break userspace compilation when any APPLE_SMC_* flag is
+referenced?  BIT() is a kernel-internal macro not provided by UAPI
+headers; UAPI constants should use _BITUL() (with <linux/const.h>) or
+plain unsigned shifts such as (1U << 7).
+
+[ ... ]
+
+> +struct ioctl_smc_rw_payload {
+> +	smc_key key;
+> +	__u32 size;
+> +	__u8 buf[32];
+> +};
+
+[Severity: Medium]
+Does hardcoding __u8 buf[32] permanently prevent accessing SMC keys
+larger than 32 bytes?  struct apple_smc_key_info.size is __u8 and the
+RTKit backend defines SMC_MAX_SIZE as 255, so baking sizeof(struct
+ioctl_smc_rw_payload) into the ioctl ABI makes larger keys inaccessible
+without new ioctls.
+
+In addition, struct ioctl_smc_index_payload narrows index to __u16
+despite u32 smc->key_count (with a 2-byte internal padding hole), and
+struct apple_smc_key_info leaves 2 bytes of implicit tail padding when
+embedded in struct ioctl_smc_info_payload.
+
+[ ... ]
+
+> +struct ioctl_smc_index_payload {
+> +	__u16 index;
+> +	smc_key key;
+> +};
+
+[Severity: Low]
+Both struct ioctl_smc_index_payload (between __u16 index and smc_key
+key) and struct apple_smc_key_info (trailing 2 bytes) contain implicit
+compiler padding holes.  Widening index to __u32 and adding explicit
+reserved padding fields avoids unnamed holes in the UAPI structs.
+
+[ ... ]
+
+> +#define APPLE_SMC_MAGIC 'S'
+> +#define IOCTL_SMC_READ    _IOWR(APPLE_SMC_MAGIC, 1, struct ioctl_smc_rw_=
+payload)
+> +#define IOCTL_SMC_WRITE   _IOW(APPLE_SMC_MAGIC, 2, struct ioctl_smc_rw_p=
+ayload)
+> +#define IOCTL_SMC_GET_KEY_INDEX  _IOWR(APPLE_SMC_MAGIC, 3, struct ioctl_=
+smc_index_payload)
+> +#define IOCTL_SMC_GET_KEY_INFO   _IOWR(APPLE_SMC_MAGIC, 4, struct ioctl_=
+smc_info_payload)
+
+[Severity: Low]
+Does APPLE_SMC_MAGIC 'S' conflict with existing ioctl numbers?
+Documentation/userspace-api/ioctl/ioctl-number.rst already lists 'S' as
+conflicted across cdrom.h, asequencer.h, scsi_ioctl.h, and scsi.h, and
+this new range is not registered there.
+
+[1] https://lore.kernel.org/r/20261101013817.22d67ea7@jic23-hlaptop
+[2] https://lore.kernel.org/r/525E5B4D-A947-4567-9FCD-5FFF2CA8B161@chaosmai=
+l.tech
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131619.5059=
--1-atharvatiwarilinuxdev@gmail.com?part=3D10
+-1-atharvatiwarilinuxdev@gmail.com?part=3D14
