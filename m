@@ -1,73 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394455;
-	b=JRYOfsF2t5tu+2sCAxCUooQ4xJapfKg6iVhZS3Ehwt1vN+u4cCLjkMfV+6SMeLNzIOiR
-	 EDyvnb0f5gwbElBqm8quSc1jZD3KBAykqNXYjdT06C20ZfP4wqsJ5SidwEntTn3iutGL0
-	 rQgVRiJi36kBVYlT8iOjZQITHxaQw0PV0TjRzxwN5qZLpMua/vXNvxnvjx1YZGU3J+r9h
-	 tJoA+C4Bo7hQI1QH+FfQE6d6Py2PaZftTLb2UXqs7WdGpvWVrnw50lCGYgsg+UqC2pUR9
-	 JzPJ1ZeuUnzdroSoCrXUw9nud3pAXOb7ahbKePaFPJ/5VeG3j2QjBjfGhpI+LAaSAHg==
+	t=1796394952;
+	b=g8bAr4RwfpvVDN/1emeitlEXrAwDQCi4LzatQOYPtYNNn98fk3NalgpePHJ+xUiTlWQj
+	 YNfJSG5ivVdB6SdiD/1dByLoO3Cf1R3qYdA2BhNclWCqAX4tgCWaGgv33fKjzdnMJ0EpD
+	 l1mw7yzkLLroKl19e73p0O6ELMsMYlgtLnR/7Cvdg64RUyMbuSuDgm8cGWNZ5PJFMTdGd
+	 Dq57QoJPfkDjVS544X2tE+QC++GZf0Y1XxAA1aNJJEyOHs6UcpCUkdwWwfNnNfNB1Y9an
+	 /bzf1A4uc7ijVcLxzLoHL/Y5ZbaEIenZ8QfcrjE8jAtisfzsRMwtPDwML1QU6NXyXBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394952;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2pmQBq4uBXI2jc097ETAJMWZQbjnApioXYBJCq5MdRo=;
-	b=1S+i17VwOtNBkTJnp3KSaRgAf3CLxtmSCH+vsrmZ58SPDM0LsQ2OS2HSYDquY5CTmOJq
-	 XMyUtp2K3i8YfVxVgbE7oYtV3CxDsL07/uOihkTPR8LU/+g1TDBfha0gQhDXPnpQh8gyp
-	 a5rHDexDt6HTUvLmGC4TiWa5WYZV1ii8+UP+vY9GPHvGa1s6ZXNN4bBlBBaQAoW2q2mjv
-	 CYV2A/K3hav2eYaeJmh3ECmJ9CY/lL0sUziMBev7QV1SIOaY1D/10qxgXcg6iz2nEuLYa
-	 0mZEVSrT+Q3tKkXTeB62OvvDJsHZ9yvT/EFezQAC6oI/uyn6sHDYu1Hp6B0GPm+Hv4A==
+	bh=xJNDMKx6H7xf7cy23fpWofumoh572euB8QZcLTRFlUw=;
+	b=Bd8FbTmJPxDV0mtmxXlMkqGVI4O6/eSg/8nfLJRwnsJUYV5crPWERAGiwO2aH1dWBX41
+	 bYmdCj0LU/dT4ApxnhjvxNUxX49DsFtLGcJk6W3dEP93YrI0gO801uI/vOrA50Jj/h9R/
+	 nsHskxTO+LfzhlLjmbDPhxTOw8SSttehQtZUsyyOkd6JED3ZcYHqMmAPbhypAZTA2Vrs0
+	 zKZ+nIoEsk5ZFh/k1a6NDvChuimYIY5IoTvmltyqpzL94cukxYN22CWkgFLNsHHD4E1Hm
+	 WGGT2zjO2Dk+8oOxAZi569Xp15YBXU0qTwBu0TCluC2+3/4vbNv7Sh81lZ1RdzCofoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHUxaiDI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ExgHwx/Z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0E8606A322;
-	Fri,  4 Dec 2026 14:27:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C38606A685;
+	Fri,  4 Dec 2026 14:35:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHUxaiDI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5288E1F0092C;
-	Fri,  4 Dec 2026 14:27:33 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExgHwx/Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7B4A1F000C2;
+	Fri,  4 Dec 2026 14:35:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394455;
-	bh=2pmQBq4uBXI2jc097ETAJMWZQbjnApioXYBJCq5MdRo=;
+	s=k20260515; t=1796394952;
+	bh=xJNDMKx6H7xf7cy23fpWofumoh572euB8QZcLTRFlUw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aHUxaiDICMfqOvvNYUTHSZNcykXPEFxkaTMZmQ2fWaCbs+ul8lwk3et3cEEnBqxaJ
-	 IEESNovj37O7adBaERqKl0u/PFW82/rv9yqOd8I3exPhf+ary5DPUCyG24ecQDDp5e
-	 ZNV5udj/mzN39Gk6CsobHM7vM8qWYK/6AOrftPdeF86WK6uDNNEpd9U3eVvxg2Tfwz
-	 ZbEYg2wuNSC5+mvxmTDxOnrxzOLuJChg0Ntq+JyCO0ukztEOmNc7sDabhks8joce+c
-	 6j/w7apOm/LFdgJ/xy0wWH15b5MMl/4QWJk7WdU95tAaX6RpXpAhZ8Ojkhokyeql6w
-	 wV0BWdCid4Geg==
-Message-ID: <sashiko-outbox-249970@kernel.org>
+	b=ExgHwx/ZlylzEym1xJYLUAEvXzsKdJ8y7YoKslyVRrJSShA7hZ5aji+wU367JEAvw
+	 Jhbd6WnrQ2fqMXXX1CJr/iOpe4ly41vj9QWHy9m8jrvXv6/94hbI0CYEgXzmE7hWhs
+	 WbcQrqOp7ufCRavA3JLPispP4iT7d2QFCS24oJK+ZUeUmmddThuPx3nQOYUmSnT4G/
+	 tyqH225SubdWJNR18vZRnfMyTJEaJJHw4xkCdWlf/RKhZvZMhf++Jcsr3NDULm9Vvo
+	 7+5wiKCZQp9crl7oay8kujarj6PjidIedB6+5RHDRLXT8vYmKyN7KcE+bn/yCajlBB
+	 o2j1URdYa7O7w==
+Message-ID: <sashiko-outbox-249987@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 09/14] treewide: disable other rtc's in t2 macs
+Subject: Re: [PATCH 3/3] watchdog: starfive: Add jhb100 support
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Atharva Tiwari" <atharvatiwarilinuxdev@gmail.com>
-Cc: "Aditya Garg" <aditya.garg@linux.dev>, "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas
- Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
- Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
- Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Len
- Brown" <lenb@kernel.org>, "Linus Walleij" <linusw@kernel.org>, "Bartosz
- Golaszewski" <brgl@kernel.org>, "Sven Peter" <sven@kernel.org>, "Janne
- Grunau" <j@jannau.net>, "Neal Gompa" <neal@gompa.dev>, "Guenter Roeck" <linux@roeck-us.net>, "Jonathan
- Cameron" <jic23@kernel.org>, "David Lechner" <dlechner@baylibre.com>,
- =?utf-8?b?TnVubyBTw6E=?= <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Lee
- Jones" <lee@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Griffin
- Kroah-Hartman" <griffin@kroah.com>, "Hans de Goede" <hansg@kernel.org>,
- =?utf-8?b?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>, "Sebastian
- Reichel" <sre@kernel.org>, "Alexandre Belloni" <alexandre.belloni@bootlin.com>, "Wim
- Van Sebroeck" <wim@linux-watchdog.org>, "Jarkko Sakkinen" <jarkko@kernel.org>, "Mimi
- Zohar" <zohar@linux.ibm.com>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Dmitry
- Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul
- Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
- Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261204131619.5059-10-atharvatiwarilinuxdev@gmail.com>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-10-atharvatiwarilinuxdev@gmail.com>
+To: "Henry Qin" <henry.qin@starfivetech.com>
+Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204135336.632-4-henry.qin@starfivetech.com>
+References: <20261204135336.632-1-henry.qin@starfivetech.com>
+ <20261204135336.632-4-henry.qin@starfivetech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:27:32 +0000
+Date: Fri, 04 Dec 2026 14:35:51 +0000
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -77,154 +60,104 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] x86/rtc: read_persistent_clock64() still reads broken CMOS RTC
-  on T2 Macs
-- [Medium] rtc: compile-time IS_ENABLED() disables T2 Mac RTCs if
-  macsmc-rtc fails
-- [Low] ACPI: TAD: acpi_tad_probe() clears ACPI_TAD_RT without
-  ACPI_TAD_RT_IN_MS
-- [Low] treewide: duplicated leaf-driver Kconfig guard across x86, ACPI,
-  and RTC
-- [Low] treewide: commit message reverses NTP-to-RTC synchronization
-  direction
+- [Medium] watchdog: starfive: starfive_wdt_start() discards wdt->reload
+  on JHB100 resume
+- [Low] watchdog: starfive: starfive_wdt_int_clr() writes RESTART before
+  LOAD
 --
 
-commit 4cff46337e95a353ab01666127ac4401097aabbb
-Author: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+commit ee0848390c3f02cfdb4636176c3d8234c91dfb17
+Author: Henry Qin <henry.qin@starfivetech.com>
 
-treewide: disable other rtc's in t2 macs
+watchdog: starfive: Add jhb100 support
 
-This commit disables the CMOS RTC, the ACPI TAD real-time clock capability,
-and legacy x86 persistent clock updates on Apple T2 Macs when
-CONFIG_MACSMC_ACPI and CONFIG_RTC_DRV_MACSMC are enabled.
+This commit adds watchdog support for the StarFive JHB100 SoC, introducing
+its register layout, unlock and restart keys, and first-timeout reset mode.
 
-> Apple also uses RTC to update NTP instead of wallclock so we
-> do that also.
-
-[Severity: Low]
-Does this sentence have the synchronization direction reversed?  Returning
--ENODEV from update_persistent_clock64() causes sync_hw_clock() in
-kernel/time/ntp.c to fall back to update_rtc(), so NTP updates the RTC
-class device instead of the legacy x86 wallclock, rather than the RTC
-updating NTP.
-
-> diff --git a/arch/x86/kernel/rtc.c b/arch/x86/kernel/rtc.c
-> index 314b062a15de9..90f24e6cebfda 100644
-> --- a/arch/x86/kernel/rtc.c
-> +++ b/arch/x86/kernel/rtc.c
+> diff --git a/drivers/watchdog/starfive-wdt.c b/drivers/watchdog/starfive-=
+wdt.c
+> index 24909afacd4ee..045b922c76ab8 100644
+> --- a/drivers/watchdog/starfive-wdt.c
+> +++ b/drivers/watchdog/starfive-wdt.c
 
 [ ... ]
 
-> @@ -101,6 +102,10 @@ EXPORT_SYMBOL(rtc_cmos_write);
+> @@ -144,6 +170,23 @@ static const struct starfive_wdt_variant starfive_wd=
+t_jh7110_variant =3D {
+>  	.double_timeout =3D true,
+>  };
 > =20
->  int update_persistent_clock64(struct timespec64 now)
->  {
-> +	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
-> +			IS_ENABLED(CONFIG_RTC_DRV_MACSMC) && has_apple_t2_chip)
-> +		return -ENODEV;
-> +
->  	return x86_platform.set_wallclock(&now);
->  }
-
-[Severity: High]
-Should read_persistent_clock64() also bypass the CMOS RTC on T2 Macs?
-Right now it still calls x86_platform.get_wallclock(ts), which invokes
-mach_get_cmos_time() on the broken CMOS clock that NTP will no longer
-update.
-
-On boot, if that read returns any valid non-zero timestamp,
-timekeeping_init() initializes wall time from it and sets
-persistent_clock_exists =3D true.  That makes timekeeping_rtc_skipsuspend()
-return true, so rtc_suspend() skips snapshotting macsmc-rtc.
-
-On S3 resume, timekeeping_resume() then either injects a bogus CMOS delta
-and skips rtc_resume(), or leaves rtc_resume() to compute sleep time
-against zeroed old_rtc and old_system snapshots.  If CMOS UIP is stuck,
-mc146818_get_time() also busy-waits for 1000 ms on boot, suspend, and
-resume.
-
-Returning early from read_persistent_clock64() with ts->tv_sec and
-ts->tv_nsec zeroed under the same T2 guard keeps persistent_clock_exists
-false so boot and suspend/resume use macsmc-rtc.
-
-> diff --git a/drivers/acpi/acpi_tad.c b/drivers/acpi/acpi_tad.c
-> index 45459a4cafae3..a137164511f7b 100644
-> --- a/drivers/acpi/acpi_tad.c
-> +++ b/drivers/acpi/acpi_tad.c
-
-[ ... ]
-
-> @@ -845,6 +846,10 @@ static int acpi_tad_probe(struct platform_device *pd=
-ev)
->  		return -ENODEV;
->  	}
-> =20
-> +	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
-> +			IS_ENABLED(CONFIG_RTC_DRV_MACSMC) && has_apple_t2_chip)
-> +		caps &=3D ~ACPI_TAD_RT;
-> +
->  	if (!acpi_has_method(handle, "_PRW")) {
->  		dev_info(dev, "Missing _PRW\n");
->  		caps &=3D ~(ACPI_TAD_AC_WAKE | ACPI_TAD_DC_WAKE);
-
-[Severity: Low]
-Should this also clear ACPI_TAD_RT_IN_MS?  Leaving it set in
-dd->capabilities lets caps_show() report millisecond real-time accuracy in
-sysfs even though ACPI_TAD_RT has been disabled, unlike the
-ACPI_TAD_AC_WAKE / ACPI_TAD_DC_WAKE handling just below.
-
-> diff --git a/drivers/rtc/rtc-cmos.c b/drivers/rtc/rtc-cmos.c
-> index 209aa4ec732c8..9a6cecc192955 100644
-> --- a/drivers/rtc/rtc-cmos.c
-> +++ b/drivers/rtc/rtc-cmos.c
-
-[ ... ]
-
-> @@ -968,6 +969,10 @@ cmos_do_probe(struct device *dev, struct resource *p=
-orts, int rtc_irq)
->  		.priv =3D &cmos_rtc,
->  	};
-> =20
-> +	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
-> +			IS_ENABLED(CONFIG_RTC_DRV_MACSMC) && has_apple_t2_chip)
-> +		return -ENODEV;
-> +
->  	/* there can be only one ... */
->  	if (cmos_rtc.dev)
->  		return -EBUSY;
+> +/* Register layout and configuration for the JHB100 */
+> +static const struct starfive_wdt_variant starfive_wdt_jhb100_variant =3D=
+ {
+> +	.control =3D STARFIVE_WDT_JHB100_CONTROL,
+> +	.load =3D STARFIVE_WDT_JHB100_LOAD,
+> +	.enable =3D STARFIVE_WDT_JHB100_CONTROL,
+> +	.value =3D STARFIVE_WDT_JHB100_VALUE,
+> +	.unlock =3D STARFIVE_WDT_JHB100_LOCK,
+> +	.unlock_key =3D STARFIVE_WDT_JHB100_UNLOCK_KEY,
+> +	.restart =3D STARFIVE_WDT_JHB100_RESTART,
+> +	.restart_key =3D STARFIVE_WDT_JHB100_RESTART_KEY,
+> +	.rst_mode =3D STARFIVE_WDT_JHB100_RST_MODE,
+> +	.enrst_shift =3D STARFIVE_WDT_JHB100_RST_EN_SHIFT,
+> +	.en_shift =3D STARFIVE_WDT_EN_SHIFT,
+> +	.intclr_check =3D false,
+> +	.double_timeout =3D false,
+> +};
 
 [Severity: Medium]
-Can gating these checks on compile-time IS_ENABLED() leave a T2 Mac with
-no working RTC when CONFIG_MACSMC_ACPI=3Dm and CONFIG_RTC_DRV_MACSMC=3Dm?
+Does leaving .reload unset here discard wdt->reload on JHB100 system resume?
 
-drivers/hwmon/applesmc.c still matches all T2 Macs via
-applesmc_whitelist[] with no exclusion against macsmc-acpi, and reserves
-the same SMC I/O ports (0x300..0x31f).  If applesmc loads first,
-apple_smc_acpi_probe() fails with -EBUSY in devm_request_region(), so
-macsmc-rtc is never instantiated.
+On resume, starfive_wdt_resume() calls starfive_wdt_start(wdt, wdt->reload):
 
-Because cmos_do_probe(), acpi_tad_probe(), and update_persistent_clock64()
-already returned early, the system ends up with no /dev/rtc* device (and
-no cmos_nvram or acpi_cmos_wake_setup()), and sync_hw_clock() fails with
--ENODEV.
+drivers/watchdog/starfive-wdt.c:starfive_wdt_start() {
+    ...
+	starfive_wdt_set_reload_count(wdt, count);
+	if (count !=3D wdt->count)
+		starfive_wdt_set_count(wdt, wdt->count);
+	starfive_wdt_enable(wdt);
+    ...
+}
 
-Either the broken T2 RTCs should be quirked directly while resolving the
-applesmc port conflict, or the fallback should not be disabled based
-solely on tristate Kconfig symbols.
+With variant->reload unset, starfive_wdt_set_reload_count() only writes
+wdt->reload to LOAD without latching the counter.  The next call then
+overwrites LOAD with wdt->count before starfive_wdt_enable() reloads the
+counter from LOAD, resetting the watchdog to the full timeout.
+
+[ ... ]
+
+> @@ -255,7 +299,12 @@ static int starfive_wdt_int_clr(struct starfive_wdt =
+*wdt)
+>  			return dev_err_probe(wdt->wdd.parent, ret,
+>  					     "watchdog is not ready to clear interrupt.\n");
+>  	}
+> -	writel(STARFIVE_WDT_INTCLR, wdt->base + wdt->variant->int_clr);
+> +
+> +	/* JHB100 restarts the counter by writing the restart key */
+> +	if (wdt->variant->restart)
+> +		writel(wdt->variant->restart_key, wdt->base + wdt->variant->restart);
+> +	else
+> +		writel(STARFIVE_WDT_INTCLR, wdt->base + wdt->variant->int_clr);
+> =20
+>  	return 0;
+>  }
 
 [Severity: Low]
-This isn't a bug, but repeating the leaf-driver Kconfig check across
-arch/x86, ACPI, and RTC couples generic drivers to downstream symbol
-names.  Moving it to a static inline helper in
-include/linux/platform_data/x86/apple.h (and splitting the changes per
-subsystem) would keep the checks consistent and easier to review.
+Should writing the JHB100 RESTART key happen in
+starfive_wdt_set_reload_count() instead of starfive_wdt_int_clr()?
 
-The commit message would also benefit from explaining how the CMOS RTC
-and ACPI TAD fail on T2 Macs, and why disabling all of rtc-cmos
-(including cmos_nvram and acpi_cmos_wake_setup()) is safe there.
+In starfive_wdt_keepalive(), starfive_wdt_int_clr() runs before
+starfive_wdt_set_reload_count(), so RESTART is written before LOAD and the
+LOAD update does not take effect for that ping.  In starfive_wdt_start(),
+it also writes RESTART while disabled and before LOAD is programmed.
+
+Skipping the interrupt-clear write when variant->int_clr is unset and
+extending variant->reload in starfive_wdt_set_reload_count() with a reload
+key would keep LOAD written before RESTART and avoid duplicating the reload
+mechanism.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131619.5059=
--1-atharvatiwarilinuxdev@gmail.com?part=3D9
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204135336.632-=
+1-henry.qin@starfivetech.com?part=3D3
