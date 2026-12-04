@@ -1,47 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405194;
-	b=N5V5sySrXbzfuQq8fXYjDN0BvlS0FP1FkMIVJUuS0OMVc1IE7iptnsDHZcgpKikt5Hr7
-	 hrj6AxS7QEHwaPqZgAJytrwKpEWROwurvTMhw8AZFD0hKYkXgHjYV0jQofXLHew+hM0RZ
-	 IqXHYaa1LmK+790nlXCkm1npfnT0pGmibYX5z4E26ttXbqExWauD8sRkH7V40Pvh066nI
-	 QjCdCfG4XIExf3+3TuGjevPsZzIav4MQdZdn/nwW7ciAMvQm1JwSvdkhJMDTDbXjgL1Zb
-	 Bveq48Irb32TozuRtTH9KpFongGLpiYdBofuTSDpPboQef4L2d0aWD70JjS03jXfQ2A==
+	t=1796406582;
+	b=kbuN7ZsaBiY+pa6opvk3QIUAOtlgWANagJA6QemtZ+cv8mKj6JH7IsiKm3PWk0sYXFpp
+	 Qh35pWJItSTrbbyLwI5lhAL5PyFbeibUD7lwWAejMDOao2YLZfqr5peQMjtI4ciQ5zdmz
+	 2fmpd7/0b97JJZcyI2VRbFImRTNLkv13C2ZIzgxaUok435JICehvVDks4/bufgMkHfJRE
+	 BEqfatUnsj82SzqeeQOhVtPpaIG0bdG+Yxgd56wed9td/WFXZYYmJEN8Ytuj4e0JKGWZV
+	 D+gfNMxd8+ZGHXxXNJjp+gKxF8hsVLCK/JSMcic817ua1YWp67gI3m1wiZ0SvJZGM5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405194;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mcldyejYNLKN7xGRBURdhG4sBSJOrExKnBRIIIre0CI=;
-	b=RcwaAlc39/BmfXieP/KShFfhC5cJi7z8eIskOR2G7oKZ7mZcrt17Rn4C/Zwc/iizbtSd
-	 Z2Bv4USqz0BJSM7CHdiTaYXGCATrddzGCBd3TbWiNs5Wv2OeUkiapteD8+wyFJgfdy6Lh
-	 caTONy5tiMQrL6QR/VIKqUEpNNlXh5twvjJXzOQ5KxzCce847lbciUwjZ62kzK0jvAVMC
-	 LxOIPty/YCZG4kPBUfPzJ7nJYfN1u0Xj2fmpUWnxHYtL8KhuWvkKrF5Awwso3gpnQbckh
-	 7X9r7DO83XIJ6hzBKJiZEnp7r0lW0IN5kzEkK2Q2+K4Stu3LVrE8732ronEN/q3JguQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406582;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:DKIM-Signature;
+	bh=r5pJ2BigiqOShVhY6HOAEYM57kROAzG+U64w5/jR+yw=;
+	b=b8EO0APVvc1UjpEfdWOThd6AwG+52/DvfxxWPd1/yG/IKN/G+DO491PLcn+ui2Q1IUwh
+	 vw5WGdpe/+9o228Iv3/4A6OjRttKQAJIMTGzjYN1TbqSxpGcfr9s3kd5PivjvULehJKe4
+	 SlmQh4tVr9Ed6N0HpcBRB0U9M/KjtlyeZ7hxaO3yX+5Yl5HWqvnqRSayuFbjIsW1MQtqH
+	 jzB5PWg/QOeXfn1KNl5/JXuVlhZCqnP3LgG/pwj4xefandW/17mjI+cwAQe56udy6M6xi
+	 IyKUgv5B/KHmBl3lnjfFRiZBaQnO9r0BXygWe0VqagDulrzHW3upmwGDfH0pG6uluLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnEgatiE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=LhkjJtrO;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1653606A32C;
-	Fri,  4 Dec 2026 17:26:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1476A606A32D;
+	Fri,  4 Dec 2026 17:49:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1476A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnEgatiE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E301F00A14;
-	Fri,  4 Dec 2026 17:26:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796405194;
-	bh=mcldyejYNLKN7xGRBURdhG4sBSJOrExKnBRIIIre0CI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=XnEgatiErAYeT1dj2wP/xGqER8jWNJ0ijTQh9FT2OQyN/NNcEfKuHb6bEDSzRvO4k
-	 p3PNPgIEvtKNdoDreYdmbTxDP/1pyw9jrj4rWOa8Och1241atDxmvDajXWIYWxhG0j
-	 YFej0OtOqYXov56bQkIjvOmGXNn0YQSG04iMqS3wdzth65WqG1ZKRp//WHrwNRJ5WI
-	 hlwuL98J3Mw+Z3oVjlo0Z9Ddo7IiuTF8v8611BCaRafCEk3Rena1wIKHOmDnjGJCwq
-	 1lmJVIrxOyOeSOaU2lWku21JdUh/kclZ8olGOZenuCEkdVT9MMqZfdDr9RAkZYgcy0
-	 YuEMXWpxpu1WA==
-Message-ID: <f9811ca2-3d8e-430b-9810-63e600507c36@kernel.org>
-Date: Fri, 4 Dec 2026 18:26:21 +0100
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=LhkjJtrO
+Received: from abreu (ip-095-090-245-113.vkd79.pools.vodafone-ip.de [95.90.245.113])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id C5F154C442F933;
+	Fri, 04 Dec 2026 18:48:20 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	David Virag <virag.david003@gmail.com>,
+	Umer Uddin <umer.uddin@mentallysanemainliners.org>,
+	linux-watchdog@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org
+Subject: [PATCH 0/3] Add the Exynos7885 watchdog
+Date: Fri,  4 Dec 2026 18:48:09 +0100
+Message-ID: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -51,79 +67,62 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
-To: Aditya Garg <aditya.garg@linux.dev>,
- Andy Shevchenko <andriy.shevchenko@intel.com>,
- Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Janne Grunau <j@jannau.net>,
- Neal Gompa <neal@gompa.dev>, Guenter Roeck <linux@roeck-us.net>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
- <axLKYu1AxH7NJF1Z@ashevche-desk.local>
- <cfc2d2b7-0f7a-46ba-bee8-5cdd23ca06e1@linux.dev>
-Content-Language: en-US
-From: Sven Peter <sven@kernel.org>
-In-Reply-To: <cfc2d2b7-0f7a-46ba-bee8-5cdd23ca06e1@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1796406501; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=r5pJ2BigiqOShVhY6HOAEYM57kROAzG+U64w5/jR+yw=; 
+	b=LhkjJtrO9rObgYQteyORikTqE+ykMraoANKkVPLGP7qoJ1MLCg9Rpp/9bnTrfuA8AmKT7AaSjpaK
+	j8raZ83KutlYUdkPpE6BflkNtdBdWLQ5IT8k0VaRuoGCeNDmSuQQETgg11qdc+6FceefMLIQy6iWxt
+	zgFSAder+dxfpbQEPqnVbfxoKettOhegw+4Swewky1if1lR17HenNPHAOFmLV2lf2Ru2lsYx1mDhrB
+	hCEwNph01/jcf+0oNL+5zSGPd2jr1EHyDcZbRDG39FPaNQSgcnBEFdhlSK1lDQTnGhCdnp/9L5JAT9
+	GkA+U2cxn0WGdowRCy6jcG/g5xz4y8RQ==
+
+The Exynos7885 has the usual Samsung watchdog at 0x10060000, controlled
+through the PMU like on Exynos7, but with bit 24 in DISABLE_WDT,
+MASK_WDT_RESET and RST_STAT. Add the compatible, the driver variant and
+the SoC node (disabled).
+
+The values come from Samsung’s kernel source for the SM-T510 (Linux
+4.4) [1]: the samsung,exynos8-wdt variant of s3c2410_wdt.c, which the
+SoC uses, with mask and reset status bit 24 [2], and the watchdog node
+of the SoC device tree [3].
+
+Patches 1 and 2 are for the watchdog tree, patch 3 for the Samsung SoC
+tree.
+
+Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510) with a
+board device tree that enables the node (not upstream yet – it is meant
+to share a dtsi with the SM-T515, exynos7885-gta3xllte): the timer runs
+and is petted through /dev/watchdog, an unexpected close resets the SoC
+after the 60 s margin, and RST_STAT bit 24 shows the watchdog reset in
+the next boot. dt_binding_check, and dtbs_check of the Exynos7885
+boards with the node enabled, report nothing.
+
+I found no other work on this watchdog on the lists.
+
+Claude Code (claude-opus-5-5) helped with this series: it looked up the
+values in Samsung’s kernel source and device tree for the SM-T510,
+wrote the changes and commit messages, ran the checks, and ran the tests
+on the tablet. Each patch carries a note saying so.
+
+[1]: https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/tree/00e4b9481434f9b0b644925a9bb2feaf3940219d
+[2]: https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b9481434f9b0b644925a9bb2feaf3940219d/drivers/watchdog/s3c2410_wdt.c#L181-L200
+[3]: https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b9481434f9b0b644925a9bb2feaf3940219d/arch/arm64/boot/dts/exynos/dtbo/exynos7885.dts#L1976-L1984
+
+Paul Menzel (3):
+  dt-bindings: watchdog: samsung-wdt: Add Exynos7885 compatible
+  watchdog: s3c2410_wdt: Add Exynos7885 support
+  arm64: dts: exynos: exynos7885: Add the watchdog
+
+ .../devicetree/bindings/watchdog/samsung-wdt.yaml    |  4 +++-
+ arch/arm64/boot/dts/exynos/exynos7885.dtsi           | 11 +++++++++++
+ drivers/watchdog/s3c2410_wdt.c                       | 12 ++++++++++++
+ 3 files changed, 26 insertions(+), 1 deletion(-)
 
 
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+-- 
+2.54.0
 
-On 04.12.26 15:48, Aditya Garg wrote:
-> 
-> 
-> On 04-Dec-26 07:42 PM, Andy Shevchenko wrote:
->> On Fri, Dec 04, 2026 at 08:12:47AM -0500, Atharva Tiwari wrote:
->>> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
->>> work correctly on T2 Macs, so the clock from the SMC is
->>> used instead.
->>>
->>> On these machines the time offset is kept in the SMC instead
-
-[...]
-
-> 
->  The logical split is good enough IMO. Pretty much same as what Asahi Linux did. 
-
-Nope, this series here is *very* different. Please take a look at those 
-series again if you truly believe that they are similar. There was no 
-treewide and similar weird things in there. There were at least three 
-separate series for SMC support because a single series would've been 
-much too large.
-
-I've only looked at the first commit which could probably be its own 
-mini series that could land first here but I wouldn't be surprised if 
-the other commits have similar issues and should also be split into 
-smaller logical chunks.
-
-
-Sven
