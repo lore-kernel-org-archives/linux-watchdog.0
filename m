@@ -1,101 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796335203;
-	b=wp+COXWs4cBHOReNkEw5MmMJinajVKEVRRrFzQ5pUbB2gONPLtDTbHNXTyg1iAlx5wjK
-	 Qzu3CjOADLctUxydxYlsCPp+5W40qTJLq/Y4LTo3J9edKq56HjzSpZaEdhd9ui0j4ui8A
-	 SsnyFg7T5jo66LzYdLjX5D/ekNIxtE4I8SwsP/9FnvozGDhKyUng4YRJy4UdBzZIhz7HR
-	 QLti4d/0nuGDXbOSjoZ58xkkKaWy2qNEE+HWjwO8rfBZcUZDAULg1pVPer+vSE9BCllBx
-	 INb9YNenStEEX43hKaFeWOb3zHc3BdgX8Vu+1FocyYVs5BNHfjniPp392vf7Xf6bXaQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796335203;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=UstNlOx/W1JlJl4JoXj459ivpKn4yJn2o+aVnvR3fKE=;
-	b=FNlbTqm47z0OeH1feGeEoz8sTd/nX371lNFN6YsK4QEfcMEeaxSHoxHvL4+mxruqQSJq
-	 zXw0DYYEBjEhtoR241GvH3K56fI81qiIKavuhOxadNuN97t1MQyM9FPafziivh5JqDsbT
-	 bpltKoJ4jTMzeZPGqLGmj4bk4eSk3q/cYDOahucMHvXkfV/nuhPyluYjLre0A0VW8Q1LU
-	 noKUOBOdMI6dmcK5EeNoIIECFnyllUAmprfQri5Qri7B5Nf1qOqMHKpglkT8HJJzflpuB
-	 QRsgQT3I/tfTfhccpbCySES54Adj7lYoQGo4D1qnQuAb7KQEoDI7S2tULVwq1u5oZAA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="SO+XC/wo";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796346169;
+	b=wiO77a8OlKyiM+CJUttsP5WAONDu/nipZwCzapGRFv1D0HkQVJES+Lt9jh22IXXnbkeo
+	 jRo7dF0PPUr9FRJO7Bj3MkAwVnHhaFeuIDeKe3Z8cpIbNhh3t/2q+k8E3kalVn7aKkNBS
+	 O6tJHW+nx546SLGlzFbClrBBb9ZozOQRR0DIole7H79O5hYFWh9ZR57o51whLixGXgMjn
+	 J6se0WUFp5y1ixuvl/Wmoe91gjcwBC4KPeXPvvVkZDvO2guiZ0SQAeWq1N8F2pS1Y3aEd
+	 za4uLi2wlYwownxO8uoR08i9WYIv9P/wJs6o4w0rcBEOyS16LVuH2wmmMKrYp+lTmjA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796346169;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=7slszynAARywQ2T1mlWxHo3SCVYiUdippxGXB9hSwsk=;
+	b=SpjNLGw+4oin2zuNpvxBZQcHxQouRsFdjVHZ3fyk8WZy6+YGjwcNlHlsVHaPPox/Uaas
+	 D0qjFjAH/nc50pfQYDPn/hgpOsh+hanjJovPHALA61bAeWDdZ4VIJBmoT2+XI65HGLA1R
+	 7OO46a4+xchw7IIMfoFGstovz4+XubC09LQHZORibLA1OtpDKP+mf1h4o5IC6rlA4aW9v
+	 fQcIFH+CsIl7gAB3maoF7B16mKo6EuSn/LrTSVimCSphkz4JVYLndw9IzIXuoskkL+mH7
+	 RXfUdfHjYSy6ATUpUkymbS7rjidRUyyxxS6IvkRwcQhCBVQlbAN2j41le97qyh0/qkg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=tR8ymNLc;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2BEC606A333
-	for <linux-watchdog@vger.kernel.org>; Thu,  3 Dec 2026 22:00:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2BEC606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE717606A334
+	for <linux-watchdog@vger.kernel.org>; Fri,  4 Dec 2026 01:02:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE717606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SO+XC/wo
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so193404f8f.3
-        for <linux-watchdog@vger.kernel.org>; Thu, 03 Dec 2026 14:00:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796335201; cv=none;
-        d=google.com; s=arc-20260327;
-        b=X3wmfX2Cf+hSX/mpbUKxYp/+lPmNc1ypmK1htb4nCjtWCkrVvnafEgaC2QzBYTGfOg
-         v4a2haEDxX1uZhOIGBkejpPhQWPHyRB32waFmm76OIJV84aqXu9ihY5voJ7HB6qi0GW5
-         zKlPUoDFnteQVSBo/k1F026evkdxchCHmoDUK18mAHz98WiVf8KFISbBIaUoPIluKzVb
-         DpTM4e64qhBu3EjpYfpzAJLwSfY8/KK8iCjEG4xRQSpy4u9JnRJcaNIXE5rQM7XbBGAY
-         bKtgpqk8dBz6Ua28Q9YWhLEoRluoXsvBg8SbsnwNrWU7Y8Zq3eUPbWkioDT9+pKhSZNM
-         cUAw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=UstNlOx/W1JlJl4JoXj459ivpKn4yJn2o+aVnvR3fKE=;
-        fh=YCFcHb+QAFuseJzpQ+NibZ3CeQjKUIefkc6CyrE8z1Q=;
-        b=hOufnDPtLuW3ZMHcuHuuZYTGLE5aN/Zr+/drh3XQ6nVYGXfGqNwTPfLzGNiZJgWwzX
-         D5xlnZrHsGUkmerGXTWayj49BYFYYsdW2+Nzv9elgC2j9PXr9FpSVEEWHO7Y5LXWDUiH
-         t/S+oFIpzuu+ojhtSPto/QGN956aP8NSImc5LSwMx2zg8Fc/UlOaEaQ0InoidP5jqHCA
-         wKf/bzrBZhygrJp/00klA+uby6eoU0EQnGuvRsA8B/wTCNiRqI0eeOeK5uYGV7mrfteD
-         bQ3jWTfwd7haM8CrKft3BbrdEIp2p3SrWbtc3S37VnYmmZOzgbrxWU+AuTxPMBcD7eOh
-         Q9jw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796335201; x=1796940001; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UstNlOx/W1JlJl4JoXj459ivpKn4yJn2o+aVnvR3fKE=;
-        b=SO+XC/woz6FPWwQr7o0Rt5US5UU5EePawR9dViqJ7UQVyZiGIzn1NPRCK/ovK7/axa
-         yueDpEu6lmbxr2AsAxPRKPrOt08J/bRe+LAFjSJWIUW0m24u9TmeH0HyXWZ7GwXP5Hkh
-         oAn/OGHEvyKoDPW9LpF3fmFGzKKR61qDWgmt7hvKUNL7pksM4akxaQLIKgPXzcomzT+W
-         u3nQwkE0F48QvhBpcfHFnTSCr9kZM9hf6Qsvyv3z1aQ+Y/wbWFBMrFsachC66b61sRIf
-         2coM74c9dc03uu5+ecB5AKAW+reHpDAiEKR71egiCyTaaDl/l/NQfz5xatcD0xPbmeGp
-         zlwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796335201; x=1796940001;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UstNlOx/W1JlJl4JoXj459ivpKn4yJn2o+aVnvR3fKE=;
-        b=ubOLhAKRkaYkvVJ95sUjLx8jH953BXoilc5ZyXXfwVvxPfTOZmTapo8R1h2L3+1bu2
-         1RXEKyEDPXDIVjeY5x+TOpRJ3AbUWgazZzA74qAzBCNANU/meab0gnBLkTfD70PMFRys
-         EqvHy4eM9OUa8mUN0Mkoy/zPRRdiA/Hd3vq7XAO0g3RNtfw57d5jF1Npz7m89Mijyj8n
-         Zqlalw12vRqDX7EPFPaiesqjZkNTtZuOHIduXZymDPPCrc1qoV7krFruylhWtgWJWFYC
-         rlvXCaJEyGEzRnulJX8eGPUlLgQlpUahAsS+lhXRh2QNbHmAqg8HfltptjuX89ijcX2i
-         jqew==
-X-Forwarded-Encrypted: i=1; AL+hErG3d9UbggpQzCh+hC+pGvm/C2ABAdFaCsSFtqkizJDorJz6jV3lyWGfFGVJ5KUv6rRdkp1YeDe4rEV+c5PJ8A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+XgzAEOuhptFzZxmp2EE3KiFjZdM286AklzgKxCXH4ysAX9omT
-	xSVYeUsd1BE2EX0D4KB5h6Ss2T/LdZQvBhG9Mvh7NwazQkW1RbsSvaCNN/Jo4fsr1z45JmNdyWq
-	5GqE6iUUOhsgzyGKy/deo5/Gqi/PqvCc=
-X-Gm-Gg: AZFdTZeF/MTM1QVI9/tmQs0hW7cOyznr9t/dh8DvTdO5YwXEdYn+2Ue+Z5xW/XupcC4
-	EZPcrVd+rbjUz+uO5CM5H4TA7W/IcMXW7WVkhvSpSmNWpAC20rTJ7J/CMVAqzBw8BUk0QErd1yf
-	V2nfJhNNq/mr4R5H7l5a4mBYiLjPwTfholJNrTijXm5WHYcCOkMhCWDIap8Qmd0ytbN7cdeTL+r
-	OTYoeDrlWqBvYycdKJmDX+sQLGoo6PpNYD9Wn6aoS++wpw0UokvA08e9bwtIdwI8JO9T+/bSr+K
-	lKUvnolI1ThvtnYpD7V4gxUPa/2vBxqURH3uKelcsdxvMULFBaQKh/3hgw4Qr9Z8EjIvXeRZ6NT
-	EMFFEHUntUOn0auZ2bHaxhcL4KYDtezBRVhpOl2u9CUC3sVXIFJz+PB1qXvNkG+u4A8fw5rylWk
-	6Cs1PsNfba66H9CH2Cyy5R3uhtwZBdU5tFpY3qAZegA31yrwZaYcVO2donCR/H
-X-Received: by 2002:a05:6000:4710:b0:4a7:ed95:7c95 with SMTP id
- ffacd0b85a97d-4d1eb7d82d2mr321856f8f.51.1796335200934; Thu, 03 Dec 2026
- 14:00:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=tR8ymNLc
+Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
+	by cmsmtp with ESMTPS
+	id ZDuPxDkiiOOJnZHhCxc1K8; Fri, 04 Dec 2026 01:02:42 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ZHhAxTzHcXduOZHhCxyB0q; Fri, 04 Dec 2026 01:02:42 +0000
+X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b121132
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=c92rfblmAAAA:8
+ a=VwQbUJbxAAAA:8 a=mYXO3P6C8shg424outsA:9 a=CjuIK1q_8ugA:10 a=zZCYzV9kfG8A:10
+ a=GvGzcOZaWPEFPQC_NcjD:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=7slszynAARywQ2T1mlWxHo3SCVYiUdippxGXB9hSwsk=; b=tR8ymNLc1g8W3IPCZDD47bfPoz
+	GpGlkllq6jVdQQ1yx4z28GM7U+uw66GhBOJzF8Zj4AwfjfyA5RHc50B1ZR+yi+XXSsdcWvVMaowSl
+	4Epmtf+TFIWjTsrzsxSkZhilPp4RoE1XQ1PnWzSLZiBMkFokaPTcBnweZfYCcbiejkmxEMfnUmKXg
+	OxhciNchQ1zjSiZKj8IgEvmf3sBmKvJg4Wgi2A6Frozy24MgtQaTSIeH/5Fm7qCpOcYNfBKVFgmIm
+	OAjKJIeicvLte8XtgVOLQ+3BWqjTc9W92h6J0ApcrGe5F6WqUUJgafuqd6wu3hiFwS9Ugpbm1Gnue
+	Ev7O4ukQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:47484 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xZHhA-000000036xQ-0d5U;
+	Fri, 04 Dec 2026 06:32:40 +0530
+Date: Thu, 3 Dec 2026 17:02:39 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Lee Jones <lee@kernel.org>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jonathan =?iso-8859-1?Q?Neusch=E4fer?= <j.neuschaefer@gmx.net>,
+	openbmc@lists.ozlabs.org, linux-watchdog@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 3/6] watchdog: npcm: Enable clock before checking running
+ state in probe
+Message-ID: <7111e190-b308-4480-9aa3-e8fff91e9fef@roeck-us.net>
+References: <20261203173039.1142495-1-lee@kernel.org>
+ <20261203173039.1142495-4-lee@kernel.org>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -105,116 +92,48 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261111110700.3331225-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-In-Reply-To: <20261111110700.3331225-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
-Date: Thu, 3 Dec 2026 21:59:34 +0000
-X-Gm-Features: Aa3M54qD_CxVvmw0AHoZdqUxi5ZLdWdL4ForZva-rvLBDRdNEIXYJknUSofH740
-Message-ID: <CA+V-a8t1ikHenwg4WKdfpr2qFnAmFQzzgawz7BbzqeoYDqMY_w@mail.gmail.com>
-Subject: Re: [PATCH v9 0/4] watchdog: rzv2h_wdt: Access WDTDCR through
- CPG/MSSR syscon
-To: Geert Uytterhoeven <geert+renesas@glider.be>, Guenter Roeck <linux@roeck-us.net>, 
-	Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Wim Van Sebroeck <wim@linux-watchdog.org>
-Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-watchdog@vger.kernel.org, 
-	Prabhakar <prabhakar.csengg+renesas@gmail.com>, Biju Das <biju.das.jz@bp.renesas.com>, 
-	Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
-	Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203173039.1142495-4-lee@kernel.org>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xZHhA-000000036xQ-0d5U
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:47484
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 3
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfLXtKYKHuq/fyJnImP5MLMul4emLbIt9drJ5SImjUxKvEzVSu7nGOJpGTLO02Oa3nQ+DP8ovB6tsErqrDpLYc5VnZ7SumwrV3VemCDxfzMVedEWLVUA3
+ 84/8NhR4yhevzg/q+0AVjnZ6RnWfo827+bdACM2rAyxn5HscpKrpGJrqCAlGzqk2cXYT9/2p1KtjOtUS9Zd2o6S7YGdZpDvo9hwOg60IOd/RYxAymFPTEhKg
 
-Hi Geert,
+On Thu, Dec 03, 2026 at 05:30:06PM +0000, Lee Jones wrote:
+> npcm_wdt_probe() obtains the watchdog clock via
+> devm_clk_get_optional_prepared() and immediately calls
+> npcm_is_running(), reading the watchdog register before clk_enable() has
+> been invoked.  On platforms with a gated peripheral clock, this causes
+> an unclocked MMIO access during probe.
+> 
+> Enable the clock before calling npcm_is_running(), start the watchdog
+> via __npcm_wdt_start() if it is already running (disabling the clock
+> otherwise), and disable the clock on subsequent probe error paths if it
+> was left enabled.
+> 
+> Fixes: af084fdccfaf ("watchdog: npcm: Enable clock if provided")
+> Closes: https://sashiko.dev/#/bug/linux-119dbba3-5231-4944-9d7e-e954378626c9
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-On Wed, Nov 11, 2026 at 11:07=E2=80=AFAM Prabhakar <prabhakar.csengg@gmail.=
-com> wrote:
->
-> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
->
-> Hi all,
->
-> On RZ/T2H and RZ/N2H, the watchdog debug control registers (WDTDCR) are
-> located in the CPG/MSSR SYS block rather than the watchdog register space=
-.
-> This series exposes those registers through the CPG/MSSR syscon and updat=
-es
-> the watchdog driver and device trees to use that interface.
->
-> Normal start and stop operations use the syscon regmap. Since the watchdo=
-g
-> restart handler runs in atomic context, the series also adds a lockless C=
-PG
-> helper for restarting the counter. Existing device trees using the separa=
-te
-> WDTDCR register region remain supported.
->
-> The device trees for R9A09G077 and R9A09G087 are updated to identify each
-> watchdog's WDTDCR through a `renesas,sysc` phandle.
->
-Gentle ping.
+Applied.
 
-Cheers,
-Prabhakar
-
-> v8->v9:
-> - Rebased on -next due to devm_kzalloc_obj change
-> - Added RB tag from Guenter for patch #2
-> - Dropped WDT driver patches as they are now queued in WDT branch
->
-> v7->v8:
-> - Dropped patch "watchdog: rzv2h: Drop enabling clocks in the
->   restart handler" addressing Sashiko's comments
->
-> v6->v7:
-> - Added a new patch to introduce rzt2h_cpg_wdtdcr_count_start() function
-> - Added new patch to drop pm_runtime_resume_and_get() &
->   pm_runtime_put_sync() calls while accessing the WDTDCR register.
-> - Dropped propagating WDTDCR access errors.
-> - Dropped converting WDTDCR handling to regmap as this would require
->   resource address comparison to get WDT index to call
->   rzt2h_cpg_wdtdcr_count_start().
-> - Made use of rzt2h_cpg_wdtdcr_count_start() in restart handler
-> - Added if regmap is available, use it for WDTDCR access
-> - Updated commit message
->
-> v5->v6:
-> - Used pm_runtime_put_sync() in rzv2h_wdt_stop() function.
-> - rebased on top of next-20260922
->
-> v4->v5:
-> - patch #1 is new addressing Sashiko's comments to avoid potential deadlo=
-ck
-> - patch #4 is new addressing Sashiko's comments
-> - Dropped checking rzt2h_wdt_wdtdcr_count_start() return value in
->   restart path.
-> - Handled the regmap locking in the driver and introduced nolock
->   version to be used in the restart path.
-> - Added review-by tag.
->
-> [0] https://lore.kernel.org/all/20260817192540.423994-1-prabhakar.mahadev=
--lad.rj@bp.renesas.com/
-> [1] https://lore.kernel.org/all/20260814191415.2110732-1-prabhakar.mahade=
-v-lad.rj@bp.renesas.com/
->
-> Cheers,
-> Prabhakar
->
-> Lad Prabhakar (4):
->   clk: renesas: r9a09g077: Add helper to start WDTDCR counter
->   watchdog: rzv2h_wdt: Add syscon based WDTDCR access
->   arm64: dts: renesas: r9a09g077: Use CPG/MSSR syscon for WDTDCR access
->   arm64: dts: renesas: r9a09g087: Use CPG/MSSR syscon for WDTDCR access
->
->  arch/arm64/boot/dts/renesas/r9a09g077.dtsi | 24 +++----
->  arch/arm64/boot/dts/renesas/r9a09g087.dtsi | 24 +++----
->  drivers/clk/renesas/r9a09g077-cpg.c        | 35 ++++++++--
->  drivers/watchdog/rzv2h_wdt.c               | 77 ++++++++++++++++++++--
->  include/linux/clk/renesas.h                |  6 ++
->  5 files changed, 130 insertions(+), 36 deletions(-)
->
-> --
-> 2.56.1
->
+Thanks,
+Guenter
