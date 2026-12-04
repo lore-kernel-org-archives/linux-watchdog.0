@@ -1,67 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406831;
-	b=IdMIYa3hRMZy2fZUcT6P3HSVYS3siJK0dpWXT/RMdj2mRVv7rPMpOLBAiG0yx0u4G7be
-	 ds0QvJVmW6DCp5z/9paohf82riGgaMnbt0BbepO2GUb47FePDUN6tToJHloEtw5jSx+3o
-	 mappB/ZXa8UHuLCH/l4zMDLXUbVfkUJkvW3bPLhdRCfffJ/q4LTv5PJbmvZmThnt5OdF0
-	 AKWz3ETp8yWWCFGSzSxFgi8S/Z1gIL8VqNjVCKM786xyvlrMCHK4MbsWtxS+UqtsUjVzh
-	 Lu4Tz2D3ktSmzivkjyoILYdpE0Z06Hu1bvaU6e7ow8j2TASFlnKJrXsICPqHuV7PjhA==
+	t=1796407549;
+	b=VcWLP89oWJBGV6kzwJKkgPUqavzTZj27jg0rNrq+0rbYBQ1yo5NGfOGm8JZTUOoBsRXV
+	 F7PP+i0NgGp10T4+VciCvehZPbVFxHko6JbOUyK6jRra5zGgqX9zChAVrg5T5WKSQskVk
+	 jYpk3c2YA2UJSgVpuFqOEaRZMsrYLHOU8QkLiU4VU9khmWi1A9V+KG2dQlWVEQlcREFIA
+	 yyrRDB4qKrQiKp726k4TaJ16Nq3gFgLOxdF8DgiN1XTp4k7TVsmMHLBaZ8lN0ORfp7Rkl
+	 SrgsoYgYQQJH89WPf7Uqq0jcZq/x5vYiOh7wMO4dTlFAa3E0vPeR2zfG4JTxeeeSZtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406831;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:DKIM-Signature;
-	bh=vTRUM/v59Xyq/csCp2EGxxLauulZhvZcfax+O5iPl8k=;
-	b=bWizHKChde8PALbBru3pv20K9MkieS7u+qsP3uEJpfWGCiKCd/F7WHfG+X2HRsrD0gxA
-	 UGK+qDSgxkoM2u8TWTb29U3udlcgTHgSnAhXVGI5u5iYlK05rFR6N/Fjn5jgj3YAHglaN
-	 6ZAH9OaWbAtjr1GWj0WRe15JfX4vNAb5H6z7K8+bSDrsQ7g47OwBU3lkFNNuKsTM+hfSd
-	 PHJW8YRcCeVIqFC7+H7vK0dWXm/ACjpiFwbxz2bPtj0ZVevf/NF23OfAeanyf/vazKqJI
-	 0Y72a8pEewnjBuDrW/a5m2Gxmxa/didq0EoYdRBpvXI6Tdy9HDtB6BVzK2VSLjwA1+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407549;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=RmhsH2OwwYmREpBvGFkTrTGqlPgkRe9UuvDVYJ0WYoE=;
+	b=bObDFbkZwN+hdr/LGOoASC3ris1hDtUrcD9B4sT/U4da9yUJ0Wi7p78FABB0dUI+XMro
+	 Rk8PGn+URR49hMAJ7Uf+vHyi8KW0U5EXGj/+bp/cbCJg1VrWqZ19vzFlqGdV1iq0vJTUo
+	 r4FflT4p9f1G2aiAr8X/JVxqoD9ZS/fS2ZKSVqpOmFyP0dB4Y8v7dto+7LdI2blIlceJ3
+	 YNdC6z6yuBUzlPD5coWdf7IN6DJQUo3ca5eqVgtILelp4qyhoByGIpPPU6Rc+g7Iku2sZ
+	 nMAjyWVW9Kojbo62duKC6fsihUe7NxWpSxozVEmKBJgW8KjVaB4V/tg9ilKSs8tTpGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=FCUEUdoc;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9Or9rto;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC84606A322;
-	Fri,  4 Dec 2026 17:53:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CC84606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99561606C724;
+	Fri,  4 Dec 2026 18:05:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=FCUEUdoc
-Received: from abreu (ip-095-090-245-113.vkd79.pools.vodafone-ip.de [95.90.245.113])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 804284C5B827B0;
-	Fri, 04 Dec 2026 18:48:43 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	David Virag <virag.david003@gmail.com>,
-	Umer Uddin <umer.uddin@mentallysanemainliners.org>,
-	linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org
-Subject: [PATCH 3/3] arm64: dts: exynos: exynos7885: Add the watchdog
-Date: Fri,  4 Dec 2026 18:48:12 +0100
-Message-ID: <20261204174814.453359-4-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9Or9rto
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37BF41F00A3F;
+	Fri,  4 Dec 2026 18:05:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796407549;
+	bh=RmhsH2OwwYmREpBvGFkTrTGqlPgkRe9UuvDVYJ0WYoE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=k9Or9rtofvR5Z8HRsGn4nmk3kU2Zc7CozfB+WTbp7WDKYprFUcuWFg06rYNC+iJbh
+	 wDyPl9caFmcBPZHeFTCM4c03rrt5hvdymJlHXIbpTuXolP7Bta+8DrCgk9C/zBHQYd
+	 cLGJC80IhuZKwpq7EjXC7IogyPJySnfebFRNO19mEqfRFl49m5GLi31noUbLG8wtuK
+	 iAQL0CFkJcS2uPt0FOs29RsMpOwdXfgVaRS84BJDwxLkm7agCcFdAO163O49DR/pgo
+	 h9sa0DaPdAXt4QDvRT3IgEsshzTHvPH/mwqqLhTtrEFfrYGylFrrwhz+IjKHCi0mPz
+	 7F53jHSk1cyEA==
+Message-ID: <sashiko-outbox-250369@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: watchdog: samsung-wdt: Add Exynos7885
+ compatible
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Paul Menzel" <pmenzel@molgen.mpg.de>
+Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204174814.453359-2-pmenzel@molgen.mpg.de>
 References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
+ <20261204174814.453359-2-pmenzel@molgen.mpg.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 18:05:48 +0000
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -70,58 +60,63 @@ List-Subscribe: <mailto:linux-watchdog+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1796406524; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=vTRUM/v59Xyq/csCp2EGxxLauulZhvZcfax+O5iPl8k=; 
-	b=FCUEUdocAQBSgFrbtWiFgkBwzrV1PVa3TxuOidP0rqQoaZytJEsKRFEvzAZCclg3fL1rlKX1F8s/
-	aHpTdu+1haUoqMDNblXF25C7ZhNuiO67pPuadduBbqCPTnFC2LpNnJfwxGZChYlaOvPoHurdmQ6oO7
-	/kIX4o5uc2Jekn3mnwCwD5GKDd+Kl++owzLrrcMch/Zrwgpa4TCMbDVqy3PL0T1s/G5AbIF52IIN5b
-	h8UcCsz4Ig7WaIUKAwjLOcTaCK6UppsqDWMFERg/aKwHqb12R0RVZ+TgbIQS1IzDD9F9PLp1tvKWut
-	ljFT8fIASquO0oqcCn+XW9cSQzVbB6Pg==
 
-Add the watchdog at 0x10060000, disabled by default like on Exynos850.
-Interrupt, clocks and PMU handle follow Samsung’s vendor device tree for
-the SoC (SPI 233, WDT_CLUSTER1 gate, OSCCLK as counter clock).
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: watchdog: exynos7885 forbids cluster-index
+  despite dual WDT
+--
 
-Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510), whose
-device tree enables the node: the watchdog resets the SoC 60 s after an
-unexpected close of /dev/watchdog.
+commit c0788fce14e9a6f4b2ea477b02adbddd730042ad
+Author: Paul Menzel <pmenzel@molgen.mpg.de>
 
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
+dt-bindings: watchdog: samsung-wdt: Add Exynos7885 compatible
 
-Notes:
-    Prepared with Claude Code (claude-opus-5-5): vendor source lookup, the change, the commit message, the schema checks and the test runs on the SM-T510.
+This commit adds the samsung,exynos7885-wdt compatible to the Samsung
+watchdog DT binding schema, requiring samsung,syscon-phandle and two
+clocks while disallowing samsung,cluster-index.
 
- arch/arm64/boot/dts/exynos/exynos7885.dtsi | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+> diff --git a/Documentation/devicetree/bindings/watchdog/samsung-wdt.yaml =
+b/Documentation/devicetree/bindings/watchdog/samsung-wdt.yaml
+> index 37d9fc9b68f47..15314824c0703 100644
+> --- a/Documentation/devicetree/bindings/watchdog/samsung-wdt.yaml
+> +++ b/Documentation/devicetree/bindings/watchdog/samsung-wdt.yaml
 
-diff --git a/arch/arm64/boot/dts/exynos/exynos7885.dtsi b/arch/arm64/boot/dts/exynos/exynos7885.dtsi
-index 6b994b487107e..24711ea9467de 100644
---- a/arch/arm64/boot/dts/exynos/exynos7885.dtsi
-+++ b/arch/arm64/boot/dts/exynos/exynos7885.dtsi
-@@ -222,6 +222,17 @@ cmu_peri: clock-controller@10010000 {
- 				      "dout_peri_usi2";
- 		};
- 
-+		watchdog: watchdog@10060000 {
-+			compatible = "samsung,exynos7885-wdt";
-+			reg = <0x10060000 0x100>;
-+			interrupts = <GIC_SPI 233 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cmu_peri CLK_GOUT_WDT1_PCLK>, <&oscclk>;
-+			clock-names = "watchdog", "watchdog_src";
-+			samsung,syscon-phandle = <&pmu_system_controller>;
-+
-+			status = "disabled";
-+		};
-+
- 		cmu_core: clock-controller@12000000 {
- 			compatible = "samsung,exynos7885-cmu-core";
- 			reg = <0x12000000 0x8000>;
--- 
-2.54.0
+[ ... ]
 
+> @@ -102,6 +103,7 @@ allOf:
+>            contains:
+>              enum:
+>                - samsung,exynos5515-wdt
+> +              - samsung,exynos7885-wdt
+>      then:
+>        properties:
+>          clocks:
+
+[Severity: Medium]
+Should samsung,exynos7885-wdt require samsung,cluster-index instead of
+forbidding it?
+
+This branch sets samsung,cluster-index: false for single-cluster
+Exynos5515.  Exynos7885 has two CPU clusters in exynos7885.dtsi, and
+drivers/clk/samsung/clk-exynos7885.c defines two per-cluster watchdog
+gate clocks:
+
+drivers/clk/samsung/clk-exynos7885.c:peri_gate_clks:
+	GATE(CLK_GOUT_WDT0_PCLK, "gout_wdt0_pclk", "mout_peri_bus_user",
+	     CLK_CON_GAT_GOUT_PERI_WDT_CLUSTER0_PCLK, 21, 0, 0),
+	GATE(CLK_GOUT_WDT1_PCLK, "gout_wdt1_pclk", "mout_peri_bus_user",
+	     CLK_CON_GAT_GOUT_PERI_WDT_CLUSTER1_PCLK, 21, 0, 0),
+
+The PMU bit difference noted in the commit message (24 instead of 23)
+also matches the dual-cluster layout in drivers/watchdog/s3c2410_wdt.c,
+where cluster 0 uses bit 24 and cluster 1 uses bit 23.
+
+Forbidding samsung,cluster-index prevents describing both watchdog
+instances without failing dtbs_check, and making it required later would
+break DT ABI compatibility.  Unless Exynos7885 truly has only one
+watchdog, samsung,exynos7885-wdt belongs in the dual-cluster allOf branch.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204174814.4533=
+59-1-pmenzel@molgen.mpg.de?part=3D1
