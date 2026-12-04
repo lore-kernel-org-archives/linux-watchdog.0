@@ -1,85 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413760;
-	b=UXFTFTXEuO5IJMrwenMjYiNz4HT/ftXnQk2x6eF5UZ9S0nyB8ji3Oc/gEV9SuSPONQXO
-	 Eg+TEhEdn8c1GSkOPizmCWyYDk9hGFUH5py/PRmFuOi+ZoWyqpZcmAqoLaUQHdmj24Kn3
-	 +0yu9aI9j5AJbxV7d3F0uLK4d0mrwC/I0UiJwUDp2E/nsCG6yr2YMOjqQGYBjdIPsNNZ5
-	 +syZEaw9Tg78L+LGHyzkPJlOQvwYgC61hE7+1cmJuO4mTXFSEzuYOZgDVSGbTSw//lk8p
-	 DrDrG664etKihZQfFWTI5Tz4V614O/TlV3xMQN4sjIBOUbpgTAiW+cCGTam1JROqlIA==
+	t=1796414283;
+	b=sKi3hlSnAx1pCemtZrR8MXSSgUHoCPqM8SQHyw2eJS1knT4xFwPWBar34tEzXkJCPdqm
+	 weCNhK1RVKnuwcawHrgCbYuZv9NXjDt6ZkGfS+GWglUymXIz4T4rJqOIRwymzUwR1a4ki
+	 JFID8eGdFWYRImpSwdlgi/i+fLr9NnMIL2CX0DoMkH7yq4T0nEYDDI0TjzllaN2mpiWFr
+	 HygrBDuTWmWxP31FUAZitKtqqEy2AKnRgEG8eXmCKX82aq+vxf70/+D2RfoCf4jKld+q3
+	 YXNyLEwwks447U6/h+Hn1fQQ560nXdq7q0FrcisTk2fIeteegypawp1T3jsyn/0/elw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413760;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=bF0t4OsQQJ2DVmFwfIpnIEsU8RHvNIXseQ4ByfbAdVQ=;
-	b=VQGAAGF9Q66pnD3V3QQPOfTcyLrCSsLxkjLLcDPOQ9G7dZ7qx3bZXLUj7fYUQ91rZRwi
-	 NHWpMuKMNFRkotSRnjE/T5zk21QDemA6gvPht9kINRxIxHi/+2keMwCn1AEUjsSSwdaig
-	 95hV9cWiCPB/TBQ0sqEPNXPxFlLhxmiZP/XkfU/xbrw60n5ca2/53PDAfb+0TsnKxXZ2F
-	 /2Yw1JZXkIOoGLnVkTxYCXvL0NGYGhsnHM9TSpIrfUuExlWGDvXfpZIHe1LO550wJAOrO
-	 3doGs3fO3cy01F/il0olSBYTbSc673ea1GIClGaAZEciNLOtVTiUUVZWEA4VfTXGCzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414283;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=blSdwKnzps9maQ48U4xHqRZ9IM1wCEWrJFgjRcVBMqc=;
+	b=1FYKeUDWzwp3Da5FZc3msfkyvScx7t0NZQrm53BG2besBXJKrVKfC1umAKPkc6+Wcp4B
+	 g3RNpowo+3xM/qOG8JNSsOSky1kgBqJ9/xTpBaUN03U4DGOi8p/kychcZGHZB9xLkci5n
+	 sgHk5Ez5sYEg9nC8NTmL4ug5oYIvOujKNr4xKivDlaV7COIV+oFlLwTcEe2u6Ewb3QvRJ
+	 tkher2oqHTGAH8x4O5XnMUOa2iOeLc3oOmCNHyfbY9NQppSY+ff1zOts1x97N5D8jhGCu
+	 iRuBet3BK6CO9GkT2Ar0X1TUdYFFSsWvpYKSVHZdtmoPcNBGH819awvjei/rIVhpuGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=hcuq1c34;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=li5XPisH;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73408606A33A
-	for <linux-watchdog@vger.kernel.org>; Fri,  4 Dec 2026 19:49:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73408606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9528606A33C
+	for <linux-watchdog@vger.kernel.org>; Fri,  4 Dec 2026 19:58:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9528606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=hcuq1c34
-Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
-	by cmsmtp with ESMTPS
-	id ZUlaxIcYBOOJnZZHTxj9xt; Fri, 04 Dec 2026 19:49:19 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id ZZHSxXXvxYsqSZZHSxqQX0; Fri, 04 Dec 2026 19:49:18 +0000
-X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b13193f
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=Byx-y9mGAAAA:8
- a=BSsarqAAfOKWU70jPawA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=bF0t4OsQQJ2DVmFwfIpnIEsU8RHvNIXseQ4ByfbAdVQ=; b=hcuq1c34QU7RJr0rnJlbY8Q3Ez
-	UQJUWz/lYLxTXeCFo3WTvxxyGOXcHUIFiFttKCODyW/73WdcBhTCUTyLHkHQPG7X1QWBIgKMevBwp
-	nEMfoeJ0/zKn57CGNUGqGCRJgnMQ9DDTIR6yDRWNfnHY2CW+kLbO1M81Xf5boGWx00HwxQ1WinMvK
-	bwLgPR7NSJw6xVbU9fPTZ4ym6TfhOzexfA1xc7/LaX48UTq+bkIvlPlfk3wCk6OEnQwCRp77H8i8c
-	N6TOUNKzEeC+DPqUkc+BmdBkAQ+C65OPL3wcO4qo0ve0tAtRHwtxXOSlq23D3C+TE9L20v6O2wW+J
-	SKM772Zw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:40168 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xZZHR-00000003LhG-1s2Z;
-	Sat, 05 Dec 2026 01:19:17 +0530
-Date: Fri, 4 Dec 2026 11:49:16 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH] powerpc/booke: use IS_ENABLED(CONFIG_BOOKE_WDT) for
- WatchdogException
-Message-ID: <f22bcb6e-1c0f-492b-b15b-d32e9e4d6b26@roeck-us.net>
-References: <179635170533.74470.14039483594135636314@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=li5XPisH
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38431138772so1927564eec.1
+        for <linux-watchdog@vger.kernel.org>; Fri, 04 Dec 2026 11:58:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796414282; x=1797019082; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=blSdwKnzps9maQ48U4xHqRZ9IM1wCEWrJFgjRcVBMqc=;
+        b=li5XPisHZojKZ3n1NL+I3d3DnIcxNcnl4VkUm6ZZ2d14LAgLpbo4/pyIFh1zy1e68B
+         Pbvs7V7be+bHr1JXfvsnsgc3e441gS0zOIfGDcsevoyn98VyYJ2woNw81fWSUwM8vtRC
+         rHjg1a57T9bwaOM4GH1lV9Dt+NXMoIbPb4MD2zhUBbd7z24MLON7di8ruPMKpX/j4nMj
+         NfNfoDx7BZdviMQSFWNbb6kjD0NCHpKigPDQvKXfO/GUi1aizJGDLVwmMkvQtOatyk+J
+         OARnTTTpKWnjiCpvUA4YAbKUeBV2caXA81XV8zNJqzwA3bJRFcBxmVfoKybDq5l77MpO
+         +R9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796414282; x=1797019082;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=blSdwKnzps9maQ48U4xHqRZ9IM1wCEWrJFgjRcVBMqc=;
+        b=VCWeJR08CpNtComWnAchmZsBm514bvLS0sgIx7KIfdp7CdtpLi9WReFw+XAKaCHwYW
+         8gk1RZgTVIV/girYjXZ9mjEgTBtqmueKjTCdftJhV99xmb6CVVdC3/iu0qJn1Sig8VK1
+         DP0FK5FfsfYaZYh3UlbgEu+V/WXLXrKETjueSJh3serLbe+gjlObN2DFfAWVB7CVV+c1
+         fh7YJ5YtX23F4QuobLeYLtdeK+N3oTZJTvyOBWK9obAMQ2erTH+kJw/Z5bPzMT5wIiLP
+         cSuY7w1PK1G4y9wM91w3FkRVevvTpWTZ9RskH6NQpeL3gQT0o8lFY9CFWRSC3WEtyshF
+         zKZA==
+X-Forwarded-Encrypted: i=1; AL+hErEvbbdDTmlVQm7HQFNk+DuJtGCqbScvlQE53om6Iuxk0SM8wbcoctSppWTc4s9QZeShROUkklfVxDTiuSDRwA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhCOkS3f3V0fL81mhf3T6OnYoIQjJlm0wez4ynap1O+FgArG1y
+	NyQkFXp+XNbVK+ItpDDErGR0Q00OkMshsHmgEhEUBNNe1BIoXftkENI=
+X-Gm-Gg: AZFdTZdk3R4q4jtDaTVnC3Pf5y+ICkahDSH1/UtMMZv3T527B/RWPwU3AZXoR3Ldpt8
+	QnNy+SJHh/95agh2C+cm7j73TjD4jMehFllzkjXNioYpWkCCliNp7SmC9kjCoFVKlb7SGfg7VrB
+	82LOgkGmg5KOrFhkfZ5kRFFfBakWLJc6J563fX0LF3j5zNv9u327vtYTEzSErymw0SmXQwi5prc
+	XElCMnNasoKE9w31/Uy7CXK4H0Mg5Iu4cbXmEZE254Ka3kLpWzDiy7xZBeIqdHzaqpHJHruyS/R
+	KxIrXtQ6tV6Hm0eHU9hXF0zBQPwBM47wgZzKC12iui9WjWa0w67YlT8GyptnkPQHtA2SNdc+K8H
+	x9DNsFqlP9T8p496nSUHYStwS2G4avqD40cOrQhRYI8020FA2ppkKP5/GLcakFgF64IeI/QMyOE
+	6ElAM3j9ATpzxocf6izA3fCcdMUihSKywW/BTzgh6Lt9XWR/n2IoUGpfIrYrLFfZ2NE42RYvf8b
+	3j43VZ+H7Ir2Gbl6X2DdyBOUa/n13+FIPmsWotCo2nUoEk7WfJkAZSJ4tb1q1pGwEY3si6NLVtO
+	KBgPjmjL0aqaoy04SFc4Ixvx+G0iBRftqDrONd7G9lxPSvcqPtrQx0BTuFM+rg==
+X-Received: by 2002:a05:7301:42a:b0:387:3203:ace4 with SMTP id 5a478bee46e88-3875218b801mr2915977eec.18.1796414281730;
+        Fri, 04 Dec 2026 11:58:01 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207ac8csm11690207eec.2.2026.12.04.11.57.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 11:58:01 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: andriy.shevchenko@intel.com
+Cc: aditya.garg@linux.dev,
+	alexandre.belloni@bootlin.com,
+	andy@kernel.org,
+	asahi@lists.linux.dev,
+	atharvatiwarilinuxdev@gmail.com,
+	bhelgaas@google.com,
+	bp@alien8.de,
+	brgl@kernel.org,
+	dave.hansen@linux.intel.com,
+	dlechner@baylibre.com,
+	dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com,
+	griffin@kroah.com,
+	hansg@kernel.org,
+	hpa@zytor.com,
+	ilpo.jarvinen@linux.intel.com,
+	j@jannau.net,
+	jarkko@kernel.org,
+	jic23@kernel.org,
+	jmorris@namei.org,
+	keyrings@vger.kernel.org,
+	lee@kernel.org,
+	lenb@kernel.org,
+	linusw@kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux@roeck-us.net,
+	mfd@lists.linux.dev,
+	mingo@redhat.com,
+	neal@gompa.dev,
+	nuno.sa@analog.com,
+	paul@paul-moore.com,
+	pavel@kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	pv4k@odayny.com,
+	rafael@kernel.org,
+	roberto.sassu@huawei.com,
+	serge@hallyn.com,
+	sidemantoine@gmail.com,
+	sre@kernel.org,
+	sven@kernel.org,
+	tglx@kernel.org,
+	wim@linux-watchdog.org,
+	x86@kernel.org,
+	zohar@linux.ibm.com
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+Date: Fri,  4 Dec 2026 14:57:44 -0500
+Message-ID: <20261204195744.2906-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <axLL5X8wA-DULZgY@ashevche-desk.local>
+References: <axLL5X8wA-DULZgY@ashevche-desk.local>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -89,45 +151,34 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179635170533.74470.14039483594135636314@163.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xZZHR-00000003LhG-1s2Z
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:40168
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 4
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfBSFP3sytzUXLILH/F4Kp1PGnWzekQ+rf7D4+U2zYmDYxlugjxH6Em4WrWkVCAnWWaKz68704dlJ6/MVAe+w4HjGq7juM9sLbOPFHeFd8E7wgpshtN7v
- FC2OCP/c40MAc2VEzH0EUqjy5Y3cQOqXJspRwQ73xvjK8oWD17tuk2pDCuuoOizEZXmVB3KzKn35pDu3xR/134i7vy+DdRrmc6AEgXIC22ZNC41+JFD/vfDf
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 10:35:05AM +0800, Pengpeng Hou wrote:
-> A modular Book E watchdog driver can enable watchdog interrupts, but the
-> exception vectors and kernel handler currently depend on the built-in
-> spelling of the driver option.
+> > +	bool has_interrupt;
 > 
-> Include the matching exception handling for module configurations too.
-> Keep the vector, C handler and KVM dispatch guards consistent.
+> Why? Isn't non-positive value means no interrupt?
 > 
-> The issue was found by our static-analysis tool and manually reviewed.
+> > +	bool interrupt_enabled;
 > 
-> Fixes: 609af38f8fc0 ("powerpc/booke64: Critical and machine check exception support")
-> Fixes: 6328e593c3df ("booke/bookehv: Add host crit-watchdog exception support")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+> Why? Isn't IRQ core provides something for this?
 
-Applied.
+Sorry if i was not clear, but basically
 
-Thanks,
-Guenter
+has_interrupt means that there is a interrupt line present in ACPI and
+the driver should write to NTOK key.
+
+interrupt_enabled means that interrupts are enabled (NTOK written successfully)
+and interrupts can be used for reading and writing, thats why when a interrupt
+is missed, the driver sets interrupt_enabled to 0:
+
++	if (smc->interrupt_enabled) {
++		if (wait_for_completion_timeout(&smc->cmd_done,
++					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
++			return 0;
++
++		smc->interrupt_enabled = 0;
++		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
++	}
+
+interrupt_enabled is not used anywhere else except in the resume code.
+
+I will remove the has_interrupt variable, because you said non-positive irq means no interrupt.
