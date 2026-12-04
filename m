@@ -1,74 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392103;
-	b=G7WIxnb5XNuW5DYxxKmGEPhVeExWUKg1x4iPwtB9HoXDb4MAzsfrW9fLCaun/IyFggyn
-	 Gnrvg1q7sQtZewLYVzChK57e6/sGE+c0LEyAdOsfZfzztE9nbl3u7IylLTiLGREo6XI3m
-	 etgtNZ9PXe7I4vm/oWsrQgTKrlPLv89bICBxlmjvsszoVMWiDp+/GKxI/01l1J0VmJYaO
-	 QOuQkgVc/3D3OpoFHe7A4tqL1Rom344BAw4CYv2AllkYGdC7YL4AyMSMB8w55vL03dAgi
-	 OOnTOlXT91jYf210A+5snHo+RCzTur+xhYZHH0xpuIzoTAbynwhM0AJzsEbXhVDWwRg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392103;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=bBgzogd+af1ZvTFGTuSgghGS8uxtz/z955oxLr5c/sM=;
-	b=2ua1UnEns8XfzuEiGG/LyYHgEJkXL4LjCpHAdvteP4MN3qiqYBOTwlc+ugp/7tL3M+xe
-	 89i5yDTd2slvMaLchr+AxnG1tQRCztGskaG5s4aurzpg3BTKU3XT46pm6FNUTY2hcgXA5
-	 +AeJZykUyAKnsAt5OOf8h0EZWEbH4GBliIwDCY1TsJmZPUUocsAK3iOgN5K+KT4HaJe50
-	 /UTbykc9rCwp/xhB9Fi4gGu8WJ0bzMlrL7lLKVOqCLjfC5D5h15VJto2umkTfPeOTkvkU
-	 nRuiBGYDZ7gbXhJWHpSVZ0L7fUYLGEYd+mlqrYuy42MOpZoMgM7QiDzUIdQlykqxJ7w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0XKxsVF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.117
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796392449;
+	b=kzULz8IrgNTXZSQ6iuLagJRP4xCjZTKSbPzdlT3B0lzugxJDfectDqpRpTXrAVh4pwGe
+	 JJaZW4XVWcMcagXYQ71KERefLjd+AtNkH5hnQRib/XG6q2CYxj6fzEzMWYm4NbJEqpUc4
+	 LYc4MFOdrPZbQwT+mVLNt/MnmjMRe/XwiWiSrfWIcT2BguUq3QaZR+2Dao7MLbkB06gCq
+	 /CBwKnhUqmk6jsvVfq1S/ZuxgOSOBnz4WB4SiU2u/xg9pGZedqsS8QOIOPgjaD13psJY2
+	 k7k84QuB1ABfCKDT9953svUlpF9Ek9GWeuHdWYw7hwMwxVmiUGX27x/B0rS52dOgiiw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392449;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=gvEzrS7a1T8M3+UYmzWdaJXdjqPvh/rvy7QGDv68dbs=;
+	b=bot7nMsbVH7+4SHgODMBheMpgsAoOJsc1k2JIY62mzL0iQghJLZvvqhAQrXN5GM0Lt7l
+	 r6N4d5xBzZ2/VdOBg9F6zTSFHXB5ws9bsLQ8ZybrvmOZbkmN25zyrEVRl11Sbx3bgIjE6
+	 7yhErTOObxqV9V3i4YwicaX8LNm/hE2BONDrZEVQsq1xOGZZ7Lg4GaYgIY3oz0O/zCGKm
+	 H8DvzXDt2hMaIT229IlwSdA1kSsDtajvaklmdzbUPN6riUE7oqJ4q5KaRX/hL2nWQ15Gs
+	 mzK2OHhmclWeEaqOlMR8F0ZywLQUzNx+GSuqIcRX9onHar78CczZvRnupIXThtZq5kw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.117
+Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (unknown [139.219.146.117])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD437606A322;
-	Fri,  4 Dec 2026 13:48:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0XKxsVF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4CD11F000C2;
-	Fri,  4 Dec 2026 13:48:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796392103;
-	bh=bBgzogd+af1ZvTFGTuSgghGS8uxtz/z955oxLr5c/sM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d0XKxsVFVJcXoUi0qjLBL6nk3Issg7MzBrF7dq2oW+Fh4hpriyrM6SYQu/LijrUJ3
-	 OaQrgf+58Hs0x0g3YjaY1s+R5l5/4q/enwGEedL5zrXXy1knvpoq+wsXgEPXaoUqkW
-	 2ML4MDVgWuVL46qLi6a+1ECibqM8zAxgelOrESX6qizAIrhr9uXpjx8Cp/r2CEWUPJ
-	 uOUpoQ+pxNz34I0iy6M9N41o3ra/zxQEDUhB0rclbults7Xi8EpLKBuouHklX/0wz9
-	 CHjdkfKmxU6g5TIVZEhkEIxgIom3g2pIyfFTLANrPPmIutsg/KwjjoePmoPVJGlPcC
-	 nbJeQhPJtO/hQ==
-Message-ID: <sashiko-outbox-249898@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/14] watchdog: add driver for apple smc
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Atharva Tiwari" <atharvatiwarilinuxdev@gmail.com>
-Cc: "Ihor Odainyi" <pv4k@odayny.com>, "Antoine Sidem" <sidemantoine@gmail.com>, "Aditya
- Garg" <aditya.garg@linux.dev>, "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas
- Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
- Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
- Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Len
- Brown" <lenb@kernel.org>, "Linus Walleij" <linusw@kernel.org>, "Bartosz
- Golaszewski" <brgl@kernel.org>, "Sven Peter" <sven@kernel.org>, "Janne
- Grunau" <j@jannau.net>, "Neal Gompa" <neal@gompa.dev>, "Guenter Roeck" <linux@roeck-us.net>, "Jonathan
- Cameron" <jic23@kernel.org>, "David Lechner" <dlechner@baylibre.com>,
- =?utf-8?b?TnVubyBTw6E=?= <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Lee
- Jones" <lee@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Griffin
- Kroah-Hartman" <griffin@kroah.com>, "Hans de Goede" <hansg@kernel.org>,
- =?utf-8?b?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>, "Sebastian
- Reichel" <sre@kernel.org>, "Alexandre Belloni" <alexandre.belloni@bootlin.com>, "Wim
- Van Sebroeck" <wim@linux-watchdog.org>, "Jarkko Sakkinen" <jarkko@kernel.org>, "Mimi
- Zohar" <zohar@linux.ibm.com>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Dmitry
- Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul
- Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
- Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261204131619.5059-4-atharvatiwarilinuxdev@gmail.com>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-4-atharvatiwarilinuxdev@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 13:48:21 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C54F606A32F;
+	Fri,  4 Dec 2026 13:54:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C54F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=K747TdR8udrDPFmlR+IDmj2zUJ6BPwP1Y11ihHuUoQQ04NhRmQDBrEp6iVa1wTvjt0W7EXFC9J4JvgQrLQRTykXQyF1uEs1LlPkt/I2u+AHx0zkoP72PmA2EIrfpnw2dSjbtpsJbEWjsg4kFWLoAdtbhoy+c3e4doTJO2d7oaWOM/YI6HA2ngmLHqGxxlo5blSpGvsEwOuf7pLXv2f0sF+05e4zEZ12Y+PouIkNZgk8QpJxg3bp0xBrHcCkwcvGSrG5EyH6zlY80H2y2wUsXPckEcwvWw93nLNktgiO60WmXEpemlJ7Y8I2jyrrXqvbNH0QJpXy3rDT7EfNz4SSJsg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gvEzrS7a1T8M3+UYmzWdaJXdjqPvh/rvy7QGDv68dbs=;
+ b=JQrDfTEsMnEnRdGtNYhRfg85/wu74tZ02Zitas7VtiIO9E76JrZQwJf491VQSIrFPqJYJwIA0KHpA2w6cFkbHgw5fGCMUWIWsoZMy4+C13dQGC0EqjjuObPCof+9mHJhNWp0pmdBZPx2iGzFPzeBaIERbDpLWZr4grwhMjOJu1hu+4152bBfjlTPyAmXG+nYav7hEOKnccjNKhwI5N3YkboBbSNaRlCPH+lGaRrPqYQDNqfuBD4e1b7FC8EMpsJZvoXyQz0bnnkKD1BUbmJ7jZBgzjmqq3DQ6/RX+HNPx436kQhWmvhoMz3kDZk5WKH8o1H7hdQJ0qXzXrObzLJ1+w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+Received: from ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:17::5) by ZQ4PR01MB1154.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:17::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.17; Fri, 4 Dec
+ 2026 13:53:55 +0000
+Received: from ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
+ ([fe80::6bb4:b4cb:348:9af3]) by ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
+ ([fe80::6bb4:b4cb:348:9af3%6]) with mapi id 15.21.0639.017; Fri, 4 Dec 2026
+ 13:53:55 +0000
+From: Henry Qin <henry.qin@starfivetech.com>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Xingyu Wu <xingyu.wu@starfivetech.com>,
+	Ziv Xu <ziv.xu@starfivetech.com>
+Cc: Henry Qin <henry.qin@starfivetech.com>,
+	linux-watchdog@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] watchdog: starfive: Add jhb100 support
+Date: Fri,  4 Dec 2026 13:53:33 +0000
+Message-Id: <20261204135336.632-1-henry.qin@starfivetech.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SHXPR01CA0024.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c311:1b::33) To ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:17::5)
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -77,182 +91,115 @@ List-Subscribe: <mailto:linux-watchdog+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZQ4PR01MB1282:EE_|ZQ4PR01MB1154:EE_
+X-MS-Office365-Filtering-Correlation-Id: 274b8b68-7269-4e91-e8cb-08df520e0984
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|52116014|376014|261022115727099003|38350700014|261028144727099003|261102123227099003|56012099006|10067099003|261022105027099003|261021121427099003|261026121527099003|261026140227099003|261009223027099003|261021123027099003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	AcBk7xuasHbyr6oWBNofdXStLFmGHBcYhSO1uK3NE8h8Lr6e8P2ataBqzpdc2JA1cBmq6GqxuuzoZFMPfMakBJGt+ZtM1f4Ax+QWh3mkEbk4A+jAqeTFfbLUCqaO5IUL7SbCgoDl9c1LRjEhb/nzchNEEpJtjTZ7jZLgaFijJ+BUNYTPSA0FDPIg3uUo/ycTGvgp8YkifZ2gV0eW3n1UOjPTl4v7wQVv7bflNKPExqa1IaAKGt1RRKyRALqDgvaxTTpnCkmaepccmlSTVrENEQHd/LXgVfqF9wRr2UmMhKi9XXAYFcToPyrn8r+JS4NtGURiO7slYlWDBfJySqGP9pYyT97GlXVJ07fnzcvb/LKxCQnlpMwfuEfJlf1z7PoJVrs2KzE27oLBd62BEpeIq/Mtg2qHdIpF5zGf0OkuN9RtOsiFNX86az99HmgizJPsNjzMD5lYl7S0CqQ9LNVgHSegk1RA5/Ky0j/HJbYI/kLiSSaX0qfScC4+VKA1zzJpMA5U+GXmtudlz/OeD4lRrG/y144fADd+iKJJxJfjIcJT2USAfDXS9niOOwz6rDGI
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(52116014)(376014)(261022115727099003)(38350700014)(261028144727099003)(261102123227099003)(56012099006)(10067099003)(261022105027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261009223027099003)(261021123027099003)(18002099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?/6y+eXpZKhPgLQC1ASoZPPV5CYa1drVyqxHZBSuQu+4AWt3axwbBCZRIjrL0?=
+ =?us-ascii?Q?Roq4sN4HTL4axh9yu6r9MYsjq0YJVgsMe82AehyiupYHPnDT9v4brSfngKoA?=
+ =?us-ascii?Q?k1BD2/Q61+QZFme/3H3Xpx8lUPB7WcLrrN681Q4u2tjaE6NMcbr5ha5wEplx?=
+ =?us-ascii?Q?u/YySWsZB8Li48LuKsG8FCdMxdkWB2id+ocyiQQEyNPRWOPSKoDsuNo6Z8aY?=
+ =?us-ascii?Q?ppYKMAJ2RqYB6GLDXAA2PC6mRkL6sDEsTvxA7Iv4sGmbqlurniV2i8IfYvM8?=
+ =?us-ascii?Q?k8zrDEbus+XUvG4HmIeNrldKSHL1AnvZWDSXUtunq1MZPEVsvZUE1Dg/BHNO?=
+ =?us-ascii?Q?j7+9X5C9pQCv3NubVK2C392j9Q46XPerNJtE5MIzhjwkPBkt3s0vP4gm5ZiL?=
+ =?us-ascii?Q?napt6bgAbctNnU6Bq/i9Adz7z/Mmy3U6Tdbwv8vzyj/2pb2r+fFfghSWA898?=
+ =?us-ascii?Q?oKJagywHeB9vFiJOvyGOd6HXJ5jFddRDxIc4w6SdapGiA4FdkfcvibtQezNl?=
+ =?us-ascii?Q?m1kG6YDtV3HetSQdmIIznj12m/vUrRjxFF4qScUo56Gp+ghS5hV6uJmpSPxD?=
+ =?us-ascii?Q?ju5fQL+WWXQkrDtvC97V//ldQKfmGNTuGyT4sTR36OeWs7rEi20aoOfwN93c?=
+ =?us-ascii?Q?dXFlhlmKkb9Hll6UZbI6qsgoxlSpx41Tl98M86gWEVcKtJUX2IDNNDwMcENg?=
+ =?us-ascii?Q?9wE2cgV4s6YyHNw11V046VG6OhqEBqzLDHry6SZZwcz+8SkWM3CB4KujrZXA?=
+ =?us-ascii?Q?p7qo6S1Jn2S6SaSE3pO18FtM8KVKOY5ER0qKvScVBpikiyVCDgygYLqJLWmU?=
+ =?us-ascii?Q?NH2QgRcjZqE9hC/HjNIeHCnpNK4KBObIHt8+8D+7VNSa7aAGTBz7SP1EgGNR?=
+ =?us-ascii?Q?Vj4VEBOqgbKGg+tTaFsc1v+F1xaMe0mCtlT0Km2IusoVIOoAH6D6wFyvOJU/?=
+ =?us-ascii?Q?1CmuMpfLJoKpzozqTWhWARfblTBhDveAgBX7lP5Toi5SOd0lPkl0+n7gcCGX?=
+ =?us-ascii?Q?wOWGoYagmr0kO8vLOtkeSMHbIANKkvr238Q1rgT8DvrNq0HykRSL1W4WiD93?=
+ =?us-ascii?Q?3yS8GFxMZ4T84xEbhtrn5xvsDAtffAHtz76xwJSFh3FfPYWHZRMDaPJM2NA3?=
+ =?us-ascii?Q?76L3u7g4ATIWrxy7snNaURCyCOkw+GvPjUIeG+0gS2oBYz+kdsMDGDgVggFc?=
+ =?us-ascii?Q?ENfPl0EHw4slH5eY993FK7z3liyk6UvKPD2mHDNp97JKbUwcwex37Col0Sq6?=
+ =?us-ascii?Q?qpDPRIsJshRqD3VU0Z2KnM7CLFq3Gh7bMfFDeAkRyzhpJVJRgkWxmfhjPhMR?=
+ =?us-ascii?Q?ve/00W82jZCDRpvZRI9+KQSY2pvmYa3XRQFXdLBe02rqpBk+oeygzC2//KDL?=
+ =?us-ascii?Q?dqdIE1S/PjteFrLo7zhqZZCGyXEl7vF86HqoPOllo+uFhcgTs6DpXu2tPzht?=
+ =?us-ascii?Q?Q6qFy4Oayywu6pnehOv3abKnuGf0FcE0mTWUnyNBSkT/jSqRe04nyv5ml6it?=
+ =?us-ascii?Q?/+jgoVKJ/qR9DQHUPFP2ub3WW6q2QSboniZhe3GmgFB/+O/UkedogE+eevhS?=
+ =?us-ascii?Q?wmMJUfbGZjkkfjJq1XEhAoOHQUFyONe/pulVHJMfOejDNNypwn4Hr0ipp9YT?=
+ =?us-ascii?Q?ovgA0gxKlPaXMsn9eIjJVeCuMk3Ikp0n1+AWIXM054VxCC2qLzfj74/22/uJ?=
+ =?us-ascii?Q?rPczrcq66iAvnHujtNqaItoS6Zrawx/1etmgsdDmN7ipi+aHo0CTuumohjRR?=
+ =?us-ascii?Q?A5GxEXSZuHGgUiQWkreVSWTikvYfHrM=3D?=
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 274b8b68-7269-4e91-e8cb-08df520e0984
+X-MS-Exchange-CrossTenant-AuthSource: ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:53:55.3779
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: FPe01h2PuXC4RJ5ZH+tBm6oFTK4djhsdU2TIrlck/ilvMKL6BuuzBeihoqp84bjNAqGsaiZXlXUm1tTsiuiikLfAHT7O0QLW7jR+HTaGSLo=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ4PR01MB1154
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] watchdog: macsmc_wdt: missing suspend/resume PM callbacks
-- [Medium] mfd: macsmc: apple_smc_probe() checks only NATJ for
-  macsmc-wdt
-- [Medium] watchdog: macsmc_wdt: unsynchronized NATJ/NATi writes can
-  force reset
-- [Medium] watchdog: macsmc_wdt: apple_smc_key_exists() causes 1s PIO
-  timeout stalls
-- [Low] watchdog: macsmc_wdt uses obsolete __MODULE_STRING() and omits
-  direct headers
---
+JHB100 is a StarFive RISC-V SoC for datacenter BMC (Baseboard
+Management Controller). This series adds support for its watchdog to
+the starfive-wdt driver.
 
-commit dd87f5854d512b3a6e66e9d3cd77fe418fb3e73a
-Author: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Patch 1 removes the jh8100 compatible from the binding. There is no
+JH8100 hardware available, no device tree uses it and the driver has no
+match entry for it.
 
-watchdog: add driver for apple smc
+Patch 2 adds the jhb100 compatible. The JHB100 watchdog has an APB and a
+core clock like the other variants, but only a single core reset.
 
-This commit adds a watchdog driver for the Apple SMC on Intel Macs,
-supporting both newer OSWD and legacy NATJ/NATi SMC keys, and registers
-the platform device from macsmc-core.
+Patch 3 adds the driver support. Compared to JH7110, the JHB100 watchdog
+uses a different register layout and lock key, and restarts the counter
+by writing a key to a RESTART register.
 
-> diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
-> index b8905c834c448..1c14698285456 100644
-> --- a/drivers/mfd/macsmc-core.c
-> +++ b/drivers/mfd/macsmc-core.c
+The series is based on watchdog-next. The JHB100 device tree nodes for
+the watchdog will be sent separately on top of the JHB100 base device
+tree series [1].
 
-[ ... ]
+Testing:
 
-> @@ -147,6 +151,13 @@ int apple_smc_probe(struct device *dev, const struct=
- apple_smc_backend_ops *ops,
->  				return ret;
->  		}
-> =20
-> +		if (apple_smc_key_exists(smc, SMC_KEY(NATJ))) {
-> +			ret =3D devm_mfd_add_devices(dev, -1, apple_smc_acpi_wdt,
-> +				ARRAY_SIZE(apple_smc_acpi_wdt), NULL, 0, NULL);
-> +			if (ret < 0)
-> +				return ret;
-> +		}
-> +
->  	} else
+- JHB100 EVB, with CONFIG_PM=y and CONFIG_PM=n. Tested start/stop,
+  ping, changing the timeout while running and while stopped, timeleft,
+  magic close, nowayout, early_enable, reboot with the watchdog running
+  and the system reset on timeout. With CONFIG_PM=y the watchdog clocks
+  are gated while the watchdog is stopped.
 
-[Severity: Medium]
-Should this check also accept SMC_KEY(OSWD) and require SMC_KEY(NATi)
-alongside SMC_KEY(NATJ)?
+  The JHB100 clock drivers and device tree are not upstream yet, so
+  this was tested on a 6.18 based vendor kernel. The driver is the one
+  from this series, except that devm_kzalloc_obj() is replaced by
+  devm_kzalloc(), which is what 6.18 provides. The 6.18 watchdog core
+  does not have the core changes queued in watchdog-next. In particular,
+  without commit 7ad760b1be33 ("watchdog: core: Don't report time left
+  for a stopped watchdog") reading timeleft of a stopped watchdog with
+  CONFIG_PM=y accesses the clock gated registers and hangs the bus, so
+  timeleft was only read while the watchdog was running there.
 
-On newer Intel Macs that expose OSWD without the legacy NATJ key,
-apple_smc_probe() never registers macsmc-wdt.  Conversely, on an SMC with
-NATJ but without OSWD or NATi, macsmc_wdt_probe() falls back to
-has_oswd =3D false and registers a watchdog whose operations fail with -EIO.
+- VisionFive 2 (JH7110): watchdog-next with this series, CONFIG_PM=y.
+  Same tests plus unbind/bind while running, no regression seen.
 
-Checking for OSWD or both NATJ and NATi in apple_smc_probe() and
-macsmc_wdt_probe() avoids both cases.
+[1] https://lore.kernel.org/all/20260806122553.182449-1-changhuang.liang@starfivetech.com/
 
-[ ... ]
+Henry Qin (3):
+  dt-bindings: watchdog: starfive,jh7100-wdt: Remove jh8100
+  dt-bindings: watchdog: starfive,jh7100-wdt: Add jhb100 support
+  watchdog: starfive: Add jhb100 support
 
-> diff --git a/drivers/watchdog/macsmc_wdt.c b/drivers/watchdog/macsmc_wdt.c
-> new file mode 100644
-> index 0000000000000..e2fc7f4e3e4b7
-> --- /dev/null
-> +++ b/drivers/watchdog/macsmc_wdt.c
-> @@ -0,0 +1,158 @@
+ .../watchdog/starfive,jh7100-wdt.yaml         | 17 +++---
+ drivers/watchdog/Kconfig                      |  4 +-
+ drivers/watchdog/starfive-wdt.c               | 53 ++++++++++++++++++-
+ 3 files changed, 60 insertions(+), 14 deletions(-)
 
-[ ... ]
 
-> +#include <linux/mfd/macsmc.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/watchdog.h>
-> +
-> +#define WATCHDOG_TIMEOUT 60 /* 60 sec default timeout */
-> +
-> +static bool nowayout =3D WATCHDOG_NOWAYOUT;
-> +module_param(nowayout, bool, 0);
-> +MODULE_PARM_DESC(nowayout, "Watchdog cannot be stopped once started defa=
-ult=3D"
-> +		 __MODULE_STRING(WATCHDOG_NOWAYOUT) ")");
-> +
-> +static int timeout =3D WATCHDOG_TIMEOUT; /* in secounds */
-> +module_param(timeout, int, 0);
-> +MODULE_PARM_DESC(timeout,
-> +		 "Watchdog timeout in seconds. 1 <=3D timeout <=3D 255, default=3D"
-> +		 __MODULE_STRING(WATCHDOG_TIMEOUT) ".");
+base-commit: df146790ce61af674924e65a80b71a98484cfc7a
+-- 
+2.43.0
 
-[Severity: Low]
-Can __MODULE_STRING() be replaced with __stringify() here?  It is marked
-obsolete and scheduled for removal in include/linux/module.h, and no other
-callers remain in the tree.
-
-The file also omits direct includes of linux/module.h and linux/stringify.h
-despite using module macros, and the nowayout MODULE_PARM_DESC() has an
-unmatched closing parenthesis before the end of the string.
-
-[ ... ]
-
-> +		if (timeout =3D=3D 0) {
-> +			ret =3D apple_smc_write_u8(drv->smc, SMC_KEY(NATJ), 0);
-> +			if (ret < 0)
-> +				return ret;
-> +		}
-> +		ret =3D apple_smc_write_u16(drv->smc, SMC_KEY(NATi), (u16)(timeout << =
-8));
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		if (timeout !=3D 0) {
-> +			ret =3D apple_smc_write_u8(drv->smc, SMC_KEY(NATJ), 2);
-> +			if (ret < 0)
-> +				return ret;
-> +		}
-
-[Severity: Medium]
-Can concurrent stop and start/set_timeout calls interleave these NATJ and
-NATi writes into a forced reset?
-
-macsmc_wdt_probe() enables watchdog_stop_on_reboot(), which calls
-macsmc_wdt_stop() without wd_data->lock while userspace can still issue
-watchdog ioctls.  Because apple_smc_write() only holds smc->mutex per
-key write, the two-key sequence can interleave:
-
-CPU0 (ioctl)                      CPU1 (reboot notifier)
-macsmc_wdt_set_timeout()          watchdog_reboot_notifier()
-  macsmc_wdt_write_timeout(t)       macsmc_wdt_stop()
-    write(NATi, t << 8)               macsmc_wdt_write_timeout(0)
-                                        write(NATJ, 0)
-                                        write(NATi, 0)
-    write(NATJ, 2)  <-- NATi =3D=3D 0, NATJ =3D=3D 2: forced reset
-
-Leaving NATi =3D=3D 0 with NATJ =3D=3D 2 triggers an immediate forced resta=
-rt on
-legacy !has_oswd Macs.  Serializing macsmc_wdt_write_timeout() and
-macsmc_wdt_ping() with a mutex in struct macsmc_wdt prevents this race.
-
-[ ... ]
-
-> +	drv->smc =3D dev_get_drvdata(pdev->dev.parent);
-> +	if (apple_smc_key_exists(drv->smc, SMC_KEY(OSWD)))
-> +		drv->has_oswd =3D true;
-> +	else
-> +		drv->has_oswd =3D false;
-
-[Severity: Medium]
-Does probing a missing key via apple_smc_key_exists() stall for 1 second
-on PIO-based Intel Macs?
-
-On PIO Macs (!smc->is_mmio), apple_smc_get_key_info() dispatches to
-apple_smc_acpi_port_read(), which has no error-status check and only fails
-when apple_smc_acpi_port_wait() times out after SMC_TIMEOUT_MS (1000 ms).
-
-This deterministically stalls probe for 1 second while holding smc->mutex
-on every older PIO Mac without OSWD (and likewise for the NATJ check in
-apple_smc_probe() on PIO Macs without NATJ), blocking concurrent SMC
-accesses from sibling MFD drivers.
-
-[ ... ]
-
-> +static struct platform_driver macsmc_wdt_driver =3D {
-> +	.probe =3D macsmc_wdt_probe,
-> +	.driver =3D {
-> +		.name =3D "macsmc-wdt",
-> +	},
-> +};
-
-[Severity: High]
-Does macsmc_wdt_driver need suspend and resume PM callbacks to stop an
-active watchdog across system sleep?
-
-The watchdog core does not stop hardware watchdogs in
-watchdog_dev_suspend(), so an armed SMC watchdog (at most 255 seconds)
-will expire while the host CPU is suspended and force a hard reset.
-
-Conversely, if the SMC clears its watchdog keys across sleep, the lack of
-a resume callback leaves the hardware watchdog silently disabled after
-resume while WDOG_ACTIVE remains set.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131619.5059=
--1-atharvatiwarilinuxdev@gmail.com?part=3D3
