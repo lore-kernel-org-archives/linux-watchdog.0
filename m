@@ -1,72 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796495479;
-	b=aZZNXTMWPwwJaHSWuH9KEcMQViK4zdt5JOkFF/5+uWuuSJvP1ixK4ybdTSh03N2UicmG
-	 4xNqPnSkXRbm2ixd1uU2MeIHnrxZYnXRa8R50xptvrfmdhfzohDSenmaXDchm4CE4r+/Y
-	 QNhkDJcoc2+Fdti68iXNgMMSlEo1c+enVqXEB6xB1U/EXCeyns35uMbxmjJZU1r4Ap5IS
-	 5/p9ywhiAwPlhSW7rnYk9QvEuvvM0ZJcmZal5lWkrdRvsVrJp4n2gR1xyVjPIRz7YbKoG
-	 faQ5C6NEoJGHAJDDEW8PLcyEHKGfJFFYAZqPDvbYucBKvTorPf+Kk+wSS3UmvOovy4A==
+	t=1796496484;
+	b=DwUplGZt6ZSRxeSWt9bQF6HsJK5l8qRUK06KDYIChcihzZxYm6odbpe06UbJZKmYKUtH
+	 KyQWG01BehcKL0+IWq3R6CR/NRSdLGADSMUEvX4TNBGpDfloVc9ieW3kyaA60X321f8mS
+	 W4/yZDNa+DgzbvM6KSbEAI3H+t3wYJ+561by9RMg/VPRO1V8FFQdyZU0QPIIOAAEFWGtr
+	 MP0247nVO1BAQDx3/KyYp0MBbgxX2Zw4u5PtFKg7Vn7iDIv00UBcXK6CGk0asmf8kzI+J
+	 n3L51URzSeDW2e3ZpV3rVyQxfUMGp+IZ1dVxM6SYCo1M765N7BTwnInFmBcj5zFOYFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796495479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796496484;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=08pfY37q5WB/vETGsZS7qAB/UjKrI7CN/T54AeWFGK8=;
-	b=EinoIC1eNb/ClP5UIkMpsWgA+vlhlLvz/9vzVkvc2JCztj22pLZMXZfbfRFjkQCs5TWJ
-	 RvKtGc/nlK5J2iLlIE8r79XV+7IzNuHW2/6I3xnH71WQylp0A86LKxv/17xJbyTVW03KT
-	 kGB62hFvczZhAaAMNVf5qe/ly/mlhj+Vi7V7TgSj6AoJWxoP3fVjzgKBcWdarsg1aN5Wh
-	 OYi4jDxgOyARA5gZs/7bdiHcrL/7nV4niwi0PAr7yYjWAiYjgdW4IDrFkR1/znkWWvzGx
-	 alabE4y4uEeR5hjpyH6bICovZ4wle9kGoAsPXIDfoIakzLPswLb9l17XMM3U+KxgEnw==
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=xS2WkNF2hv8vx4PFs6yyeS0duTzW+OAeesO88YIjNz4=;
+	b=UHSEOcAbSEw3oCuKb8t8dmdAE8Pb2lqdQ8oNOBk7avhgDKdvqXuSrqsyl2lm6/52mEFZ
+	 l8+TcpTM/TKed1lsJlAdeJeVXw8qQ+c0tKzlzixoHnEZrxG+GD7Dako26b4cKyODQIvl8
+	 Pc/1iAkn79S9BflBLDy8NCg/VeoT3dNPGSgtI+6oXcgY2K5fFI6aRQhZ4371YJEotGqCJ
+	 vPTeC1fy1Cd6c1fj/AbmOjq7bYN1OteJVeVlwUHsaXW9A/75kotBuxLcWFTfdFseWvxQi
+	 4g2EI5gzLcErRUkATQqmCnQHtkJDGUROEcJgJ9TogF2r6Ka8hpNjg0z0lqL0YnyL25w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=CBwF3w+y;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BNryDbGm;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF38606A31F
-	for <linux-watchdog@vger.kernel.org>; Sat,  5 Dec 2026 18:31:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AF38606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1148606A682
+	for <linux-watchdog@vger.kernel.org>; Sat,  5 Dec 2026 18:48:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1148606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=CBwF3w+y
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BNryDbGm
+Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
 	by cmsmtp with ESMTPS
-	id ZaNvxO3uMAR1iZuXXxHzMY; Sat, 05 Dec 2026 18:31:19 +0000
+	id ZsB9xyPCmVK9UZunixg6bP; Sat, 05 Dec 2026 18:48:02 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id ZuXWx6Ot6l0cZZuXWxSjJ8; Sat, 05 Dec 2026 18:31:19 +0000
-X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b145877
+	id ZunixCOxwqJ31ZunixSHUd; Sat, 05 Dec 2026 18:48:02 +0000
+X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b145c62
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=CttbX9XdZd3LcGbO2NoA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
- a=KPbNTLLc3YvdawN95zVk:22
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=Byx-y9mGAAAA:8
+ a=_jlGtV7tAAAA:8 a=m3osoO5VrD3k2lni5h4A:9 a=CjuIK1q_8ugA:10
+ a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=08pfY37q5WB/vETGsZS7qAB/UjKrI7CN/T54AeWFGK8=; b=CBwF3w+yvAmX
-	x+TKIeOHB0dBn8HOM6rCZqIwnUV++ztfpKNHmPfBt/UBM5Jf9HJLIziwka9yG7HFpCSDjt8yQd1/H
-	6rTVUICEIYXradBE3VDJDv+fm2QntPrbDeA/twshyZiky5VRyfMhMJmPNYuk2hXMJD/+ZOTUUlc1g
-	OzqB7prMJynkp5orScCJJN9UahAmgKj6sKMti4Eipo49UNBBqY0khUqCZqSm9jDU+KKMVCI7KGrgb
-	R03YrehcybhEJEVEAuSS46anp6hhJRdO1kg879Nk/8J0NK1nACLVTPuezD7b2wa7eZi/htlqk27G5
-	LyMBmwBK3rxivKnADIVViQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51546)
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=xS2WkNF2hv8vx4PFs6yyeS0duTzW+OAeesO88YIjNz4=; b=BNryDbGmDSuvlRq5tJau/722G+
+	JbrOABcb0AwZ3UL5knyQVehAYkHLLg4LznghMYH7nQ2YMNlsOX1RLJz7s1Rq5V33d7aLzX9ZKbEqG
+	FVs5o+uoD+pV+R1l16ZoU3o7IBmCvbBSQeS9Ycjk6nNqBDlQIOkECq9ddy7WKVOy6v6QzLw+MfCQz
+	WVNtbjc6U4lj4Lbbj4DxtRZzcmAnSMt9NiN+JSNjA5beKH5xyblEdV34fZRe6FiblfGWCiAWqQ+8h
+	qQDvcjon8/VVtVC0dAfCoJF6HTE/GlCG9ubyevwejkbVKR4MfN8gDT2hWbO3hGLjE1m8x0E+8yxp+
+	TFWOtrfA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:36842 helo=server.roeck-us.net)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xZuXW-00000000tKK-0kWd;
-	Sun, 06 Dec 2026 00:01:18 +0530
-Message-ID: <a3cd3927-b7af-4477-8c89-466428169a5d@roeck-us.net>
-Date: Sat, 5 Dec 2026 10:31:16 -0800
+	id 1xZunh-000000012if-09qG;
+	Sun, 06 Dec 2026 00:18:01 +0530
+Date: Sat, 5 Dec 2026 10:48:00 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	linux-watchdog@vger.kernel.org
+Subject: Re: [PATCH] powerpc/booke: use IS_ENABLED(CONFIG_BOOKE_WDT) for
+ WatchdogException
+Message-ID: <3ba22852-d883-4110-b33d-9a09a36b6656@roeck-us.net>
+References: <179635170533.74470.14039483594135636314@163.com>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -76,68 +90,9 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] Add the Exynos7885 watchdog
-To: David Virag <virag.david003@gmail.com>,
- Paul Menzel <pmenzel@molgen.mpg.de>,
- Wim Van Sebroeck <wim@linux-watchdog.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Peter Griffin
- <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
- Umer Uddin <umer.uddin@mentallysanemainliners.org>,
- linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
-References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
- <c8862d7bcf900f7fe10a2b7ce41db083e22d251f.camel@gmail.com>
- <bdc6ed3c39f191be3c9a53dac54d3cc258cfcb0f.camel@gmail.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <bdc6ed3c39f191be3c9a53dac54d3cc258cfcb0f.camel@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179635170533.74470.14039483594135636314@163.com>
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - vger.kernel.org
@@ -146,47 +101,128 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xZuXW-00000000tKK-0kWd
+X-Exim-ID: 1xZunh-000000012if-09qG
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:51546
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:36842
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 26
+X-Email-Count: 40
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfJWN0ORte2Kj9JN0ABKpBaC5jpnTEvCVjAwR2XPeJFAA9w3rx9JvOEwu3RaxwFQDuJF9Lsvxo7QFEA6TuVgKjcmpX5qkj/FyVW8mTmKByAT0smmIjH5C
- /YzLK3GUTgB8owMwR11bh5n9pq/Se8Up13PQ8ctWrwVzmQ8SmS9SZlsVYkcQ74TBM52iNj0bxZ8BL6Dxe278Gm772vVNA2pTEZr7Vb9tVX6YMkH9KhyEzJ2Q
+X-CMAE-Envelope: MS4xfGHT/u87bNL8waHlm4nD4JRbV3cYRT2qlibfPOE5OcwOwEDPNQ+Th8Yq4XskBYc524UC+vmF6CmViGZQ7mJSyKoY6vYK/2s8nW85tgwNUPO2raMRj9LJ
+ n5gBWNUbm5e+CtbFIkAuBBkTayHohHd2I6agP+xpKGm14yjUQTNS3SkxnqzC4L/SS9n5Lyu1JOj+Pmo6RXe2XECS9WBvANGRZhLCVjS7kxCJh3GRvj0iGyY5
 
-Hi David,
-
-On 12/5/26 10:22, David Virag wrote:
-...
->> For the whole set:
->>
->> Exynos7885 has two watchdogs. The other one is present at 0x10050000
->> like on the Exynos850. The IRQ I haven't tested but I suspect it to
->> be
->> 232. As for the PMU registers, I currently have no information.
->>
->> This is the reason I haven't submitted WDT patches so far, as the
->> other
->> WDT is kind of undocumented currently.
->>
->> If information on this gets discovered, then at least the DT bindings
->> will probably be wrong, as samsung,cluster-index will be needed.
+On Fri, Dec 04, 2026 at 10:35:05AM +0800, Pengpeng Hou wrote:
+> A modular Book E watchdog driver can enable watchdog interrupts, but the
+> exception vectors and kernel handler currently depend on the built-in
+> spelling of the driver option.
 > 
-> Update: From manual testing on jackpotlte, I can confirm that the IRQ
-> is 232, and the PMU registers are the same, but use bit 23 for the
-> other WDT (both rst_stat_bt and mask_bit). The other WDT is perfectly
-> functional.
+> Include the matching exception handling for module configurations too.
+> Keep the vector, C handler and KVM dispatch guards consistent.
 > 
+> The issue was found by our static-analysis tool and manually reviewed.
+> 
+> Fixes: 609af38f8fc0 ("powerpc/booke64: Critical and machine check exception support")
+> Fixes: 6328e593c3df ("booke/bookehv: Add host crit-watchdog exception support")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 
-Sashiko mentioned the same. As I mentioned in the other e-mail,
-I don't think this is my call to make. I'll leave the decision how
-to proceed to Paul.
+I previously had applied this patch to the watchdog tree,
+for some reason not realizing that it idesn't even touch watchdog code.
+So I dropped it; it will have to be applied through a Powerpc tree.
+Sorry for the confusion.
+
+For the record:
+
+Acked-by: Guenter Roeck <linux@roeck-us.net>
 
 Thanks,
 Guenter
 
+> ---
+> The patch was prepared with Gemini and revised with Codex assistance
+> (Assisted-by: gpt 5).
+> 
+> Built the PowerPC watchdog exception paths with Clang 18.1.3 and
+> BOOKE_WDT=m. On 44x, traps.o and head_44x.o gained WatchdogException; on
+> 85xx the change was visible in traps.o, kvm/booke.o and the preprocessed
+> head_85xx.s; on 64e it was visible in traps.o and exceptions-64e.o. It
+> was absent in those checks before the patch. No watchdog interrupt was
+> triggered.
+> 
+>  arch/powerpc/kernel/exceptions-64e.S | 2 +-
+>  arch/powerpc/kernel/head_44x.S       | 2 +-
+>  arch/powerpc/kernel/head_85xx.S      | 2 +-
+>  arch/powerpc/kernel/traps.c          | 2 +-
+>  arch/powerpc/kvm/booke.c             | 2 +-
+>  5 files changed, 5 insertions(+), 5 deletions(-)
+> 
+> 
+> base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+> 
+> diff --git a/arch/powerpc/kernel/exceptions-64e.S b/arch/powerpc/kernel/exceptions-64e.S
+> index 63f6b9f513a43c6c07078918af141bd9b55f19b8..4a47ad68e825a35a4f2cd1d1e5eecfcd6cb5358f 100644
+> --- a/arch/powerpc/kernel/exceptions-64e.S
+> +++ b/arch/powerpc/kernel/exceptions-64e.S
+> @@ -648,7 +648,7 @@ END_FTR_SECTION_IFSET(CPU_FTR_ALTIVEC)
+>  	bl	special_reg_save
+>  	CHECK_NAPPING();
+>  	addi	r3,r1,STACK_INT_FRAME_REGS
+> -#ifdef CONFIG_BOOKE_WDT
+> +#if IS_ENABLED(CONFIG_BOOKE_WDT)
+>  	bl	WatchdogException
+>  #else
+>  	bl	unknown_nmi_exception
+> diff --git a/arch/powerpc/kernel/head_44x.S b/arch/powerpc/kernel/head_44x.S
+> index 25642e802ed3da4397ce18537e828d0149bc0d69..3b3c4837bb74140fc010dbd5882a462252adab33 100644
+> --- a/arch/powerpc/kernel/head_44x.S
+> +++ b/arch/powerpc/kernel/head_44x.S
+> @@ -294,7 +294,7 @@ interrupt_base:
+>  
+>  	/* Watchdog Timer Interrupt */
+>  	/* TODO: Add watchdog support */
+> -#ifdef CONFIG_BOOKE_WDT
+> +#if IS_ENABLED(CONFIG_BOOKE_WDT)
+>  	CRITICAL_EXCEPTION(0x1020, WATCHDOG, WatchdogTimer, WatchdogException)
+>  #else
+>  	CRITICAL_EXCEPTION(0x1020, WATCHDOG, WatchdogTimer, unknown_exception)
+> diff --git a/arch/powerpc/kernel/head_85xx.S b/arch/powerpc/kernel/head_85xx.S
+> index 8867596d35adc8197f07bb04971c16aa8f6485a2..8e17c8642b2f549e58a0c0121b855e49b6ce44f7 100644
+> --- a/arch/powerpc/kernel/head_85xx.S
+> +++ b/arch/powerpc/kernel/head_85xx.S
+> @@ -404,7 +404,7 @@ interrupt_base:
+>  	EXCEPTION(0x3100, FIT, FixedIntervalTimer, unknown_exception)
+>  
+>  	/* Watchdog Timer Interrupt */
+> -#ifdef CONFIG_BOOKE_WDT
+> +#if IS_ENABLED(CONFIG_BOOKE_WDT)
+>  	CRITICAL_EXCEPTION(0x3200, WATCHDOG, WatchdogTimer, WatchdogException)
+>  #else
+>  	CRITICAL_EXCEPTION(0x3200, WATCHDOG, WatchdogTimer, unknown_exception)
+> diff --git a/arch/powerpc/kernel/traps.c b/arch/powerpc/kernel/traps.c
+> index 3a8f5416e3f6e1edbb654a763dc82060682549ae..bc780c7c198d8541a9fffc4158b142082dc3a71e 100644
+> --- a/arch/powerpc/kernel/traps.c
+> +++ b/arch/powerpc/kernel/traps.c
+> @@ -2240,7 +2240,7 @@ void __noreturn unrecoverable_exception(struct pt_regs *regs)
+>  		;
+>  }
+>  
+> -#ifdef CONFIG_BOOKE_WDT
+> +#if IS_ENABLED(CONFIG_BOOKE_WDT)
+>  DEFINE_INTERRUPT_HANDLER_NMI(WatchdogException)
+>  {
+>  	printk (KERN_EMERG "PowerPC Book-E Watchdog Exception\n");
+> diff --git a/arch/powerpc/kvm/booke.c b/arch/powerpc/kvm/booke.c
+> index bda86a076f7217e785c566d3f625fa41f86c650c..46cedbfe5268e5e62f91c1c6e2d923e29510061b 100644
+> --- a/arch/powerpc/kvm/booke.c
+> +++ b/arch/powerpc/kvm/booke.c
+> @@ -960,7 +960,7 @@ static void kvmppc_restart_interrupt(struct kvm_vcpu *vcpu,
+>  		break;
+>  	case BOOKE_INTERRUPT_WATCHDOG:
+>  		kvmppc_fill_pt_regs(&regs);
+> -#ifdef CONFIG_BOOKE_WDT
+> +#if IS_ENABLED(CONFIG_BOOKE_WDT)
+>  		WatchdogException(&regs);
+>  #else
+>  		unknown_exception(&regs);
