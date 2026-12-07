@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670290;
-	b=Qp9XZzxcXRXapQ4O3DrHvcTWAJer6Jy1RKpZ67kjdTXE3muuoArICdFZjukimWYhTsjs
-	 H46cKOp+RJTuhqMevFqvoiERbudB4wTjEyY2kGftjbK4C3cQ2BCM8NIr7/DiyjxZBo+vM
-	 VOoJHn5yXIfYxn6R3Km1ocf2blkle5sWUzW7iMnJjv7DmQkKrIqsv32gBRNjT7QOluILM
-	 PFOdxi6P77BmjSIFLCyL37AV2h/PK0czSt6eAXoG4pPfN0ubYuEoI33dDSWYLvZ4lSQKR
-	 etUPxdQtIM9Y20zTuVHv+wpPBXC0ekd0EdzRAY2pdfi6meINTM9qbEGtEu/lxl2pOXw==
+	t=1796671537;
+	b=iWz9k6aSmKVPwLv8TQ1HBcEAM9pjmXboaB+DsKM+pxfamjo7ns1RrMpnM0orO41jrwyN
+	 /Jfs/pRdDvRASUsbYwJouag+n56xCBUuoVOfNn+b4zy9aeYdJAKb/HSu5KYmwhaMe3UC2
+	 NUpshkMtHuMmtp17jTSgDM31G5cuIcKa8xcsYOois/1LJmQ15qFAfdx4Y7+AuCgXpWrgS
+	 Xvxj545jqazKUrImIt6geG11F2/xjj5L0ZfmK81KFszNTAktLT2zVpcQFwifwXRNlIRkm
+	 0Qedysr4EcYU/4l2ClJC/xxGCqqGYokAHeRE9+R/pTW/Ukk5RqcG7KxboLOtBa1tcOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670290;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671537;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=hQRlN46iBdfbDEAoOQ1cyxl9EvEaYmZuwiHzPjTyQsA=;
-	b=bOOHYYUkuvuxr78oXwRidg0doh8Z15LPEJUyzLUBsh+R53e9iYKfKBzKLqoqthiOk3Io
-	 /dMqVmFIx6dyVRXmnF7djQph7oL6pL3qKMyJiLempdrLw7X+iah7PgS7pUzVYJjGPm0kS
-	 Llo/yF3yGOBBKk+WWoXVSYluCKn9kh46N4XsCSswUKJ2B4VEBu3z4YOFmP1yUv+cZQKkx
-	 As0eod1fibxKY0FZPYnx6S+wJGveH2nuXShNp+KDZsbYwDGn+P/Ni7LuOWciWwnvjyN1V
-	 sdOBr4xjJSwKOBYzYp38MAkaoPgi7fkcApL/AGm97dR5Z6Tc5BXiRJKhrrjsOf4i/aw==
+	bh=ybw18icJIVxmzxII4N+OpqDvdvGInIxJmKkMa9sNDKM=;
+	b=V7Yu9Ak0tO7hO7IjCMRt3XXEn3PCFw5KTZmh8+bfl5YoH+W4+UAWvjaKqA8+kDEiP0KT
+	 /Duw22jbXUIQcI3EK+GCIWEipbg02YXn2WutLWhafsl3bNoPKuS441uOAQ/bRLUUnQKZQ
+	 XsLMbbNR6rhg5JHL8SYOsbiPwjbFc5j0PGHajqiQDtvLzxij6mxeAuRD+8IoaEs+5mBRr
+	 U6cqUXeVlXoR+DJ7m7BdX2/lW0SJYwEWfdXFwLvFOaLHOIEdwB+gJrsUGCt8dntBYWQHq
+	 TnpjehUTO1PyDvNjSLh1Dne/h4atAIujGsrHHKlH56iOxxAMINGYRjUo8upfRW4syHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAVkg5WJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azht3dyF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7327B606A339;
-	Mon,  7 Dec 2026 19:04:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7754606A31D;
+	Mon,  7 Dec 2026 19:25:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAVkg5WJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CEFB1F00A11;
-	Mon,  7 Dec 2026 19:04:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azht3dyF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 569531F0093B;
+	Mon,  7 Dec 2026 19:25:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796670290;
-	bh=hQRlN46iBdfbDEAoOQ1cyxl9EvEaYmZuwiHzPjTyQsA=;
+	s=k20260515; t=1796671537;
+	bh=ybw18icJIVxmzxII4N+OpqDvdvGInIxJmKkMa9sNDKM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lAVkg5WJX6dVYGlLWdO1qktHdjcUlLYrCUGzS9dRPP/0h9J//3TjzheVyb7xexoL5
-	 63jGSezvkDP6KtW1MSSzLU9ILwWebnygCiyG2yKPEepPQGTN1emY++VMrJ50+2Sfwr
-	 Mp/ZPR8NT8E2nLqpliq2eiXwje9aaVYAiFPzEvbIl9fOa7fA7zK9BULpMS+Ne7BnJk
-	 hLeO0+i5SkyNdZSo2P/OWDKJwHhqgREm0aRywxUvmGT05EFyahMEr8XeEqg+EN1tdk
-	 G6L2as3HGHBB8bfksqcfOD8jrKWcVFSGPKazOnyNVt/d7s4UhTytxR3GOkyHsuNOdT
-	 obcZ3syiiwCrA==
-Message-ID: <sashiko-outbox-254816@kernel.org>
+	b=azht3dyF27toQEj/ypLs/UieFZwwlGzoMKUDUm73rLE0HfnJA2fKhS0l3kuc+LhtM
+	 tGh/mr9aRLtzzl7XZ352uybYEtfRPevOSFKTo+ui8NZ1L4kqWZ6exxOPryWPBJdw1M
+	 3mF6fASewuA2WGwEUObejB3DqSTOYA2n1iSrElDPZimD9yOvmAbiSrjp09b0j4TAjF
+	 RnMnVjNNXOV/Zdz4639BmPk6OblZ4v2VliAOaMZCzr5FYA5yIx/gH9LYzfpJCV8JYf
+	 rMTlrQTHIRZ79s47ajV2ejNK5GLjU/D4K2ENjDBWiwk/UJXZyFWbXJQnPJxQvp1+hV
+	 G4B4k38EFdP5w==
+Message-ID: <sashiko-outbox-254876@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/6] backlight: add Advantech EIO Backlight driver
+Subject: Re: [PATCH v3 6/6] watchdog: add Advantech EIO Watchdog driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ramiro Oliveira" <ramiro.oliveira@advantech.com>
 Cc: mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-watchdog@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261207-upstream-v3-v3-5-edf087ac8ae3@advantech.com>
+In-Reply-To: <20261207-upstream-v3-v3-6-edf087ac8ae3@advantech.com>
 References: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
- <20261207-upstream-v3-v3-5-edf087ac8ae3@advantech.com>
+ <20261207-upstream-v3-v3-6-edf087ac8ae3@advantech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:04:49 +0000
+Date: Mon, 07 Dec 2026 19:25:36 +0000
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -60,204 +60,514 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 17 potential
 issues to consider:
-- [Medium] backlight: eio_bl: 1-byte PMC read into int props->brightness
-  in bl_init()
-- [Medium] mfd: eio_core: pmc_clear() checks IBF instead of OBF before
-  draining data
-- [Medium] backlight: eio_bl missing platform module alias for
+- [High] watchdog: EIO_WATCHDOG Kconfig missing select WATCHDOG_CORE
+- [High] watchdog: wdt_isr() sleeps and locks mutex in hardirq and
+  double-reads REG_EVENT
+- [High] watchdog: uninitialized u32 hwirq passed to 1-byte pmc_read()
+  in wdt_get_irq_pmc()
+- [High] watchdog: wdt_set_timeout()/wdt_set_pretimeout() break HW event
+  updates and wdd state
+- [High] watchdog: eio_wdt: stale event timer, rollback bug, and
+  pretimeout race
+- [Medium] watchdog: Linux virq written to EC IRQ registers and
+  PMC/regmap type mismatches
+- [Medium] watchdog: eio_wdt: unconditional WDIOF_PRETIMEOUT and 10s
+  default pretimeout
+- [Medium] watchdog: eio_wdt: missing MODULE_ALIAS for platform MFD
   autoloading
-- [Medium] backlight: eio_bl bl_probe() returns 0 on failure and leaks
-  devm memory
-- [Low] backlight: eio_bl bl_init() performs unused PMC reads into
-  write-only fields
+- [Medium] watchdog: eio_wdt: eio_wdt_probe() masks errors as -EIO and
+  has dead code
+- [Medium] watchdog: eio_wdt: wdt_set_config() writes unsupported event
+  time registers
+- [Medium] watchdog: eio_wdt_probe() omits watchdog_set_nowayout()
+- [Medium] watchdog: eio_wdt: IRQ enabled before request and leaked on
+  probe fail/unbind
+- [Low] watchdog: eio_wdt: wdt_get_type() ignores invalid event_type and
+  NONE
+- [Low] watchdog: eio_wdt: missing little-endian conversion in
+  get_time()/set_time()
+- [Low] watchdog: eio_wdt: missing watchdog-parameters.rst entry for
+  event_type
+- [Low] watchdog: eio_wdt passes int pointers to u32 and unsigned int
+  parameters
+- [Low] watchdog: eio_wdt: unreachable if (ret) check in eio_wdt_probe()
 --
 
-commit 65660d8d4e76ee3f41e442c21d9faf2c0c03ec23
+commit 3547e21219d2df233518613518cbfae4efabf585
 Author: Ramiro Oliveira <ramiro.oliveira@advantech.com>
 
-backlight: add Advantech EIO Backlight driver
+watchdog: add Advantech EIO Watchdog driver
 
-This commit adds a backlight controller driver for Advantech EIO embedded
-controllers, communicating through PMC operations provided by the eio_core
-MFD driver.
+This commit adds the Advantech EIO watchdog driver as an MFD child of
+eio_core, communicating with the embedded controller through PMC
+operations and EC I/O registers.
 
-> diff --git a/drivers/video/backlight/eio_bl.c b/drivers/video/backlight/e=
-io_bl.c
+> diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
+> index 9902867b38e01..e8694da3406c0 100644
+> --- a/drivers/watchdog/Kconfig
+> +++ b/drivers/watchdog/Kconfig
+> @@ -265,6 +265,13 @@ config DA9062_WATCHDOG
+> =20
+>  	  This driver can be built as a module. The module name is da9062_wdt.
+> =20
+> +config EIO_WATCHDOG
+> +	tristate "Advantech EIO Watchdog"
+> +	depends on MFD_EIO
+> +	help
+> +	  Watchdog timer driver for the Advantech EIO.
+> +	  If unsure, say N.
+
+[Severity: High]
+Does EIO_WATCHDOG need select WATCHDOG_CORE?
+
+eio_wdt_probe() unconditionally calls devm_watchdog_register_device(),
+which is only built when CONFIG_WATCHDOG_CORE is enabled.  Without
+selecting it, enabling CONFIG_EIO_WATCHDOG without another watchdog driver
+(or building EIO_WATCHDOG=3Dy with WATCHDOG_CORE=3Dm) fails to link.
+
+> diff --git a/drivers/watchdog/eio_wdt.c b/drivers/watchdog/eio_wdt.c
 > new file mode 100644
-> index 0000000000000..95bd963d7a219
+> index 0000000000000..62610d84741c5
 > --- /dev/null
-> +++ b/drivers/video/backlight/eio_bl.c
-> @@ -0,0 +1,214 @@
+> +++ b/drivers/watchdog/eio_wdt.c
 
 [ ... ]
 
-> +static int pmc_read(struct device *mfd, u8 ctrl, u8 dev_id, void *data)
+> +/* Specify the pin triggered on pretimeout or timeout */
+> +static char *event_type =3D "NONE";
+> +module_param(event_type, charp, 0);
+> +MODULE_PARM_DESC(event_type, "Watchdog timeout event type (NONE, PWRBTN,=
+ IRQ, SCI, PIN)");
+
+[Severity: Low]
+Should the new event_type module parameter be documented in
+Documentation/watchdog/watchdog-parameters.rst?  This driver adds no
+driver-specific documentation file, and watchdog-parameters.rst lists
+module parameters for watchdog drivers that do not have their own doc.
+
+[ ... ]
+
+> +static int wdt_get_type(struct eio_wdt_dev *eio_wdt)
 > +{
-> +	struct pmc_op op =3D {
-> +		.cmd       =3D PMC_BL_READ,
-> +		.control   =3D ctrl,
-> +		.device_id =3D dev_id,
-> +		.payload   =3D (u8 *)data,
-> +		.size      =3D (ctrl =3D=3D BL_CTRL_FREQ) ? 4 : 1,
-> +	};
+> +	int i;
 > +
-> +	return eio_core_pmc_operation(mfd, &op);
+> +	for (i =3D 1; i < ARRAY_SIZE(type_strs); i++) {
+> +		if (strcasecmp(event_type, type_strs[i]) =3D=3D 0) {
+> +			if ((eio_wdt->support & EVENT_BIT(i)) =3D=3D 0) {
+> +				dev_err(eio_wdt->dev,
+> +					"This board doesn't support %s trigger type\n",
+> +					event_type);
+> +				return -EINVAL;
+> +			}
+> +			eio_wdt->event_type =3D i;
+> +			return 0;
+> +		}
+> +	}
+> +	return 0;
+> +}
+
+[Severity: Low]
+Should wdt_get_type() check type_strs[0] ("NONE") and reject unrecognized
+event_type values with -EINVAL?
+
+Starting the loop at 1 and falling through to return 0 silently accepts
+misspelled module parameters, and prevents an explicit event_type=3DNONE
+from overriding a non-NONE event type read from hardware by
+wdt_get_config().
+
+> +static int get_time(struct eio_wdt_dev *eio_wdt, u8 ctrl, u32 *val)
+> +{
+> +	int ret;
+> +
+> +	ret =3D pmc_read(eio_wdt->mfd, ctrl, val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* ms to sec */
+> +	*val /=3D 1000;
+> +
+> +	return 0;
+> +}
+> +
+> +static int set_time(struct eio_wdt_dev *eio_wdt, u8 ctrl, u32 time)
+> +{
+> +	/* sec to ms */
+> +	time *=3D 1000;
+> +
+> +	return pmc_write(eio_wdt->mfd, ctrl, &time);
+> +}
+
+[Severity: Low]
+Do get_time() and set_time() need le32_to_cpu() and cpu_to_le32()
+conversions?
+
+eio_core_pmc_operation() transfers op->payload byte-by-byte, and
+eio_core.c decodes 32-bit PMC values as little-endian.  Passing a
+host-endian u32 directly byte-swaps timer values on big-endian builds,
+which Kconfig does not currently exclude.
+
+> +static int set_reset_time(struct eio_wdt_dev *eio_wdt, u32 *event_time, =
+u32 *reset_time)
+> +{
+> +	/* Calculate event time and reset time */
+> +	if (eio_wdt->wdd.pretimeout && eio_wdt->wdd.timeout) {
+> +		if (eio_wdt->wdd.timeout < eio_wdt->wdd.pretimeout)
+> +			return -EINVAL;
+> +
+> +		*reset_time =3D eio_wdt->wdd.timeout;
+> +		*event_time =3D eio_wdt->wdd.timeout - eio_wdt->wdd.pretimeout;
+> +
+> +	} else if (eio_wdt->wdd.timeout) {
+> +		*reset_time =3D eio_wdt->wdd.timeout;
+> +		*event_time =3D eio_wdt->event_type ? eio_wdt->wdd.timeout : 0;
+> +	}
+> +
+> +	if (eio_wdt->event_type && !eio_wdt->wdd.pretimeout && !eio_wdt->wdd.ti=
+meout)
+> +		return -EINVAL;
+> +
+> +	/* Set reset time */
+> +	return set_time(eio_wdt, REG_RESET_EVENT_TIME, *reset_time);
+> +}
+> +
+> +static int wdt_set_timeout(struct watchdog_device *wdd, unsigned int tim=
+eout)
+> +{
+> +	int event_time, reset_time;
+> +	struct eio_wdt_dev *eio_wdt =3D watchdog_get_drvdata(wdd);
+> +
+> +	wdd->timeout =3D timeout;
+> +
+> +	return set_reset_time(eio_wdt, &event_time, &reset_time);
+> +}
+> +
+> +static int wdt_set_pretimeout(struct watchdog_device *wdd, unsigned int =
+pretimeout)
+> +{
+> +	int event_time, reset_time;
+> +	struct eio_wdt_dev *eio_wdt =3D watchdog_get_drvdata(wdd);
+> +
+> +	wdd->pretimeout =3D pretimeout;
+> +
+> +	return set_reset_time(eio_wdt, &event_time, &reset_time);
+> +}
+
+[Severity: High]
+Do wdt_set_timeout() and wdt_set_pretimeout() fail to update the hardware
+event timer and corrupt wdd->timeout / wdd->pretimeout on error?
+
+set_reset_time() only writes REG_RESET_EVENT_TIME and discards the
+computed event_time without updating type_regs[eio_wdt->event_type], so
+WDIOC_SETPRETIMEOUT never reprograms the hardware event timer while the
+watchdog is running.  Under EVENT_IRQ, disabling pretimeout with
+WDIOC_SETPRETIMEOUT(0) leaves REG_IRQ_EVENT_TIME armed, and when that
+stale IRQ fires, wdt_threaded_isr() sees !wdd.pretimeout and calls
+emergency_restart().
+
+Both callbacks also overwrite wdd->timeout or wdd->pretimeout before
+calling set_reset_time() without rolling back on error.  Because
+wdt_get_config() defaults wdd.pretimeout to 10s when reset_time is 0, a
+valid 1..9s WDIOC_SETTIMEOUT fails with -EINVAL and leaves
+wdd->timeout < wdd->pretimeout, breaking subsequent wdt_start() calls.
+
+In addition, set_reset_time() rejects timeout < pretimeout instead of <=3D,
+allowing timeout =3D=3D pretimeout to zero event_time, and passes an
+uninitialized *reset_time to set_time() when wdd.timeout is 0.
+
+[Severity: Low]
+Should event_time and reset_time in wdt_set_timeout() and
+wdt_set_pretimeout() be u32 instead of int?  Passing int * to
+set_reset_time(), which takes u32 *, causes pointer-signedness
+mismatches; wdt_get_irq_io() has the same mismatch passing &eio_wdt->irq
+(int *) to regmap_read() (unsigned int *).
+
+[ ... ]
+
+> +	/* Set every other times */
+> +	for (type =3D 1; type < ARRAY_SIZE(type_regs); type++) {
+> +		ret =3D set_time(eio_wdt, type_regs[type],
+> +			       (eio_wdt->event_type =3D=3D type) ? event_time : 0);
+> +		if (ret)
+> +			return ret;
+> +	}
+
+[Severity: Medium]
+Should wdt_set_config() skip event types not set in eio_wdt->support?
+
+wdt_get_config() checks (eio_wdt->support & EVENT_BIT(type)) before
+reading type_regs[type], but wdt_set_config() writes every event time
+register unconditionally.  On boards whose firmware does not support all
+four event types, a PMC error on an unsupported register aborts
+wdt_set_config() and prevents wdt_start() from starting the watchdog.
+
+[ ... ]
+
+> +static int wdt_get_irq_pmc(struct eio_wdt_dev *eio_wdt)
+> +{
+> +	int ret;
+> +	u32 hwirq;
+> +
+> +	ret =3D pmc_read(eio_wdt->mfd, REG_IRQ_NUMBER, &hwirq);
+> +	if (ret)
+> +		return ret;
+> +
+> +	eio_wdt->irq =3D irq_find_mapping(NULL, hwirq);
+> +	if (eio_wdt->irq > 0)
+> +		return 0;
+> +
+> +	eio_wdt->irq =3D hwirq;
+> +	dev_warn(eio_wdt->dev, "Using raw IRQ %u; consider adding IRQ domain su=
+pport\n", hwirq);
+> +
+> +	return 0;
+> +}
+
+[Severity: High]
+Does wdt_get_irq_pmc() read uninitialized stack bytes from hwirq?
+
+pmc_read() sets op.size to 1 byte for REG_IRQ_NUMBER, so
+eio_core_pmc_operation() only writes payload[0] and leaves the upper
+three bytes of u32 hwirq uninitialized (and puts the read byte in the MSB
+on big-endian hosts).  That garbage value then breaks irq_find_mapping(),
+corrupts eio_wdt->irq, and is printed to dmesg by dev_warn().  Reading
+into a u8 avoids both issues.
+
+[ ... ]
+
+> +	/* Set IRQ number */
+> +	ret =3D regmap_write(map, idx, IOREG_IRQ);
+> +	if (ret)
+> +		goto unlock;
+> +	ret =3D regmap_write(map, data, eio_wdt->irq);
+> +	if (ret)
+> +		goto unlock;
+> +unlock:
+> +	/* Lock back */
+> +	regmap_write(map, idx, IOREG_LOCK);
+> +	mutex_unlock(&eio_wdt->core->mutex);
+> +	return ret;
+> +}
+> +
+> +static int wdt_set_irq_pmc(struct eio_wdt_dev *eio_wdt)
+> +{
+> +	return pmc_write(eio_wdt->mfd, REG_IRQ_NUMBER, &eio_wdt->irq);
 > +}
 
 [Severity: Medium]
-Does pmc_clear() in the parent MFD driver check the wrong status bit before
-draining stale EC output?
+Does query_irq() write the Linux virtual IRQ back into the EC hardware
+IRQ registers?
 
-Every pmc_read() and pmc_write() calls eio_core_pmc_operation(), which calls
-pmc_clear() from commit "mfd: add Advantech EIO driver":
+wdt_get_irq_pmc() stores the Linux virq from irq_find_mapping() in
+eio_wdt->irq without keeping hwirq separately, and wdt_set_irq_io() /
+wdt_set_irq_pmc() then write eio_wdt->irq into IOREG_IRQ and
+REG_IRQ_NUMBER.  Whenever the Linux virq differs from the hardware IRQ
+number, this routes watchdog interrupts to the wrong hardware line.
 
-drivers/mfd/eio_core.c:pmc_clear() {
-	...
-	/* Check if input buffer blocked */
-	if ((pmc_read_status(dev, id) & EIO_PMC_STATUS_IBF) =3D=3D 0)
-		return;
-
-	/* Read out previous garbage */
-	if (regmap_read(eio->map, eio->pmc[id].data, &val))
-	...
-}
-
-When a previous EC transaction times out or leaves an unread byte waiting in
-the output buffer (OBF set, IBF clear), pmc_clear() returns early without
-reading pmc[id].data.  The next backlight read then immediately sees OBF set
-and consumes the stale byte instead of the new command's response.  It looks
-like pmc_clear() should test EIO_PMC_STATUS_OBF instead of EIO_PMC_STATUS_I=
-BF.
+Also, wdt_get_irq_io() skips irq_find_mapping() on its fallback path, and
+wdt_set_irq_pmc() passes a 4-byte int * to a 1-byte pmc_write(), which
+writes the wrong byte on big-endian hosts.
 
 [ ... ]
 
-> +	ret =3D pmc_read(dev, BL_CTRL_DUTY, id, &props->brightness);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Can this 1-byte PMC read corrupt props->brightness?
-
-props->brightness is a 4-byte int initialized to THERMAL_MAX (100) in
-bl_probe(), and pmc_read() writes only a single byte to
-((u8 *)&props->brightness)[0].  Because neither MFD_EIO nor BACKLIGHT_EIO
-restricts builds to little-endian architectures, on big-endian hosts this
-overwrites the most significant byte while leaving 0x64 in the low byte,
-corrupting the initial brightness.
-
-Even on little-endian hosts, skipping a local u8 temporary and not clamping
-to THERMAL_MAX allows an EC value above 100 to leave props->brightness above
-props->max_brightness.  Separately, the BL_CTRL_FREQ read below writes a
-4-byte little-endian EC payload directly into host-endian u32
-eio_bl->bri_freq without le32_to_cpu().  Reading BL_CTRL_DUTY into a local
-u8 and clamping it to THERMAL_MAX would avoid the endianness and bounds bug=
-s.
-
+> +static irqreturn_t wdt_isr(int irq, void *arg)
+> +{
+> +	struct eio_wdt_dev *eio_wdt =3D arg;
+> +	u8 status =3D wdt_get_irq_event(eio_wdt) & FLAG_TRIGGER_IRQ;
 > +
-> +	ret =3D pmc_read(dev, BL_CTRL_INVERT, id, &eio_bl->bri_invert);
-> +	if (ret)
-> +		return ret;
+> +	if (!status)
+> +		return IRQ_NONE;
 > +
-> +	ret =3D pmc_read(dev, BL_CTRL_FREQ, id, &eio_bl->bri_freq);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D pmc_read(dev, BL_CTRL_ENABLE_INVERT, id, &eio_bl->bl_power_inve=
-rt);
-> +	if (ret)
-> +		return ret;
+> +	return IRQ_WAKE_THREAD;
+> +}
 
-[Severity: Low]
-Are these three PMC reads needed if bri_invert, bri_freq, and bl_power_inve=
-rt
-are never read anywhere in the driver?
+[Severity: High]
+Can wdt_isr() sleep and self-deadlock in hardirq context?
 
-Each pmc_read() holds the parent MFD's shared eio->mutex across polled byte
-transfers, and an EC error on any of these unused controls aborts backlight
-registration.  Dropping these reads and the write-only fields (along with
-status and enabled, which are only used locally in bl_init()) would also let
-pmc_read() and pmc_write() take a fixed 1-byte u8 * instead of void *.
+eio_wdt_probe() registers wdt_isr() as the primary hardirq handler with
+IRQF_ONESHOT, so it runs in atomic context.  wdt_isr() ->
+wdt_get_irq_event() -> pmc_read() -> eio_core_pmc_operation() acquires
+eio->mutex and sleeps in pmc_clear() (usleep_range()) and
+eio_core_pmc_wait() (regmap_read_poll_timeout()), which triggers
+scheduling-while-atomic and self-deadlocks the CPU if the interrupted
+context already holds eio->mutex (for example during wdt_ping() or an
+eio_core sysfs read):
 
-As minor cleanups, BACKLIGHT_EIO in drivers/video/backlight/Kconfig
-redundantly depends on BACKLIGHT_CLASS_DEVICE inside an existing
-if BACKLIGHT_CLASS_DEVICE block, linux/uaccess.h, linux/mfd/core.h, and the
-BL_ENABLE_* macros are unused, and THERMAL_MAX is a misleading name for the
-maximum backlight duty.
+wdt_ping()
+  eio_core_pmc_operation()
+    mutex_lock(&eio->mutex)
+    <hardirq>
+      wdt_isr()
+        wdt_get_irq_event()
+          eio_core_pmc_operation()
+            mutex_lock(&eio->mutex)  <-- self-deadlock
 
-[ ... ]
+In addition, wdt_threaded_isr() calls wdt_get_irq_event() a second time,
+which doubles PMC traffic and drops the event if REG_EVENT is
+clear-on-read.  Passing NULL as the primary handler with IRQF_ONESHOT
+defers the single REG_EVENT read safely to wdt_threaded_isr().
 
-> +		eio_bl =3D devm_kzalloc(dev, sizeof(*eio_bl), GFP_KERNEL);
-> +		if (!eio_bl)
-> +			return -ENOMEM;
+> +static irqreturn_t wdt_threaded_isr(int irq, void *arg)
+> +{
+> +	struct eio_wdt_dev *eio_wdt =3D arg;
+> +	u8 status =3D wdt_get_irq_event(eio_wdt) & FLAG_TRIGGER_IRQ;
 > +
-> +		eio_bl->mfd =3D dev->parent;
-> +		eio_bl->id  =3D id;
+> +	if (!status)
+> +		return IRQ_NONE;
 > +
-> +		ret =3D bl_init(eio_bl, id, &props);
-> +		if (ret) {
-> +			dev_dbg(dev, "%d No Backlight %u enabled!\n", ret, id);
-> +			continue;
-> +		}
-> +
-> +		snprintf(name, sizeof(name), "%s%u", pdev->name, id);
-> +
-> +		bl =3D devm_backlight_device_register(dev, name, dev, eio_bl, &bl_ops,=
- &props);
-> +		if (IS_ERR(bl)) {
-> +			ret =3D PTR_ERR(bl);
-> +			if (ret =3D=3D -EPROBE_DEFER)
-> +				return ret;
-> +
-> +			dev_err(dev, "register %s failed: %d\n", name, ret);
-> +			continue;
-> +		}
+> +	if (eio_wdt->wdd.pretimeout) {
+> +		watchdog_notify_pretimeout(&eio_wdt->wdd);
+> +	} else {
+> +		dev_crit(eio_wdt->dev, "Watchdog expired, rebooting\n");
+> +		emergency_restart();
 > +	}
 > +
-> +	return 0;
+> +	return IRQ_HANDLED;
+> +}
 
-[Severity: Medium]
-Should bl_probe() return an error when no backlight channel is registered,
-and free unused eio_bl allocations?
+[Severity: High]
+Does wdt_threaded_isr() have a data race on eio_wdt->wdd.pretimeout with
+wdt_set_pretimeout()?
 
-If bl_init() fails or devm_backlight_device_register() returns an error oth=
-er
-than -EPROBE_DEFER, the loop continues without calling devm_kfree(dev, eio_=
-bl)
-and bl_probe() still returns 0.  On boards with no enabled backlight channe=
-ls
-or on registration failures, bl_driver stays bound with zero backlight
-devices registered and the abandoned eio_bl allocations remain pinned in
-devres until unbind.  Freeing eio_bl on skip (or allocating after bl_init())
-and returning an error when no backlight was registered would fix both.
+wdt_set_pretimeout() updates wdd->pretimeout under wd_data->lock (without
+updating hardware REG_IRQ_EVENT_TIME or rolling back on error), while
+wdt_threaded_isr() reads eio_wdt->wdd.pretimeout concurrently without
+holding any lock or using READ_ONCE()/WRITE_ONCE():
+
+CPU0                              CPU1
+wdt_set_pretimeout(0)
+  wdd->pretimeout =3D 0
+  set_reset_time()
+    /* REG_IRQ_EVENT_TIME left
+       armed at old pretimeout */
+                                  wdt_threaded_isr()
+                                    if (eio_wdt->wdd.pretimeout)
+                                    else
+                                      emergency_restart()  <-- early reboot
+
+Synchronizing pretimeout updates with the IRQ handler and reprogramming
+the hardware event register before clearing wdd->pretimeout avoids both
+the data race and the premature restart.
 
 [ ... ]
 
-> +static struct platform_driver bl_driver =3D {
-> +	.probe  =3D bl_probe,
-> +	.driver =3D {
-> +		.name =3D "eio_bl",
-> +	},
+> +static struct watchdog_info wdinfo =3D {
+> +	.identity =3D KBUILD_MODNAME,
+> +	.options  =3D WDIOF_SETTIMEOUT | WDIOF_KEEPALIVEPING |
+> +		    WDIOF_PRETIMEOUT | WDIOF_MAGICCLOSE,
 > +};
-> +
-> +module_platform_driver(bl_driver);
-> +
-> +MODULE_AUTHOR("Wenkai Chung <wenkai.chung@advantech.com.tw>");
-> +MODULE_AUTHOR("Ramiro Oliveira <ramiro.oliveira@advantech.com>");
-> +MODULE_DESCRIPTION("Backlight driver for Advantech EIO embedded controll=
-er");
-> +MODULE_LICENSE("GPL");
 
 [Severity: Medium]
-Will eio_bl autoload when CONFIG_BACKLIGHT_EIO is built as a module?
+Should WDIOF_PRETIMEOUT only be advertised when event_type is EVENT_IRQ?
 
-eio_core registers this child via MFD_CELL_NAME("eio_bl"), which emits a
-MODALIAS=3Dplatform:eio_bl uevent, but bl_driver has neither
-MODULE_ALIAS("platform:eio_bl") nor a platform_device_id table with
-MODULE_DEVICE_TABLE(platform, ...).  Without one, udev/kmod cannot load
-eio_bl.ko automatically when eio_core probes.
+wdinfo sets WDIOF_PRETIMEOUT unconditionally even under the default
+event_type=3DNONE (or PWRBTN/SCI/PIN), where no pretimeout IRQ handler is
+registered and watchdog_notify_pretimeout() is never called.  This also
+prevents CONFIG_WATCHDOG_HRTIMER_PRETIMEOUT from providing software
+pretimeout fallback, since watchdog_hrtimer_pretimeout_start() requires
+WDIOF_PRETIMEOUT to be unset.
+
+In addition, wdt_get_config() sets wdd.pretimeout to WATCHDOG_PRETIMEOUT
+(10s) under EVENT_NONE when hardware reset_time is 0, causing valid
+1..9s WDIOC_SETTIMEOUT requests to fail with -EINVAL even though no
+pretimeout event is configured.
+
+[ ... ]
+
+> +	ret =3D wdt_init(eio_wdt);
+> +	if (ret) {
+> +		dev_err(dev, "wdt_init fail\n");
+> +		return -EIO;
+> +	}
+> +
+> +	if (eio_wdt->event_type =3D=3D EVENT_IRQ) {
+> +		ret =3D devm_request_threaded_irq(dev, eio_wdt->irq,
+> +						wdt_isr, wdt_threaded_isr,
+> +						IRQF_SHARED | IRQF_ONESHOT, pdev->name,
+> +						eio_wdt);
+> +		if (ret) {
+> +			dev_err_probe(dev, ret, "IRQ %u request fail: Disabled.\n",
+> +				eio_wdt->irq);
+> +			return ret;
+> +		}
+> +	}
+
+[Severity: Medium]
+Should eio_wdt_probe() propagate the error code from wdt_init() instead
+of replacing it with -EIO?
+
+wdt_init() returns -ENODEV when the board's EC firmware does not support
+the watchdog (and -EINVAL for an unsupported event_type).  Masking
+-ENODEV as -EIO makes the driver core log probe failures on every EIO
+board without a watchdog, since eio_core unconditionally instantiates the
+eio_wdt MFD cell.
+
+Also, the dev_err_probe() above formats signed int eio_wdt->irq with %u,
+eio_wdt->last_time is written but never read, and linux/acpi.h,
+linux/gpio/consumer.h, and linux/uaccess.h are unused includes.
+
+[Severity: Medium]
+Does enabling the EC watchdog IRQ inside wdt_init() leave hardware IRQ
+routing active on probe failure and driver unbind, and reverse teardown
+ordering?
+
+wdt_init() -> query_irq() -> wdt_set_irq() enables IOREG_WDT_STATUS and
+programs IOREG_IRQ / REG_IRQ_NUMBER before devm_request_threaded_irq() is
+called, with no matching disable on probe failure or driver unbind.  If
+devm_request_threaded_irq() or devm_watchdog_register_device() fails, or
+when the driver unbinds, the EC IRQ remains enabled with no handler
+attached.
+
+Furthermore, requesting the IRQ before devm_watchdog_register_device()
+means devres unregisters wdd before freeing the IRQ.  Because
+watchdog_stop_on_unregister() only stops the watchdog when WDOG_ACTIVE is
+set, a boot-enabled watchdog can still fire wdt_threaded_isr() during
+probe before registration completes or during unbind after
+devm_watchdog_unregister_device() has cleared wdd->gov and freed wdd->id.
+
+[ ... ]
+
+> +	if (ret) {
+> +		dev_err(dev, "Init timeout fail\n");
+> +		return ret;
+> +	}
+
+[Severity: Low]
+Is this if (ret) check dead code?  Both wdt_init() and
+devm_request_threaded_irq() return immediately on non-zero ret, and
+nothing between them and this check assigns to ret, so it is unreachable.
+
+> +	watchdog_stop_on_reboot(&eio_wdt->wdd);
+> +	watchdog_stop_on_unregister(&eio_wdt->wdd);
+
+[Severity: Medium]
+Should eio_wdt_probe() call watchdog_set_nowayout(&eio_wdt->wdd,
+WATCHDOG_NOWAYOUT)?
+
+The watchdog core does not set WDOG_NO_WAY_OUT from
+CONFIG_WATCHDOG_NOWAYOUT automatically, so without calling
+watchdog_set_nowayout() kernels built with CONFIG_WATCHDOG_NOWAYOUT=3Dy
+will still allow the watchdog to be stopped on close.
+
+[ ... ]
+
+> +static struct platform_driver eio_wdt_driver =3D {
+> +	.probe  =3D eio_wdt_probe,
+> +	.driver =3D {
+> +		.name =3D "eio_wdt",
+> +	},
+> +};
+> +module_platform_driver(eio_wdt_driver);
+
+[Severity: Medium]
+Is MODULE_ALIAS("platform:eio_wdt") (or a platform_device_id table with
+MODULE_DEVICE_TABLE) missing?
+
+eio_core registers this child via MFD_CELL_NAME("eio_wdt"), which emits
+MODALIAS=3Dplatform:eio_wdt.  Without a matching module alias, building
+CONFIG_EIO_WATCHDOG=3Dm will not autoload eio_wdt.ko when eio_core loads.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-upstream-v=
-3-v3-0-edf087ac8ae3@advantech.com?part=3D5
+3-v3-0-edf087ac8ae3@advantech.com?part=3D6
