@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668190;
-	b=Bh3eJmLW4Wt1ig1WdDmuPZMS+p5w0LelSQbY7LD18B+crcHVkkieemqKrfYh1gm/kqX9
-	 B3ST9rF8wE24EJtqVPTwpOLN/sUBdLVeFiNbX09FLfKOxsGzJl5Vj34JoZBgnLKP5NWpX
-	 K5EuaEM85pYKz/JxMSoT4iaTARfbaRfCyNuLAQZE4450frYiBjvj/w3h/IrLgmP38d0Ii
-	 OwNVmLDdTz/TU10cUZ3RNYi/hah54A4xAOIAr0Xk4u3unoK8HHhc+J4rhlFWsJQEsr6kY
-	 cQF972LQG/g4EzATxlDQyMFiWI3lDMhT6xCWfX0sMSzcJd4/+JONznhOlNqO9vw1yeg==
+	t=1796669610;
+	b=KQcwf1anziEirifKsDPYSYv7QIqXhm48EXF4gZvgwWp88ELunk7BcXdopATVIIscb9+Y
+	 DkZnoxCxWIxwt6pN3SBJg0nkEPmULjB99J+m6GsJD4PWy1FlOfXaKIkbAokSZ2+bFaGF7
+	 PselrAX3YnzXK6ebZO0nB9LwjZEDbxOLzgGaWyR7pyu23Qh/kyW0JNrfZAkXpIi2drBY7
+	 H1oJb+u/fQADPhRfKc0KUFN/X1neyX3k5OcmIuZyMn/Fc0gW+LRk3fpGrDu/IjI7u2wio
+	 7fFrL6H13cgigAwf6HjNpWmseVsfcuMbZ97WzycLsooJ1uWYyhHuYS8sZ6N0LPswFqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669610;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=OUw6KkchK/DY0qf/nxSAoNLDGQUKvBev6NS2NfhzSdU=;
-	b=U/sNTyEZyoXUkgChwcCOsrpk7+DeTgtBnrRTy68+Zu20Y+3PyLvaR7IKErBTSaIl4qif
-	 QPhsX78OobVd+TMzejloruJY5U0zZlzOn0uvzZDv83FvkD6Jc8J0UHLssP9pvg7+timzj
-	 eE7sbK/jvhXBALkY33aU6GAkW7oD4A6ZtzbhwwToEyuz5beDvEfk0tboFQQpI7SzKFNIJ
-	 nhI8ZkRmqq12CgGwV/klp5g2yuwADAx2IYgh+YNuKSR/3IgRm2qeeN0KvHvCqJQv2NK7I
-	 0IK4uful12H7y5qFy57x3wiaThAUyzaDB4NzA0euM/V7Z0ML80eTDq2lquiKOQQwiwg==
+	bh=sw+7pxxjlxkLg3WhwGJ2jI4i0vd2gFtZc5UtOg9ZT1o=;
+	b=0Xc5+vWURUXB6rDaQkqD+IDde0JUixThT4eoeGmik3Wwt8whNdv0FRWv94rTF/C95Qy6
+	 S3FOu/itoiWMSmviItATYqnmdhyWSM165er7/6jhTRjENjOtumgl1Q8mbLT1nMJsu5IyQ
+	 MiOb286byg3ZY6tyU01lUAW7NPMrYElGwBPN1K2VgVzl8IEFteV3wndmAW0DvpHVyU7PP
+	 XEOottYv3mz+xsOCUPcHUW/kOnr15njSlEW/isCk1y7ExwwZjKG8IOMMfc8rzhKKUtFOT
+	 EwqBolgim2t0pR3SandFTgyTvzJ0V1YI7AXLqPlvE/1oT++LVfgeAy27oqmQuzqisgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3cAuZxo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRVYUV5D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EDC606A686;
-	Mon,  7 Dec 2026 18:29:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C2CC606A31D;
+	Mon,  7 Dec 2026 18:53:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3cAuZxo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B8981F00936;
-	Mon,  7 Dec 2026 18:29:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRVYUV5D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D06F1F0093B;
+	Mon,  7 Dec 2026 18:53:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796668189;
-	bh=OUw6KkchK/DY0qf/nxSAoNLDGQUKvBev6NS2NfhzSdU=;
+	s=k20260515; t=1796669609;
+	bh=sw+7pxxjlxkLg3WhwGJ2jI4i0vd2gFtZc5UtOg9ZT1o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j3cAuZxoio5E7DNMoKdi4QUaSxkUjaSivDClhW6qJNPyuo1sAnR6v8037tGMH3zyA
-	 iSidIar9Iyg4GlSQ1NoY5l92WWkujaJTeM+Hm9N19rs9bDr9RxdStMUfNGEk7ijCFA
-	 Yj05kOXFGgqb9hSFig+5Y7nL3BbvwO4ciMiPNncZV/Z19jtbAEXXjlrVCyWS6tConu
-	 f1zpjUjRJ5P9E1xrn9C6z9jM9UPOOoBec+LUcbVEhlDZIf+H1v40cQSoQj9Tp5s1MG
-	 N24RZV6IOSMm7slcNBQrG2lJYR17iwL8zLB5rH5IDTLnaFfWM90jciep/ptyW6eBd+
-	 FJ0cOBaCe+7zA==
-Message-ID: <sashiko-outbox-254735@kernel.org>
+	b=YRVYUV5D6M4raXbyHp/U1+L3b29S2G7/RWbXD9Ypbug+4xcasywxX9Z+wvroZPitQ
+	 Ww3/5c41Ax2oUAN8aNOuR7NkwNz68/R0FTsNyKV6zr5pPniVWZuWHEV1acjzVkGOGT
+	 /VWD2jgddfNIYTBiX0njbpbVGeIZt/4mpP6/iDn2aUFIVqbO76MdotvUPqW77OLJMl
+	 GpVPkFOMmWU9sgMRP1yMl2DC21JhgMeUOIv9Gc4l6i0QfhOZuTCRW/uSzFDLEy3jm/
+	 DFuKLd14wUWYU8oEd/5uvwiNnKrLABDrnpk4rGWyZtLDWg4CRPjaLnGb+iXD4WQKNE
+	 6/QtWzDreVcWA==
+Message-ID: <sashiko-outbox-254795@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/6] hwmon: add Advantech EIO Hardware Monitor driver
+Subject: Re: [PATCH v3 4/6] i2c: add Advantech EIO I2C driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ramiro Oliveira" <ramiro.oliveira@advantech.com>
 Cc: mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-watchdog@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261207-upstream-v3-v3-3-edf087ac8ae3@advantech.com>
+In-Reply-To: <20261207-upstream-v3-v3-4-edf087ac8ae3@advantech.com>
 References: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
- <20261207-upstream-v3-v3-3-edf087ac8ae3@advantech.com>
+ <20261207-upstream-v3-v3-4-edf087ac8ae3@advantech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 18:29:48 +0000
+Date: Mon, 07 Dec 2026 18:53:29 +0000
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -60,480 +60,612 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 20 potential
+Thank you for your contribution! Sashiko AI review found 31 potential
 issues to consider:
-- [High] hwmon: thermal zones in eio-hwmon are never unregistered on
-  removal
-- [Medium] hwmon: double-unregister UAF of devm cooling device in
-  fan_thermal_init()
-- [Medium] hwmon: stale ERR_PTR and freed pointers left in eio thermal
-  arrays on error
-- [Medium] hwmon: eio_fan_should_bind() cross-binds fan zones to
-  unrelated fan cdevs
-- [Medium] hwmon: wrong-width and host-endian pointers passed to PMC
-  byte transfers
-- [Medium] hwmon: eio-hwmon lacks MODULE_ALIAS or id_table for module
-  autoloading
-- [Medium] hwmon: thermal_zone_init() overwrites 60C throttle limit and
-  mishandles setup
-- [Medium] hwmon: eio-hwmon: hwmon_probe() runs thermal init when
-  CONFIG_THERMAL=3Dn
-- [Medium] hwmon: eio-hwmon: unchecked PMC transfers in
-  thermal_zone_init()
-- [Medium] hwmon: eio-hwmon: thermal_zone_device_disable() call is a
-  no-op
-- [Medium] hwmon: eio-hwmon: unlocked multi-step fan PMC ops race across
-  callbacks
-- [Medium] hwmon: eio-hwmon: eio_is_visible() exposes unsupported temp
-  trips and labels
-- [Medium] hwmon: (eio) cross-bound fan cdevs and duplicate thermal zone
-  names
-- [Medium] hwmon: (eio) undocumented racy fan_mode sysfs ABI and loose
-  input parsing
-- [Medium] hwmon: eio: thermal callbacks scan pointer arrays before
-  assignment
-- [Medium] hwmon: eio-hwmon: fan_thermal_init() adds undocumented
-  fan_mode attr post-add
-- [Low] hwmon: eio-hwmon: pmc_write() ignores inconsistent write flags
-- [Low] hwmon: eio-hwmon: label typo, unused PMC reads, missing docs and
-  changelog
-- [Low] hwmon: (eio) MFD layering overlap, missing docs, and incomplete
-  changelog
-- [Low] hwmon: eio-hwmon: fan_mode_store() prefix match accepts trailing
-  garbage
+- [High] i2c: eio: leaked i2c_chan->lock on early error returns in
+  smb_access()
+- [High] i2c: eio: uninitialized data->block[0] read in smb_access()
+  block reads
+- [High] i2c: eio: eio_reg_or() via regmap_update_bits() drops W1C
+  clears
+- [High] i2c: eio: broken STOP, repeated START, and read sequencing in
+  i2c_xfer()
+- [High] i2c: eio: smb_access() skips SMB_HC2_E32B setup on SMBus block
+  reads
+- [Medium] i2c: eio: declaration after case label in smb_access() breaks
+  GNU11
+- [Medium] i2c: eio: smbus_xfer() drops I2C_M_RD on I2C_SMBUS_QUICK
+  reads
+- [Medium] i2c: eio: smbus_xfer() rejects valid 32-byte I2C block writes
+- [Medium] i2c: eio: Kconfig I2C_EIO missing select REGMAP
+- [Medium] i2c: eio: smbus_xfer() ignores is_read for I2C_SMBUS_QUICK
+- [Medium] i2c: eio: smbus_xfer() breaks 32-byte I2C block writes
+- [Medium] i2c: eio: wait_ready() failure resets bus and clears foreign
+  INUSE
+- [Medium] i2c: eio: switch_i2c_mode() does not wait for SMB_HC2_SRESET
+- [Medium] i2c: eio: load_i2c() unlocks pnp_mutex before
+  REG_EXT_MODE_EXIT write
+- [Medium] i2c: eio: load_i2c() uses unclaimed I/O ports without range
+  check
+- [Medium] i2c: eio: missing MODULE_ALIAS prevents automatic module
+  loading
+- [Medium] i2c: eio: Kconfig I2C_EIO omits select REGMAP
+- [Medium] i2c: eio: non-standard fault codes break retry and spam logs
+  on NACK
+- [Medium] i2c: eio: wait_bus_free() busy-waits up to 20 ms via
+  fsleep(1)
+- [Medium] i2c: eio: polling loops check timeout before register read
+  and return -ETIME
+- [Medium] i2c: eio: wait_bus_free() busy-waits in udelay(1) on shared
+  regmap spinlock
+- [Medium] i2c: eio: linear fsleep(cnt++) loops cause per-byte busy-wait
+  and wakeup storms
+- [Medium] i2c: eio: 10 ms I2C_TIMEOUT is shorter than valid SMBus block
+  transfers
+- [Medium] i2c: eio: smb_access() skips reading reply for
+  I2C_SMBUS_BLOCK_PROC_CALL
+- [Medium] i2c: eio: set_freq() truncating division overclocks bus above
+  requested freq
+- [Medium] mfd: eio_probe() checks devm_ioport_map() with IS_ERR()
+  instead of NULL
+- [Medium] i2c: read_data() and clr_inuse() mishandle W1C SMB_HS_INUSE
+  semaphore
+- [Low] i2c: eio: deprecated master_xfer, empty probe success, wrong
+  commit msg
+- [Low] i2c: eio: SMBus word transfers use data->block instead of
+  data->word
+- [Low] i2c: eio: eio_i2c_probe() retains unused devm_kzalloc() channel
+  structs
+- [Low] i2c: eio: dereference of data before NULL check in smbus_xfer()
 --
 
-commit 9a78c93a159fdf08119c8a6c338e5f9c1838dbaf
+commit c5e850012fd6f34ce5ec5ff9d394d1dd60e954e9
 Author: Ramiro Oliveira <ramiro.oliveira@advantech.com>
 
-hwmon: add Advantech EIO Hardware Monitor driver
+i2c: add Advantech EIO I2C driver
 
-This commit adds the eio-hwmon platform driver for Advantech EIO embedded
-controllers, exposing voltage, current, temperature, fan, and intrusion
-sensors over PMC alongside temperature and fan thermal zones and fan
-cooling devices.
+This commit adds an I2C and SMBus controller driver for Advantech EIO
+embedded controllers as a child of the eio_core MFD driver, discovering up
+to four channels via Super-I/O PNP registers.
 
-> Add a hardware monitoring driver for Advantech EIO embedded controllers.
-> It communicates with the embedded controller through PMC using the eio_co=
-re
-> framework. Sensor values are accessed through dedicated PMC commands.
->
-> Designed as a child driver of the eio_core MFD driver and is automatically
-> probed when the core driver is loaded.
+> diff --git a/drivers/i2c/busses/Kconfig b/drivers/i2c/busses/Kconfig
+> index b49fd8bc59bef..ec326cc68276d 100644
+> --- a/drivers/i2c/busses/Kconfig
+> +++ b/drivers/i2c/busses/Kconfig
+> @@ -660,6 +660,12 @@ config I2C_DIGICOLOR
+>  	  This driver can also be built as a module.  If so, the module
+>  	  will be called i2c-digicolor.
+> =20
+> +config I2C_EIO
+> +	tristate "Advantech EIO I2C bus"
+> +	depends on MFD_EIO
+> +	help
+> +	  Say Y or M to build support for Advantech EIO I2C block.
 
-[Severity: Low]
-Should this driver bundle thermal zones and fan cooling devices when
-drivers/mfd/eio_core.c already instantiates separate eio_thermal and eio_fan
-MFD cells?
+[Severity: Medium]
+Should I2C_EIO select REGMAP?  Neither MFD_EIO nor I2C selects REGMAP or
+REGMAP_MMIO, so a minimal or randconfig build with CONFIG_REGMAP=3Dn compil=
+es
+i2c-eio.c against the disabled stubs where dev_get_regmap() returns NULL and
+eio_i2c_probe() always fails with -ENODEV.  MFD_EIO also needs select
+REGMAP_MMIO so devm_regmap_init_mmio() links.
 
-The commit message also omits the thermal zones, cooling devices, fan
-control, and custom fan_mode sysfs attribute added by this patch, and
-Documentation/hwmon/eio-hwmon.rst is missing as required by
-Documentation/hwmon/submitting-patches.rst.
+[Severity: Medium]
+Without select REGMAP on I2C_EIO, every regmap_read(), regmap_write(), and
+regmap_update_bits() call in i2c-eio.c compiles to the CONFIG_REGMAP=3Dn
+stubs in include/linux/regmap.h that emit WARN_ONCE() and return -EINVAL
+whenever no unrelated driver enables CONFIG_REGMAP.
 
-> diff --git a/drivers/hwmon/eio-hwmon.c b/drivers/hwmon/eio-hwmon.c
+> diff --git a/drivers/i2c/busses/i2c-eio.c b/drivers/i2c/busses/i2c-eio.c
 > new file mode 100644
-> index 0000000000000..ca7518045a7ef
+> index 0000000000000..8e3f90789d2a7
 > --- /dev/null
-> +++ b/drivers/hwmon/eio-hwmon.c
-> @@ -0,0 +1,1056 @@
+> +++ b/drivers/i2c/busses/i2c-eio.c
 
 [ ... ]
 
-> +		  "oem0", "oem1", "oem", "oem3" },
-
-[Severity: Low]
-Is "oem" a typo for "oem2" in sen_info[TEMP].labels?
-
-Separately, fan_thermal_init() reads CTRL_PWM_HIGH and CTRL_PWM_LOW into
-unused pwm_hi/pwm_lo variables (failing init with -EIO if either read
-fails), sen_info[].name, sen_info[].item[], and thermal_trip.priv are never
-read, and hwmon_init() duplicates its sensor enumeration loop for FAN.  The
-missing Documentation/hwmon/eio-hwmon.rst and incomplete commit message
-also need updating.
-
-[ ... ]
-
-> +	{ TEMP,     0x20, 2, false }, { TEMP,	  0x21, 2, false },
-> +	{ TEMP,     0x30, 2, false }, { TEMP,	  0x31, 2, false },
-> +	{ TEMP,     0x40, 2, false }, { TEMP,	  0x41, 2, false },
-> +
-> +	{ FAN,      0x00, 1, false }, { FAN,      0x01, 1, false },
-> +	{ FAN,      0x02, 1, true  }, { FAN,      0x03, 1, true  },
-> +	{ FAN,      0x10, 1, false }, { FAN,      0x11, 1, true  },
-
-[Severity: Low]
-Why are TEMP controls 0x20..0x41 and FAN 0x10 (CTRL_VALUE) marked with
-write =3D false when eio_tz_change_mode(), eio_tz_set_trip_temp(),
-thermal_zone_init(), and eio_fan_cdev_set_cur_state() all pass them to
-pmc_write()?
-
-pmc_write() never checks eio_hwmon_ctrl_param[idx].write (nor WARN_ON(!data)
-as pmc_read() does), leaving the table metadata contradicting actual writes.
-
-[ ... ]
-
-> +	return pmc_write(eio->mfd, TEMP, i, ctrl, &val);
-> +}
-> +
-> +static int eio_tz_change_mode(struct thermal_zone_device *tzd,
-> +			      enum thermal_device_mode mode)
-> +{
-> +	struct eio_hwmon_dev *eio =3D thermal_zone_device_priv(tzd);
-> +	int trip, ret, i;
-> +
-> +	for (i =3D 0; i < EIO_MAX_TEMP; i++) {
-> +		if (eio->tzd[i] =3D=3D tzd)
-> +			break;
-> +	}
-> +	if (i >=3D EIO_MAX_TEMP)
-> +		return -ENODEV;
-> +
-> +	for (trip =3D 0; trip < TRIP_NUM; trip++) {
-> +		ret =3D pmc_write(eio->mfd, TEMP, i, ctrl_sts_map[trip], &mode);
-> +		if (ret)
-> +			return ret;
-> +	}
+> +#define I2C_TIMEOUT		(10 * USEC_PER_MSEC)
 
 [Severity: Medium]
-Can passing host-endian and wrong-width integer pointers to pmc_read() and
-pmc_write() corrupt values on big-endian hosts?
-
-The PMC wire format is little-endian, yet all 2-byte thermal accesses pass
-host-endian &u16 directly without cpu_to_le16()/le16_to_cpu().  In
-addition, eio_tz_change_mode() passes a 4-byte enum (&mode) and
-thermal_zone_init() passes a 4-byte int (&throttle_temp) to 2-byte writes
-(sending 0x00, 0x00 on big-endian), while thermal_zone_init() reads 1-byte
-CTRL_TYPE into 2-byte u16 name_idx (shifting non-zero indices into the MSB
-and failing the bounds check with -EINVAL).
+Is 10 ms long enough for a 32-byte SMBus block transfer?  set_freq() accepts
+frequencies down to 8 kHz, and smb_access() waits for the entire block
+transaction in one wait_busy() call; a 32-byte block read takes ~324 SCL
+cycles (~10.8 ms at 30 kHz, ~40.5 ms at 8 kHz), and SMBus allows up to 25 ms
+of slave clock stretching even at 100 kHz.
 
 [ ... ]
 
-> +static bool eio_fan_should_bind(struct thermal_zone_device *tzd,
-> +				const struct thermal_trip *trip,
-> +				struct thermal_cooling_device *cdev,
-> +				struct cooling_spec *spec)
+> +static int wait_busy(struct eio_i2c_chan *i2c_chan)
 > +{
-> +	struct eio_hwmon_dev *eio =3D thermal_zone_device_priv(tzd);
+> +	ktime_t time_end =3D ktime_add_us(ktime_get(), I2C_TIMEOUT);
+> +	unsigned int reg =3D eio_chan_reg(i2c_chan, I2C_REG_STAT, SMB_REG_HS);
+> +	unsigned int target =3D eio_chan_reg(i2c_chan, I2C_STAT_BUSY, SMB_HS_BU=
+SY);
+> +	unsigned int val;
+> +	int cnt =3D 0;
 > +
-> +	if (!eio)
-> +		return false;
+> +	do {
+> +		fsleep(cnt++);
 > +
-> +	for (int i =3D 0; i < EIO_MAX_FAN; i++) {
-> +		if (eio->fan_cdev[i] =3D=3D cdev)
-> +			return true;
-> +	}
+> +		if (ktime_after(ktime_get(), time_end)) {
+> +			dev_err(eio_dev(i2c_chan), "Wait I2C bus busy timeout\n");
+> +			return -ETIME;
+> +		}
 > +
-> +	return false;
-> +}
-
-[Severity: Medium]
-Does eio_fan_should_bind() bind each fan thermal zone to every previously
-registered fan cooling device instead of only its matching channel?
-
-Because tzd is never matched against the same index i, on boards with
-multiple fans fan_tzd[k] binds to fan_cdev[0..k].  Higher-indexed fan zones
-then drive lower-indexed fans' cooling devices and multiply periodic PMC
-polling traffic under the shared MFD eio->mutex.
-
-[ ... ]
-
-> +	for (mode_idx =3D 0; mode_idx < ARRAY_SIZE(names); mode_idx++) {
-> +		if (strncasecmp(buf, names[mode_idx], strlen(names[mode_idx])))
-> +			continue;
-
-[Severity: Low]
-Will this prefix match silently accept trailing garbage such as
-"StopGarbage" instead of returning -EINVAL?
-
-Using sysfs_match_string() (or verifying a NUL/newline terminator) would
-reject malformed inputs.
-
-> +		ret =3D pmc_read(eio->mfd, FAN, i, CTRL_CTRL, &ctrl);
-> +		if (ret)
+> +		if (eio_reg_read(i2c_chan, reg, &val))
 > +			return -EIO;
 > +
-> +		newc  =3D ctrl & FAN_SRC_MASK;
+> +	} while (val & target);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can wait_busy() and the other five polling loops (reset_bus(),
+wait_bus_free(), bus_stop(), wait_write_done(), and read_data()) report
+spurious timeouts when preempted?  Each checks ktime_after() before calling
+eio_reg_read(), so a thread preempted past time_end fails without a final
+status read; regmap_read_poll_timeout() avoids this race.  Also, these
+timeouts return -ETIME instead of -ETIMEDOUT, and i2c_xfer() returns -EINVAL
+instead of -EAFNOSUPPORT for I2C_M_TEN, contrary to
+Documentation/i2c/fault-codes.rst.
+
+[Severity: Medium]
+Does the linear fsleep(cnt++) ramp in wait_busy(), reset_bus(), bus_stop(),
+wait_write_done(), and read_data() cause unnecessary busy-waiting and timer
+wakeups?  For cnt 0..10, fsleep() busy-waits 55 us in udelay() with 11
+IRQ-disabled parent regmap spinlock acquisitions on every single I2C byte
+(a byte at 100 kHz takes ~90 us), and then sleeps in +1 us steps causing
+dozens of hrtimer wakeups per byte at lower frequencies.
 
 [ ... ]
 
-> +		ret =3D pmc_write(eio->mfd, FAN, i, CTRL_CTRL, &newc);
-> +		return ret ? ret : count;
-> +	}
-
-[Severity: Medium]
-Can fan_mode_store() race with eio_fan_cdev_set_cur_state() and concurrent
-fan_mode_store() calls?
-
-eio_core_pmc_operation() only holds eio->mutex for one PMC command at a
-time, so multi-step sequences across fan_mode_store(),
-eio_fan_cdev_set_cur_state(), and eio_fan_cdev_get_cur_state() have no
-shared lock:
-
-CPU0                                  CPU1
-eio_fan_cdev_set_cur_state()
-  pmc_read(..., CTRL_CTRL, &ctrl)
-  /* mode =3D=3D CTRLMODE_MANUAL */
-                                      fan_mode_store("Stop")
-                                        pmc_read(..., CTRL_CTRL, &ctrl)
-                                        pmc_write(..., CTRL_CTRL, &newc)
-  pmc_write(..., CTRL_VALUE, &duty)   <-- writes duty in non-manual mode
-
-Concurrent fan_mode_store() calls also perform an unlocked read-modify-write
-on CTRL_CTRL, and eio_fan_cdev_get_cur_state() can read inconsistent mode
-and duty values.
-
-[ ... ]
-
-> +static DEVICE_ATTR_RW(fan_mode);
-
-[Severity: Medium]
-Should fan_mode be a custom sysfs attribute on the thermal cooling device at
-all when hwmon already defines pwm[1-*] and pwm[1-*]_enable?
-
-Documentation/hwmon/submitting-patches.rst prohibits undocumented
-non-standard attributes, fan_thermal_init() creates fan_mode via
-device_create_file() after device_register() (racing with udev) while
-overwriting driver_data on a thermal-core-owned struct device, and
-fan_mode_store() uses a prefix-only strncasecmp() that accepts trailing
-characters.
-
-> +static umode_t eio_is_visible(const void *drvdata, enum hwmon_sensor_typ=
-es type,
-> +			      u32 attr, int channel)
+> +static int wait_bus_free(struct eio_i2c_chan *i2c_chan)
 > +{
-> +	const struct eio_hwmon_dev *eio =3D drvdata;
+> +	ktime_t time_end =3D ktime_add_us(ktime_get(), I2C_TIMEOUT);
+> +	unsigned int val;
+> +	int cnt =3D 1;
 > +
-> +	switch (type) {
-> +	case hwmon_in:
-> +		return (channel < EIO_MAX_IN && eio->in[channel].available) ? 0444 : 0;
-> +	case hwmon_curr:
-> +		return (channel < EIO_MAX_CURR && eio->curr[channel].available) ? 0444=
- : 0;
-> +	case hwmon_temp:
-> +		return (channel < EIO_MAX_TEMP && eio->temp[channel].available) ? 0444=
- : 0;
-> +	case hwmon_fan:
-> +		return (channel < EIO_MAX_FAN && eio->fan[channel].available) ? 0444 :=
- 0;
-> +	case hwmon_intrusion:
-> +		return (channel < EIO_MAX_INTRUSION && eio->intrusion.available) ? 044=
-4 : 0;
-> +	default:
-> +		return 0;
-> +	}
-> +}
+> +	/* Wait if channel is resetting */
+> +	do {
+> +		fsleep(cnt);
 
 [Severity: Medium]
-Does eio_is_visible() expose tempX_crit, tempX_emergency, and *_label even
-when the channel lacks those trips or a valid label?
+Does wait_bus_free() busy-spin the CPU for up to 20 ms?  cnt is never
+incremented from 1 in either loop, and fsleep(1) always calls udelay(1)
+instead of sleeping despite running in process context under i2c_chan->lock.
 
-eio_is_visible() ignores attr completely.  When a temperature channel lacks
-throttle or shutdown support and the EC returns 0 deci-Kelvin, eio_read()
-reports -273100 mC (-273.1 C) to userspace, and invalid or empty label_idx
-slots expose *_label files that fail with -EOPNOTSUPP or return empty
-strings.
+[Severity: Medium]
+Since the parent regmap in eio_core uses regmap_mmio (fast_io =3D true), do=
+es
+this 1 us udelay() loop repeatedly contend on the shared parent
+eio->map->spinlock with interrupts disabled?  Using regmap_read_poll_timeou=
+t()
+with a sleeping interval avoids IRQ-off latency spikes and spinlock
+contention across all sibling EIO MFD subdrivers.
 
 [ ... ]
 
-> +	throttle_temp =3D MILLI_CELSIUS_TO_DECI_KELVIN(60000);
-> +	pmc_write(mfd, TEMP, ch, CTRL_THROTTLE_HI, &throttle_temp);
-
-[Severity: Medium]
-Should thermal_zone_init() unconditionally overwrite CTRL_THROTTLE_HI to
-60 C during probe?
-
-This clobbers BIOS/firmware-configured throttle limits without checking
-THERM_STS_THROTTLE_AVAIL or CONFIG_THERMAL.  In addition, the subsequent
-trip reads ignore per-trip THERM_STS_*_AVAIL bits (as does
-eio_tz_change_mode() when writing all three ctrl_sts_map[] registers),
-thermal_zone_device_disable() is a no-op on a newly registered zone,
-hwmon_probe() calls thermal init even with CONFIG_THERMAL=3Dn, and the
-registered zone names collide with fan thermal zones.
-
-> +	pmc_read(mfd, TEMP, ch, CTRL_SHUTDOWN_HI, &hi_shutdown);
-> +	pmc_read(mfd, TEMP, ch, CTRL_POWEROFF_HI, &hi_poweroff);
-> +	pmc_read(mfd, TEMP, ch, CTRL_THROTTLE_HI, &hi_throttle);
-
-[Severity: Medium]
-What happens if one of these 2-byte pmc_read() calls fails after reading
-only the first byte?
-
-eio_core_pmc_operation() reads payload bytes one at a time and stops on
-error.  Because the return values are ignored and hi_shutdown, hi_poweroff,
-and hi_throttle are zero-initialized on the stack, a partial read leaves a
-non-zero low byte (1..255 deci-Kelvin) that gets registered as a bogus
-sub-zero Celsius trip point.
-
-[ ... ]
-
-> +	if (IS_ERR(eio->tzd[ch]))
-> +		return PTR_ERR(eio->tzd[ch]);
+> +static int clr_inuse(struct eio_i2c_chan *i2c_chan)
+> +{
+> +	if (is_i2c(i2c_chan))
+> +		return eio_reg_write(i2c_chan, I2C_REG_SEM, I2C_SEM_INUSE);
 > +
-> +	ret =3D thermal_zone_device_disable(eio->tzd[ch]);
-> +	if (ret)
-> +		goto err_zone;
-
-[Severity: Medium]
-Is this thermal_zone_device_disable() call a no-op?
-
-thermal_zone_device_register_with_trips() allocates the thermal zone with
-tz->mode =3D=3D 0 (THERMAL_DEVICE_DISABLED), so thermal_zone_device_set_mod=
-e()
-returns 0 early without calling eio_tz_change_mode().  The EC hardware trip
-enable registers are therefore never synchronized to the disabled state.
-
-[ ... ]
-
-> +err_zone:
-> +	thermal_zone_device_unregister(eio->tzd[ch]);
-> +	return ret;
+> +	return eio_reg_or(i2c_chan, SMB_REG_HS, SMB_HS_INUSE);
 > +}
-
-[Severity: Medium]
-Do thermal_zone_init() and fan_thermal_init() leave ERR_PTR values and
-freed pointers stored in eio->tzd[], eio->fan_cdev[], and eio->fan_tzd[]
-when an error occurs?
-
-hwmon_probe() logs a warning and continues probing later channels.  Because
-the callbacks scan those arrays from index 0 and stop at the first pointer
-match, slab reuse of a freed thermal zone or cooling device for a later
-channel can match the failed earlier slot and route PMC commands to the
-wrong hardware channel or falsely bind an unrelated cooling device.
-
-[ ... ]
-
-> +	eio->fan_cdev[fan_id] =3D devm_thermal_cooling_device_register(eio->hwm=
-on,
-> +			sen_info[FAN].labels[name_idx], eio, &eio_fan_cdev_ops);
-> +	if (IS_ERR(eio->fan_cdev[fan_id]))
-> +		return PTR_ERR(eio->fan_cdev[fan_id]);
-
-[Severity: Medium]
-Will eio_fan_cdev_get_cur_state() deterministically fail with -ENODEV
-during registration because eio->fan_cdev[fan_id] is assigned only after
-devm_thermal_cooling_device_register() returns?
-
-devm_thermal_cooling_device_register() -> thermal_cooling_device_add()
-synchronously calls cdev->ops->get_cur_state() before returning, when
-eio->fan_cdev[fan_id] is still NULL, causing thermal_debug_cdev_add() to be
-skipped and eio_fan_should_bind() to miss cdev during
-thermal_cooling_device_init_complete().  Similarly,
-thermal_zone_device_register_with_trips() publishes sysfs and netlink
-notifications before eio->tzd[ch] or eio->fan_tzd[fan_id] is assigned,
-racing with callbacks.
-
-Passing a per-channel private struct containing the channel index and eio
-pointer as devdata avoids scanning the pointer arrays altogether.
-
-> +	dev_set_drvdata(&eio->fan_cdev[fan_id]->device, eio->fan_cdev[fan_id]);
-> +	ret =3D device_create_file(&eio->fan_cdev[fan_id]->device, &dev_attr_fa=
-n_mode);
-> +	if (ret)
-> +		goto cdev_err;
-
-[Severity: Medium]
-Does calling device_create_file() here race with udev on the newly
-registered cooling device?
-
-devm_thermal_cooling_device_register() calls device_add(&cdev->device) and
-emits KOBJ_ADD before returning, so userspace can see cooling_deviceX
-before fan_mode exists.  This also introduces an undocumented non-standard
-sysfs ABI on a thermal-core-owned device, overwrites its driver_data, and
-attaches the devm cooling device to eio->hwmon rather than &pdev->dev.
-
-> +	eio->fan_tzd[fan_id] =3D thermal_zone_device_register_with_trips(
-> +			sen_info[FAN].labels[name_idx],
-> +			trips, ntrips, eio, &eio_fan_tz_ops, &eio_thermal_params,
-> +			THERMAL_PASSIVE_DELAY, THERMAL_POLLING_DELAY);
-
-[Severity: Medium]
-Can registering fan and temperature thermal zones with raw overlapping
-labels ("cpu0", "sys0", "oem0", etc.) cause duplicate thermal zone names?
-
-When both a temperature sensor and a fan share a label,
-thermal_zone_get_zone_by_name() fails with -EEXIST.  Combined with
-eio_fan_should_bind() matching any fan_cdev[] without checking tzd,
-multi-fan and temp+fan configurations also cross-bind cooling devices across
-unrelated fan zones.
-
-[ ... ]
-
-> +thermal_err:
-> +	thermal_zone_device_unregister(eio->fan_tzd[fan_id]);
-> +cdev_err:
-> +	thermal_cooling_device_unregister(eio->fan_cdev[fan_id]);
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Does cdev_err cause a double-unregister use-after-free of
-eio->fan_cdev[fan_id]?
-
-eio->fan_cdev[fan_id] is registered with
-devm_thermal_cooling_device_register(eio->hwmon, ...), so manually calling
-thermal_cooling_device_unregister() here frees cdev while leaving the
-devres release action armed on eio->hwmon.  Because hwmon_probe() ignores
-the error from fan_thermal_init() and succeeds, unbinding the driver later
-runs thermal_cooling_device_unregister() a second time on freed memory.
-
-[ ... ]
-
-> +	for (int i =3D 0 ; i < sen_info[TEMP].max ; i++) {
-> +		if (eio->temp[i].available) {
-> +			ret =3D thermal_zone_init(eio->mfd, eio, i);
-> +			if (ret)
-> +				dev_warn(eio->hwmon, "Failed to init thermal zone for channel %d: %d=
-\n", i, ret);
-> +		}
-> +	}
-> +	for (int i =3D 0; i < sen_info[FAN].max; i++) {
-> +		if (eio->fan[i].available) {
-> +			ret =3D fan_thermal_init(eio->mfd, eio, i);
-> +			if (ret)
-> +				dev_warn(eio->hwmon, "Failed to init fan thermal %d: %d\n", i, ret);
-> +	}
-> +}
-
-[Severity: Medium]
-Should these thermal init loops be guarded with IS_ENABLED(CONFIG_THERMAL)?
-
-Kconfig allows CONFIG_THERMAL=3Dn via "depends on THERMAL || THERMAL=3Dn", =
-in
-which case hwmon_probe() still writes CTRL_THROTTLE_HI to 60 C and performs
-PMC reads before the stub thermal registration functions return -ENODEV and
-emit dev_warn() for every channel.
-
-[ ... ]
-
-> +static struct platform_driver eio_hwmon_driver =3D {
-> +	.probe  =3D hwmon_probe,
-> +	.driver =3D {
-> +		.name =3D "eio_hwmon",
-> +	},
-> +};
 
 [Severity: High]
-Are the thermal zones registered in eio->tzd[] and eio->fan_tzd[] ever
-unregistered when the driver is unbound or unloaded?
+Can eio_reg_or() drop write-1-to-clear register clears?  eio_reg_or() calls
+regmap_update_bits(), and the parent regmap_mmio leaves force_write_field
+false, so _regmap_update_bits() skips _regmap_write() whenever tmp =3D=3D o=
+rig:
 
-thermal_zone_init() and fan_thermal_init() use the non-devm
-thermal_zone_device_register_with_trips() with eio as devdata, and
-eio_hwmon_driver has no .remove callback nor any devm cleanup action.  On
-unbind or rmmod, devres frees eio and unmaps the module text while the
-thermal zones remain live with 2-second polling active, causing a
-use-after-free and crash on the next poll tick or sysfs read.
+drivers/base/regmap/regmap.c:_regmap_update_bits() {
+    ...
+	tmp =3D orig & ~mask;
+	tmp |=3D val & mask;
 
-> +module_platform_driver(eio_hwmon_driver);
+	if (force_write || (tmp !=3D orig) || map->force_write_field) {
+		ret =3D _regmap_write(map, reg, tmp);
+    ...
+}
+
+When SMB_HS_INUSE is set in hardware, clr_inuse() sees tmp =3D=3D orig and =
+never
+clears the semaphore, causing the next wait_bus_free() to time out.  The
+same issue makes eio_reg_or(..., 0) in wait_write_done() and read_data() a
+complete no-op so TXDONE/NAK_ERR stay latched across multi-byte writes, and
+wait_write_done() also returns early without clearing status when no_ack is
+set.  Direct eio_reg_write() should be used for W1C clears.
+
+[ ... ]
+
+> +static void switch_i2c_mode(struct eio_i2c_chan *i2c_chan, bool on)
+> +{
+> +	u32 tmp;
+> +
+> +	if (is_i2c(i2c_chan))
+> +		return;
+> +
+> +	if (eio_reg_read(i2c_chan, SMB_REG_HC2, &tmp))
+> +		return;
+> +
+> +	eio_reg_write(i2c_chan, SMB_REG_HC2,
+> +		      on ? (tmp | SMB_HC2_I2C_EN | SMB_HC2_SRESET)
+> +		      : (tmp & ~SMB_HC2_I2C_EN));
+> +}
 
 [Severity: Medium]
-Will eio-hwmon.ko autoload when built as a module without a
-MODULE_ALIAS("platform:eio_hwmon") or a platform_device_id table?
+Should switch_i2c_mode() wait for SMB_HC2_SRESET to clear before returning?
+reset_bus() and wait_bus_free() both poll SMB_HC2_SRESET until it
+self-clears, whereas i2c_xfer() immediately writes SMB_REG_HC and
+SMB_REG_HADDR after calling switch_i2c_mode(i2c_chan, true).
 
-drivers/mfd/eio_core.c instantiates the child with
-MFD_CELL_NAME("eio_hwmon"), so userspace module autoloading needs a matching
-platform modalias.
+[ ... ]
+
+> +	/* clear status */
+> +	eio_reg_write(i2c_chan, stat, val);
+
+[Severity: Medium]
+On SMBus channels in I2C mode, does writing raw val back to SMB_REG_HS
+prematurely release the W1C SMB_HS_INUSE semaphore mid-transfer?  When the
+final read byte clears SMB_HS_INUSE to 0, i2c_clear() at i2c_xfer() exit
+reads SMB_REG_HS (re-acquiring SMB_HS_INUSE in hardware while writing bit 6
+clear) and clr_inuse() then skips the write via regmap_update_bits(),
+leaving SMB_HS_INUSE stuck asserted so the next transfer times out in
+wait_bus_free().  Masking out SMB_HS_INUSE during mid-transfer clears and
+using eio_reg_write() in clr_inuse() avoids this.
+
+[ ... ]
+
+> +	pre1 =3D (u8)(CHIP_CLK / speed);
+> +	pre2 =3D (u8)((speed / freq) - 1);
+
+[Severity: Medium]
+Does truncating division in set_freq() overclock the I2C bus above the
+requested frequency?  For 400 kHz Fast Mode (speed =3D 2500 kHz), 2500 / 400
+truncates to 6, setting pre2 =3D 5 and producing 416.67 kHz instead of stay=
+ing
+at or below 400 kHz; DIV_ROUND_UP(speed, freq) - 1 avoids exceeding the
+limit.  In get_freq(), pre1 is also read from hardware and then ignored.
+
+[ ... ]
+
+> +	case I2C_SMBUS_WORD_DATA:
+> +		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_WORD_DATA\n");
+> +		if (!is_read) {
+> +			eio_reg_write(i2c_chan, SMB_REG_HD0, data->block[0]);
+> +			eio_reg_write(i2c_chan, SMB_REG_HD1, data->block[1]);
+> +		}
+> +		break;
+
+[Severity: Low]
+Will I2C_SMBUS_WORD_DATA and I2C_SMBUS_PROC_CALL transfers in smb_access()
+and smbus_xfer() byte-swap 16-bit values on big-endian hosts?  Accessing
+data->word & 0xff and data->word >> 8 (and reconstructing data->word =3D v0=
+ |
+(v1 << 8) on reads) avoids relying on host endianness in union
+i2c_smbus_data.
+
+> +	case I2C_SMBUS_BLOCK_DATA:
+> +		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_BLOCK_DATA\n");
+> +		if (is_read)
+> +			break;
+> +
+> +		if (data->block[0] > I2C_SMBUS_BLOCK_MAX)
+> +			return -EPROTO;
+
+[Severity: High]
+Does breaking early on I2C_SMBUS_BLOCK_DATA reads leave the 32-byte FIFO
+disabled or misaligned?  SMB_HC2_E32B is never enabled anywhere during probe
+or read setup, so reading SMB_REG_HBLOCK after wait_busy() without toggling
+SMB_HC2_E32B can return corrupted block data.
+
+[Severity: High]
+Do the eight bare return statements in smb_access() leak i2c_chan->lock?
+This return, the same -EPROTO checks on I2C_SMBUS_BLOCK_PROC_CALL and
+I2C_SMBUS_BLOCK_DATA reads, and the five eio_reg_read() error returns on
+SMB_REG_HD0/HD1 all bypass the exit label, leaving i2c_chan->lock
+permanently held and SMB_REG_HS/SMB_REG_HS2 uncleared so the next transfer
+on that channel deadlocks forever.
+
+[ ... ]
+
+> +	if (st1 & SMB_HS_FAILED) {
+> +		dev_err(eio_dev(i2c_chan), "HS FAILED\n");
+> +		ret =3D -EIO;
+> +	} else if (st1 & SMB_HS_ARL_ERR) {
+> +		dev_err(eio_dev(i2c_chan), "ARL FAILED\n");
+> +		ret =3D -EIO;
+> +	} else if (st2 & SMB_HS2_TO_ERR) {
+> +		dev_err(eio_dev(i2c_chan), "timeout\n");
+> +		ret =3D -ETIME;
+> +	} else if (st2 & SMB_HS2_NACK_ERR) {
+> +		dev_err(eio_dev(i2c_chan), "NACK err\n");
+> +		ret =3D -EIO;
+> +	} else if (st2 & SMB_HS2_PEC_ERR) {
+> +		dev_err(eio_dev(i2c_chan), "PEC err\n");
+> +		ret =3D -EIO;
+> +	}
+
+[Severity: Medium]
+Should these status errors use the standard I2C fault codes from
+Documentation/i2c/fault-codes.rst?  Returning -EIO instead of -EAGAIN on
+SMB_HS_ARL_ERR prevents __i2c_smbus_xfer() from retrying arbitration loss;
+NACK should return -ENXIO (without dev_err(), which floods dmesg during
+i2cdetect probing), PEC error should return -EBADMSG, and timeout should
+return -ETIMEDOUT.
+
+[ ... ]
+
+> +	case I2C_SMBUS_BLOCK_DATA:
+> +		unsigned int tmp;
+> +
+> +		if (!is_read)
+> +			break;
+> +
+> +		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_BLOCK_DATA\n");
+> +
+> +		if (data->block[0] > I2C_SMBUS_BLOCK_MAX)
+> +			return -EPROTO;
+> +
+> +		eio_reg_read(i2c_chan, SMB_REG_HD0, (unsigned int *)&len);
+> +		len =3D min(len, I2C_SMBUS_BLOCK_MAX);
+> +		data->block[0] =3D len;
+> +
+> +		for (i =3D 1; i <=3D len; i++) {
+> +			eio_reg_read(i2c_chan, SMB_REG_HBLOCK, &tmp);
+> +			data->block[i] =3D (u8)tmp;
+> +		}
+> +		break;
+> +	case I2C_SMBUS_BLOCK_PROC_CALL:
+> +		break;
+
+[Severity: Medium]
+Does declaring unsigned int tmp directly after the case label break builds
+under -std=3Dgnu11 on GCC 8.1 through 10.x?  Labels before declarations are=
+ a
+C23 feature, and this also shadows the outer int tmp in smb_access().
+
+[Severity: High]
+Does the I2C_SMBUS_BLOCK_DATA read path inspect uninitialized caller stack
+memory in data->block[0]?  Callers such as __i2c_smbus_read_block_data()
+leave data->block uninitialized on reads, so checking data->block[0] >
+I2C_SMBUS_BLOCK_MAX before reading SMB_REG_HD0 spuriously fails valid reads
+with -EPROTO (and hits the mutex leak above).  After reading SMB_REG_HD0,
+eio_reg_read() errors on SMB_REG_HD0 and SMB_REG_HBLOCK are ignored, and an
+out-of-range hardware length (0 or > I2C_SMBUS_BLOCK_MAX) should return
+-EPROTO rather than being clamped.
+
+[Severity: Medium]
+Does case I2C_SMBUS_BLOCK_PROC_CALL return 0 without reading back the slave
+reply?  __i2c_smbus_xfer() does not filter against functionality(), so
+callers can reach this path, launch a live bus transaction, and get back
+their unmodified outbound data; if unsupported, returning -EOPNOTSUPP before
+touching hardware lets i2c-core fall back to emulation.
+
+[ ... ]
+
+> +	ret =3D wait_ready(i2c_chan);
+> +	if (ret)
+> +		goto exit;
+
+[Severity: Medium]
+When wait_ready() fails because wait_bus_free() timed out waiting on another
+master (such as EC firmware or BIOS), does jumping to exit reset the
+controller and release that foreign master's INUSE semaphore?  i2c_xfer()
+calls reset_bus(), i2c_clear(), and clr_inuse(), and smb_access() writes
+0xFF to SMB_REG_HS and SMB_REG_HS2 on the same failure path; both should
+only unlock i2c_chan->lock and return when bus ownership was never acquired.
+
+[ ... ]
+
+> +		//if (!msgs[msg].len)
+> +		//	goto exit;
+> +
+> +		if (is_read)
+> +			ret =3D eio_trigger_read(i2c_chan, (u32 *)&dummy);
+> +
+> +		/* Transmit all messages */
+> +		for (data =3D 0; data < msgs[msg].len; data++) {
+> +			if (msgs[msg].flags & I2C_M_RD) {
+> +				bool last =3D (msgs[msg].len =3D=3D data + 1);
+> +
+> +				if (last)
+> +					let_stop(i2c_chan);
+> +
+> +				ret =3D read_data(i2c_chan, &msgs[msg].buf[data]);
+> +				dev_dbg(eio_dev(i2c_chan), "I2C read[%d] =3D %x\n",
+> +					data, msgs[msg].buf[data]);
+> +
+> +				/* Don't stop twice */
+> +				if (last && ret =3D=3D 0)
+> +					break;
+> +			} else {
+> +				ret =3D write_data(i2c_chan, msgs[msg].buf[data], no_ack);
+> +				dev_dbg(eio_dev(i2c_chan), "I2C write[%d] =3D %x\n",
+> +					data, msgs[msg].buf[data]);
+> +			}
+> +			if (ret)
+> +				goto exit;
+> +		}
+> +	}
+> +
+> +	if (!ret)
+> +		ret =3D bus_stop(i2c_chan);
+
+[Severity: High]
+Does i2c_xfer() issue STOP twice on every read and zero-length message?  The
+break on (last && ret =3D=3D 0) only exits the inner data loop, so execution
+still falls through to bus_stop() after let_stop() was already called.
+In addition, last does not check msg =3D=3D nmsgs - 1 so intermediate reads=
+ emit
+STOP instead of Repeated START, zero-length reads still trigger
+eio_trigger_read(), 1-byte reads start clocking byte 0 before let_stop() is
+set, and errors from eio_trigger_read() are overwritten without being
+checked.
+
+[ ... ]
+
+> +	case I2C_SMBUS_QUICK:
+> +		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_QUICK on I2C\n");
+> +		nmsgs =3D 1;
+> +		break;
+
+[Severity: Medium]
+Does smbus_xfer() drop I2C_M_RD for I2C_SMBUS_QUICK reads?  msgs[0].flags is
+initialized with I2C_M_RD cleared and never updated here when is_read is
+true, so quick reads always transmit R/W=3D0 instead of R/W=3D1 on the wire.
+
+[Severity: Medium]
+Because the R/W bit carries the 1-bit Quick Command payload, ignoring
+is_read on I2C_SMBUS_QUICK sends a write bit during quick-read probes such
+as i2cdetect on EIO_I2C0 and EIO_I2C1.
+
+[ ... ]
+
+> +	case I2C_SMBUS_I2C_BLOCK_DATA:
+> +	case I2C_SMBUS_I2C_BLOCK_BROKEN:
+> +		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_I2C_BLOCK_(DATA/BROKEN) on I2C l=
+en=3D%d\n",
+> +			data->block[0]);
+> +		if (!data)
+> +			return -EINVAL;
+> +		msgs[0].len =3D is_read ? 1 : data->block[0] + 1;
+> +		msgs[1].len =3D data->block[0];
+> +		msgs[1].buf =3D data->block + 1;
+> +		if (msgs[0].len > I2C_SMBUS_BLOCK_MAX ||
+> +		    msgs[1].len > I2C_SMBUS_BLOCK_MAX)
+> +			return -EINVAL;
+
+[Severity: Low]
+This dev_dbg() dereferences data->block[0] immediately before the if (!data)
+check.  Current callers never pass NULL for I2C block transfers, but the
+inverted guard will trip static analyzers and should either move after the
+check or drop the redundant check.
+
+[Severity: Medium]
+Does this bounds check reject valid 32-byte I2C block writes?  For a write,
+msgs[0].len is data->block[0] + 1 (command byte plus payload), so a 32-byte
+write has msgs[0].len =3D=3D 33 > I2C_SMBUS_BLOCK_MAX and fails with -EINVA=
+L.
+
+[Severity: Medium]
+Could smbus_xfer() rely on i2c-core's i2c_smbus_xfer_emulated() instead of
+reimplementing SMBus-over-I2C emulation?  Leaving .smbus_xfer NULL on I2C
+channels (or returning -EOPNOTSUPP for unsupported SMBus sizes) would also
+avoid the 32-byte write bug above and the missing I2C_SMBUS_I2C_BLOCK_BROKEN
+check in the !is_i2c() dispatch at the top of smbus_xfer().
+
+[ ... ]
+
+> +	base =3D (base_hi << 8) | base_lo;
+> +	if (base =3D=3D 0xFFFF || base =3D=3D 0) {
+> +		dev_dbg(dev, "i2c[%d] base addr=3D%#x (not in-use)\n", id, base);
+> +		return -ENODEV;
+> +	}
+> +
+> +	dev_dbg(dev, "i2c[%d] base addr=3D%#x\n", id, base);
+> +
+> +	/* Bind channel (no per-chan dev) */
+> +	i2c_chan->base =3D (u16)base;
+
+[Severity: Medium]
+Should load_i2c() claim the discovered I/O port range with
+devm_request_region() and validate its bounds?  The parent regmap in
+eio_core only maps ports 0x000..0x49A via devm_ioport_map() and does not
+reserve channel ports, so any firmware-configured base above 0x485 would
+access outside the mapped window and any channel could collide with other
+drivers.
+
+[ ... ]
+
+> +exit:
+> +	/* Make sure EXIT runs if access fails */
+> +	dev_err(dev, "error read/write I2C[%d] IO port\n", id);
+> +	mutex_unlock(eio_i2c->pnp_mutex);
+> +	regmap_write(map, REG_PNP_INDEX, REG_EXT_MODE_EXIT);
+> +	return -EIO;
+> +}
+
+[Severity: Medium]
+Should regmap_write(map, REG_PNP_INDEX, REG_EXT_MODE_EXIT) run before
+mutex_unlock(eio_i2c->pnp_mutex)?  Releasing the mutex first allows
+concurrent eio_dev->mutex holders to race on the shared PNP index port.
+Reaching directly into the parent's private eio_dev->mutex field could also
+be avoided with a helper in eio_core.
+
+> +static const struct i2c_algorithm algo =3D {
+> +	.smbus_xfer	=3D smbus_xfer,
+> +	.master_xfer	=3D i2c_xfer,
+> +	.functionality	=3D functionality,
+> +};
+
+[Severity: Low]
+Can this use .xfer instead of the deprecated .master_xfer callback?  There
+are also a few minor cleanups worth addressing: eio_i2c_probe() returns 0
+even when zero channels are found, the commit message mentions PMC
+operations that this driver never uses, SMB_REG_HC2 is defined twice, the
+adapter add debug log prints ch instead of ch & 1, and commented-out code
+remains in i2c_xfer() and smbus_xfer().
+
+[ ... ]
+
+> +	eio_i2c->regmap =3D dev_get_regmap(dev->parent, NULL);
+
+[Severity: Medium]
+In commit "mfd: add Advantech EIO driver", eio_probe() checks
+devm_ioport_map() with IS_ERR(iomem) instead of !iomem even though
+devm_ioport_map() returns NULL on failure.  If devm_ioport_map() fails,
+eio_core registers a regmap backed by a NULL base pointer that i2c-eio
+retrieves here, causing bad I/O accesses or a NULL pointer dereference on
+subsequent regmap operations.
+
+[ ... ]
+
+> +		i2c_chan =3D devm_kzalloc(dev, sizeof(*i2c_chan), GFP_KERNEL);
+> +		if (!i2c_chan) {
+> +			ret =3D -ENOMEM;
+> +			break;
+> +		}
+> +
+> +		i2c_chan->parent =3D eio_i2c;
+> +		mutex_init(&i2c_chan->lock);
+> +
+> +		if (load_i2c(dev, ch, i2c_chan)) {
+> +			dev_dbg(dev, "No %s%d!\n", (ch < EIO_SMB0) ? "I2C" : "SMBus", ch & 1);
+> +			continue;
+> +		}
+
+[Severity: Low]
+When load_i2c() fails for an absent channel, should this call
+devm_kfree(dev, i2c_chan) before continuing so unused struct eio_i2c_chan
+allocations are not retained until driver unbind?
+
+[ ... ]
+
+> +static struct platform_driver eio_i2c_driver =3D {
+> +	.probe  =3D eio_i2c_probe,
+> +	.remove =3D eio_i2c_remove,
+> +	.driver =3D {
+> +		.name =3D "i2c_eio",
+> +	},
+> +};
+> +
+> +module_platform_driver(eio_i2c_driver);
+> +
+> +MODULE_AUTHOR("Wenkai Chung <wenkai.chung@advantech.com.tw>");
+> +MODULE_AUTHOR("Ramiro Oliveira <ramiro.oliveira@advantech.com>");
+> +MODULE_DESCRIPTION("I2C driver for Advantech EIO embedded controller");
+> +MODULE_LICENSE("GPL");
+> +MODULE_SOFTDEP("pre: eio_core");
+
+[Severity: Medium]
+Is MODULE_ALIAS("platform:i2c_eio") (or a platform_device_id table with
+MODULE_DEVICE_TABLE) missing?  Without it, udev cannot automatically load
+i2c-eio.ko when CONFIG_I2C_EIO=3Dm and eio_core registers the i2c_eio MFD
+cell.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-upstream-v=
-3-v3-0-edf087ac8ae3@advantech.com?part=3D3
+3-v3-0-edf087ac8ae3@advantech.com?part=3D4
