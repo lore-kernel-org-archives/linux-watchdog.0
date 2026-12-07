@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665631;
-	b=W/rQjcjzLzVPy6VV35k0JQH0K8R7gqSvwdq4kBshea4PT0NvX4u/9QUNgUGaqPpuu7V9
-	 PqXIEKFPkO19a83isCYinfCKAuLIAIBOQitxxuH5zFrU52BkliYOu8x+tqW2zzZvxIKw5
-	 4/j9Y7Nzd3SDFoP5Esly3BHQ8MNVuEPJdEhhNX6yXBb6wn0KTZs1AoYO36jLTArCuFo1v
-	 ORCnYFWmhr/vKSaCML+A0b0c2lKf+bi7gMiyDvzuucWrbU1RZonx7dP8mIFj0TMnVzDNL
-	 ggnVlVjbVVYeFUNYugUjOyajYDbOZrNCycqtM2EL/pOp5zBGyO7iZho+bnHKiQ9KVYw==
+	t=1796666685;
+	b=ckLYiW/OYN3mlNxh+gm8UrGZz9Qh3lZTmGK3mWn4zSlCoOTuZ5MOzrtppKiIhT+KtFIF
+	 hYwhV5m53dni/ssdQQW35NpRFpCClAWB0H3ogXwV3bJATEqPMmjq07dPqny80TDPKdEKe
+	 i6KqjBTiy4uLr98HcZapfu7jfSjjJ1tQxXV2Pfb+UrqWAhIKXX5EtFqJihjFkmf7QjNMO
+	 CnbDGZuxcRy8lKNqKBXUhF8uG1cIhtyH/3VQA2tzbTlJvrixg2GlvGUw0WSfkRbzq+6+U
+	 npp4o6VRLAolKvnkwozSF+30FQ8xwEq9tu3CyMTfpXRQxQPsSDhJ8hZS6gNiYbOxBGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666685;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=UbPW6DyMT7RLZlWux6cvJ6/rKcUCz/UX8CUcmTf9itk=;
-	b=Rqhc70Vxx3MduuCNN+rSR6Z7H5YQ70Z4+VGc3RG11iOz4l6sgwLjQ7xerFNtbpsSroTu
-	 aHcSPn2Qy4EiiB8bJayB1XHEgxDwzvqqaeOgYWDeRcBWsNnJ0sKG1eQ8gV82p3TR0ATLi
-	 PGD3A4/gnCQNyXPjK4hyIlI9vvlBTgfjZCkj+YpPcJlt8g65KvxXbsngeW9lpCy+MAK8d
-	 kIk/ICNZF6inMo6SHMPCZsJgYzmO1dUFXkdknslkWtR/1Ir8PVx82NKHMeWiebp4W0ruH
-	 ye46r1Q2jcTYjPqTGV+MeNCMG+1/6TQOOSiRHIvITDvg6t9Q7+Ttte4gXo6HKpi4vGA==
+	bh=62bqhMLJPM5yHgwc3w1bM/XK5/B8Xubb1ovzXni2XEs=;
+	b=riaGOFDwQWEc+zE6bkoUnFI68wXZTqr3HlWXeM32DwkqvVbrA3RKwgZZjByn5T4WweSx
+	 TogcBUmhm6fmPdkG5H3npvLHN1eRaxnfsS43dzLq0TC76lN8I131ccx+pLQQGexG/SQjw
+	 cqh9BBumEqDIhnhVJBGFuFJns34+PAMoDq8DR2/zmgbN58O0eOwxfCBWMHFx6H1HYlkK+
+	 2RUU8gBWgZAUgV+2rpLMdB425TbTnsP1aoDDEttWyYu8fKtaOq/27Me5CL+Ilq09zOb84
+	 Rvoq1nBk5Zm4o0ny20qnqdV/RtUi1K6GnRpTNkkXxE4RZEP/Pdja7hoKROsJnCTmnkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCTLGhd6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guYhfHcI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB65606A31D;
-	Mon,  7 Dec 2026 17:47:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2CC606A32D;
+	Mon,  7 Dec 2026 18:04:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCTLGhd6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB18A1F00936;
-	Mon,  7 Dec 2026 17:47:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guYhfHcI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A989D1F00936;
+	Mon,  7 Dec 2026 18:04:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796665630;
-	bh=UbPW6DyMT7RLZlWux6cvJ6/rKcUCz/UX8CUcmTf9itk=;
+	s=k20260515; t=1796666685;
+	bh=62bqhMLJPM5yHgwc3w1bM/XK5/B8Xubb1ovzXni2XEs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TCTLGhd6dlzDwYg1NXuKht/EtoUPb30hKdcXb6DNpVRyNRM/ssyoluZlYkmlpvkw2
-	 ZJvrqNjsfHWrm3URxAjGSmzfU7GrLfRZoz+Ip0NyAOpp1xljLNV6+Lb4k4bP6702/F
-	 gbgaDzSOZrU6oPCSReWQSg5eLbI7C4GFqsq/VLfgI1jh1k5xAxRRPZaFgnUOFmZnkv
-	 t0YEz8jIKuPO7PGeUHiPUXxV2Scb8wfl0fI4C1Namvzz7/AcaR2Znmlur8TIA4y3wN
-	 FEgTpVnCjfxPzxMUiKCDTkUPVj8oeLHyBjjkEvHFax/Zcpf4Pd54ancaYFk8dOQVzh
-	 pHvZIofI+Gq/A==
-Message-ID: <sashiko-outbox-254647@kernel.org>
+	b=guYhfHcILqaWfJcerLksEdqJrgeQePJFGrV56PFFcXEM2s1mPXJTWT27Nu6cAO363
+	 VtCQ1zNEw4g1XGfJjOjBrb3qM5KetUqh9eF4oVbwS3kh38hk/zxDPh2PjG1L6GeCTV
+	 zq+Xyp9ouZoqFNZPZZKnxGtRwekmroGLBn90L/hGJuYqzDa9Njm+unV3oDYOXE9bma
+	 Z0i/oXqGbMAWtBwAoDBUWv1G0tGMojNCSXXouhMcFWwsfxkGerYcvRniVS+hQtApDc
+	 p7MAg3MFIgEK/q7UNJNFit5P07PKUCpGwRXuyVrD//qHRZGpulIPA7fhExxQ8QPWZG
+	 OLPF+7Ae+fbcQ==
+Message-ID: <sashiko-outbox-254686@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/6] mfd: add Advantech EIO driver
+Subject: Re: [PATCH v3 2/6] gpio: add a driver for Advantech EIO GPIO
+ controller
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ramiro Oliveira" <ramiro.oliveira@advantech.com>
 Cc: mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-watchdog@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261207-upstream-v3-v3-1-edf087ac8ae3@advantech.com>
+In-Reply-To: <20261207-upstream-v3-v3-2-edf087ac8ae3@advantech.com>
 References: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
- <20261207-upstream-v3-v3-1-edf087ac8ae3@advantech.com>
+ <20261207-upstream-v3-v3-2-edf087ac8ae3@advantech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:47:00 +0000
+Date: Mon, 07 Dec 2026 18:04:44 +0000
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -60,424 +61,185 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 15 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] mfd: eio: missing REGMAP_MMIO select and platform dependencies
-  in Kconfig
-- [High] mfd: eio: IS_ERR() used instead of NULL check on
-  devm_ioport_map()
-- [Medium] mfd: eio: unconditional ISA probing writes raw I/O ports
-  without DMI/ACPI
-- [Medium] mfd: eio: uninitialized eio->pmc[0] accessed when only chip 1
-  is detected
-- [Medium] mfd: eio: leaked PnP I/O port regions for absent chips in
-  eio_init()
-- [Medium] mfd: eio: bad PMC I/O port validation, region size, and log
-  in get_pmc_port()
-- [Medium] mfd: eio: get_pmc_port() requests 2-byte I/O regions for
-  1-byte PMC ports
-- [Medium] mfd: eio: pmc_clear() checks IBF instead of OBF before
-  draining data port
-- [Medium] mfd: eio: world-readable board_serial and uncached PMC I/O
-  contention in info_show()
-- [Medium] mfd: eio_core: port-0 regmap hits bad_io_access() and lacks
-  PMC port bounds
-- [Low] mfd: eio: commit subject does not follow MFD subsystem format
-- [Low] mfd: eio: get_pmc_port() logs pmc->data instead of pmc->cmd on
-  error
-- [Low] mfd: eio: undocumented sysfs ABI, header namespace pollution,
-  and signed counter format
-- [Low] mfd: eio: private PMC_DEVICE_ATTR_RO macro exposed in public
-  header
-- [Low] mfd: eio_core_pmc_wait() unused export and undocumented PMC API
-  locking
+- [High] gpio: eio: 32-bit avail bitmask overflow and valid_mask
+  truncation
+- [Medium] gpio: eio: missing MODULE_ALIAS prevents automatic module
+  loading
+- [Medium] gpio: eio: unvalidated firmware bit index shifted in
+  check_pin()
+- [Medium] gpio: eio: wrong chip.parent in gpio_probe() breaks module
+  pinning
+- [Low] gpio: eio: missing little-endian conversion in check_pin()
+- [Low] gpio: eio: misplaced and unordered CONFIG_GPIO_EIO in Kconfig
 --
 
-commit 6108edd6b0d40e3d19a45bd08a8c5279fa253b38
+commit 446b3d3a6d2152a7f68b103de7d64c99ccdd4745
 Author: Ramiro Oliveira <ramiro.oliveira@advantech.com>
 
-mfd: add Advantech EIO driver
+gpio: add a driver for Advantech EIO GPIO controller
 
-This commit adds the core MFD driver for Advantech EIO embedded controllers,
-providing PMC register access, sysfs board information attributes, and child
-device registration for subdrivers.
+This commit adds a GPIO controller driver for Advantech EIO embedded
+controllers that communicates with the hardware through the eio_core PMC
+interface and registers as a child platform driver of the eio_core MFD
+driver.
 
-> mfd: add Advantech EIO driver
-
-[Severity: Low]
-MFD subsystem commit subjects follow the "mfd: <driver>: <Capitalized
-description>" format (for example, "mfd: eio: Add Advantech EIO core
-driver").
-
-> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-> index 81b5cb566996a..1e5045f28bf8c 100644
-> --- a/drivers/mfd/Kconfig
-> +++ b/drivers/mfd/Kconfig
-> @@ -548,6 +548,17 @@ config MFD_DLN2
->  	  etc. must be enabled in order to use the functionality of
->  	  the device.
+> diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
+> index 20c01eb8a12c6..b78ff33d92891 100644
+> --- a/drivers/gpio/Kconfig
+> +++ b/drivers/gpio/Kconfig
+> @@ -335,6 +335,12 @@ config GPIO_DWAPB
+>  	  Say Y or M here to build support for the Synopsys DesignWare APB
+>  	  GPIO block.
 > =20
-> +config MFD_EIO
-> +	tristate "Advantech EIO core"
-> +	select ISA_BUS_API
-> +	select MFD_CORE
+> +config GPIO_EIO
+> +	tristate "Advantech EIO GPIO"
+> +	depends on MFD_EIO
+> +	help
+> +	  Say Y or M to build support for Advantech EIO GPIO block.
+> +
+>  config GPIO_EIC_SPRD
+>  	tristate "Spreadtrum EIC support"
+>  	depends on ARCH_SPRD || COMPILE_TEST
 
-[Severity: High]
-Does MFD_EIO fail to build or link when REGMAP_MMIO is not already selected?
+[Severity: Low]
+Should GPIO_EIO live under the "MFD GPIO expanders" menu rather than
+"Memory mapped GPIO drivers"?  This driver depends on MFD_EIO and uses
+eio_core_pmc_operation() rather than MMIO registers, and placing it
+before GPIO_EIC_SPRD also breaks alphabetical order.
 
-eio_probe() unconditionally calls devm_regmap_init_mmio(), which has no stub
-when CONFIG_REGMAP is disabled and expands to __devm_regmap_init_mmio_clk()
-from regmap-mmio.o (built only under CONFIG_REGMAP_MMIO).  MFD_EIO should
-select REGMAP_MMIO.
-
-In addition, ISA_BUS_API carries no architecture or I/O-port dependencies,
-allowing MFD_EIO to be enabled on non-x86 or !CONFIG_HAS_IOPORT_MAP builds
-where devm_ioport_map() returns NULL; should this also depend on
-HAS_IOPORT_MAP and (X86 || COMPILE_TEST)?
-
-> diff --git a/drivers/mfd/eio_core.c b/drivers/mfd/eio_core.c
+> diff --git a/drivers/gpio/gpio-eio.c b/drivers/gpio/gpio-eio.c
 > new file mode 100644
-> index 0000000000000..c81cbba6f9188
+> index 0000000000000..3681f11fc7446
 > --- /dev/null
-> +++ b/drivers/mfd/eio_core.c
+> +++ b/drivers/gpio/gpio-eio.c
 
 [ ... ]
 
-> +static const struct regmap_config pnp_regmap_config =3D {
-> +	.name =3D "eio_core",
-> +	.reg_bits =3D 16,
-> +	.val_bits =3D 8,
-> +	.volatile_table =3D &volatile_regs,
-> +	.io_port =3D true,
-> +	.cache_type =3D REGCACHE_NONE,
-> +};
-
-[Severity: Medium]
-Can reading the regmap debugfs registers file trigger a bad_io_access()
-WARN(1) splat on x86?
-
-pnp_regmap_config leaves max_register, rd_table, and readable_reg unset, so
-regmap_readable(map, 0) is true and regmap_debugfs_init() creates the
-registers file.  Because eio_probe() maps I/O ports starting at port 0
-(devm_ioport_map(dev, 0, EIO_SUB_PNP_DATA + 1)), reading offset 0 invokes
-ioread8((void __iomem *)PIO_OFFSET), which fails the port > PIO_OFFSET check
-in lib/iomap.c:IO_COND() and calls bad_io_access().
-
-Also, get_pmc_port() does not validate hardware-reported PMC port addresses
-against the EIO_SUB_PNP_DATA + 1 mapping length (or against 0 and 0xFFFF).
-Mapping only the requested PnP and PMC port regions individually, or setting
-rd_table/wr_table and validating the PMC ports, would avoid both issues.
-
-[ ... ]
-
-> +		val =3D get_unaligned_le32(str);
+> +static int check_pin(struct device *dev, int pin)
+> +{
+> +	int bit, group, ret;
+> +	u16 data;
 > +
-> +		if (attrs[i].type =3D=3D HEX)
-> +			return sysfs_emit(buf, "0x%08X\n", val);
+> +	/* Get pin mapping */
+> +	ret =3D pmc_read(dev, EIO_GPIO_MAPPING, pin, &data);
+> +	if (ret)
+> +		return ret;
 > +
-> +		if (attrs[i].type =3D=3D NUMBER)
-> +			return sysfs_emit(buf, "%d\n", val);
+> +	if ((data & 0xFF) >=3D ARRAY_SIZE(group_map))
+> +		return -EINVAL;
+> +
+> +	group =3D group_map[data & 0xFF].group;
+> +	bit   =3D data >> 8;
+> +
+> +	/* Check mapped pin */
+> +	ret =3D pmc_read(dev, EIO_GPIO_GROUP_AVAIL, group, &data);
+> +	if (ret)
+> +		return ret;
 
 [Severity: Low]
-Should val be u32 and formatted with "%u\n" for NUMBER attributes
-(boot_count and powerup_hour) so values with bit 31 set are not printed as
-negative numbers?
+Does check_pin() need little-endian conversion for these two-byte PMC
+reads?  eio_core_pmc_operation() copies payload bytes sequentially in
+wire order (decoded as little-endian in eio_core.c), so reading directly
+into host-endian u16 data swaps the group/bit bytes and availability
+mask on big-endian hosts.  Reading into __le16 and converting with
+le16_to_cpu() would make this endian-safe.
 
-Also, the 17 new sysfs attributes are not documented under
-Documentation/ABI/testing/, include/linux/mfd/eio.h exposes unnamespaced
-types and an unused enum eio_rw_operation (OPERATION_READ / OPERATION_WRITE)
-alongside PMC_DEVICE_ATTR_RO(), and the exported PMC helpers lack
-locking/context documentation.
-
-[ ... ]
-
-> +PMC_DEVICE_ATTR_RO(board_name);
-> +PMC_DEVICE_ATTR_RO(board_serial);
-
-[Severity: Medium]
-Should board_serial be restricted to mode 0400 rather than world-readable
-0444?
-
-PMC_DEVICE_ATTR_RO() expands to DEVICE_ATTR_RO() (0444), exposing the board
-serial number to unprivileged local users, unlike drivers/firmware/dmi-id.c
-which restricts board_serial to 0400.
-
-In addition, every sysfs read in info_show() performs an uncached multi-byte
-polled PMC transaction (up to 26 payload bytes for firmware_build) while
-holding eio->mutex, allowing unprivileged users to contend with child drive=
-rs
-such as eio_wdt.  Caching static board and firmware strings at probe time
-would avoid repeated PMC I/O.
-
-[ ... ]
-
-> +static void pmc_clear(struct device *dev, int id)
-> +{
-> +	struct eio_dev *eio =3D dev_get_drvdata(dev);
-> +	unsigned int val;
-> +
-> +	/* Check if input buffer blocked */
-> +	if ((pmc_read_status(dev, id) & EIO_PMC_STATUS_IBF) =3D=3D 0)
-> +		return;
-> +
-> +	/* Read out previous garbage */
-> +	if (regmap_read(eio->map, eio->pmc[id].data, &val))
-> +		dev_err(dev, "Error pmc clear\n");
-> +
-> +	usleep_range(10, 100);
+> +	return data & BIT_ULL(bit) ? 0 : -EOPNOTSUPP;
 > +}
 
 [Severity: Medium]
-Should pmc_clear() check EIO_PMC_STATUS_OBF instead of EIO_PMC_STATUS_IBF?
+Can BIT_ULL(bit) shift out of bounds here?  bit is extracted from the
+upper byte of the firmware response (0..255) without checking that it is
+less than 16, so a value >=3D 64 triggers undefined behavior (and wraps
+modulo 64 on x86-64, potentially marking an invalid pin available),
+while values 16..63 test past the 16-bit width of data.  Checking
+bit >=3D BITS_PER_TYPE(data) before the second read and using BIT(bit)
+avoids this.
 
-Reading eio->pmc[id].data drains the EC-to-host output buffer (OBF), not the
-host-to-EC input buffer (IBF).  When stale unread data sits in the output
-buffer with IBF clear, pmc_clear() returns early without draining it, so the
-next pmc_read_data() consumes the stale byte and desynchronizes the PMC
-command/response stream.
-
-> +int eio_core_pmc_wait(struct device *dev, int id, enum eio_pmc_wait wait)
+> +static int gpio_init(struct device *mfd, struct eio_gpio_dev *eio_gpio)
 > +{
-> +	struct eio_dev *eio =3D dev_get_drvdata(dev);
-> +	uint val;
-> +	int timeout =3D DEFAULT_TIMEOUT;
+> +	int ret, i;
 > +
-> +	if (wait =3D=3D PMC_WAIT_INPUT)
-> +		return regmap_read_poll_timeout(eio->map, eio->pmc[id].status,
-> +						val, (val & EIO_PMC_STATUS_IBF) =3D=3D 0,
-> +						SLEEP_MAX, timeout);
-> +	return regmap_read_poll_timeout(eio->map,
-> +					eio->pmc[id].status, val,
-> +					(val & EIO_PMC_STATUS_OBF) !=3D 0,
-> +					SLEEP_MAX, timeout);
-> +}
-> +EXPORT_SYMBOL_GPL(eio_core_pmc_wait);
+> +	ret =3D check_gpio_dev_available(mfd);
+> +	if (ret)
+> +		return dev_err_probe(eio_gpio->dev, ret, "GPIO device not available");
 > +
-> +int eio_core_pmc_operation(struct device *dev, struct pmc_op *op)
-> +{
-> +	struct eio_dev *eio =3D dev_get_drvdata(dev);
-> +	u8 i;
-> +	int ret;
-> +	bool reading =3D op->cmd & EIO_FLAG_PMC_READ;
+> +	eio_gpio->avail =3D 0;
 > +
-> +	mutex_lock(&eio->mutex);
-
-[Severity: Low]
-Does eio_core_pmc_wait() need to be exported?
-
-Nothing outside drivers/mfd/eio_core.c calls it, and exporting it exposes an
-unlocked helper that relies on callers holding eio->mutex without asserting
-lockdep_assert_held(&eio->mutex); making it static avoids that.  Also,
-eio_core_pmc_operation() (and any exported PMC helper) should document its
-locking and sleepable-context requirements since it sleeps on eio->mutex,
-usleep_range(), and regmap_read_poll_timeout().
-
-[ ... ]
-
-> +	/* Get PMC data port */
-> +	ret =3D eio_pnp_read(dev, port, EIO_IOBA0H, &high);
-> +	if (ret)
-> +		return ret;
-> +	ret =3D eio_pnp_read(dev, port, EIO_IOBA0L, &low);
-> +	if (ret)
-> +		return ret;
-> +	pmc->data =3D (high << 8) | low;
-> +
-> +	/* Get PMC cmd */
-> +	ret =3D eio_pnp_read(dev, port, EIO_IOBA1H, &high);
-> +	if (ret)
-> +		return ret;
-> +	ret =3D eio_pnp_read(dev, port, EIO_IOBA1L, &low);
-> +	if (ret)
-> +		return ret;
-> +	pmc->cmd =3D (high << 8) | low;
-
-[Severity: Medium]
-Should get_pmc_port() validate pmc->data and pmc->cmd before using them?
-
-Unprogrammed values (0 or 0xFFFF) or port addresses beyond the
-EIO_SUB_PNP_DATA + 1 mapping length are accepted without checking.  Below,
-get_pmc_port() also requests 2-byte regions for single-byte ports and logs
-pmc->data instead of pmc->cmd on failure.
-
-[ ... ]
-
-> +	/* Make sure IO ports are not occupied */
-> +	if (!devm_request_region(dev, pmc->data, 2, KBUILD_MODNAME)) {
-> +		dev_err(dev, "Request region %X error\n", pmc->data);
-> +		return -EBUSY;
-> +	}
-
-[Severity: Medium]
-Why does get_pmc_port() request 2-byte I/O regions for pmc->data and
-pmc->cmd?
-
-pnp_regmap_config uses val_bits =3D 8 and the driver only accesses the sing=
-le
-byte at pmc->data and the single byte at pmc->cmd/status.  If firmware
-assigns adjacent ports to data and cmd, the second devm_request_region()
-overlaps the first and fails probe with -EBUSY; otherwise each call claims =
-an
-unused adjacent I/O port.
-
-> +	if (!devm_request_region(dev, pmc->cmd, 2, KBUILD_MODNAME)) {
-> +		dev_err(dev, "Request region %X error\n", pmc->data);
-> +		return -EBUSY;
-> +	}
-
-[Severity: Low]
-This error message logs pmc->data instead of pmc->cmd when requesting
-pmc->cmd fails.
-
-[ ... ]
-
-> +		if (!devm_request_region(dev, pnp_port[chip].idx_port,
-> +					 pnp_port[chip].data_port - pnp_port[chip].idx_port + 1,
-> +					 KBUILD_MODNAME))
+> +	for (i =3D 0 ; i < EIO_GPIO_MAX_PINS ; i++) {
+> +		ret =3D check_pin(mfd, i);
+> +		if (ret)
 > +			continue;
 > +
-> +		ret =3D eio_unlock_port(dev, port);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret =3D eio_pnp_read(dev, port, EIO_CHIPID1, &msb);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret =3D eio_pnp_read(dev, port, EIO_CHIPID2, &lsb);
-> +		if (ret)
-> +			return ret;
-> +
-> +		chip_id =3D (msb << 8) | lsb;
-> +
-> +		if (chip_id !=3D EIO200_CHIPID && chip_id !=3D EIO201_211_CHIPID) {
-> +			dev_dbg(dev, "Chip %u version not supported!", chip);
-> +
-> +			ret =3D eio_lock_port(dev, port);
-> +			if (ret)
-> +				return ret;
-> +
-> +			continue;
-> +		}
-
-[Severity: Medium]
-Does eio_init() leak the PnP I/O port region when a chip is absent or
-unsupported?
-
-On a single-EC board where chip 0 matches and chip 1 at 0x499-0x49A does no=
-t,
-this branch skips chip 1 without calling devm_release_region().  Because
-probe succeeds for chip 0, 0x499-0x49A remains permanently reserved and
-unavailable to other drivers.
-
-[ ... ]
-
-> +		if (chip =3D=3D 0)
-> +			eio->flag |=3D EIO_F_CHIP_EXIST;
-> +		else
-> +			eio->flag |=3D EIO_F_SUB_CHIP_EXIST;
+> +		eio_gpio->avail |=3D BIT(i);
+> +		eio_gpio->max =3D i + 1;
 > +	}
 > +
-> +	if (!valid_chip)
-> +		ret =3D -ENODEV;
-> +	return ret;
+> +	return eio_gpio->max ? 0 : -EOPNOTSUPP;
 > +}
-> +
-> +static int acpi_ram_access(struct device *dev, uint8_t offset, uint8_t *=
-value)
-> +{
-> +	int ret;
-> +	struct eio_dev *eio =3D dev_get_drvdata(dev);
-> +
-> +	/* We only store information on primary EC */
-> +	int chip =3D 0;
-> +
-> +	mutex_lock(&eio->mutex);
-> +
-> +	pmc_clear(dev, chip);
-
-[Severity: Medium]
-Can acpi_ram_access() and info_show() access an uninitialized eio->pmc[0]
-when only chip 1 is detected?
-
-If chip 0 fails devm_request_region() or returns an unsupported chip_id whi=
-le
-chip 1 matches, eio_init() returns 0 with eio->pmc[0] still zeroed and
-EIO_F_CHIP_EXIST unset.  eio_probe() then calls firmware_code_base() ->
-acpi_ram_access() with chip =3D 0 (and info_show() also leaves op.chip =3D =
-0),
-accessing register offset 0 and triggering bad_io_access() under
-CONFIG_GENERIC_IOMAP or poking unowned I/O port 0x0000.
-
-[ ... ]
-
-> +	iomem =3D devm_ioport_map(dev, 0, EIO_SUB_PNP_DATA + 1);
-> +	if (IS_ERR(iomem))
-> +		return PTR_ERR(iomem);
-> +
-> +	eio->map =3D devm_regmap_init_mmio(dev, iomem, &pnp_regmap_config);
 
 [Severity: High]
-Does eio_probe() miss devm_ioport_map() failures because it checks
-IS_ERR(iomem) instead of !iomem?
+Can eio_gpio->avail |=3D BIT(i) overflow on 32-bit kernels?
+EIO_GPIO_MAX_PINS is 48, while avail in struct eio_gpio_dev is a single
+unsigned long (32 bits on 32-bit builds, and neither MFD_EIO nor
+GPIO_EIO depends on 64BIT).  For i in 32..47, BIT(i) shifts 1UL past its
+width, causing undefined behavior and wrapping onto bits 0..15 on x86-32.
 
-devm_ioport_map() returns NULL on failure (and unconditionally NULL when
-!CONFIG_HAS_IOPORT_MAP), never an ERR_PTR().  IS_ERR(NULL) is false, so NULL
-is passed to devm_regmap_init_mmio(), and eio_init() then performs I/O on
-NULL + EIO_PNP_INDEX, causing a NULL-offset dereference or bad_io_access()
-splats.  This should check if (!iomem) return -ENOMEM; (or -ENXIO).
+On 32-bit builds with ngpio > 32, eio_gpio_init_valid_mask() also only
+writes the first word via *valid_mask =3D eio_gpio->avail, leaving
+valid_mask[1] pre-filled with 1s from gpiochip_allocate_mask() and
+exposing unavailable pins 32..ngpio-1 as valid.  Using
+DECLARE_BITMAP(avail, EIO_GPIO_MAX_PINS) with __set_bit() and
+bitmap_copy() in eio_gpio_init_valid_mask() fixes both issues.
 
 [ ... ]
 
-> +static struct isa_driver eio_driver =3D {
-> +	.probe    =3D eio_probe,
-> +	.driver =3D {
-> +		.name =3D "eio_core",
-> +		.dev_groups =3D pmc_groups,
-> +	},
-> +};
-> +module_isa_driver(eio_driver, NUM_EC);
+> +	eio_gpio->chip.parent =3D dev->parent;
+> +	eio_gpio->chip.ngpio =3D eio_gpio->max;
+> +	eio_gpio->chip.label =3D KBUILD_MODNAME;
+> +	eio_gpio->chip.owner =3D THIS_MODULE;
 
 [Severity: Medium]
-Is it safe to probe unconditionally via module_isa_driver() without DMI or
-ACPI matching?
+Does setting chip.parent to dev->parent leave the gpio-eio module
+unpinned while GPIO lines are held?  In gpiochip_add_data_with_key(),
+gc->parent->driver->owner takes precedence over gc->owner:
 
-Without a .match callback or DMI/ACPI check, loading eio_core on any system
-writes SuperIO unlock/index/lock sequences to hardcoded I/O ports 0x299 and
-0x499.  Other in-tree drivers (drivers/watchdog/advantech_ec_wdt.c and
-drivers/platform/x86/barco-p50-gpio.c) use port 0x299 as a live EC port, so
-blind writes can disrupt unrelated hardware.
+drivers/gpio/gpiolib.c:gpiochip_add_data_with_key() {
+    ...
+	if (gc->parent && gc->parent->driver)
+		gdev->owner =3D gc->parent->driver->owner;
+	else if (gc->owner)
+		/* TODO: remove chip->owner */
+		gdev->owner =3D gc->owner;
+    ...
+}
 
-In addition, eio_probe() maps the entire 0x000..0x49A legacy I/O port range
-with devm_ioport_map(dev, 0, EIO_SUB_PNP_DATA + 1) rather than mapping only
-the ports owned by the driver.
-
-> diff --git a/include/linux/mfd/eio.h b/include/linux/mfd/eio.h
-> new file mode 100644
-> index 0000000000000..366c6331d7a47
-> --- /dev/null
-> +++ b/include/linux/mfd/eio.h
+Because dev->parent is bound to eio_driver (whose driver.owner is NULL,
+and would belong to eio_core rather than gpio-eio even if set),
+gdev->owner becomes NULL and gpiod_request() calls try_module_get(NULL).
+rmmod gpio-eio can then succeed while lines are in use, breaking active
+consumers with -ENODEV, and gpiochipN is also parented under eio_core in
+sysfs instead of the gpio_eio platform device.  Setting chip.parent =3D dev
+and retrieving dev->parent via gpiochip_get_data(chip) in the callbacks
+avoids this.
 
 [ ... ]
 
-> +#define PMC_DEVICE_ATTR_RO(_name)                                       =
-      \
-> +	static ssize_t _name##_show(struct device *dev,                       \
-> +				    struct device_attribute *attr, char *buf) \
-> +	{                                                                     \
-> +		return info_show(dev, attr, buf);                             \
-> +	}                                                                     \
-> +	static DEVICE_ATTR_RO(_name)
+> +static struct platform_driver gpio_driver =3D {
+> +	.probe  =3D gpio_probe,
+> +	.driver =3D { .name =3D KBUILD_MODNAME, },
+> +};
+> +
+> +module_platform_driver(gpio_driver);
 
-[Severity: Low]
-Should PMC_DEVICE_ATTR_RO() be moved into drivers/mfd/eio_core.c?
-
-It hardcodes a call to the file-static info_show() in drivers/mfd/eio_core.=
-c,
-uses DEVICE_ATTR_RO without including <linux/device.h>, and has no callers =
-in
-any child driver.
+[Severity: Medium]
+Is a MODULE_ALIAS("platform:gpio_eio") (or MODULE_DEVICE_TABLE) missing
+here?  eio_core registers the child cell with MFD_CELL_NAME("gpio_eio"),
+which emits MODALIAS=3Dplatform:gpio_eio, so without a matching alias
+gpio-eio will not autoload when built as a module.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-upstream-v=
-3-v3-0-edf087ac8ae3@advantech.com?part=3D1
+3-v3-0-edf087ac8ae3@advantech.com?part=3D2
