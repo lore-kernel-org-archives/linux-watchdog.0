@@ -1,67 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665239;
-	b=CzEsTFDyY76WSzd5350QfdbWLHih2R41CyxJzBRb//CO17mElAOU5rgMh5sXyKHgWsUE
-	 MUiqRP9wlk0VOGiaS5MeZWRnsjvh5l6G1AgqXZ7iPTYS+8mWJ1N+ZgZH2Vs/qSvj+Glv5
-	 j2DQrsuBBScdTgwzrQrugBqQH4UYMXQa9vU5X2WKuTXLnOBpLGyWLdMS0Ojr9lv3RfAE5
-	 kOD+ewrVbCd6+mTuzrEtActpGGsvlmKgOy0vcu5YaUKHzwBGU/CdbjpoRt9x/FMIFoiQn
-	 foxAgIWftT6R0K5vSNXSxVAWdCgU23AYFKK+YkJqeB/qUvtiCP1QydvaL1PauEGO3Aw==
+	t=1796665270;
+	b=XRxiAr5lzGxveNCSTPzCEq2zfrnS3jBNIdm4ppdK1AslYc18JnXbTvsa1QS3LEq5aIlG
+	 wfWbrxht+ZYCBfWKBKw4Sq/DS9EKsZ91o/5NVA2HxnyQs6kdult9Q4yDzm8DVEphzv+Hk
+	 RPH9EGvXqBgkdbotSfjwKbumTVDJARoAhqh61TND36exVcbbfPM/dnWFZMm65FzUNQrcn
+	 xd0KYhTjsQl5xV3KAnp0ZEUiE7ymmDvSKduUZkayu3BjCEPACIPfaPyRtZttxu+EBgFqq
+	 MnlBYTkQaCSmQQCP7/oOm6FMHsipFPtvZrDp4ejj5rsiV8I7aEnaw4mME1x8VRCOfPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665270;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=t0mB+xZn1QovRJITDInLvsy42QVtQvw7BiS/flU+OnU=;
-	b=ghDfkCtTnwtMYmuMus0hqfBzZOb/xkqSxUR9MBOiA35xyUYwoytakMmDpmLBlNy56fGz
-	 km2csR0jVMRkpNt/ir+EHaB8MQUq9EUv8EIKtxf89ZBo2VXqAaL42eLPyN1yfJk9Mw3N5
-	 d0z78y5eQ/fA+Qm1GQjutvn4Ri35OdhNra9RCtubWVY2LnL3pYSVEB1OmEOQUxJHZAINl
-	 GGp90Oto+KabwfQzvl5tgeRk/jsaEWHmQJzClmLMh38KFOtBd1uy2ZVmOzxUIu7RNhOHm
-	 BQjONJLww9KIR+gC01+LcSwIkgT/i3umcfBpGK4uAU3EPS2FOroy0wrxI8w337mAoaQ==
+	bh=xNzrrYEFS/3Ao1GQpF4EZIq1LaytqHEammu2DXnnfMs=;
+	b=mtinwDHvAGkaipkQS4DAT3I7knIroDn1EDr56pznqH9iaaWSK+P4V24e20pmVktOCNqy
+	 bnvjA/x2/zRM1WBFt0VbKpG34I3eFaTpEz1+LyyChZq6BBt/eeO/jJ/AAqu7wD/VXGNDW
+	 nx+Dr95YYh4db2xCWf7YFBsaC0QKUtMDV6HOU+/3OjC2AUjI1D2Zs0vcNluZcOg+Wr36x
+	 2nD4A8J/kWxI43Q1/yW5kzMBi8kyJCcmgtUozN/Fbb13aCp/+mkblytsZQRMH1MBgdGQm
+	 PLJTKMw7G2bQlem/4M5EvfDsiUKY8+R73ucfk3BHwwsVe+X9cY6CLD9eE48dIu+scxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LdPJl9aM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBZz84kp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2457A606A31D;
-	Mon,  7 Dec 2026 17:40:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA92606A32F;
+	Mon,  7 Dec 2026 17:41:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LdPJl9aM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 778411F00A04;
-	Mon,  7 Dec 2026 17:40:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBZz84kp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C35D91F00936;
+	Mon,  7 Dec 2026 17:41:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796665238;
-	bh=t0mB+xZn1QovRJITDInLvsy42QVtQvw7BiS/flU+OnU=;
+	s=k20260515; t=1796665270;
+	bh=xNzrrYEFS/3Ao1GQpF4EZIq1LaytqHEammu2DXnnfMs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LdPJl9aMszij52di4qVeWpUy9Z9WyX4wdnTqvFYQTdFtajAnrX/2ze93UX7fVZfMp
-	 V0fiAcYqyQSVvu561wJ9QkcQ6yBPyz8ZH9nUXGnxlbNPtdtOQagLIrjQikNJu8Jyzq
-	 3p9nmF6Ar1kT0IYhJ/JY+KsQ5uH3cXcG6c5asQgS3e8yw0ECxs9TmnPFt/Ke0+Q/rd
-	 h7CT3E54heiS95B5bu0O0G1aYJEjRwBmnFXFDFnuT6+zsFqNAMH9hnrTolTMhrwgpQ
-	 aDBV6YrExDYmFrikBqQdZyH8572zpt5OS3fgqGLLgxFrums1vKFcZU9BSXzhfg5ZrE
-	 gPpH8i0Dnn/Lg==
-Date: Mon, 7 Dec 2026 11:40:36 -0600
+	b=TBZz84kphYkOHBdbabZM12ws0PdddUV8dTJhYF61kPA3iPQbR+AyN7Ai8e30Gi+BH
+	 Pr9AeedGeXy/QpGC1CIKG7pezcyKIkZT7dz0YPhWgyELowp6B0H8fzJNPohwrm2I3x
+	 275bBGiMzL4swSED0QDMjdyvmYwBKUGGjr0ikmS4QfO9/LXHg65sFtck6B3YTVj+cd
+	 aYTaXtGNFXA7D9NsXBPsiLeAqVGgEcEXYZ27R/Ig9/B+tmR+foYG/qVHrkMpRxVSLn
+	 wXLyRHR6ovAVG8aXyCAA1WpvnyZLrU7cDqn7OALfB7ocZONGrr5hT2jwxmY+dEoOYe
+	 S1J5NLEt768rw==
+Date: Mon, 7 Dec 2026 11:41:07 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
 To: Roman Vivchar <rva333@protonmail.com>
-Cc: linux-kernel@vger.kernel.org,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
+Cc: Guenter Roeck <linux@roeck-us.net>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
 	Sean Wang <sean.wang@mediatek.com>,
-	Guenter Roeck <linux@roeck-us.net>,
+	linux-mediatek@lists.infradead.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Radu Rendec <radu@rendec.net>, devicetree@vger.kernel.org,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	linux-serial@vger.kernel.org,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-watchdog@vger.kernel.org,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
 	Wim Van Sebroeck <wim@linux-watchdog.org>,
 	linux-arm-kernel@lists.infradead.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org,
-	Radu Rendec <radu@rendec.net>, Jiri Slaby <jirislaby@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, linux-serial@vger.kernel.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 1/8] dt-bindings: arm: mediatek: add mt6768
-Message-ID: <179666523641.1402227.3317132354234137048.robh@kernel.org>
+	Thomas Gleixner <tglx@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH 3/8] dt-bindings: watchdog: mediatek,mtk-wdt: add mt6768
+Message-ID: <179666526762.1403197.16372919451205989306.robh@kernel.org>
 References: <20261126-6768-init-v1-0-abc364a2447e@protonmail.com>
- <20261126-6768-init-v1-1-abc364a2447e@protonmail.com>
+ <20261126-6768-init-v1-3-abc364a2447e@protonmail.com>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -73,16 +74,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261126-6768-init-v1-1-abc364a2447e@protonmail.com>
+In-Reply-To: <20261126-6768-init-v1-3-abc364a2447e@protonmail.com>
 
 
-On Thu, 26 Nov 2026 14:39:54 +0200, Roman Vivchar wrote:
-> Add Xiaomi Redmi Note 9 smartphone based on the MediaTek mt6768 SoC.
+On Thu, 26 Nov 2026 14:39:56 +0200, Roman Vivchar wrote:
+> Add a compatible string for the MT6768 watchdog and a binding header
+> with its reset IDs.
 > 
 > Signed-off-by: Roman Vivchar <rva333@protonmail.com>
 > ---
->  Documentation/devicetree/bindings/arm/mediatek.yaml | 4 ++++
->  1 file changed, 4 insertions(+)
+>  .../bindings/watchdog/mediatek,mtk-wdt.yaml           |  1 +
+>  include/dt-bindings/reset/mediatek,mt6768-wdt.h       | 19 +++++++++++++++++++
+>  2 files changed, 20 insertions(+)
 > 
 
 Acked-by: Rob Herring (Arm) <robh@kernel.org>
