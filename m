@@ -1,56 +1,164 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671537;
-	b=iWz9k6aSmKVPwLv8TQ1HBcEAM9pjmXboaB+DsKM+pxfamjo7ns1RrMpnM0orO41jrwyN
-	 /Jfs/pRdDvRASUsbYwJouag+n56xCBUuoVOfNn+b4zy9aeYdJAKb/HSu5KYmwhaMe3UC2
-	 NUpshkMtHuMmtp17jTSgDM31G5cuIcKa8xcsYOois/1LJmQ15qFAfdx4Y7+AuCgXpWrgS
-	 Xvxj545jqazKUrImIt6geG11F2/xjj5L0ZfmK81KFszNTAktLT2zVpcQFwifwXRNlIRkm
-	 0Qedysr4EcYU/4l2ClJC/xxGCqqGYokAHeRE9+R/pTW/Ukk5RqcG7KxboLOtBa1tcOQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671537;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ybw18icJIVxmzxII4N+OpqDvdvGInIxJmKkMa9sNDKM=;
-	b=V7Yu9Ak0tO7hO7IjCMRt3XXEn3PCFw5KTZmh8+bfl5YoH+W4+UAWvjaKqA8+kDEiP0KT
-	 /Duw22jbXUIQcI3EK+GCIWEipbg02YXn2WutLWhafsl3bNoPKuS441uOAQ/bRLUUnQKZQ
-	 XsLMbbNR6rhg5JHL8SYOsbiPwjbFc5j0PGHajqiQDtvLzxij6mxeAuRD+8IoaEs+5mBRr
-	 U6cqUXeVlXoR+DJ7m7BdX2/lW0SJYwEWfdXFwLvFOaLHOIEdwB+gJrsUGCt8dntBYWQHq
-	 TnpjehUTO1PyDvNjSLh1Dne/h4atAIujGsrHHKlH56iOxxAMINGYRjUo8upfRW4syHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azht3dyF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.35
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796673061;
+	b=35V5vx8vYLm4swdcUkkIzs4SQuhp6RRW7W3cfkEuCNu97WNsVnhccPSDOgvXWxs/M4Wi
+	 FU+orOU4KukBA4Zgy7wWciMtZjEDR//1Ph/vYjI/GpQyFGPxbqtsAzKLO+gK8GHRzLmjo
+	 ao+2txNks7rv2/DhaChZlazs4hPDGHiTQ5UHFxsIYx8+uypQibkpGNEF+wuVPwMy8Bohg
+	 IhHC0YijCsW3OicwevXPbMtwncYaaDu7+NZHuFVb5rIU8rwvmuMHzunE43A7bYD8tC+tF
+	 1oGRv8uDG/EGeTFHaJVmGjHbbNb/zIWwGDVwzc4jshHMLifga7huZeoaB993afOcbhA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673061;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 user-agent:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-atpmessageproperties:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=E0G3/xxSioWg8XfRFOHnL4vELRJ1pxO2qYjPd6eA5ks=;
+	b=ooBd20FNXSBiZ4IjMaUI3SpTb0b5cupn4hsIYwuq+ZO2z7le8/bsk9zNJ5nqBMc1voM7
+	 ts8ztmVjcUyATaC6UaVcDilMwMzPMxjiC4vYMjvynHvQ8CFU04c+k1CuV34Ib5x1NWFWG
+	 +EjMTlicjCq6tBluawUjFlfgPtzwFu8d6Eg+z1itiY7ZaQFudYkCEDl5PCCNuovs/K6Vs
+	 Wa/Be5iMdFAJ+nCn90w5zTAxDm4HucS+/Me93ktNn+vvoqwFDJozI7wD6Pqd73/S7nqpf
+	 qa4bOQtAiiy5wTkvDNAjbQiRQwgEYWoYK86uRrbhps9uT9sxgent/K20H3cJdfXAifA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=siemens.com;
+	spf=pass smtp.mailfrom=siemens.com;
+	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=L2aIJSVW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.35
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013035.outbound.protection.outlook.com [40.107.162.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7754606A31D;
-	Mon,  7 Dec 2026 19:25:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AA29606A31C;
+	Mon,  7 Dec 2026 19:51:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AA29606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azht3dyF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 569531F0093B;
-	Mon,  7 Dec 2026 19:25:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671537;
-	bh=ybw18icJIVxmzxII4N+OpqDvdvGInIxJmKkMa9sNDKM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=azht3dyF27toQEj/ypLs/UieFZwwlGzoMKUDUm73rLE0HfnJA2fKhS0l3kuc+LhtM
-	 tGh/mr9aRLtzzl7XZ352uybYEtfRPevOSFKTo+ui8NZ1L4kqWZ6exxOPryWPBJdw1M
-	 3mF6fASewuA2WGwEUObejB3DqSTOYA2n1iSrElDPZimD9yOvmAbiSrjp09b0j4TAjF
-	 RnMnVjNNXOV/Zdz4639BmPk6OblZ4v2VliAOaMZCzr5FYA5yIx/gH9LYzfpJCV8JYf
-	 rMTlrQTHIRZ79s47ajV2ejNK5GLjU/D4K2ENjDBWiwk/UJXZyFWbXJQnPJxQvp1+hV
-	 G4B4k38EFdP5w==
-Message-ID: <sashiko-outbox-254876@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 6/6] watchdog: add Advantech EIO Watchdog driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ramiro Oliveira" <ramiro.oliveira@advantech.com>
-Cc: mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-watchdog@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261207-upstream-v3-v3-6-edf087ac8ae3@advantech.com>
-References: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
- <20261207-upstream-v3-v3-6-edf087ac8ae3@advantech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:25:36 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=L2aIJSVW
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hlfdH4oO+cLBU0pZunYPa6YaATmRckOsAUhTkUCchgRNyQ9sfs8W04/jk4EWPkpv9CHL2WihcNeGUqQk0rkFroJV1fUBKEVUgB1fq9rcObnO5grMKl2Ybp3yBg0hWfeNFPU+UXtEXm7ecVuF0UUq+7U2eVltlliDGfV8lfLBNckZoBiK4J2pjAkG6lTQaAwjYTLIGGS6ouG/lG+HqhnSow+DRTqh5XTWr8WmZwCCwrg4RcoVujMCnaqWhA9rX8IoWanD63nVQ7iT3OH/QVGqUpgB/xggTusegCG5fXJHivQ+YORvFR5Vp29pT6N1g8fq9h03r49oBJ8FWU7XWrN8Cw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=E0G3/xxSioWg8XfRFOHnL4vELRJ1pxO2qYjPd6eA5ks=;
+ b=HyveueZu84SkbptGgLwOR7L7Egg8d+0b4IJt8qdny0oRHK/B+QwyktZE/LSkur7LqcYHP6yzeju7CKvvD5nyQi9wptNx8b/k4h7N+Or/10XQsjWBGQj2n7LrQoLTaypO+oacluduIkPAhr+VkzlCe2jevmI5QVJtnz5DVrM17i4f0Gg9hCQRI1zzgdj+do36pp/6lUiww2nuWFi8RF3Je97CBOJ9cLL/apUELcocDOUCZRqRIoyLHf9Z+cHa/qSMUG2rdExK7vhTj+wgk+wOCvOuBTNi2FZISpEiA88p6TkFIGJ2LNKb+/hqtHYLgzoAOIihEtntU+2m7zwxH7pa8g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
+ dkim=pass header.d=siemens.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=E0G3/xxSioWg8XfRFOHnL4vELRJ1pxO2qYjPd6eA5ks=;
+ b=L2aIJSVWdyrtwu2OsE6VaPayt7GuPCEeKS20CDky56gOSWhSTafUAur8HY3TtOM321byASg5m6KJbKZzKLmcys/K/i4OUk0kSUptWJy5Kp1IIzl68Y/JeW44gzos46cI03gO905SyeRELIV1pm7KTxLU6IvW1R1tFOz3qXwxUGQ7tqkps93Wi4EL4Q+ffRemLxgsgHXPUmDcpLpbOTnk9C50AU7MYbIhfn5e0IUYZRlCdPl6fbiTZAltzJSIUHEUA0+A0JzQL1viS1vvICxRsMIfhYP4WZ0KjZRdBJGuKmincIGP1+A0mMXPytkjm5NJBE734D5B7fHubQi+EuN/uA==
+Received: from AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:5b6::22)
+ by GVXPR10MB9511.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 7 Dec 2026
+ 19:50:57 +0000
+Received: from AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::9126:d21d:31c4:1b9f]) by AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::9126:d21d:31c4:1b9f%3]) with mapi id 15.21.0709.005; Mon, 7 Dec 2026
+ 19:50:56 +0000
+From: "Sverdlin, Alexander" <alexander.sverdlin@siemens.com>
+To: "diogo.ivo@bootlin.com" <diogo.ivo@bootlin.com>, "linux@roeck-us.net"
+	<linux@roeck-us.net>, "wim@linux-watchdog.org" <wim@linux-watchdog.org>,
+	"andreas@kemnade.info" <andreas@kemnade.info>, "conor+dt@kernel.org"
+	<conor+dt@kernel.org>, "tony@atomide.com" <tony@atomide.com>,
+	"robh@kernel.org" <robh@kernel.org>, "krzk+dt@kernel.org"
+	<krzk+dt@kernel.org>, "aaro.koskinen@iki.fi" <aaro.koskinen@iki.fi>,
+	"rogerq@kernel.org" <rogerq@kernel.org>, "khilman@baylibre.com"
+	<khilman@baylibre.com>
+CC: "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"thomas.petazzoni@bootlin.com" <thomas.petazzoni@bootlin.com>,
+	"linux-watchdog@vger.kernel.org" <linux-watchdog@vger.kernel.org>,
+	"linux-omap@vger.kernel.org" <linux-omap@vger.kernel.org>
+Subject: Re: [PATCH 2/3] watchdog: omap: Add support for reading boot status
+Thread-Topic: [PATCH 2/3] watchdog: omap: Add support for reading boot status
+Thread-Index: AQHdhkrmUUP1Jpmf7kaFOtz6J66lXbdR+/YA
+Date: Mon, 7 Dec 2026 19:50:56 +0000
+Message-ID: <43ec55940052d747591c5554ec4253e81eab4dd6.camel@siemens.com>
+References: <20260911-omap4-wdt_boot-v1-0-637d778a4a1e@bootlin.com>
+		 <20260911-omap4-wdt_boot-v1-2-637d778a4a1e@bootlin.com>
+	 <99decf6facd495b9fb9af7f08fbfdd58440d1e99.camel@siemens.com>
+In-Reply-To: <99decf6facd495b9fb9af7f08fbfdd58440d1e99.camel@siemens.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+user-agent: Evolution 3.60.2 (3.60.2-3.1.fc44) 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=siemens.com;
+x-ms-traffictypediagnostic: AS8PR10MB6867:EE_|GVXPR10MB9511:EE_
+x-ms-publictraffictype: Email
+client-request-id: 08301235-8f88-46ac-b98a-31fc52562003
+request-id: 14211aea-8e2e-41ac-4e8d-08df549b6913
+x-ms-office365-filtering-correlation-id: 14211aea-8e2e-41ac-4e8d-08df549b6913
+x-ms-exchange-atpmessageproperties: SA
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|11063799006|4143699003|921020|18002099003|22082099003|55112099003|56012099006|10067099003|261022075727099003|261026121527099003|38070700021;
+x-microsoft-antispam-message-info:
+ uuOv1Y4CogqTo/fgb5SMN2SPvbVWgAOvCKYy1Yfk6k/zx5F+1VvnIOmCMqtoZQ9ZhF5e0HV3iiE+yA7hnho01JN3Dya5fCqPLuu0j+yOtJd++8UpVGn9iLgw5efC3XGHtldkTH0S2og5zOhWmtff9maj12xCPqxtfKLMDu4Fwk+HrC1+A7hKqzGfM++vzv2eqPL2wyQg7Z61esT5UaEd2fIzVOjnOGbHUhf6zSFXo/8Z3Y5OZJH0MPPROkeO8ibBA2AwmsenHox8QbyAmsN7QV6Blj8fD0fba3Ayod6mhFlWXsF0+9cdk8pQUwQ5YHRTfzIQJlZ8IJqOfBKNgJyAFjBzUhffB7oebdzZq9Fj2WbIkLHJA0LCJP7AhMIlQ9+a0IGrUhT8to7Z3jCffizkACZvHz4PvYGcaz6V7ST5Rr9EuRKC3eysJqhZtaXqz+m3m3rOi1wx180xbyidLM1yGbqPJJa8ZHqe4JuEVT3gIOWfdqELE8zRi9rg8GXyLYojVGc8enJjnYdV4NsSA1Xdv3oKegVbLlEpjijhWQZgZIuhGEJH7lAsWp+dr6lXXXF5JgqfNwAPOsVwfZSvRqFv5w2n8R0hKQeBXVr01iVjWTkMHgoalGADcoW8i0iqd/PfrRoC65rKLu1+0ioxPrzFlJ4eW4L0HyvKWtwfuO5nlibuwVU8xIKCw1QBYbdhKVrQ
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(11063799006)(4143699003)(921020)(18002099003)(22082099003)(55112099003)(56012099006)(10067099003)(261022075727099003)(261026121527099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?c2lRaTNLcTBkQTZPYndka0xiL08zMFBuSGZsYlJkcGU4SXl3QmkvQldGVTlW?=
+ =?utf-8?B?TUR4dEE2bWtoZnNkTGJBNnVkMmxRS05sSlE4OXJFL1Y2eXdjZEV4bzBkdzVo?=
+ =?utf-8?B?V0xxQWFpT0puOFo0VkJnYXVoeHgrKzVHNllMZjhRdTIvcXdCMVliZ3pMUlJh?=
+ =?utf-8?B?aGtYTVNkd2ZyQThCa0F3SUcwN0FKaFFWdk1EOVl6K3U1b1lmeTBrVm5zRlcr?=
+ =?utf-8?B?dEZjME8rWGpUU1ZSS09lbjdHdFVPTHRrS1ZLUU9oQ1BsZWxDcWxHeGZNbVV3?=
+ =?utf-8?B?WGZZbGF6VmNEclRsZ0h5YWlKL1pPSTZCcHpoVGZJQ1gxejdkMytTR3pLWWZG?=
+ =?utf-8?B?RVdXbUYzMUI0TUVJOENCMzBPai9ManNtK1hWN3c2SjF6SjlIOXN6M3JzTXFs?=
+ =?utf-8?B?emVSWm5tVHBOUWFKTFJiWVRLbXpGSnN6STFZYjZ3a3ZSYWhheE1Lb1dTSC9u?=
+ =?utf-8?B?L2xsSkh1WXB3Q05FZWxoS3NjWTJ5TlZraXNsSjhhSk90bDhPVjQrUGRxK0xo?=
+ =?utf-8?B?QzRCZndIcittUzhobzM3Y3cwWGgzWDhGZmswSjVqS1JRbHNVbG5wQlZqekU4?=
+ =?utf-8?B?Wk9FV3RndEdqYmN2U0FDMHNveUNweWpxakh2ZkdzZjRqYlBHNmZVRnlDa2E3?=
+ =?utf-8?B?Z2owWnV0SFF0Skw5TDJIMHlDYWZoZFBXSjIzWVp4cmpGbGlhNVpKMzF1UjUy?=
+ =?utf-8?B?d1ZLU2V4WWhoMlJwZ2Y3Sm9za1JxTDJzYW9pdHp2dm9TWHNHakdtVDF4K1Z2?=
+ =?utf-8?B?UER1MmdRT1JCZGF4SUl1VU52Yy9VWm9tNnlaSjN1aTZNTHRSb2NMOHVJMU1X?=
+ =?utf-8?B?dlZMRFVCVnFSdjl1ckRpTGdkZUczTlo0Z3BiRWxiaVBPdWJTMXI0TjVnY01z?=
+ =?utf-8?B?dzh6SUg3Q1hOVVRVK2J6eGRycHdZbm9BK0kxSDdUQm1EdWd3MHhMWXdzWFBs?=
+ =?utf-8?B?UGJic0s2U2J2TUZGd3pEN2VqWmhtSW9Udk14UVhVK05ZYnN5K1dHc1QzQ01j?=
+ =?utf-8?B?TGxMaFZIYjhiQjNiNTc3QVhRa3JjOXdoYnRMenY4YXpUcWNMdktQYXJUV2xv?=
+ =?utf-8?B?aDhvWnBCWlJzR09OQTkyQXdyTE5kVGN1eDhtOFJzaDFIczJFUXdrSGRrRmU1?=
+ =?utf-8?B?dVlLZHBTcFAyejRZU3dQaStFRU9CT1IySXpQNHhUVDJDTi8rYXg2QjVIMFo1?=
+ =?utf-8?B?OWhXLzlmUzRLcHdsUFc1dVlYTy9nQ0x3YVY2a0tHb3ZmeUpkc0IzTjFQaVM3?=
+ =?utf-8?B?MitFNkg0RlRKZWJaQndWSFpiUEpPUHRSK3Rqd21JK253WEc1bnBKTTNGZTRw?=
+ =?utf-8?B?MHM3WE1ZQktad3BkRTR0bWJ3bUY5QTFzWGhVbXI5cUg2Lzk2bll3bWVlVDhT?=
+ =?utf-8?B?NkdpV1ozOHpaZ3g4ZndveE5VL00zWWE0YVlnZGtiM09JL1pzRTZVZDFMY01G?=
+ =?utf-8?B?amZkOWpHTVdmZzVjZmFXQ3NpeVJLYnJlenllanZrekQwZENGMzhvK1JQNjlT?=
+ =?utf-8?B?U0Z2NE52bWtmVDhFckI3cjBBRjFxNnY0NGVwNzc5WHhVNmx6eXUyN082NGtt?=
+ =?utf-8?B?UjV6aE1xZERhK2dqVzVCSlBpVDhKcWpYaUNGSVpxQXdXTUtXTHF4dVVRWTJy?=
+ =?utf-8?B?djdCNGtyck4veHg2UExPdXc0M0pyelZXb0sxODExR3BtU3pmNjRBcFoxTVRU?=
+ =?utf-8?B?SEp6OWtVdFFIR1RKamRDTGpuTk96Y3dSN0NnNmM4NFEzYTRwSW8xWVdSV1Rp?=
+ =?utf-8?B?RTJXSXJyZFJjUlgxR1Y3elFQNXlqbGhkcXFSUzA5SDEzOVFheE1HNjFEbnNy?=
+ =?utf-8?B?bHdaVHhiSkF2cEpuSjJETnFZS3pyUFJEdVdNLzJ6cTQyd283b0x5SlU4cDBV?=
+ =?utf-8?B?S09uSzhZM0ZaSlNvNzlkZzREN254emkzNWZaUUJjeG9ONjhzSGtWb1NVVTRE?=
+ =?utf-8?B?b1N1dk5OMG84MzlrM3JrQU9hOFdHWThkREY4UXd3Q3phTElaZFM3clhzOTNr?=
+ =?utf-8?B?RDhoWEkzemhFeFJ6REhUZThpNGI3WnNCeDlXRW50T1cySUVsMEtGTmQ2eUhO?=
+ =?utf-8?B?ZVNEdnlzZ09PVnhQY0VKbnM4SzRaNXNTVDRXV3h5SUJBU0Vib3dPME42OWRP?=
+ =?utf-8?B?UWhHR2xaRWFnNzNraU9idXcvSnh5bVVtTUk1ckF1TU5QdlgySk5XcFJrRXgw?=
+ =?utf-8?B?cDJUeEhSVlB4K1RVSDdTZ2JPakZ4R05obUFkM0JJZmV0N1g4ZmpJcTJ6eVp4?=
+ =?utf-8?B?aEdscXhHSXN3MHJCenNweG5USTh3UXRPaDdkVWxHRDZnd050WFJhSmg1OGV5?=
+ =?utf-8?B?RkFkQmxDWUczZVhRdmdSaXRscS82WTVDbm51dGx5UHR1YUFCM25SbjVIVmZ2?=
+ =?utf-8?Q?1/jiZQ8XdzyO3kVo=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <B8E42871FF0F654EA89E9FE8179A8D7E@EURPRD10.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -59,515 +167,42 @@ List-Subscribe: <mailto:linux-watchdog+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
-
-Thank you for your contribution! Sashiko AI review found 17 potential
-issues to consider:
-- [High] watchdog: EIO_WATCHDOG Kconfig missing select WATCHDOG_CORE
-- [High] watchdog: wdt_isr() sleeps and locks mutex in hardirq and
-  double-reads REG_EVENT
-- [High] watchdog: uninitialized u32 hwirq passed to 1-byte pmc_read()
-  in wdt_get_irq_pmc()
-- [High] watchdog: wdt_set_timeout()/wdt_set_pretimeout() break HW event
-  updates and wdd state
-- [High] watchdog: eio_wdt: stale event timer, rollback bug, and
-  pretimeout race
-- [Medium] watchdog: Linux virq written to EC IRQ registers and
-  PMC/regmap type mismatches
-- [Medium] watchdog: eio_wdt: unconditional WDIOF_PRETIMEOUT and 10s
-  default pretimeout
-- [Medium] watchdog: eio_wdt: missing MODULE_ALIAS for platform MFD
-  autoloading
-- [Medium] watchdog: eio_wdt: eio_wdt_probe() masks errors as -EIO and
-  has dead code
-- [Medium] watchdog: eio_wdt: wdt_set_config() writes unsupported event
-  time registers
-- [Medium] watchdog: eio_wdt_probe() omits watchdog_set_nowayout()
-- [Medium] watchdog: eio_wdt: IRQ enabled before request and leaked on
-  probe fail/unbind
-- [Low] watchdog: eio_wdt: wdt_get_type() ignores invalid event_type and
-  NONE
-- [Low] watchdog: eio_wdt: missing little-endian conversion in
-  get_time()/set_time()
-- [Low] watchdog: eio_wdt: missing watchdog-parameters.rst entry for
-  event_type
-- [Low] watchdog: eio_wdt passes int pointers to u32 and unsigned int
-  parameters
-- [Low] watchdog: eio_wdt: unreachable if (ret) check in eio_wdt_probe()
---
-
-commit 3547e21219d2df233518613518cbfae4efabf585
-Author: Ramiro Oliveira <ramiro.oliveira@advantech.com>
-
-watchdog: add Advantech EIO Watchdog driver
-
-This commit adds the Advantech EIO watchdog driver as an MFD child of
-eio_core, communicating with the embedded controller through PMC
-operations and EC I/O registers.
-
-> diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
-> index 9902867b38e01..e8694da3406c0 100644
-> --- a/drivers/watchdog/Kconfig
-> +++ b/drivers/watchdog/Kconfig
-> @@ -265,6 +265,13 @@ config DA9062_WATCHDOG
-> =20
->  	  This driver can be built as a module. The module name is da9062_wdt.
-> =20
-> +config EIO_WATCHDOG
-> +	tristate "Advantech EIO Watchdog"
-> +	depends on MFD_EIO
-> +	help
-> +	  Watchdog timer driver for the Advantech EIO.
-> +	  If unsure, say N.
-
-[Severity: High]
-Does EIO_WATCHDOG need select WATCHDOG_CORE?
-
-eio_wdt_probe() unconditionally calls devm_watchdog_register_device(),
-which is only built when CONFIG_WATCHDOG_CORE is enabled.  Without
-selecting it, enabling CONFIG_EIO_WATCHDOG without another watchdog driver
-(or building EIO_WATCHDOG=3Dy with WATCHDOG_CORE=3Dm) fails to link.
-
-> diff --git a/drivers/watchdog/eio_wdt.c b/drivers/watchdog/eio_wdt.c
-> new file mode 100644
-> index 0000000000000..62610d84741c5
-> --- /dev/null
-> +++ b/drivers/watchdog/eio_wdt.c
-
-[ ... ]
-
-> +/* Specify the pin triggered on pretimeout or timeout */
-> +static char *event_type =3D "NONE";
-> +module_param(event_type, charp, 0);
-> +MODULE_PARM_DESC(event_type, "Watchdog timeout event type (NONE, PWRBTN,=
- IRQ, SCI, PIN)");
-
-[Severity: Low]
-Should the new event_type module parameter be documented in
-Documentation/watchdog/watchdog-parameters.rst?  This driver adds no
-driver-specific documentation file, and watchdog-parameters.rst lists
-module parameters for watchdog drivers that do not have their own doc.
-
-[ ... ]
-
-> +static int wdt_get_type(struct eio_wdt_dev *eio_wdt)
-> +{
-> +	int i;
-> +
-> +	for (i =3D 1; i < ARRAY_SIZE(type_strs); i++) {
-> +		if (strcasecmp(event_type, type_strs[i]) =3D=3D 0) {
-> +			if ((eio_wdt->support & EVENT_BIT(i)) =3D=3D 0) {
-> +				dev_err(eio_wdt->dev,
-> +					"This board doesn't support %s trigger type\n",
-> +					event_type);
-> +				return -EINVAL;
-> +			}
-> +			eio_wdt->event_type =3D i;
-> +			return 0;
-> +		}
-> +	}
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should wdt_get_type() check type_strs[0] ("NONE") and reject unrecognized
-event_type values with -EINVAL?
-
-Starting the loop at 1 and falling through to return 0 silently accepts
-misspelled module parameters, and prevents an explicit event_type=3DNONE
-from overriding a non-NONE event type read from hardware by
-wdt_get_config().
-
-> +static int get_time(struct eio_wdt_dev *eio_wdt, u8 ctrl, u32 *val)
-> +{
-> +	int ret;
-> +
-> +	ret =3D pmc_read(eio_wdt->mfd, ctrl, val);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* ms to sec */
-> +	*val /=3D 1000;
-> +
-> +	return 0;
-> +}
-> +
-> +static int set_time(struct eio_wdt_dev *eio_wdt, u8 ctrl, u32 time)
-> +{
-> +	/* sec to ms */
-> +	time *=3D 1000;
-> +
-> +	return pmc_write(eio_wdt->mfd, ctrl, &time);
-> +}
-
-[Severity: Low]
-Do get_time() and set_time() need le32_to_cpu() and cpu_to_le32()
-conversions?
-
-eio_core_pmc_operation() transfers op->payload byte-by-byte, and
-eio_core.c decodes 32-bit PMC values as little-endian.  Passing a
-host-endian u32 directly byte-swaps timer values on big-endian builds,
-which Kconfig does not currently exclude.
-
-> +static int set_reset_time(struct eio_wdt_dev *eio_wdt, u32 *event_time, =
-u32 *reset_time)
-> +{
-> +	/* Calculate event time and reset time */
-> +	if (eio_wdt->wdd.pretimeout && eio_wdt->wdd.timeout) {
-> +		if (eio_wdt->wdd.timeout < eio_wdt->wdd.pretimeout)
-> +			return -EINVAL;
-> +
-> +		*reset_time =3D eio_wdt->wdd.timeout;
-> +		*event_time =3D eio_wdt->wdd.timeout - eio_wdt->wdd.pretimeout;
-> +
-> +	} else if (eio_wdt->wdd.timeout) {
-> +		*reset_time =3D eio_wdt->wdd.timeout;
-> +		*event_time =3D eio_wdt->event_type ? eio_wdt->wdd.timeout : 0;
-> +	}
-> +
-> +	if (eio_wdt->event_type && !eio_wdt->wdd.pretimeout && !eio_wdt->wdd.ti=
-meout)
-> +		return -EINVAL;
-> +
-> +	/* Set reset time */
-> +	return set_time(eio_wdt, REG_RESET_EVENT_TIME, *reset_time);
-> +}
-> +
-> +static int wdt_set_timeout(struct watchdog_device *wdd, unsigned int tim=
-eout)
-> +{
-> +	int event_time, reset_time;
-> +	struct eio_wdt_dev *eio_wdt =3D watchdog_get_drvdata(wdd);
-> +
-> +	wdd->timeout =3D timeout;
-> +
-> +	return set_reset_time(eio_wdt, &event_time, &reset_time);
-> +}
-> +
-> +static int wdt_set_pretimeout(struct watchdog_device *wdd, unsigned int =
-pretimeout)
-> +{
-> +	int event_time, reset_time;
-> +	struct eio_wdt_dev *eio_wdt =3D watchdog_get_drvdata(wdd);
-> +
-> +	wdd->pretimeout =3D pretimeout;
-> +
-> +	return set_reset_time(eio_wdt, &event_time, &reset_time);
-> +}
-
-[Severity: High]
-Do wdt_set_timeout() and wdt_set_pretimeout() fail to update the hardware
-event timer and corrupt wdd->timeout / wdd->pretimeout on error?
-
-set_reset_time() only writes REG_RESET_EVENT_TIME and discards the
-computed event_time without updating type_regs[eio_wdt->event_type], so
-WDIOC_SETPRETIMEOUT never reprograms the hardware event timer while the
-watchdog is running.  Under EVENT_IRQ, disabling pretimeout with
-WDIOC_SETPRETIMEOUT(0) leaves REG_IRQ_EVENT_TIME armed, and when that
-stale IRQ fires, wdt_threaded_isr() sees !wdd.pretimeout and calls
-emergency_restart().
-
-Both callbacks also overwrite wdd->timeout or wdd->pretimeout before
-calling set_reset_time() without rolling back on error.  Because
-wdt_get_config() defaults wdd.pretimeout to 10s when reset_time is 0, a
-valid 1..9s WDIOC_SETTIMEOUT fails with -EINVAL and leaves
-wdd->timeout < wdd->pretimeout, breaking subsequent wdt_start() calls.
-
-In addition, set_reset_time() rejects timeout < pretimeout instead of <=3D,
-allowing timeout =3D=3D pretimeout to zero event_time, and passes an
-uninitialized *reset_time to set_time() when wdd.timeout is 0.
-
-[Severity: Low]
-Should event_time and reset_time in wdt_set_timeout() and
-wdt_set_pretimeout() be u32 instead of int?  Passing int * to
-set_reset_time(), which takes u32 *, causes pointer-signedness
-mismatches; wdt_get_irq_io() has the same mismatch passing &eio_wdt->irq
-(int *) to regmap_read() (unsigned int *).
-
-[ ... ]
-
-> +	/* Set every other times */
-> +	for (type =3D 1; type < ARRAY_SIZE(type_regs); type++) {
-> +		ret =3D set_time(eio_wdt, type_regs[type],
-> +			       (eio_wdt->event_type =3D=3D type) ? event_time : 0);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-Should wdt_set_config() skip event types not set in eio_wdt->support?
-
-wdt_get_config() checks (eio_wdt->support & EVENT_BIT(type)) before
-reading type_regs[type], but wdt_set_config() writes every event time
-register unconditionally.  On boards whose firmware does not support all
-four event types, a PMC error on an unsupported register aborts
-wdt_set_config() and prevents wdt_start() from starting the watchdog.
-
-[ ... ]
-
-> +static int wdt_get_irq_pmc(struct eio_wdt_dev *eio_wdt)
-> +{
-> +	int ret;
-> +	u32 hwirq;
-> +
-> +	ret =3D pmc_read(eio_wdt->mfd, REG_IRQ_NUMBER, &hwirq);
-> +	if (ret)
-> +		return ret;
-> +
-> +	eio_wdt->irq =3D irq_find_mapping(NULL, hwirq);
-> +	if (eio_wdt->irq > 0)
-> +		return 0;
-> +
-> +	eio_wdt->irq =3D hwirq;
-> +	dev_warn(eio_wdt->dev, "Using raw IRQ %u; consider adding IRQ domain su=
-pport\n", hwirq);
-> +
-> +	return 0;
-> +}
-
-[Severity: High]
-Does wdt_get_irq_pmc() read uninitialized stack bytes from hwirq?
-
-pmc_read() sets op.size to 1 byte for REG_IRQ_NUMBER, so
-eio_core_pmc_operation() only writes payload[0] and leaves the upper
-three bytes of u32 hwirq uninitialized (and puts the read byte in the MSB
-on big-endian hosts).  That garbage value then breaks irq_find_mapping(),
-corrupts eio_wdt->irq, and is printed to dmesg by dev_warn().  Reading
-into a u8 avoids both issues.
-
-[ ... ]
-
-> +	/* Set IRQ number */
-> +	ret =3D regmap_write(map, idx, IOREG_IRQ);
-> +	if (ret)
-> +		goto unlock;
-> +	ret =3D regmap_write(map, data, eio_wdt->irq);
-> +	if (ret)
-> +		goto unlock;
-> +unlock:
-> +	/* Lock back */
-> +	regmap_write(map, idx, IOREG_LOCK);
-> +	mutex_unlock(&eio_wdt->core->mutex);
-> +	return ret;
-> +}
-> +
-> +static int wdt_set_irq_pmc(struct eio_wdt_dev *eio_wdt)
-> +{
-> +	return pmc_write(eio_wdt->mfd, REG_IRQ_NUMBER, &eio_wdt->irq);
-> +}
-
-[Severity: Medium]
-Does query_irq() write the Linux virtual IRQ back into the EC hardware
-IRQ registers?
-
-wdt_get_irq_pmc() stores the Linux virq from irq_find_mapping() in
-eio_wdt->irq without keeping hwirq separately, and wdt_set_irq_io() /
-wdt_set_irq_pmc() then write eio_wdt->irq into IOREG_IRQ and
-REG_IRQ_NUMBER.  Whenever the Linux virq differs from the hardware IRQ
-number, this routes watchdog interrupts to the wrong hardware line.
-
-Also, wdt_get_irq_io() skips irq_find_mapping() on its fallback path, and
-wdt_set_irq_pmc() passes a 4-byte int * to a 1-byte pmc_write(), which
-writes the wrong byte on big-endian hosts.
-
-[ ... ]
-
-> +static irqreturn_t wdt_isr(int irq, void *arg)
-> +{
-> +	struct eio_wdt_dev *eio_wdt =3D arg;
-> +	u8 status =3D wdt_get_irq_event(eio_wdt) & FLAG_TRIGGER_IRQ;
-> +
-> +	if (!status)
-> +		return IRQ_NONE;
-> +
-> +	return IRQ_WAKE_THREAD;
-> +}
-
-[Severity: High]
-Can wdt_isr() sleep and self-deadlock in hardirq context?
-
-eio_wdt_probe() registers wdt_isr() as the primary hardirq handler with
-IRQF_ONESHOT, so it runs in atomic context.  wdt_isr() ->
-wdt_get_irq_event() -> pmc_read() -> eio_core_pmc_operation() acquires
-eio->mutex and sleeps in pmc_clear() (usleep_range()) and
-eio_core_pmc_wait() (regmap_read_poll_timeout()), which triggers
-scheduling-while-atomic and self-deadlocks the CPU if the interrupted
-context already holds eio->mutex (for example during wdt_ping() or an
-eio_core sysfs read):
-
-wdt_ping()
-  eio_core_pmc_operation()
-    mutex_lock(&eio->mutex)
-    <hardirq>
-      wdt_isr()
-        wdt_get_irq_event()
-          eio_core_pmc_operation()
-            mutex_lock(&eio->mutex)  <-- self-deadlock
-
-In addition, wdt_threaded_isr() calls wdt_get_irq_event() a second time,
-which doubles PMC traffic and drops the event if REG_EVENT is
-clear-on-read.  Passing NULL as the primary handler with IRQF_ONESHOT
-defers the single REG_EVENT read safely to wdt_threaded_isr().
-
-> +static irqreturn_t wdt_threaded_isr(int irq, void *arg)
-> +{
-> +	struct eio_wdt_dev *eio_wdt =3D arg;
-> +	u8 status =3D wdt_get_irq_event(eio_wdt) & FLAG_TRIGGER_IRQ;
-> +
-> +	if (!status)
-> +		return IRQ_NONE;
-> +
-> +	if (eio_wdt->wdd.pretimeout) {
-> +		watchdog_notify_pretimeout(&eio_wdt->wdd);
-> +	} else {
-> +		dev_crit(eio_wdt->dev, "Watchdog expired, rebooting\n");
-> +		emergency_restart();
-> +	}
-> +
-> +	return IRQ_HANDLED;
-> +}
-
-[Severity: High]
-Does wdt_threaded_isr() have a data race on eio_wdt->wdd.pretimeout with
-wdt_set_pretimeout()?
-
-wdt_set_pretimeout() updates wdd->pretimeout under wd_data->lock (without
-updating hardware REG_IRQ_EVENT_TIME or rolling back on error), while
-wdt_threaded_isr() reads eio_wdt->wdd.pretimeout concurrently without
-holding any lock or using READ_ONCE()/WRITE_ONCE():
-
-CPU0                              CPU1
-wdt_set_pretimeout(0)
-  wdd->pretimeout =3D 0
-  set_reset_time()
-    /* REG_IRQ_EVENT_TIME left
-       armed at old pretimeout */
-                                  wdt_threaded_isr()
-                                    if (eio_wdt->wdd.pretimeout)
-                                    else
-                                      emergency_restart()  <-- early reboot
-
-Synchronizing pretimeout updates with the IRQ handler and reprogramming
-the hardware event register before clearing wdd->pretimeout avoids both
-the data race and the premature restart.
-
-[ ... ]
-
-> +static struct watchdog_info wdinfo =3D {
-> +	.identity =3D KBUILD_MODNAME,
-> +	.options  =3D WDIOF_SETTIMEOUT | WDIOF_KEEPALIVEPING |
-> +		    WDIOF_PRETIMEOUT | WDIOF_MAGICCLOSE,
-> +};
-
-[Severity: Medium]
-Should WDIOF_PRETIMEOUT only be advertised when event_type is EVENT_IRQ?
-
-wdinfo sets WDIOF_PRETIMEOUT unconditionally even under the default
-event_type=3DNONE (or PWRBTN/SCI/PIN), where no pretimeout IRQ handler is
-registered and watchdog_notify_pretimeout() is never called.  This also
-prevents CONFIG_WATCHDOG_HRTIMER_PRETIMEOUT from providing software
-pretimeout fallback, since watchdog_hrtimer_pretimeout_start() requires
-WDIOF_PRETIMEOUT to be unset.
-
-In addition, wdt_get_config() sets wdd.pretimeout to WATCHDOG_PRETIMEOUT
-(10s) under EVENT_NONE when hardware reset_time is 0, causing valid
-1..9s WDIOC_SETTIMEOUT requests to fail with -EINVAL even though no
-pretimeout event is configured.
-
-[ ... ]
-
-> +	ret =3D wdt_init(eio_wdt);
-> +	if (ret) {
-> +		dev_err(dev, "wdt_init fail\n");
-> +		return -EIO;
-> +	}
-> +
-> +	if (eio_wdt->event_type =3D=3D EVENT_IRQ) {
-> +		ret =3D devm_request_threaded_irq(dev, eio_wdt->irq,
-> +						wdt_isr, wdt_threaded_isr,
-> +						IRQF_SHARED | IRQF_ONESHOT, pdev->name,
-> +						eio_wdt);
-> +		if (ret) {
-> +			dev_err_probe(dev, ret, "IRQ %u request fail: Disabled.\n",
-> +				eio_wdt->irq);
-> +			return ret;
-> +		}
-> +	}
-
-[Severity: Medium]
-Should eio_wdt_probe() propagate the error code from wdt_init() instead
-of replacing it with -EIO?
-
-wdt_init() returns -ENODEV when the board's EC firmware does not support
-the watchdog (and -EINVAL for an unsupported event_type).  Masking
--ENODEV as -EIO makes the driver core log probe failures on every EIO
-board without a watchdog, since eio_core unconditionally instantiates the
-eio_wdt MFD cell.
-
-Also, the dev_err_probe() above formats signed int eio_wdt->irq with %u,
-eio_wdt->last_time is written but never read, and linux/acpi.h,
-linux/gpio/consumer.h, and linux/uaccess.h are unused includes.
-
-[Severity: Medium]
-Does enabling the EC watchdog IRQ inside wdt_init() leave hardware IRQ
-routing active on probe failure and driver unbind, and reverse teardown
-ordering?
-
-wdt_init() -> query_irq() -> wdt_set_irq() enables IOREG_WDT_STATUS and
-programs IOREG_IRQ / REG_IRQ_NUMBER before devm_request_threaded_irq() is
-called, with no matching disable on probe failure or driver unbind.  If
-devm_request_threaded_irq() or devm_watchdog_register_device() fails, or
-when the driver unbinds, the EC IRQ remains enabled with no handler
-attached.
-
-Furthermore, requesting the IRQ before devm_watchdog_register_device()
-means devres unregisters wdd before freeing the IRQ.  Because
-watchdog_stop_on_unregister() only stops the watchdog when WDOG_ACTIVE is
-set, a boot-enabled watchdog can still fire wdt_threaded_isr() during
-probe before registration completes or during unbind after
-devm_watchdog_unregister_device() has cleared wdd->gov and freed wdd->id.
-
-[ ... ]
-
-> +	if (ret) {
-> +		dev_err(dev, "Init timeout fail\n");
-> +		return ret;
-> +	}
-
-[Severity: Low]
-Is this if (ret) check dead code?  Both wdt_init() and
-devm_request_threaded_irq() return immediately on non-zero ret, and
-nothing between them and this check assigns to ret, so it is unreachable.
-
-> +	watchdog_stop_on_reboot(&eio_wdt->wdd);
-> +	watchdog_stop_on_unregister(&eio_wdt->wdd);
-
-[Severity: Medium]
-Should eio_wdt_probe() call watchdog_set_nowayout(&eio_wdt->wdd,
-WATCHDOG_NOWAYOUT)?
-
-The watchdog core does not set WDOG_NO_WAY_OUT from
-CONFIG_WATCHDOG_NOWAYOUT automatically, so without calling
-watchdog_set_nowayout() kernels built with CONFIG_WATCHDOG_NOWAYOUT=3Dy
-will still allow the watchdog to be stopped on close.
-
-[ ... ]
-
-> +static struct platform_driver eio_wdt_driver =3D {
-> +	.probe  =3D eio_wdt_probe,
-> +	.driver =3D {
-> +		.name =3D "eio_wdt",
-> +	},
-> +};
-> +module_platform_driver(eio_wdt_driver);
-
-[Severity: Medium]
-Is MODULE_ALIAS("platform:eio_wdt") (or a platform_device_id table with
-MODULE_DEVICE_TABLE) missing?
-
-eio_core registers this child via MFD_CELL_NAME("eio_wdt"), which emits
-MODALIAS=3Dplatform:eio_wdt.  Without a matching module alias, building
-CONFIG_EIO_WATCHDOG=3Dm will not autoload eio_wdt.ko when eio_core loads.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-upstream-v=
-3-v3-0-edf087ac8ae3@advantech.com?part=3D6
+MIME-Version: 1.0
+X-OriginatorOrg: siemens.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 14211aea-8e2e-41ac-4e8d-08df549b6913
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 19:50:56.9381
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: yB9sb7vwyWIPTg9lVzoBOGARlP7cQkJwr9H4v+2kQqYTEMUg6LduI1BE0U4280LoVPOtWWzVuZ/gcMDyEXii7hu8K4x/jpdP8g3ePoH93nA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR10MB9511
+
+SGkgRGlvZ28sDQoNCk9uIE1vbiwgMjAyNi0xMi0wNyBhdCAxNDowMCArMDEwMCwgQWxleGFuZGVy
+IFN2ZXJkbGluIHdyb3RlOg0KPiA+IEBAIC0yNjcsNyArMjg0LDcgQEAgc3RhdGljIGludCBvbWFw
+X3dkdF9wcm9iZShzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpwZGV2KQ0KPiA+IMKgwqAJCQl3ZGV2
+LT53ZG9nLmJvb3RzdGF0dXMgPSBXRElPRl9DQVJEUkVTRVQ7DQo+ID4gwqDCoAl9DQo+ID4gwqAg
+DQo+ID4gLQlpZiAoZWFybHlfZW5hYmxlKSB7DQo+ID4gKwlpZiAob21hcF93ZHRfaXNfcnVubmlu
+Zyh3ZGV2KSB8fCBlYXJseV9lbmFibGUpIHsNCj4gPiDCoMKgCQlvbWFwX3dkdF9zdGFydCgmd2Rl
+di0+d2RvZyk7DQo+IA0KPiBUYWtlb3ZlciByZXByb2dyYW1zIHRoZSB3YXRjaGRvZy4gb21hcF93
+ZHRfc3RhcnQoKSBkaXNhYmxlcyBpdCwNCj4gcmV3cml0ZXMgV0NMUiBhbmQgV0xEUiB3aXRoIHRo
+ZSBrZXJuZWwncyB0aW1lb3V0LCByZWxvYWRzIGFuZA0KPiByZS1lbmFibGVzIGl0LiBUaGUgYm9v
+dGxvYWRlcidzIHRpbWVvdXQgaXMgdGhlcmVmb3JlIHJlcGxhY2VkDQo+IGJ5IHdkb2ctPnRpbWVv
+dXQuIFRoYXQncyBhcmd1YWJseSBjb3JyZWN0LCBiZWNhdXNlIHRoZSBjb3JlJ3MNCj4gV0RPR19I
+V19SVU5OSU5HIGtlZXBhbGl2ZSB1c2VzIHdkb2ctPnRpbWVvdXQsIGJ1dCBpdCBzaG91bGQgYmUN
+Cj4gc3RhdGVkLiBUaGUgYWx0ZXJuYXRpdmUgaXMgd2hhdCBydGlfd2R0IGRvZXMgaW4gNTUyNzQ4
+M2Y4ZjdjDQo+ICgid2F0Y2hkb2c6IHJ0aS13ZHQ6IGF0dGFjaCB0byBydW5uaW5nIHdhdGNoZG9n
+IGR1cmluZyBwcm9iZSIpOg0KPiBkZXJpdmUgdGhlIHRpbWVvdXQgZnJvbSBXTERSL1dDTFIgaW5z
+dGVhZCBvZiByZXN0YXJ0aW5nLg0KDQpQbGVhc2UgZGlzcmVnYXJkIHRoaXMgcGFyYWdyYXBoLiBO
+b3cgdGhhdCBJIHRoaW5rIGFib3V0IGl0LCBJIHJlYWxpemUNCnRoYXQgZm9yIHJ0aS13ZHQgaXQg
+d2FzIHRoZSBvbmx5IG9wdGlvbiwgYmVjYXVzZSB0aGUgcGVyaW9kIGNhbm5vdA0KYmUgcmVjb25m
+aWd1cmVkIG9uY2UgdGhlIFdEVCBoYXMgYmVlbiBlbmFibGVkIChIVyBsaW1pdGF0aW9uKS4gT01B
+UA0KV0RUIGhhcyBubyBzdWNoIGxpbWl0YXRpb24sIHRoZXJlZm9yZSB0aGUgbm9ybWFsIG9tYXBf
+d2R0X3N0YXJ0KCkgaXMNCnRoZSByaWdodCB0aGluZyB0byBkby4NCg0KSSBhY3R1YWxseSBoYXZl
+IHN1Y2Nlc3NmdWxseSB0ZXN0ZWQgeW91ciBzZXJpZXMgYW5kIGl0J3MgZGVmaW5pdGVseQ0KdXNl
+ZnVsIChJIHRlc3Qgb24gQU0zMzUyIHRob3VnaCksIGFuZCBJIHdvdWxkIGJlIGhhcHB5IHRvIHRl
+c3QgdjIhDQoNCj4gDQo+IA0KPiA+IMKgwqAJCXNldF9iaXQoV0RPR19IV19SVU5OSU5HLCAmd2Rl
+di0+d2RvZy5zdGF0dXMpOw0KPiA+IMKgwqAJfSBlbHNlIHsNCg0KLS0gDQpBbGV4YW5kZXIgU3Zl
+cmRsaW4NClNpZW1lbnMgQUcNCnd3dy5zaWVtZW5zLmNvbQ0K
