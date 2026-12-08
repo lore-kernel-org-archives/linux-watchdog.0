@@ -1,62 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734242;
-	b=y9XJah+Lm3hd4Eh9mantpehmJwSUHcQIAFT/TCUk03nOVSqlIThgm/+DibCGEvdBleF/
-	 QqbC7iQBstpaBeAEIDcoirN8y8iywL4c1I7sl0Guex9OC58coKdQ3xw0UQ4+Zea9bu20g
-	 +bTIrofozj9wJFi2lLi3/6FiHzJ+DprPPPiaC2A83jP1hV6o3+Bcb4ao06lpgV0usf4Rf
-	 lPoNwV8VMXKL9GsN8gyRCwgcWvem7ScoGEZA6oQtIFNEQUy4HMk/rQW1rhCAj50+piIPs
-	 kEvJVzTuS0+M7lvgd9zbqY8PX4syYbO14vzq/5X0gWuntq4xN3WHPsQrA+qGIHeF56Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734242;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=yrQ135eT/c8XOR0acVY2DNCT+5y5sneb/lM771lKsVc=;
-	b=C8NMDThWbMnSGmAVNJJ5uMneBZjUj1qX8omnM/mLxl5qDs1q9ZIuR1XgOaxUX7fuMz6T
-	 VAt3QwTCfxO31f+kWaWKbu1YpmAkAbJ8EBdVCWX4Bpf8rxFHoQF56jHfI2SPKIThlU3AY
-	 jgzjM9mNIfLd68a6vum148VE1BihcBlXfYRXcSrmX4w3Cb0xdvWeyW2Qjp24lQhgJpsND
-	 ciJevyqbm/ctcH0M4ZpT4SDnI4w7Yyn+yImTQ4nxpyY3c5FtZhZobQF7IlK55ZauqnsRJ
-	 tvNSwNzBN4hlNIylXzsz8CbuRqDYhKAeUgnSerEVluel78CpMRmtPMNojOoykrd9SsQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+wH4rgy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.126
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796735094;
+	b=S5fLJdAV3afZeKLgTcsS13h6CPhONvHsU8pjHrszyPNeG01CLrPti1wgmdLWbyuqaEJ1
+	 wk2JYJtzLybyXlhTiIhzKXE0/sbMuU7nBQA/qpwqVySBzq9D/PI5e/RAKWtz+Df8mW1zi
+	 DlBEZ09KDWn04hDLqjAY/Ek747P1wkYZy9BgT/MB9MIF78+VgLdo5lcPW3OpHH/2o0rEB
+	 36h6Z/FIoq34hrYLI7+25F7Hwr5zZzEM6EqPu2TwXarYyJZsa4oQaLx0vDisIReYTsCwc
+	 cLscjVSvqSBm/HpUWLyGfNGMfRDkIQgc4A08JEmPLN8W6cmcB3KKj3gEqX709JM3U4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735094;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=fpkeeTdvZmpnDY9+nQLXekC54Fuz+Crm1yAB07X3eKw=;
+	b=mZp8F/TrfZ6Jx5lteghH/jdFXSAQSvHObG1iVJV8RR7I2+lK1y2GI/zr0fgguYiAVR5I
+	 4kKRzNtCr4sU5mI+Jxia88GePT/vZilttXfefYBThdPvei/29Hs5Os9pEDhLjIMLYdNym
+	 W57fnIOvByoyxvZhxTsYXL0+jPbPsjdqkS5gqLH98uTLnGWvEeGYjlPRI2K/VihYIH2hT
+	 Dhz71Qf6wdgwK6kkSDBKy7si5KBCn0AAdt68MMakDFhAk3yPgXOXKZnsVFJgujwwuTyyG
+	 gBbo+wwMuI9JamPL2X1WJu3sKf8ZWGr3+/Drg1sWr/bRN81sNd8mr2Emp0UtEAJs6BA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.126
+Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (mail-sh0chn02on2126.outbound.protection.partner.outlook.cn [139.219.146.126])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D42606A31D;
-	Tue,  8 Dec 2026 12:50:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+wH4rgy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AACD1F00A10;
-	Tue,  8 Dec 2026 12:50:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796734242;
-	bh=yrQ135eT/c8XOR0acVY2DNCT+5y5sneb/lM771lKsVc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X+wH4rgyhQhYIVkpGedU+AYBJMwrbtVup37RzUI5au6ROMmA7wKT64dISi7fpSg2f
-	 qM3WrDH4Pcw7kswJ7Z7sIbJNi4kpozGcycv1+YmBcDaenGjx2biq3mkXytZUyIQpwj
-	 OBhU7l4PtbSx0BFtdAhUJsh1nC2RiCI67/cL0rKG0eaPkyB0+2NVwlGNEYqRiU3mO4
-	 CytSXBky6orVjmwVXKtVbBe4SneBaoVpH46y5vmog6d3wepoyI7gAY19pHOd4mfD+H
-	 ZUVtB3MjlxBjf2A1yk7q19IEAfMHsTpgP5Ypm9Hv7AcqxPzWb68YsBcJi0+S32zbsr
-	 lZjcIjqFMDjBw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Alan Cox <alan@lxorguk.ukuu.org.uk>,
-	Cavium Inc <support@cavium.com>,
-	David Daney <ddaney@caviumnetworks.com>,
-	linux-watchdog@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 3/3] watchdog: octeon-wdt: Serialise countdown and IRQ state with per-CPU raw spinlock
-Date: Tue,  8 Dec 2026 12:49:57 +0000
-Message-ID: <20261208125014.4059679-4-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261208125014.4059679-1-lee@kernel.org>
-References: <20261208125014.4059679-1-lee@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB46606A31D
+	for <linux-watchdog@vger.kernel.org>; Tue,  8 Dec 2026 13:04:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFB46606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=cvNuttFeXBqRm/EzP0a1vPZjJrTQrXNae0Ee/ySI6OULc+Pr+RmJ/3E93Dm16/R/+INLvtrPm52pOKnuiyUU+rQHxGW0VS6tVAvR4OGVN9anHRfZuZE9kVXg40nXuX6ZSA02lZfusgbQe1OBhfEu8ZaEJ0MJCiL0jNIEdxpnhpIuYdGEc5SgmIrG5VBDvGbJXnPThWGqRx0Me3jrP5PpmcmZN2eUCZKq507KYnK/hHyp36O0zYeyTXIq16fic1uiJ4ySv3/84L6MVwkVA6XyHjmTCUSXu7hvzGa8wTmcqSq9AN3ykMlDOSbbtWuBlG+Kha03uRTAd2Y39i1Uob8OMg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=fpkeeTdvZmpnDY9+nQLXekC54Fuz+Crm1yAB07X3eKw=;
+ b=kfbKrxoLLFVBAB2zJb67+TnO+059bSaxVZRnXCC16f0lnbj2O1Ua1pIjnd0fmAHPRbVKxXEkIQ0Rr6rlosARI0s110NgvVQQCCZ4GOhfSl54lqQbxzJ1rPWA/gSpV2ZiCOPGj78ytMbSQ/EgERIEdN+lmFXJUyfMgBs+HA7rX7hoKB/eJ9VIU6Be3cHOCqOjZk6A0uGtZmraJSIVL0UzKRaoUPLSrDZEvc/BpTOyGoB94Au8EYAs0XVgAog7InDLkkBvROUte8Xkbsm1tvCXnICCGzOBTrEmYnAkQ05BtBxrPkmLJ4KWqUopaKF7hfHuBHa2QXLsyvq6rIq5Gq3WXA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Received: from NTZPR01MB0956.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c510:8::10) by NTZPR01MB1034.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c510:b::11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.19; Tue, 8 Dec
+ 2026 13:04:38 +0000
+Received: from NTZPR01MB0956.CHNPR01.prod.partner.outlook.cn
+ ([fe80::d8e2:3f39:6ae7:bdf2]) by
+ NTZPR01MB0956.CHNPR01.prod.partner.outlook.cn ([fe80::d8e2:3f39:6ae7:bdf2%6])
+ with mapi id 15.21.0688.011; Tue, 8 Dec 2026 13:04:38 +0000
+From: Xingyu Wu <xingyu.wu@starfivetech.com>
+To: Guenter Roeck <linux@roeck-us.net>, "linux-watchdog@vger.kernel.org"
+	<linux-watchdog@vger.kernel.org>, Henry Qin <henry.qin@starfivetech.com>
+CC: Tzung-Bi Shih <tzungbi@kernel.org>, Ziv Xu <ziv.xu@starfivetech.com>
+Subject: RE: [PATCH v2 0/8] watchdog: starfive-wdt: Fix runtime PM and
+ unclocked register access bugs
+Thread-Topic: [PATCH v2 0/8] watchdog: starfive-wdt: Fix runtime PM and
+ unclocked register access bugs
+Thread-Index: AQHdbVinsMWcpEvzbU6dmJbdgLMwg7dTSgTQ
+Date: Tue, 8 Dec 2026 13:04:38 +0000
+Message-ID:
+ <NTZPR01MB09567E7694665FE4AAE933299F562@NTZPR01MB0956.CHNPR01.prod.partner.outlook.cn>
+References: <20261105190530.2371854-1-linux@roeck-us.net>
+In-Reply-To: <20261105190530.2371854-1-linux@roeck-us.net>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: NTZPR01MB0956:EE_|NTZPR01MB1034:EE_
+x-ms-office365-filtering-correlation-id: bec6c223-14ac-49ee-ff58-08df552bd08d
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|261009223027099003|18002099003|22082099003|10067099003|56012099006|261026121527099003|38070700021;
+x-microsoft-antispam-message-info:
+ /cWFqPvjdkmYxxSWrjfE88hm4UKiQgYSIwtZOz8eW5yTyJwy25hRPv5ejhH0dUWAutoH2fL6R3XyL+b0l0OKs7e7a/19lPXP/HWxu+QV8JIymS0mqov07ESaND8yAVAYpdwIjv2ua3OkpMdLJzWXkO9asYUhkAftwf65l3dJzql9yoxXs1IcHp90XOxJyMu9dgcB6DWjNWb1hgpn9b4KbZUZ95lrkaTm7oszF94oQKjsmwQQ4HQdbhr/mpYrn4ovbQupIJgF6lVRrfftVeG2CjeaowjUB8EwHsVE4+rAn45p2kRLlH9rItwX07ZapX+RVyR2NACHotC5aC7tFYfRN5p6Ka6896VQDD4bThfJE2UDyoeYosJWm3wm+KZnleNqngmGKfPVFSQN6BDv5DA1kAnRqbE+mi2npZk8MbJhJaCjzSpRPevkHFCCFL3sToD13q81R7NpHn7es2qajNo/VRydxC0KT0VUHUTnpWn6v/m96qYQEdRG6uP5f0VXb9S8H3aAoZGwoD776EzRhzT49RZRwDQNrECmR4+l/r/blaw=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:NTZPR01MB0956.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(38070700021);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?U90fJnN9Xsqthysa0k7OR90SzlLp24yHFfl32YgGZPGr+t56uVIWJy6EjSmB?=
+ =?us-ascii?Q?sla+VbAuxuV90Q9z6BIAo6+tuAo3SBbGhxSD8YMfZEORchxJyDjs00NulmoX?=
+ =?us-ascii?Q?nOjkDTCT7/6ZAAXsmClotHn/ECLyMBfMOazAeMhKR5hshqo91lkFC+3L+9Vs?=
+ =?us-ascii?Q?Cq5fY1Inj4fDMHXc95h7xrWkW9MB6bevjCEtCKcviLSFxjQBMnFh56srklZK?=
+ =?us-ascii?Q?Y8ITOrz8/R441qJePuzH21RuebXGGjYGm8p3TAbA9/3WLOwTnuB6qTpd6PlW?=
+ =?us-ascii?Q?ehDQg5G9bAwpnVqkdL9vJW7cviCGuzvnmJJb/mJVEKohnkQVg1ijFsy4gnsx?=
+ =?us-ascii?Q?ogXgEi6Ut409XzJ0wVIhzCBrOqi5SXSNXkvTZV5QPibqVl0DgJOYY6GG470c?=
+ =?us-ascii?Q?f6RaDQ8IDZrUidT0DN8cA/4uEhmQUCHYWce0PcJ9Rgkq3Vf7NoL4EfZvnqgG?=
+ =?us-ascii?Q?aEwIOeQ7PPFqkTh8QxXm7OdaO0kJAOjONaKlmIlD3boRt8Dbum2lgrwhpDDn?=
+ =?us-ascii?Q?oOd6l1bwX3+m5LFnIXHmdAaMW2Giochk4ggysOTGf5f2S51XIqIgf6i5hcaA?=
+ =?us-ascii?Q?LQgVnvyjySys2/tHRtvraAPZYqd93RoG27UGCvLLFa0jX4FFacRbGVn8N6IT?=
+ =?us-ascii?Q?aOk06Tz+7LsOvva8Z2F6hxi0+UAZbDjV0QQ3KxRbI3vrwB/k2kSmKFyEjRC4?=
+ =?us-ascii?Q?Q9C/PiUzLccZ8G4k4PodAH3/ei4l6Us7gCy1lpqi86aIqXnr64vmDmuR2Ev5?=
+ =?us-ascii?Q?GDjOy52r43TWlwihNn4hBfPTHj3qcGwdflhkhzkyPC2yr+qinXnJL24tSoUu?=
+ =?us-ascii?Q?RK5WPa4VGeELZ+ldXK+pR5FCSccP6mGRZUN7Hsg+u8kWu87LKortLel1DaWo?=
+ =?us-ascii?Q?GR840gu7QS4UI3+Kn2AyLl4lLH8g1Ch2K49YvS0+gdFYYGgOCOca+4XrSd9l?=
+ =?us-ascii?Q?gh0Db1ybJOi65STI7dG2188rFB/j8KXaoup3q5ygrKDJf9gXE9uaVEvkpFzL?=
+ =?us-ascii?Q?nGBc71fC4e0KZm9C1lG7KFylmmlDce6f/gkT6vPkm32LMMu55PL0usGsysPP?=
+ =?us-ascii?Q?lf/fDuvxgygLcipPKJIBuY5+ZJpA0oVj0v8u8dDDb5Dz/I3JZz9J2byTpEw2?=
+ =?us-ascii?Q?vWnQ2wprlwXowYwHm1QjHG2R/wq0xlHP4ccMHqlDMWXO8AExd/BIfNeg6f+f?=
+ =?us-ascii?Q?ZJxhlimK+hvyazmhY+1F/ve6Gcpphvnu3rmN0pAJhvvQWsTVWcPfG/Rqn7ul?=
+ =?us-ascii?Q?Azdd3WHrppYy10iuCuMVScTjBKNN7fyXOSMLbul5W47qtpqV0vCy6wesTw3n?=
+ =?us-ascii?Q?Uz/ZOjF70RDZYoHgrJw7xzs5BNWDvpsIHk25cFSvDI6isjLFUciLLy20Llj+?=
+ =?us-ascii?Q?mxNm3wd8RrhcIR+WoU2Lk5e2II5PH14VGO83exVSHHlc9NMGDa+dhS/79v2d?=
+ =?us-ascii?Q?+tiLLJoMzIA9WTvKy0cLEkEmKf+gpiPXDBo01K3RcbDEMINzK+YIMQHyNGnm?=
+ =?us-ascii?Q?FH/xrEZIgVHHIHsxDtlWNdypwkURfRKmN+IjkQJVqKlrBuGiaQ7M3WJSeMZy?=
+ =?us-ascii?Q?oIKtx3QnS/c6ZFHhtWh3RpWpdxe1DX7rLjUZK9bFlU5xzM5c9XJX7tehzjll?=
+ =?us-ascii?Q?yB5RudZHmzP0OYPSyEP/j7KgPN2dUhXyr3OLEw32NmeRePIreJp6GytBDSSh?=
+ =?us-ascii?Q?lHHKLhkC1rs4bvB2FOoWn0zQfZQtvDhgc8kUmCHQQsSsUkmpcGnrH+1nM3pS?=
+ =?us-ascii?Q?73wCmFtxjw=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -66,230 +135,42 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: NTZPR01MB0956.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-Network-Message-Id: bec6c223-14ac-49ee-ff58-08df552bd08d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 13:04:38.0352
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Ogu4u9cK4Vt/gAnNEP1MKpSQvX7YDT4dbgW5zDvOXH960kyf8IfTHxPeNUx/r4HTqeYqYX+ZYT2wnP0ZoXsC1tkEPMD36wC/lcBcykmcrcQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: NTZPR01MB1034
 
-octeon_wdt_poke_irq() runs in hardirq context (IRQF_NO_THREAD) and
-updates per_cpu_countdown[], disables the watchdog IRQ, and clears
-irq_enabled_cpus without locking.  Concurrently, octeon_wdt_ping()
-writes per_cpu_countdown[] and tests irq_enabled_cpus in process
-context.  This allows octeon_wdt_ping() to miss the cleared bit and
-leave the watchdog IRQ permanently disabled, or lose a countdown reset.
+On 06/11/2026 03:05, Guenter Roeck wrote:
 
-Protect per-CPU countdown and IRQ-enable state with a per-CPU
-raw_spinlock_t across the IRQ handler, ping, and CPU hotplug callbacks
-so hardirq handlers on different CPUs never contend with one another,
-use READ_ONCE()/WRITE_ONCE() for do_countdown and countdown_reset,
-defer enable_irq() and panic() until after the lock is released, and
-guard online-CPU iterations with cpus_read_lock().
+> Subject: [PATCH v2 0/8] watchdog: starfive-wdt: Fix runtime PM and uncloc=
+ked
+> register access bugs
+>=20
+> The StarFive watchdog driver (drivers/watchdog/starfive-wdt.c) gates its =
+APB and
+> core clocks via runtime PM callbacks, but has several runtime PM referenc=
+e-
+> counting, ordering, and unclocked MMIO access bugs across probe, remove,
+> start/stop, shutdown, ioctl/sysfs, and system sleep paths:
+>=20
+> ...
 
-Fixes: 4c076fb41ac9 ("WATCHDOG: Add watchdog driver for OCTEON SOCs")
-Closes: https://sashiko.dev/#/bug/linux-1d98fa88-4055-42e9-b51b-69f0073793a8
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Hi Guenter,
 
-v1 => v2:
- - Switch from a global lock to a per-CPU raw_spinlock_t to avoid cross-CPU hardirq contention
- - Defer enable_irq() and panic() until after releasing the raw spinlock
- - Use READ_ONCE()/WRITE_ONCE() for do_countdown and countdown_reset, and guard online-CPU loops with cpus_read_lock()
+It's great. Thanks for your patches.
 
- drivers/watchdog/octeon-wdt-main.c | 66 +++++++++++++++++++++++-------
- 1 file changed, 52 insertions(+), 14 deletions(-)
+And thanks for Henry's tests.
 
-diff --git a/drivers/watchdog/octeon-wdt-main.c b/drivers/watchdog/octeon-wdt-main.c
-index d29a63899847..c204a18e1726 100644
---- a/drivers/watchdog/octeon-wdt-main.c
-+++ b/drivers/watchdog/octeon-wdt-main.c
-@@ -55,6 +55,8 @@
- #include <linux/cpu.h>
- #include <linux/irq.h>
- #include <linux/irqdomain.h>
-+#include <linux/percpu.h>
-+#include <linux/spinlock.h>
- #include <linux/stringify.h>
- 
- #include <asm/mipsregs.h>
-@@ -85,6 +87,7 @@ static unsigned int countdown_reset;
- static unsigned int per_cpu_countdown[NR_CPUS];
- 
- static cpumask_t irq_enabled_cpus;
-+static DEFINE_PER_CPU(raw_spinlock_t, octeon_wdt_lock);
- 
- #define WD_TIMO 60			/* Default heartbeat = 60 seconds */
- 
-@@ -138,8 +141,12 @@ static irqreturn_t octeon_wdt_poke_irq(int cpl, void *dev_id)
- 	int cpu = raw_smp_processor_id();
- 	unsigned int core = cpu2core(cpu);
- 	int node = cpu_to_node(cpu);
-+	raw_spinlock_t *lock = per_cpu_ptr(&octeon_wdt_lock, cpu);
-+	unsigned long flags;
-+	bool should_panic = false;
- 
--	if (do_countdown) {
-+	raw_spin_lock_irqsave(lock, flags);
-+	if (READ_ONCE(do_countdown)) {
- 		if (per_cpu_countdown[cpu] > 0) {
- 			/* We're alive, poke the watchdog */
- 			cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(core), 1);
-@@ -148,13 +155,17 @@ static irqreturn_t octeon_wdt_poke_irq(int cpl, void *dev_id)
- 			/* Bad news, you are about to reboot. */
- 			disable_irq_nosync(cpl);
- 			cpumask_clear_cpu(cpu, &irq_enabled_cpus);
--			if (panic_on_timeout)
--				panic("Watchdog timeout");
-+			should_panic = panic_on_timeout;
- 		}
- 	} else {
- 		/* Not open, just ping away... */
- 		cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(core), 1);
- 	}
-+	raw_spin_unlock_irqrestore(lock, flags);
-+
-+	if (should_panic)
-+		panic("Watchdog timeout");
-+
- 	return IRQ_HANDLED;
- }
- 
-@@ -335,6 +346,8 @@ static int octeon_wdt_cpu_pre_down(unsigned int cpu)
- 	unsigned int core;
- 	int node;
- 	union cvmx_ciu_wdogx ciu_wdog;
-+	raw_spinlock_t *lock = per_cpu_ptr(&octeon_wdt_lock, cpu);
-+	unsigned long flags;
- 
- 	core = cpu2core(cpu);
- 
-@@ -348,6 +361,11 @@ static int octeon_wdt_cpu_pre_down(unsigned int cpu)
- 	cvmx_write_csr_node(node, CVMX_CIU_WDOGX(core), ciu_wdog.u64);
- 
- 	free_irq(octeon_wdt_cpu_to_irq(cpu), octeon_wdt_poke_irq);
-+
-+	raw_spin_lock_irqsave(lock, flags);
-+	cpumask_clear_cpu(cpu, &irq_enabled_cpus);
-+	raw_spin_unlock_irqrestore(lock, flags);
-+
- 	return 0;
- }
- 
-@@ -359,6 +377,8 @@ static int octeon_wdt_cpu_online(unsigned int cpu)
- 	int node;
- 	struct irq_domain *domain;
- 	int hwirq;
-+	raw_spinlock_t *lock = per_cpu_ptr(&octeon_wdt_lock, cpu);
-+	unsigned long flags;
- 
- 	core = cpu2core(cpu);
- 	node = cpu_to_node(cpu);
-@@ -369,7 +389,10 @@ static int octeon_wdt_cpu_online(unsigned int cpu)
- 	ciu_wdog.u64 = 0;
- 	cvmx_write_csr_node(node, CVMX_CIU_WDOGX(core), ciu_wdog.u64);
- 
--	per_cpu_countdown[cpu] = countdown_reset;
-+	raw_spin_lock_irqsave(lock, flags);
-+	per_cpu_countdown[cpu] = READ_ONCE(countdown_reset);
-+	cpumask_set_cpu(cpu, &irq_enabled_cpus);
-+	raw_spin_unlock_irqrestore(lock, flags);
- 
- 	if (octeon_has_feature(OCTEON_FEATURE_CIU3)) {
- 		/* Must get the domain for the watchdog block */
-@@ -392,8 +415,6 @@ static int octeon_wdt_cpu_online(unsigned int cpu)
- 		irq_set_affinity(irq, cpumask_of(cpu));
- 	}
- 
--	cpumask_set_cpu(cpu, &irq_enabled_cpus);
--
- 	/* Poke the watchdog to clear out its state */
- 	cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(core), 1);
- 
-@@ -415,18 +436,30 @@ static int octeon_wdt_ping(struct watchdog_device __always_unused *wdog)
- 	if (disable)
- 		return 0;
- 
-+	cpus_read_lock();
- 	for_each_online_cpu(cpu) {
-+		raw_spinlock_t *lock = per_cpu_ptr(&octeon_wdt_lock, cpu);
-+		unsigned int reset = READ_ONCE(countdown_reset);
-+		unsigned long flags;
-+		bool reenable = false;
-+
- 		coreid = cpu2core(cpu);
- 		node = cpu_to_node(cpu);
- 		cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(coreid), 1);
--		per_cpu_countdown[cpu] = countdown_reset;
--		if ((countdown_reset || !do_countdown) &&
-+
-+		raw_spin_lock_irqsave(lock, flags);
-+		per_cpu_countdown[cpu] = reset;
-+		if ((reset || !READ_ONCE(do_countdown)) &&
- 		    !cpumask_test_cpu(cpu, &irq_enabled_cpus)) {
--			/* We have to enable the irq */
--			enable_irq(octeon_wdt_cpu_to_irq(cpu));
- 			cpumask_set_cpu(cpu, &irq_enabled_cpus);
-+			reenable = true;
- 		}
-+		raw_spin_unlock_irqrestore(lock, flags);
-+
-+		if (reenable)
-+			enable_irq(octeon_wdt_cpu_to_irq(cpu));
- 	}
-+	cpus_read_unlock();
- 	return 0;
- }
- 
-@@ -451,7 +484,7 @@ static void octeon_wdt_calc_parameters(int t)
- 	 * then to the nmi, so we subtract them off.
- 	 */
- 
--	countdown_reset = periods > 2 ? periods - 2 : 0;
-+	WRITE_ONCE(countdown_reset, periods > 2 ? periods - 2 : 0);
- 	heartbeat = t;
- 	timeout_cnt = ((octeon_get_io_clock_rate() / divisor) * timeout_sec) >> 8;
- }
-@@ -472,6 +505,7 @@ static int octeon_wdt_set_timeout(struct watchdog_device *wdog,
- 	if (disable)
- 		return 0;
- 
-+	cpus_read_lock();
- 	for_each_online_cpu(cpu) {
- 		coreid = cpu2core(cpu);
- 		node = cpu_to_node(cpu);
-@@ -482,6 +516,7 @@ static int octeon_wdt_set_timeout(struct watchdog_device *wdog,
- 		cvmx_write_csr_node(node, CVMX_CIU_WDOGX(coreid), ciu_wdog.u64);
- 		cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(coreid), 1);
- 	}
-+	cpus_read_unlock();
- 	octeon_wdt_ping(wdog); /* Get the irqs back on. */
- 	return 0;
- }
-@@ -489,13 +524,13 @@ static int octeon_wdt_set_timeout(struct watchdog_device *wdog,
- static int octeon_wdt_start(struct watchdog_device *wdog)
- {
- 	octeon_wdt_ping(wdog);
--	do_countdown = 1;
-+	WRITE_ONCE(do_countdown, 1);
- 	return 0;
- }
- 
- static int octeon_wdt_stop(struct watchdog_device *wdog)
- {
--	do_countdown = 0;
-+	WRITE_ONCE(do_countdown, 0);
- 	octeon_wdt_ping(wdog);
- 	return 0;
- }
-@@ -526,7 +561,10 @@ static enum cpuhp_state octeon_wdt_online;
-  */
- static int __init octeon_wdt_init(void)
- {
--	int ret;
-+	int cpu, ret;
-+
-+	for_each_possible_cpu(cpu)
-+		raw_spin_lock_init(per_cpu_ptr(&octeon_wdt_lock, cpu));
- 
- 	octeon_wdt_bootvector = cvmx_boot_vector_get();
- 	if (!octeon_wdt_bootvector) {
--- 
-2.56.1.987.g2ec0ab4260-goog
+Reviewed-by: Xingyu Wu <xingyu.wu@starfivetech.com>
+
+Best regards,
+Xingyu Wu
+
 
