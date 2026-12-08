@@ -1,56 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796735161;
-	b=Wl6YDoRatyOJIKiRRTqRByvqzEaKchVBAM1C87mGK22B9lcCsTNPZj0dPUTByPcjWz5o
-	 cM4Zbk5OEjlHMRFkeNpv+00BPptOlSM5+GelfVSx5UNJcJXqnGpwrZgAJjhQs5gfuI2mn
-	 iYcFZxNvuKo5ueAaq00m7xeB8/dSB/wp5Y0ddJNJyRXttEPZr3ubsTyVZ6UAOPSqBSLaG
-	 8ByXM5ZtwET3GddwzbzsQCobf1aVfJVNXvWTLZ1fUnRUMatX/Ux/ZroTsjNi5EAGi1RDs
-	 koR2KKwlnEH3Z+WMQ+EtlIOvt2MVg86cnavvpVAyRWzYqoZoFoZWFj4Xig1/fnzGtHQ==
+	t=1796743737;
+	b=m4RgPQa008Or1x1Ud51pcj/2kt/ICewjRjLVgqgZXd0VzPmGo0EQ15guUreKCltfDXAU
+	 wc/MGBOs1yGY5lsaa/mrq3hDzcLx+4JE/ZzP6bcIbJNdtQqureuQv3n9xByVny5AHbqYW
+	 E4TWOkw/Qx4AfOHnSAN4XM9oHIsEELCBrm7tK4D6zEe8bo55JNoNBjQw7ieav57McPwOQ
+	 7+KAA15LaF/C5XACpqLn98x0DE1JHMmGliWHUifp02mdPnsMmqFhzR4R37UCxKKUZK/xP
+	 08YJEDyFlUJCWoz3BjmmZ6OCqrdTEbaWzCtIgOxDSlh1ZM8iNe+dxGlosSTCNSyRKng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796735161;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=EHB7Bg44icQ/29KCTlfezVIdPX7c4mcsG4l+Tt0b/WY=;
-	b=VMDGa7wawA9nFVuJ5OBAdkm9c3A1leDOrmNof7yTZ/4V1UXNe9fSdI/n7EhRvrhbNtEL
-	 oKZ+yOWb4VqK2SXKNriSzMN/UQiFeHIyRgHaQmuSmt960BhPj2FG7+dHRav1NTxmWMkln
-	 82+OCYPj8cdsXNi0NNslopOVat7mrSyRN17JOr8tzvTWb4S6i1vIn8X9GWT5Efx3VXTfs
-	 M4gyikvAlnLmF5OgFfdneTESu491v6uvC4nCikNvdPln9SXCzcuVg8nNzTqnJuBRzR426
-	 2zSj2QVlDWgjKi6ianEH1oLJoKR7cvBX0gIigPPnNHKg5diB4tSViRKqiKSjqlccp7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743737;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=8noDNUxubVbsCd/j/6fSgzkMx24thXKUF/lqmikLrEg=;
+	b=16ZCNL4uUVo+hZuwQapfgAkYAAW1gcIo6qaDfX/fZgSujqkezf4XEmVMP3OfW800VHqr
+	 1HE6E3pbITxZocbH46SPWQKPC0P270QjQpxlXjkxejXG6WiNgsyEAbsN8tDDNY8rYPAzQ
+	 uTgpVTaKray6ppX0r45Vry7LLkBdGC3SdUijxLns+ypwUEOaZKrztW0T0I5vuuQPVWBgY
+	 84Vm7DQbAeUF/T8AuVqOigYakP5lMlSEIl8qvkQ1l4RvpDaJSnax+j9fSeE3RRL3VllXR
+	 hYMKPSTlSLRA6p6A2b8aI1+DBh9dVv4Y3OHeiYBreN0JiYW+jlipQJ8daKHy2mSldkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPzXE1Hp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=WmMDzlXF;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5EA7606A32D
-	for <linux-watchdog@vger.kernel.org>; Tue,  8 Dec 2026 13:06:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A103606A31D
+	for <linux-watchdog@vger.kernel.org>; Tue,  8 Dec 2026 15:28:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A103606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPzXE1Hp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DE781F00936;
-	Tue,  8 Dec 2026 13:06:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796735161;
-	bh=EHB7Bg44icQ/29KCTlfezVIdPX7c4mcsG4l+Tt0b/WY=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=aPzXE1HpNy+Vxzfo652/JDLOy1fJtGuuJ28Ozf25QOtClxibQtY9keP9WvqueIz90
-	 igZK0UeRYYaBY0qs5U+BdObR0CQMBhRds5hJttQ+1WV7WA2Pup3K6HaQ7kze+BVc6C
-	 s96nm8BcORN7DlqFr0cPB5i4sOptwSyaEjRxGppk5V+S92zVtuZ0nuDyHkWHTImB1c
-	 7dBNKhMwZGv868c+TAn0MEwrM+2Dzi4o1HXbv83ZvjfieYFEBga7fAmcQB/HmCcKWo
-	 +gpdIeKdqor3G5sC7qj5LCtUM9o/Y7yyCQ6WU1c8xxR22o2EybGeujZnYeqkN7G+Zc
-	 EqaJpmGmY60Tg==
-Message-ID: <sashiko-outbox-256570@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] watchdog: dw_wdt: Guard shared IRQ handler
- during system suspend and resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lee Jones" <lee@kernel.org>, linux-watchdog@vger.kernel.org
-In-Reply-To: <20261208125014.4059679-3-lee@kernel.org>
-References: <20261208125014.4059679-1-lee@kernel.org>
- <20261208125014.4059679-3-lee@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=WmMDzlXF
+Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
+	by cmsmtp with ESMTPS
+	id at6yxBpmjVK9Uax7gx0gfM; Tue, 08 Dec 2026 15:28:56 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ax7fxuUZeqJ31ax7gxyPG9; Tue, 08 Dec 2026 15:28:56 +0000
+X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b182238
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
+ a=RjRTxT446CW7d9ZSjxUA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=8noDNUxubVbsCd/j/6fSgzkMx24thXKUF/lqmikLrEg=; b=WmMDzlXFdJ4igzldi1R/EwJw1X
+	eD2ygBFw2Q9ypmv4U9B8JMk1LJ5/EX3oMcovuhXCb4eQ06skCs88b6wVOVvPdxWe7ZqBKmSbYGI+V
+	sVLLuDbwz0tIl8tBEZ5/DrbhBtqSRe7Bxkm0iHl+PfiZ6h+iFyyeB8aIXoLE2oHH5lXeDBuUBEiAi
+	Z87c1cG0TbKCHAMr4d3/J5DAKC8/k9b6YlV1A9eeRSbmHJAZZ+Y08wdz9dxstOGzO1BsWFc+oNzTC
+	s/v4JXLQfH7FZjqtaZs+vn5kFLh/hJtLSPV7AxfL/cikRFNxP5CbdYqatRWTwXoDImHNZgt6KCQ7I
+	/eLVY9qw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:48376 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xax7f-00000004Kg7-2cMt;
+	Tue, 08 Dec 2026 20:58:55 +0530
+Date: Tue, 8 Dec 2026 07:28:54 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Cc: linux-watchdog@vger.kernel.org,
+	Wim Van Sebroeck <wim@linux-watchdog.org>
+Subject: Re: [PATCH v2] watchdog: sp805_wdt: remove redundant GPLv2 license
+ header
+Message-ID: <bce0a121-e253-49ed-bca6-d4e109de9344@roeck-us.net>
+References: <20261208060628.92117-1-enelsonmoore@gmail.com>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -60,80 +82,39 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 13:06:00 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208060628.92117-1-enelsonmoore@gmail.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xax7f-00000004Kg7-2cMt
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:48376
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 2
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfJrNleyndkibHtESGjeDwwOyQWFLPhClwG0nM1OawAmcC6jh3vyyMt/hKvPg5TTDoEBEfze0pIVMJyg7CVlj94+xvU/Wm+9uZFq+fh2rH27WXSfGM61j
+ P98Pch5lt7j8AvNV72kSFSkib+3mx3XbvSFKIdvi0WFN06I9Ooon9mboqVGZ8d7ld9mIauzPsrgYXAGKDbFVobb9/PVdVI/H3MZBlHZKiRPM34yQe4RT4Sl2
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] watchdog: dw_wdt: missing I/O barriers around
-  dw_wdt->suspended
---
+On Mon, Dec 07, 2026 at 10:06:27PM -0800, Ethan Nelson-Moore wrote:
+> drivers/watchdog/sp805_wdt.c contains GPLv2 boilerplate text in its
+> header comment. Remove this text (the file already has an
+> SPDX-License-Identifier comment). Also take the opportunity to remove
+> the (outdated) file path from the header, which is bad form.
+> 
+> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 
-commit a8cced468daa973ee72cdd7b9809dc38dd998a79
-Author: Lee Jones <lee@kernel.org>
+Applied.
 
-watchdog: dw_wdt: Guard shared IRQ handler during system suspend and resume
-
-This commit tracks suspended state in struct dw_wdt so the shared
-dw_wdt_irq() handler avoids accessing registers while the watchdog is in
-reset and unclocked during suspend and resume.
-
-> diff --git a/drivers/watchdog/dw_wdt.c b/drivers/watchdog/dw_wdt.c
-> index b9a34857810b5..65829e4d48b3e 100644
-> --- a/drivers/watchdog/dw_wdt.c
-> +++ b/drivers/watchdog/dw_wdt.c
-
-[ ... ]
-
-> @@ -363,6 +365,10 @@ static irqreturn_t dw_wdt_irq(int irq, void *devid)
->  	struct dw_wdt *dw_wdt =3D devid;
->  	u32 val;
-> =20
-> +	/* Pairs with smp_store_release() in dw_wdt_resume() and error path. */
-> +	if (smp_load_acquire(&dw_wdt->suspended))
-> +		return IRQ_NONE;
-> +
->  	/*
->  	 * We don't clear the IRQ status. It's supposed to be done by the
->  	 * following ping operations.
-
-[ ... ]
-
-> @@ -416,6 +429,12 @@ static int dw_wdt_resume(struct device *dev)
-> =20
->  	dw_wdt_ping(&dw_wdt->wdd);
-> =20
-> +	/* Flush posted MMIO writes before unmasking the shared IRQ handler. */
-> +	readl(dw_wdt->regs + WDOG_CONTROL_REG_OFFSET);
-> +
-> +	/* Pairs with smp_load_acquire() in dw_wdt_irq(). */
-> +	smp_store_release(&dw_wdt->suspended, false);
-> +
->  	return 0;
-> =20
->  unprepare_pclk:
-
-[Severity: Medium]
-Do smp_store_release() in dw_wdt_resume() and smp_load_acquire() in
-dw_wdt_irq() actually order the MMIO accesses against dw_wdt->suspended?
-
-The smp_*() barriers only order normal memory, not device I/O space.  On
-RISC-V SMP (where snps,dw-wdt is used in k210.dtsi), readl() ends with
-fence i, ir, which does not order against subsequent memory writes, and
-smp_store_release() emits fence rw, w, which excludes I/O.
-
-In dw_wdt_irq(), smp_load_acquire() emits fence r, rw and readl() has an
-empty __io_br(), so the status register read is not ordered after the load
-of dw_wdt->suspended either.
-
-If a shared interrupt fires on another CPU during resume, dw_wdt_irq() can
-read a stale WDOG_INTERRUPT_STATUS_REG_OFFSET before dw_wdt_ping() takes
-effect and raise a spurious pretimeout notification, which panics the
-system under the panic pretimeout governor.
-
-Using mb() after the readl() flush before clearing dw_wdt->suspended in
-dw_wdt_resume(), paired with rmb() or mb() before readl() in dw_wdt_irq()
-(or a spinlock so mmiowb applies), would order the MMIO accesses portably.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208125014.4059=
-679-1-lee@kernel.org?part=3D2
+Thanks,
+Guenter
