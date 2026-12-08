@@ -1,94 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796773158;
-	b=eekSM/e0udTHM93MGpKc/UL36nRtTWVyxDtvBFi8ybsqqANO3PF5sFtOeFJlb3BaQWhG
-	 4C2nD6EZ8dUofe2I1KwYX0Es6Cdnd9G2+HETafkInq1s1VML8RPZ7tliZoMjHxNydT2Gm
-	 udt0H5FvoG4YufqDeFJKrCobnLUcJd8BIZWgdXsXaN1IvudtiipYH6+7hxaOCEjWCb07b
-	 ZOHvcm2tQ6PHE0xxVCNKDtcEWZgmZpTecWuod/YjqZj+Zu4enPR7F9Anis6JH3hkzl/Wl
-	 EbWxw00BgESHLYtovgOyOmBt2edTQ8chPIM0oWc4DoXWlcFoldjYIfIdB1phdtNseDA==
+	t=1796773904;
+	b=yYyrnDr/5xVUYWw2/csGzpUHJAXC4z64+jmZAo7HB18AJlSwK+UXODEFr0hFsNREfjbQ
+	 WUIC3aKd7j7oSDA4E/gqwyrmfy54apJ9mU67XAzb2pSDC184u7jiVHoONY0CdCRuSMVDx
+	 PDpXRUc6HdtuvQ4SvFCjJAuILs4S55dagtvRzDtKVx+QUu7TIZeAiZ9fYDYUq72fviQK1
+	 EkC5JUGTsmddTjttbcH+q8c+dI8nBapB/L6iLFcPwt6lKovwy6JDXP2P3ToMFmLwsiIKW
+	 vt3q0vVFZfwNI+z5gXXNEAaeFSHn3u6JB812cERiTBvf0bIJuBncrb7OS4AOD4gbjBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796773158;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=23NgKFABc+WK4VSie064CnXr7Di0pN/M9Swn4iiB148=;
-	b=O0h5+ItQEHLcLJc8DHB8Krz6rgnhPbDggT6Ft8/fGpXxGwT4lSuoP+AVE8pPZ5+m8x8N
-	 oDHY7rw0MxrR6TzCZ8tAelqnGOJuMlBwBX1+4CC4a0WI82WAgy37F0D7jVVYupzuaoKHd
-	 cg8u0NVZCpKGBx9LN/NSm04ZDjhdddz3E+kCFXwp7f25zmPs+YqhhIJE9laTdReyERT5F
-	 YYi7o9HV93vC/OaSiibZyQJjlN3fYKzlpEky7foBYKBFTMImKhOTLeCje9UhuBQKusS/0
-	 aZ8ERkIxv5FtNGgUmc7e8Cw4caIrguBN+Y2ozqPvDAJiQ+TGfWq6hqPDYDYjsZ0aE8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796773904;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=FugpDHM1qCaO+rg2mYL7S2cg/EZkByoSf60TRDMd5Zo=;
+	b=vbkWAf3+ImyC70mVInI0D2rsuv8UPMBQ+MCih2HkO2noDeMeq4OKnKyseZ6jft87vrId
+	 t81YSnwGM9O76Bm+CkI2vCItQd1ejdb4kQ4032OaRYSz8GRKk5TMa+ANSw3qn6KDYlw5v
+	 +J+M5XT3CmIzptW8onme2Rv4yGAlQLqp+OUDVbR0UjC5jcrWpP1yyKOfkXXQFgfpQ+Lqk
+	 Pt0sRUDHRLqbMx2Mx0FZFYrYQxQ13ukLCGL2CuZQ3NDjiGKWq9UBz8alPZMWNa46CvRtq
+	 17i3yo1eBgiNqzixMqOnp6q79TXKDsMDvNrET/yaU9oTDwdEFTq4WGA7sFUyEnk/tXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V8BmXDLe;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0BFQYxc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F1C606A31D
-	for <linux-watchdog@vger.kernel.org>; Tue,  8 Dec 2026 23:39:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48F1C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFADF606A31D
+	for <linux-watchdog@vger.kernel.org>; Tue,  8 Dec 2026 23:51:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V8BmXDLe
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f0481b35c9so2558025ad.0
-        for <linux-watchdog@vger.kernel.org>; Tue, 08 Dec 2026 15:39:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796773158; x=1797377958; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=23NgKFABc+WK4VSie064CnXr7Di0pN/M9Swn4iiB148=;
-        b=V8BmXDLemSBxbYJKB59rUezwp6YT+Do7DVFoAKEIxT/4QXv6+yTGPChT1jqSv5+Bth
-         P+ZZi/El1Eij2VVglg1LTdFu4ixYu1nANBcrsexgE5tJdeagylV2QXGX6RKYibXLuuBF
-         w4Z883TDaRI6E9afLawZVCnCvEmP4tjNeR4/BT76tRcAyaqspmhFEbUQ1gnnfEonPlxH
-         2yvcM9Q9GTrTOLaxBZ7orw0aCJBuqxW1dLZpEWel2TMav8LPLsrwHVlwhseAm2R33+Dq
-         z4xwqLCsnjsK+flhoUJJFSjs2akyDa7y7na66Lu1Dola6Y/NROpiVjn1cvUhgIsd8fjf
-         wgXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796773158; x=1797377958;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=23NgKFABc+WK4VSie064CnXr7Di0pN/M9Swn4iiB148=;
-        b=HvaUiQVP+E8O8HSQXfv8z3ci9kQIMhvSXzX7rHnYAzLVQMa+v9iUtcbfx2ZZOPR8F3
-         lRvbHXh6fC20FKMeka7HiDO+s0rH939KI2S40bj3/0aEqx7y/u7ZEZCcEMnEFhM1MPwD
-         MXWP3fQayX7mAIy8fWkslwut0btDmJzy00ruwY1gtZEOwH17VrtUvMygky1oPSGE039O
-         AdTVQDRe3H5thCu2jkvhjJpPI8ogr+6/nU6O+GmF0sRIBk2rzfwAfC/y9kFZdUikHxe3
-         cK6XrQf7yYdfbFkJRaEzqZdqMSVGsC3JZ4ANng6P7f5Qxm22Q2cOOOLG8cVtA/5S92Pi
-         ka0Q==
-X-Forwarded-Encrypted: i=1; AL+hErFpfSFwKnorLGs4BcjKboiJaoejur+co4jG6HzhNYerRdUvlqzUwFZx16/rGln+h6OM2qoLvaSKQDM4ouxkmA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1FQ5HAroGpru0pe67ZEWgdFAN6r45c3kWEKpiGQT4MLwzfcAN
-	fYOHpJISelnJsdgk/HIzl7PFO9H0tnsu7PWCG0VkZLN4mc7mTyiXtyloA3AHqw==
-X-Gm-Gg: AZFdTZedf1/ikU8Dwr9d5dJFgB7yGVn+d07OyB9Qe1HkG0KEbBsQjbMBzISuUO7y0Rc
-	oef2n4X6ai8jIrg6IITM9PPqli70KUeG1xvY5RA0wQgZC8mY+Cy9bgfSe/431ls4wv2VO3UjEfW
-	6xDsd3jTmJ+WKcUcblZQn9/wnhxm7gMeEnMCgmbTEt7kHRsvoCAjb4q/oGZwo5VdeQsxNxxXK+j
-	Qj/1xiyrovOpUZckdalBSwzloqHtw5qcnnLO1Zed0lajFHBZvK99pw9ITGlrN8BNKPQRGRv1ysU
-	2xUvlqKXD9YclWC9Lyf858U7dJ9U6oqw7NbfXuV1KcE76e91VIvyZTNFCujGO4qEFr2fdQUlYsY
-	Llk7iKtABH9jAXBkWXOB/ERalNQX8wKZC5fjTO6VQD2FKEiZEyAi13BI8VRSxLCnBJ6oTlmdIq4
-	Q8tzmY5MqG6HJx1LgbtnckaH0BZ7ACiaUe7gR/oR2BvFdskgBrjQnD/RHSKnzYrLK7GL/CdFPOM
-	nRkFr0nkg7YURZaRaLILyqvEuZLWjlb+s1P1waVz0MJVJzu4Myfn1606IAi6CWo4E9T7Fdo+Jis
-	LAkFV3yop2JkpvRkExUSFJgbN8otCCu6TspYHQvs2KCmSasJ6ThAJ8m5r8G+y3gYAqY6Qt0T3TK
-	7gOGl+fGc7aGAyfWmvZ4k9yH5W1YyoKiuJShHDP3d21VgSunNlU4Lu+xnM9Bii0sFKXuRZDAEIP
-	xYGg==
-X-Received: by 2002:a17:903:46c8:b0:2f2:93e:717c with SMTP id d9443c01a7336-2f42c34b5d7mr8235685ad.4.1796773157532;
-        Tue, 08 Dec 2026 15:39:17 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c33472dsm3707325ad.3.2026.12.08.15.39.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 15:39:16 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Gabor Juhos <juhosg@openwrt.org>
-Cc: Wim Van Sebroeck <wim@iguana.be>,
-	linux-watchdog@vger.kernel.org
-Subject: [PATCH] watchdog: ath79_wdt: don't leave a stale wdt_base after a failed probe
-Date: Tue,  8 Dec 2026 15:39:06 -0800
-Message-ID: <20261208233906.194386-1-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0BFQYxc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 876741F0092B;
+	Tue,  8 Dec 2026 23:51:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796773903;
+	bh=FugpDHM1qCaO+rg2mYL7S2cg/EZkByoSf60TRDMd5Zo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=H0BFQYxc2WppwytjVOPXGo52AgjIhg7rSq6DKsPEPZKbmVI+ccvzifFJBdhrNMTW1
+	 gfoTxSvgBZj0tcLyyAf76GD+AT608kmUKR2fxwgyG69261eRJpmUgaCPnP3IqOdd1N
+	 UCWJEaSCQgZQ8tyyGixYkhKRGeWetY6UKLjCwewujUx6TnbNhTHWxF/lO/fpTtmael
+	 TuJv1+rwJ5G18p9x24K9jqewSBplokOhxOwzglaTHVd2fOfz0gK7hvxq+jD1GgtyV8
+	 JaVerShGpRfJAPN9c5eP/eukcDmp047GQHbaGgK8d6pASasg7JT39zTqvMZzHWZ+cM
+	 KmCfRbNSSvs5g==
+Message-ID: <sashiko-outbox-257692@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] watchdog: ath79_wdt: don't leave a stale wdt_base after
+ a failed probe
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rosen Penev" <rosenp@gmail.com>
+Cc: linux-watchdog@vger.kernel.org
+In-Reply-To: <20261208233906.194386-1-rosenp@gmail.com>
+References: <20261208233906.194386-1-rosenp@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -98,73 +60,67 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 23:51:43 +0000
 
-ath79_wdt_probe() sets wdt_base from devm_platform_ioremap_resource()
-before getting the clock, and never clears it. When a later step fails,
-devres unmaps the registers but wdt_base keeps pointing at them, so
-every retry, such as after -EPROBE_DEFER from devm_clk_get_enabled(),
-fails with -EBUSY and the watchdog is never registered. Unbinding the
-driver leaves it set the same way, so it can't be bound again.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] watchdog: ath79_wdt: ath79_wdt_remove() causes NULL deref on
+  open fd
+--
 
-Map the registers into a local variable, set wdt_base only once nothing
-but misc_register() can fail, and clear it when misc_register() fails
-and on remove.
+commit dd531167b5d1c5e64855dddf6ffd89a5745dc7ac
+Author: Rosen Penev <rosenp@gmail.com>
 
-Fixes: 09f5100a592d ("watchdog: ath79_wdt: get register base from platform device's resources")
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- drivers/watchdog/ath79_wdt.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+watchdog: ath79_wdt: don't leave a stale wdt_base after a failed probe
 
-diff --git a/drivers/watchdog/ath79_wdt.c b/drivers/watchdog/ath79_wdt.c
-index 02783c1ec526..f1ba76e4645c 100644
---- a/drivers/watchdog/ath79_wdt.c
-+++ b/drivers/watchdog/ath79_wdt.c
-@@ -247,15 +247,16 @@ static struct miscdevice ath79_wdt_miscdev = {
- 
- static int ath79_wdt_probe(struct platform_device *pdev)
- {
-+	void __iomem *base;
- 	u32 ctrl;
- 	int err;
- 
- 	if (wdt_base)
- 		return -EBUSY;
- 
--	wdt_base = devm_platform_ioremap_resource(pdev, 0);
--	if (IS_ERR(wdt_base))
--		return PTR_ERR(wdt_base);
-+	base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
- 
- 	wdt_clk = devm_clk_get_enabled(&pdev->dev, "wdt");
- 	if (IS_ERR(wdt_clk))
-@@ -273,6 +274,7 @@ static int ath79_wdt_probe(struct platform_device *pdev)
- 			max_timeout, timeout);
- 	}
- 
-+	wdt_base = base;
- 	ctrl = ath79_wdt_rr(WDOG_REG_CTRL);
- 	boot_status = (ctrl & WDOG_CTRL_LAST_RESET) ? WDIOF_CARDRESET : 0;
- 
-@@ -280,6 +282,7 @@ static int ath79_wdt_probe(struct platform_device *pdev)
- 	if (err) {
- 		dev_err(&pdev->dev,
- 			"unable to register misc device, err=%d\n", err);
-+		wdt_base = NULL;
- 		return err;
- 	}
- 
-@@ -289,6 +292,7 @@ static int ath79_wdt_probe(struct platform_device *pdev)
- static void ath79_wdt_remove(struct platform_device *pdev)
- {
- 	misc_deregister(&ath79_wdt_miscdev);
-+	wdt_base = NULL;
- }
- 
- static void ath79_wdt_shutdown(struct platform_device *pdev)
--- 
-2.56.1
+This commit maps the watchdog registers into a local variable in
+ath79_wdt_probe(), assigns wdt_base only after earlier fallible steps
+succeed, and clears wdt_base on misc_register() failure and in
+ath79_wdt_remove().
 
+> diff --git a/drivers/watchdog/ath79_wdt.c b/drivers/watchdog/ath79_wdt.c
+> index 02783c1ec5264..f1ba76e4645cb 100644
+> --- a/drivers/watchdog/ath79_wdt.c
+> +++ b/drivers/watchdog/ath79_wdt.c
+
+[ ... ]
+
+> @@ -289,6 +292,7 @@ static int ath79_wdt_probe(struct platform_device *pd=
+ev)
+>  static void ath79_wdt_remove(struct platform_device *pdev)
+>  {
+>  	misc_deregister(&ath79_wdt_miscdev);
+> +	wdt_base =3D NULL;
+>  }
+
+[Severity: High]
+Can clearing wdt_base here cause a NULL pointer dereference if /dev/watchdog
+is still open during a sysfs unbind?
+
+ath79_wdt_driver does not set suppress_bind_attrs, and misc_deregister()
+only blocks new opens while existing file descriptors stay open.  The file
+operations never synchronize with ath79_wdt_remove() or check wdt_base for
+NULL before calling ath79_wdt_wr() and ath79_wdt_rr():
+
+CPU0 (sysfs unbind)               CPU1 (watchdog daemon)
+                                  open("/dev/watchdog")
+ath79_wdt_remove()
+  misc_deregister(...)
+  wdt_base =3D NULL
+                                  close(fd)
+                                    ath79_wdt_release()
+                                      ath79_wdt_disable()
+                                        ath79_wdt_wr(...)  <-- NULL deref
+
+On 32-bit MIPS ATH79 hardware, the watchdog registers live in KSEG1 where
+iounmap() is a no-op, so setting wdt_base to NULL turns unbind-while-open
+into a deterministic kernel oops on the next keepalive or close.
+
+Rebinding while the old fd is open also leaves WDT_FLAGS_BUSY set, making
+new opens fail with -EBUSY while the stale fd can still ping or disable the
+rebound hardware.  Setting suppress_bind_attrs =3D true on ath79_wdt_driver
+would prevent unbinding while the watchdog device is in use.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208233906.1943=
+86-1-rosenp@gmail.com?part=3D1
