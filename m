@@ -1,71 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745166;
-	b=yfVGXlwr7ho4wAcS0VNKExDCgVDnjU4lW11+kdor3uDB1jMeVCUOKlg2LkmWauu6CZno
-	 Y9uX956lhAFDHTFKidr6zbJ40NgKzRL7n7Aj5RPKNa631TOg7SRvOi0UJ9XIs8uDz4hfj
-	 oGtZuN93SzVpknpebGBAmE1oXAekjyJS6Ypm02ihEDz63EDljRTKlgRVvmlgYkotCCTAK
-	 u7MkOdcPM48ltWbBIsq5+Mrt7Qq9U4aMm31vIHihVEpC7BG+B9WSs+TfrBpIkZG7Ml5xO
-	 xD5MQ7psdYXQ23HCharmJ2te7spOgS7Hf2vRu77mZOmdajl4IxzVSHbaKKEEZW04tnQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745166;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=Emr5RcAbvzzpzvq2ODvEIta/XdvlQibZkDU1Q94ScFQ=;
-	b=pC2+XS7WUZUpHZYiVZ8LKdluqXHYmosr2WgcaNizznG+qjLMv5XeMywumcFaG4Hh33Nk
-	 GsWsZXMVlVw8c1OF5s0AQ/1HJPvnufaGq1lJGWuYVOIyoiLKcO8r9a5AaGaDfrOkJgaBA
-	 xgxACzBvK1Ew/S3w2F0qRxZ1LtHqKz94V7cJMHozATwxzxk16bp6SPETYyS3antrdoB9B
-	 Kb597PNJ7FQ9Fo3E5zU4+QiadaCKNuOTIUB6k6xnjzaiJOO+/wzWpXKTwn0+9h409two4
-	 QXe3lcegbGC2jh4h1q4R46RaHD0HAgq5vbs9HiA8/RzqcwJczW6rlShT+oZ77hylcEg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NCX7YBGj;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796752760;
+	b=ofAQTsPsrQDNU+eus2f1SycFym2YXUJIPobH7wC+cqWGxfk25CBARbEoKUxtNrWUpql3
+	 tC9Oddjg96roT9CrdLkA0ITMcyaFoftlBuVeYbY04+nyf4DeMz1Gd1RHgFrRkK/lGTWMi
+	 JWZh2MOnOGa/Fu1hCtTfewOvW4WR/jXfM/X7nBSZ+Ct5NGOJk0ogCIYwYYvHRgUdu41YJ
+	 O4v0LrU56xULJpiks7QczK0FqzCx46kyeVuoAkucnc1XWuqYyx5dvIVt5ZTm8NXd+fYdC
+	 x5U6PNSkREgWZUXh+E4iIoDLixwYJmLh0FnRCRGrFdUTdhqQiFcvyj8fz2HddWlJBvw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752760;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=K4nmgh5zob1UrOMd4rzP4PuExNw/z7ipVN8FT9jXxNA=;
+	b=jHaBHmVVyhHP3ZHL8Tu2sBPMNX+rU1/YF69I2gvSrStbXAtOXwNEQGhGr/bn9Ki40oYF
+	 HrSmuwYv5Cl9EyvjabYF5D5W5fe4n9gTI/bF/276+9/IMGHQvjj4VeneScLb0RI6qvu1c
+	 ye/fv5meGMHiVxVtP69m8KboZg+5Q4L9PnMFxmEETyXMGsWItV2ARchNVGPlBMAaTEzKL
+	 KGtkfk2MwCGJ0Cc++R+YRtbfgqOCumkx8CQfq/sIKwU3A4ehmSmxJRjjfzX0yqF9W+7NE
+	 AU94gGOyAmpFlgSbQX5d138U9iTarkUSLMe8mZGbuMXPP/pPPrKxMHT/yC8N5icEA6Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdcWpuDt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D1C606A31D
-	for <linux-watchdog@vger.kernel.org>; Tue,  8 Dec 2026 15:52:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11D1C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D04C5606A31D;
+	Tue,  8 Dec 2026 17:59:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NCX7YBGj
-Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
-	by cmsmtp with ESMTPS
-	id avEIxAsM2V16IaxUjxthUF; Tue, 08 Dec 2026 15:52:45 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id axUixKARe2M28axUixlGHe; Tue, 08 Dec 2026 15:52:45 +0000
-X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b1827cd
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pOf9DWLzLWCF3OWzunwA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=Emr5RcAbvzzpzvq2ODvEIta/XdvlQibZkDU1Q94ScFQ=; b=NCX7YBGj/vIk
-	lAqgB0THMIsHCqd0z94RANuCdgveOvrbMhKJsbO/L4dua3wc/KM7PAt2/tpqYSi79LCuSSQme8du4
-	fEXUhfA9FZ5AGt/hUhqQp1P+LNp03NEUJ7XqEoKZZiSBmmQh85DmlbZvfymMRvzIGeSf2VaKEpxjd
-	l7RZjpMahnA+ZpDg7gFwkECyYaX2d7otHDmb7d2WCybcN7iZOb+sypdYGb6COrRJjvzDAiE0FpLjb
-	nu1GdAuvTz4Xjf/aXP/Z0pJ2NtBz1ks39Id4V3VDHwA9a/mEycN9EmXbzmrnnv4voVXA/b28oh2r0
-	sFDzP9+EG080ywlyTflI9g==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:55138)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xaxUi-000000007pQ-1JW7;
-	Tue, 08 Dec 2026 21:22:44 +0530
-Message-ID: <f01f8166-00d5-4fe7-b89d-902a0fddc680@roeck-us.net>
-Date: Tue, 8 Dec 2026 07:52:43 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdcWpuDt
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796752760;
+	b=oovsEEG0eneAbJLENYY5vdpP7Hn/jXhCnTb31CsKZjHBVZ21QJGgfvWSc+tNJDw44kZ8
+	 QHrMnhFgw1sZ159NQ6Rjtqthr+NobSNWNAyPJYUbOMk4laJezpVnzYET1Isocp1sTXYHG
+	 1pLFlhDg8QbN94mtsWhHhZc7VXbvLx5ogNLZIQSVgzEer9tfRSakjlMzpEj+T4lmhflUH
+	 CWn3p2tGpZLFuZcxUiM87dfsB06I0ORvMZeBjiWW2dPQ3A5fTgpYzX777GGGbmOxj3fGY
+	 Cehqywz0kXUOdIyDMskG/6pSnNZfrlj+wKoiLCYnJEUkqnp5RhyKNaEmyVN99qFteSg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796752760;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=K4nmgh5zob1UrOMd4rzP4PuExNw/z7ipVN8FT9jXxNA=;
+	b=c8kj35VeXz2bYzwacg6UQ+Ty53yHbwTHjSjFWMDprwSomgHEooMRzPIYdxWONS7/LvEJ
+	 KP7+MhOAPfHvu2i5OwuDh/Fx8pX/fq7HpGdLiK5gnK/l+GRbzlcAU2KNxDXlgeV45p4xq
+	 WDSHC6CX23CYYqtPWxNK/SdfnFy7p2cFDhQuuWNevItr6nMC32snzlSdeVTQgvqFWQVlq
+	 FnUUZOu8oLvkWI0GXWBigtj0A5Oc6eOPOoLeLZgHFJexKBxWWNktbbA5U9YZliFY0qalJ
+	 HYFdRwO7brkx7dHNxZPhEfh4cRheQgPggOZwFfRbCp1vJI02eBNdXtr1aAOWgAkqPMA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E56451F0092B;
+	Tue,  8 Dec 2026 17:59:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796752760;
+	bh=K4nmgh5zob1UrOMd4rzP4PuExNw/z7ipVN8FT9jXxNA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=AdcWpuDts5claYC40vjaq+5xtPlfvj76WugtzEBTdBWJj242KQ5Ky9lAYOPsiQA6z
+	 gsZGcFAwP+L/z5y6Np0Iw0tubk2FqlI6iZVskhr6UIB/mmbcw0jlRZQDNhibS1HcHd
+	 a8gIZhSUhCyVL3BAt9Bs+EVHwV84KaO1olXgXCKa6dIqGdW5h3G6GEyi9Wk1Qj0UG1
+	 eFSqv/Kd6OJ4ayZU/ADdmPQPCuQ0SJXkgC/bQJnTC/NVQCQXOrWA+LXfCRcJDoJFWY
+	 aqRa1I+SnrqCkD1WZOxKASSlrQIJfqjatRpIePyMaGVrWW471jxTt7lrzGjr3ZL6I1
+	 T2ZmlBjd2aI1w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 645CD51460;
+	Tue,  8 Dec 2026 17:59:19 +0000 (UTC)
+From: James Buck via B4 Relay <devnull+jbuck2005.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 12:59:19 -0500
+Subject: [PATCH] watchdog: sbsa_gwdt: restore WOR on resume
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -75,94 +82,97 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] watchdog: starfive: Add jhb100 support
-To: sashiko-reviews@lists.linux.dev, Henry Qin <henry.qin@starfivetech.com>
-Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-References: <20261204135336.632-1-henry.qin@starfivetech.com>
- <20261204135336.632-4-henry.qin@starfivetech.com>
- <sashiko-outbox-249987@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- xsFNBE6H1WcBEACu6jIcw5kZ5dGeJ7E7B2uweQR/4FGxH10/H1O1+ApmcQ9i87XdZQiB9cpN
- RYHA7RCEK2dh6dDccykQk3bC90xXMPg+O3R+C/SkwcnUak1UZaeK/SwQbq/t0tkMzYDRxfJ7
- nyFiKxUehbNF3r9qlJgPqONwX5vJy4/GvDHdddSCxV41P/ejsZ8PykxyJs98UWhF54tGRWFl
- 7i1xvaDB9lN5WTLRKSO7wICuLiSz5WZHXMkyF4d+/O5ll7yz/o/JxK5vO/sduYDIlFTvBZDh
- gzaEtNf5tQjsjG4io8E0Yq0ViobLkS2RTNZT8ICq/Jmvl0SpbHRvYwa2DhNsK0YjHFQBB0FX
- IdhdUEzNefcNcYvqigJpdICoP2e4yJSyflHFO4dr0OrdnGLe1Zi/8Xo/2+M1dSSEt196rXaC
- kwu2KgIgmkRBb3cp2vIBBIIowU8W3qC1+w+RdMUrZxKGWJ3juwcgveJlzMpMZNyM1jobSXZ0
- VHGMNJ3MwXlrEFPXaYJgibcg6brM6wGfX/LBvc/haWw4yO24lT5eitm4UBdIy9pKkKmHHh7s
- jfZJkB5fWKVdoCv/omy6UyH6ykLOPFugl+hVL2Prf8xrXuZe1CMS7ID9Lc8FaL1ROIN/W8Vk
- BIsJMaWOhks//7d92Uf3EArDlDShwR2+D+AMon8NULuLBHiEUQARAQABzTJHdWVudGVyIFJv
- ZWNrIChMaW51eCBhY2NvdW50KSA8bGludXhAcm9lY2stdXMubmV0PsLBgQQTAQIAKwIbAwYL
- CQgHAwIGFQgCCQoLBBYCAwECHgECF4ACGQEFAmgrMyQFCSbODQkACgkQyx8mb86fmYGcWRAA
- oRwrk7V8fULqnGGpBIjp7pvR187Yzx+lhMGUHuM5H56TFEqeVwCMLWB2x1YRolYbY4MEFlQg
- VUFcfeW0OknSr1s6wtrtQm0gdkolM8OcCL9ptTHOg1mmXa4YpW8QJiL0AVtbpE9BroeWGl9v
- 2TGILPm9mVp+GmMQgkNeCS7Jonq5f5pDUGumAMguWzMFEg+Imt9wr2YA7aGen7KPSqJeQPpj
- onPKhu7O/KJKkuC50ylxizHzmGx+IUSmOZxN950pZUFvVZH9CwhAAl+NYUtcF5ry/uSYG2U7
- DCvpzqOryJRemKN63qt1bjF6cltsXwxjKOw6CvdjJYA3n6xCWLuJ6yk6CAy1Ukh545NhgBAs
- rGGVkl6TUBi0ixL3EF3RWLa9IMDcHN32r7OBhw6vbul8HqyTFZWY2ksTvlTl+qG3zV6AJuzT
- WdXmbcKN+TdhO5XlxVlbZoCm7ViBj1+PvIFQZCnLAhqSd/DJlhaq8fFXx1dCUPgQDcD+wo65
- qulV/NijfU8bzFfEPgYP/3LP+BSAyFs33y/mdP8kbMxSCjnLEhimQMrSSo/To1Gxp5C97fw5
- 3m1CaMILGKCmfI1B8iA8zd8ib7t1Rg0qCwcAnvsM36SkrID32GfFbv873bNskJCHAISK3Xkz
- qo7IYZmjk/IJGbsiGzxUhvicwkgKE9r7a1rOwU0ETofVZwEQALlLbQeBDTDbwQYrj0gbx3bq
- 7kpKABxN2MqeuqGr02DpS9883d/t7ontxasXoEz2GTioevvRmllJlPQERVxM8gQoNg22twF7
- pB/zsrIjxkE9heE4wYfN1AyzT+AxgYN6f8hVQ7Nrc9XgZZe+8IkuW/Nf64KzNJXnSH4u6nJM
- J2+Dt274YoFcXR1nG76Q259mKwzbCukKbd6piL+VsT/qBrLhZe9Ivbjq5WMdkQKnP7gYKCAi
- pNVJC4enWfivZsYupMd9qn7Uv/oCZDYoBTdMSBUblaLMwlcjnPpOYK5rfHvC4opxl+P/Vzyz
- 6WC2TLkPtKvYvXmdsI6rnEI4Uucg0Au/Ulg7aqqKhzGPIbVaL+U0Wk82nz6hz+WP2ggTrY1w
- ZlPlRt8WM9w6WfLf2j+PuGklj37m+KvaOEfLsF1v464dSpy1tQVHhhp8LFTxh/6RWkRIR2uF
- I4v3Xu/k5D0LhaZHpQ4C+xKsQxpTGuYh2tnRaRL14YMW1dlI3HfeB2gj7Yc8XdHh9vkpPyuT
- nY/ZsFbnvBtiw7GchKKri2gDhRb2QNNDyBnQn5mRFw7CyuFclAksOdV/sdpQnYlYcRQWOUGY
- HhQ5eqTRZjm9z+qQe/T0HQpmiPTqQcIaG/edgKVTUjITfA7AJMKLQHgp04Vylb+G6jocnQQX
- JqvvP09whbqrABEBAAHCwWUEGAECAA8CGwwFAmgrMyQFCSbODQkACgkQyx8mb86fmYHlgg/9
- H5JeDmB4jsreE9Bn621wZk7NMzxy9STxiVKSh8Mq4pb+IDu1RU2iLyetCY1TiJlcxnE362kj
- njrfAdqyPteHM+LU59NtEbGwrfcXdQoh4XdMuPA5ADetPLma3YiRa3VsVkLwpnR7ilgwQw6u
- dycEaOxQ7LUXCs0JaGVVP25Z2hMkHBwx6BlW6EZLNgzGI2rswSZ7SKcsBd1IRHVf0miwIFYy
- j/UEfAFNW+tbtKPNn3xZTLs3quQN7GdYLh+J0XxITpBZaFOpwEKV+VS36pSLnNl0T5wm0E/y
- scPJ0OVY7ly5Vm1nnoH4licaU5Y1nSkFR/j2douI5P7Cj687WuNMC6CcFd6j72kRfxklOqXw
- zvy+2NEcXyziiLXp84130yxAKXfluax9sZhhrhKT6VrD45S6N3HxJpXQ/RY/EX35neH2/F7B
- RgSloce2+zWfpELyS1qRkCUTt1tlGV2p+y2BPfXzrHn2vxvbhEn1QpQ6t+85FKN8YEhJEygJ
- F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
- FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-249987@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xaxUi-000000007pQ-1JW7
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:55138
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 135
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfJwhfSFrmd1P9yv9FvtUZFvUwY5h/fK6/M2/E8m8zYh1hWw+r+KrOvzBAQkX7IzZfEteIGAJ50uDb5q0wJlDZCUbif5n0JYyUWieDeH+zkZ6Aj1Ok8Lg
- BG+q8mMUB2KP8odHbg3wtmmgxROX5TrmTZQiohQCIUt7yVodQPpLEwsO7+iKOmyVrBwtGoc+odDVG+QOa5D1VFZa0iRQJ5oTOyNOKUQY6NF1FmIE6sNMbjok
+Message-Id: <20261208-sbsa-wor2-v1-1-d286d54fadd6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwML3eKk4kTd8vwiI91kC0sjQ0sjE2OjNEMloPqCotS0zAqwWdGxtbU
+ AxmNeOFsAAAA=
+X-Change-ID: 20261208-sbsa-wor2-c892192432f1
+To: Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>
+Cc: linux-watchdog@vger.kernel.org, James Buck <jbuck2005+linux@gmail.com>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796752759; l=2725;
+ i=jbuck2005@gmail.com; s=20261208; h=from:subject:message-id;
+ bh=fPdylOCYy3Ro6DM2/oVeW87AESDZydjNMi4sLrwuvMk=;
+ b=orVQzZ5DrRfo6UJMCXGDengyfuC1BAC4QeldqlG2b6Ag/7R1o6sbeve1sg1UIphmBiRuBaB4n
+ DEjQDW9f2ijCHapz6tmqDmN2YCwMOkfqeIoA6RI9r5jmmYeoHofBOeh
+X-Developer-Key: i=jbuck2005@gmail.com; a=ed25519;
+ pk=LmNzr/W1tT/QVymgnQF1QVNS3MKhPSgg38UOQ0gYYGw=
+X-Endpoint-Received: by B4 Relay for jbuck2005@gmail.com/20261208 with
+ auth_id=1805
+X-Original-From: James Buck <jbuck2005@gmail.com>
+Reply-To: jbuck2005@gmail.com
 
-On 12/4/26 06:35, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] watchdog: starfive: starfive_wdt_start() discards wdt->reload
->    on JHB100 resume
-> - [Low] watchdog: starfive: starfive_wdt_int_clr() writes RESTART before
->    LOAD
-> --
+From: James Buck <jbuck2005+linux@gmail.com>
 
-Those look like valid concerns to me. Please take a look.
+The driver programs the watchdog offset register (WOR) at probe and
+when the timeout changes, and only toggles WCS.EN across system sleep.
+It assumes that WOR keeps its value while the system is suspended.
 
-Thanks,
-Guenter
+The SBSA does not require firmware to preserve WOR across a system
+suspend, and the firmware on the Orange Pi 6 (CIX Sky1, ACPI) does not:
+after resuming from deep suspend (S3), both WCS and WOR read back as 0.
+The watchdog is disabled at that point, so nothing happens until it is
+next enabled. When systemd then opens /dev/watchdog to arm it for the
+reboot, sbsa_gwdt_start() sets WCS.EN with WOR = 0, the watchdog
+expires immediately and resets the system before the kernel has shut
+down its devices. On this board that happens about 0.2 s after
+reboot.target is reached, and the NVMe drive records an unsafe
+shutdown for every reboot that follows a suspend.
+
+Program WOR from the current timeout at resume, before the watchdog
+can be enabled again. Writing WOR also refreshes the watchdog, so this
+is safe whether or not it is running.
+
+Tested on an Orange Pi 6 with firmware dated 2026-11-18: three cycles
+of two deep suspends followed by a warm reboot. Before this change the
+board was reset 0.2 s after reboot.target; with it, every reboot shuts
+the NVMe drive down and restarts normally, and the drive's unsafe
+shutdown count stays the same.
+
+Fixes: 57d2caaabfc7 ("Watchdog: introduce ARM SBSA watchdog driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Buck <jbuck2005+linux@gmail.com>
+---
+Applies to watchdog-next; board-tested on a 7.3.8 kernel.
+---
+ drivers/watchdog/sbsa_gwdt.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/watchdog/sbsa_gwdt.c b/drivers/watchdog/sbsa_gwdt.c
+index 537c48b88..34c9aaad2 100644
+--- a/drivers/watchdog/sbsa_gwdt.c
++++ b/drivers/watchdog/sbsa_gwdt.c
+@@ -431,11 +431,18 @@ static int __maybe_unused sbsa_gwdt_suspend(struct device *dev)
+ 	return 0;
+ }
+ 
+-/* Enable watchdog if necessary */
++/* Restore the timeout and enable watchdog if necessary */
+ static int __maybe_unused sbsa_gwdt_resume(struct device *dev)
+ {
+ 	struct sbsa_gwdt *gwdt = dev_get_drvdata(dev);
+ 
++	/*
++	 * Firmware is not required to preserve WOR across system sleep, and
++	 * some clear it. Enabling the watchdog with WOR = 0 makes it expire
++	 * at once, so program it again before it can be enabled.
++	 */
++	sbsa_gwdt_set_timeout(&gwdt->wdd, gwdt->wdd.timeout);
++
+ 	if (watchdog_hw_running(&gwdt->wdd))
+ 		sbsa_gwdt_start(&gwdt->wdd);
+ 
+
+---
+base-commit: 132681e73aefe274eb369854f6d142f125be5a32
+change-id: 20261208-sbsa-wor2-c892192432f1
+
+Best regards,
+-- 
+James Buck <jbuck2005@gmail.com>
+
 
