@@ -1,65 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734220;
-	b=nxCiCpUDKxIAJrSKSOHCfrpjxUhS/708ATdsWOf4474yhLzw+B4S5aanFQnXBNzuaRBz
-	 sm9edhO7+dus5lMVEfaZ/UuqZE7kktAAsbIg0vOtkQ1gYHo+Id4VtH0l7zQoaz3SalVyw
-	 95dK4u08V5JWbYvDcKY5AR7ZhCpCGhK1CF/Ny0tNRINZIdKk8A5SM1HwB5UJuF10ZW3w0
-	 GiGKTR7cdLhZQKyU6mzEBdLKtaMMx4FhWwyKpIGa9lvCfVR7l4MiggZYerF1vMiXyLuyH
-	 ygDQ7rSZnDXlYYp7M3F/QnRu9pqPr2b/lSR0vOCiHkqGsm6rusUGeg2v6L8W3q9BWtg==
+	t=1796734227;
+	b=I4WW0e4PwcakUADFv06PBTA162nb4BpoV8l4+bmErtevHtQgWIXpyfEJ7bLbhXEU22Dg
+	 IcGlIC7hzytPovLNakf3tYuGLMzwMd9srSQFNK51jyEvfIHUwpdfqxxGlfjqGH56SalJ5
+	 Mx16inFLD8TgGCFWW9768AA5bwbbaYC+tXIPb32Naub+JYnM10KJhItekywcosEN5wLqf
+	 uZ4Z3Dmwj5pC+wv2ikiqflxjMex4arzWebf6N+nqNiRqZxJ6FvJ/OK3tC9WRK7ByMrGuT
+	 LomzsWnzxiWFg15y9oOxrscNUztyfd/FpICjX0n84SH0v9PC2+/q/1dLco36R/o4QBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734220;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734227;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Kb/JJDoCcN7szMelU3JQm3bMlMUBBnfJQOhG/mr8S7o=;
-	b=XfTUqb0BOCaJxxxrLU+7iB0yuvumoXY3Uu7n5qIPg3Rc8dNRlRlhYu/L1wcGQb0TVrO0
-	 pnVy4tO8fQx1smHf69II+v3YoD2elP3SULxibrMfxUOqnuvOA1g7Sw9mhvU+x/80++9+w
-	 k7Io6rWoRAwShh182QogZwHZHVSdCelnvkPH0Oz5AxEZoeSipm2xEnzzeITdsbPp5B3zB
-	 6jYBRoTjILWo+pHb9Vejo/1jKHjES4pldkBpwsdguRKDPafxrTGwSvlnisSXOFBb8A/Km
-	 r7U3MuI9jzNwG+RJRMj+m8wzIC/lMvQTJDbOjxNuMXJU/q1dj7Ne+bH/iOtfZwDHmaA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=d9IH8cbwNu+lKm0NWsuwVtCWkX+GBWs8ax33VK/RYbY=;
+	b=5QVxz3QSR/IXnO8WixdayxIfr79kIBzmLD1QXm4P6gLxvndex4Ofn2fb3CEglHAR2+wD
+	 z/ZGlp0xpghZhu2XZylUxsvp+znopV74ZMe7Q0LWmGWKSPngcdapBBZ3sd7EYR1WUNE5q
+	 NpIBl+grznm1VLaa63lKagCpZt0FfSPmqk7n4DzFEHXI5zL/KdAn3gh9PPGGdApgr9izA
+	 N3e9hZ2RLPZ2OJEfJgHwh4bKEzKhAhmiHw5qnYs3oTeOq8V6B3bhDnPxj/IqM/NsPDW6u
+	 Sku4bVx5iWTh+ZBfOoEI9z2KnAN1bBclW4DaGgnAaiFp0GyDCJ4IlNUeyQeyWalYHpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUduYl5+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMHXzBve;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21857606A333;
-	Tue,  8 Dec 2026 12:50:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8473E606A31D;
+	Tue,  8 Dec 2026 12:50:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUduYl5+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C3F21F0092B;
-	Tue,  8 Dec 2026 12:50:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMHXzBve
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 816BC1F0092B;
+	Tue,  8 Dec 2026 12:50:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796734219;
-	bh=Kb/JJDoCcN7szMelU3JQm3bMlMUBBnfJQOhG/mr8S7o=;
-	h=From:To:Cc:Subject:Date;
-	b=WUduYl5+4hQJYC6umkgYDXSl53P7MdpU+f4evrkhhlV04BJ7F32O/aWA9jNIHgx9S
-	 9rQasqmG/rd6ta7MVEejLIw8tYfIyjNRFao1E8TA4Uh+M/yA5hTB4rjTx2aliCU2O3
-	 B8rE3UuCQ+AfbeYv5Bf9nKZTuesD4yM3g+ElRFjGh+OR3y2ajfHfj03xtRYe9PUli8
-	 U2Jh5VonizpuIGBcGxlA4S/wqj/GWfDHYFSHJV0ZUmaRj7kc13TbeoZxOBQ/6toj39
-	 rxtPPa/Bn2+pfpbh33x0jOCe4DxDBxteVH3NEeUHpTpFksZ6aucALwjdQ8MByluvXS
-	 8g9zSys+d1q8Q==
+	s=k20260515; t=1796734227;
+	bh=d9IH8cbwNu+lKm0NWsuwVtCWkX+GBWs8ax33VK/RYbY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ZMHXzBveWMsT+2OlLVjloKEXKs1r7CDJE3bvwPNjfOFahRDscgmsx4xBvm72sVrHV
+	 ZERhR0S7CAIzSr/is1/0sVwiri81n72qQoJL3OVCFTJsh3djo2kMrnYrWjHBSPAAk5
+	 rm1BqMT9YovKAoRcQEE34fPnZh7vAKJizbEv03hkSU++DcPhZDcVb6OfUhyxgdX/I3
+	 I+wVV5sa6Fb+AUrfIJObeWhDxEYQWD5lX4inCsufJGtYx0L1eWvJ8oROLcUlw65GXk
+	 KWOnTmvwB9bUGxbkv2UuaqykGSvEiT/9i5xbAVaQlnFuaka2++eqkGJI+xPAOwweRh
+	 OYCs1xNvedGxg==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Adam Thomson <DLG-Adam.Thomson.Opensource@dm.renesas.com>,
-	Alan Cox <alan@lxorguk.ukuu.org.uk>,
-	Artem Shimko <a.shimko.dev@gmail.com>,
-	Cavium Inc <support@cavium.com>,
-	David Daney <ddaney@caviumnetworks.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	linux-watchdog@vger.kernel.org,
-	Mariusz Wojtasik <mariusz.wojtasik@diasemi.com>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Primoz Fiser <primoz.fiser@norik.com>,
-	Serge Semin <Sergey.Semin@baikalelectronics.ru>,
+To: lee@kernel.org,
 	Support Opensource <support.opensource@diasemi.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>
-Subject: [PATCH v2 0/3] watchdog: Fix 3 remaining critical and high bugs across watchdog drivers
-Date: Tue,  8 Dec 2026 12:49:54 +0000
-Message-ID: <20261208125014.4059679-1-lee@kernel.org>
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Mariusz Wojtasik <mariusz.wojtasik@diasemi.com>,
+	Adam Thomson <DLG-Adam.Thomson.Opensource@dm.renesas.com>,
+	Primoz Fiser <primoz.fiser@norik.com>,
+	linux-watchdog@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/3] watchdog: da9063: Stop ping worker on system suspend
+Date: Tue,  8 Dec 2026 12:49:55 +0000
+Message-ID: <20261208125014.4059679-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261208125014.4059679-1-lee@kernel.org>
+References: <20261208125014.4059679-1-lee@kernel.org>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -69,43 +65,65 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+da9063_wdt_probe() sets min_hw_heartbeat_ms and may set WDOG_HW_RUNNING,
+and da9063_wdt_suspend() stops the watchdog when dlg,use-sw-pm is set,
+but watchdog_stop_ping_on_suspend() is never called.  Because
+system_state only switches to SYSTEM_SUSPEND after dpm_suspend() has
+already suspended the I2C bus and returns to SYSTEM_RUNNING before
+dpm_resume() restores it, the non-freezable watchdog kworker can issue
+I2C transfers over a suspended bus.
+
+Call watchdog_stop_ping_on_suspend() in da9063_wdt_probe() before
+registering the watchdog device, and record the restart timestamp via
+watchdog_set_last_hw_keepalive(wdd, 0) after da9063_wdt_start() in
+da9063_wdt_resume() so watchdog_dev_resume() respects the 256 ms
+reset-protection window on resume.
+
+Fixes: a7ceca4398bc ("watchdog: da9063: optionally disable watchdog during suspend")
+Closes: https://sashiko.dev/#/bug/linux-896288e5-bcfa-4a54-b0d6-ddb5d024eff1
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v1 => v2:
- - Rebase onto next-20261207
- - Drop 3 patches already applied (rza_wdt, sc520_wdt, wm831x_wdt)
- - Update da9063, dw_wdt, and octeon-wdt to address Sashiko review feedback
+ - Call watchdog_set_last_hw_keepalive(wdd, 0) in da9063_wdt_resume() to preserve the 256 ms reset-protection interval after resume
 
-Cc: Aaro Koskinen <aaro.koskinen@iki.fi>
-Cc: Adam Thomson <DLG-Adam.Thomson.Opensource@dm.renesas.com>
-Cc: Alan Cox <alan@lxorguk.ukuu.org.uk>
-Cc: Artem Shimko <a.shimko.dev@gmail.com>
-Cc: Cavium Inc <support@cavium.com>
-Cc: David Daney <ddaney@caviumnetworks.com>
-Cc: Guenter Roeck <linux@roeck-us.net>
-Cc: linux-watchdog@vger.kernel.org
-Cc: Mariusz Wojtasik <mariusz.wojtasik@diasemi.com>
-Cc: Petr Pavlu <petr.pavlu@suse.com>
-Cc: Primoz Fiser <primoz.fiser@norik.com>
-Cc: Serge Semin <Sergey.Semin@baikalelectronics.ru>
-Cc: Support Opensource <support.opensource@diasemi.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>
+ drivers/watchdog/da9063_wdt.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-Lee Jones (3):
-  watchdog: da9063: Stop ping worker on system suspend
-  watchdog: dw_wdt: Guard shared IRQ handler during system suspend and
-    resume
-  watchdog: octeon-wdt: Serialise countdown and IRQ state with per-CPU
-    raw spinlock
-
- drivers/watchdog/da9063_wdt.c      | 13 +++++-
- drivers/watchdog/dw_wdt.c          | 24 ++++++++++-
- drivers/watchdog/octeon-wdt-main.c | 66 +++++++++++++++++++++++-------
- 3 files changed, 85 insertions(+), 18 deletions(-)
-
+diff --git a/drivers/watchdog/da9063_wdt.c b/drivers/watchdog/da9063_wdt.c
+index ca901a755b3a..72a686db24d7 100644
+--- a/drivers/watchdog/da9063_wdt.c
++++ b/drivers/watchdog/da9063_wdt.c
+@@ -260,6 +260,8 @@ static int da9063_wdt_probe(struct platform_device *pdev)
+ 		set_bit(WDOG_HW_RUNNING, &wdd->status);
+ 	}
+ 
++	watchdog_stop_ping_on_suspend(wdd);
++
+ 	return devm_watchdog_register_device(dev, wdd);
+ }
+ 
+@@ -285,8 +287,15 @@ static int da9063_wdt_resume(struct device *dev)
+ 	if (!da9063->use_sw_pm)
+ 		return 0;
+ 
+-	if (watchdog_active(wdd) || watchdog_hw_running(wdd))
+-		return da9063_wdt_start(wdd);
++	if (watchdog_active(wdd) || watchdog_hw_running(wdd)) {
++		int ret;
++
++		ret = da9063_wdt_start(wdd);
++		if (ret)
++			return ret;
++
++		watchdog_set_last_hw_keepalive(wdd, 0);
++	}
+ 
+ 	return 0;
+ }
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
