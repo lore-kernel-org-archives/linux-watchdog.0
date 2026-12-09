@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796776942;
-	b=oimEqahAiHbwe8wEsqyvxdQV3uO5mOlGOR3faB1R1WiPBrIqnonxoETfsHTQS4oiwkoH
-	 Mqp2MirAR6Rqi096F5kRm+6whB+4S/sj+oibqkoYNJWLzCMauY4s6nrR/m3csqgb7eujm
-	 QiYHnBB8F4S7LekYpGT/7YIYsUbbTbXAsIXwTSGpj7qDa0pnVqXyGq6q5Hl3CALXvXcWk
-	 uMxY2Ar63BjGwi6Z+HqwEF9/ka1nezMWVxgPysgJCRlSc1hYxC3vzKhkgjSP5KfyYDTrX
-	 uKAO1m5HYQYkhA61cApzxDB+htd66DCFhZEhe1ooQEUD4NfSL9YUf/MpNSXNQsE4mWQ==
+	t=1796777139;
+	b=NY3m/hSVPpBy1a2elUpVqJtlsuWEwAevHd3zr5KAYhP0KgwXTQDqIXPIkMOrLn1ols8z
+	 mceh2QFtFOFblIHSdOtbKs+dH6MBfsNX7stoObxqP5fMAsYv6ZN+SSSfPHi+z+NmyK+Px
+	 vPEqc6BT3WLf9u9Ih4LcMhMs0GILEoLEvNx5fJpOqk5JOgCpUJ7tVIuGtlqusVjjmdo74
+	 YdPFqBb3GwoTgxwUF4Ls5da+qKs+ddWjjDcAOEsjw8KO1gr1s39m6fej+cHWHvM0fAc2/
+	 Egle11BUpraBDsFu2C+bFpfVR9z3bZhq1IUV79OCEZXyk0FkIiht7IQh11OigfI2Trw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796776942;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777139;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,58 +15,57 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=ySNlTZPFRDM2hNFM0hKJvLcwZ4MLHOVub9mgGFo/KXM=;
-	b=2Bg8t7SHEC1J3BfqgMKf+1Kltx7Ble+q/Q/ZnYfn1mzS3LNDCWYinT/xu/1nCIVdlM+L
-	 hDnMDFWD+bGqCCMbNfGrcm3mX/fXDqlxCDbgCovCsGPWPnmqurjS8EWMACMeWkJbc81GM
-	 uL7hMawNDNhB919+hwXiRyHxD5JrZw55vjaX3UwUcfhV0CKz5O8OS/3qycmNHODMyfNOx
-	 1OYc+MSGB8eyPQEGw1V5dZk0l5cOrktih7l3kbyVmDONtMh1J9O0vaZV48h62LajeeSoG
-	 Ji0m3KA1I8yszXGU1bqq/ddF3BivDZYq4QZY6HGPBHB6J0Z0JEAzs8uI3j/O59OohqQ==
+	bh=Jg4tL/1ZnnTbzOlZuUmoyhEiqtMZEvn4oj2rHillC7U=;
+	b=dvVV9RWInXegyz22JnXEvlkd429JZEBa5sCq6GGiFhxptONYj8IMDM9QzOYaI7vDrz1v
+	 2UzLKKqX1kO3Y5B2Fr9BpEfK/kRk91T7N91kFgfuGzdBZPypMXY99D/WJU+W6/X9d3cqF
+	 V28BlQZ1A9bXTaovg4Q8h+v/gaKWRlHx8EDSt3YCrcB1w10smSA05YQz/7/2i7xieTcj2
+	 4vn+Ly3niurBPnJsP7IUpLTT5qp3Cyy+exDNIKYXFdD/SKodx+GK000YafH2/3TcA7+QN
+	 pKlTg0ugoRVASqhIhyeGShWYSlo22GhDWdcexWOUQwdy88VGsJtcFmvcGSLRSJFEYkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="FdfHG1B/";
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=5F7Y8U0E;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E2C1606A31D
-	for <linux-watchdog@vger.kernel.org>; Wed,  9 Dec 2026 00:42:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E2C1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 340DF606A31D
+	for <linux-watchdog@vger.kernel.org>; Wed,  9 Dec 2026 00:45:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 340DF606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FdfHG1B/
-Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=5F7Y8U0E
+Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
 	by cmsmtp with ESMTPS
-	id ab1mxKHIQX1kwb5lAxtwow; Wed, 09 Dec 2026 00:42:16 +0000
+	id b2I9xEfUD4vCDb5oJxJWSi; Wed, 09 Dec 2026 00:45:31 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id b5l9xVGbuI1BWb5l9xVbuW; Wed, 09 Dec 2026 00:42:15 +0000
-X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b18a3e7
+	id b5oIxeFk9XduOb5oJxnMDB; Wed, 09 Dec 2026 00:45:31 +0000
+X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b18a4ab
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=R2bvQFC4CiJd8Avy:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=pGLkceISAAAA:8 a=T81YyCxDiA87ZZzdlPIA:9 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=OuqTtZoEymCCJksy1nYA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=ySNlTZPFRDM2hNFM0hKJvLcwZ4MLHOVub9mgGFo/KXM=; b=FdfHG1B/H+hx
-	wMHm38Q/y8hcxUESTpk+cA1rC82VqYdxSoFhnLT8eQ0mYsv0gN5SsJfkVERJSdvSnvVsIEhvKSZdX
-	cDY6Ds05+xsY+/f6BBHr9SQnjxhRzThqziZx1v4/ana66b3txa1+Ht9uHT0Zwp4yLtJOaSQDLJRWQ
-	IDBRETX10amtKdzowfSOXFqyv8o5vqC5Qo4pMp6b8Km2wDJEpM9kpnP4Pg+2DG5gg7+wKYIUHo88L
-	PYTFteIzxMq7xf+Wi7Jg5aimcUYYQmInlK4IGjz44VuLEiGGagLTOubmgzPcWaxGCe1DEqqimo2TZ
-	Yq3uhkeeux0jR6uWtgNeHA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:50602)
+	List-Archive; bh=Jg4tL/1ZnnTbzOlZuUmoyhEiqtMZEvn4oj2rHillC7U=; b=5F7Y8U0EVst9
+	h+hJDImIApSVd4hgwWY6R7iGOSyn6WZbK+yLfSsMu6HRleft1XE0jznzpnXOvKq4+Op60OriZVjeW
+	3hN2upWUAv+V7O1aRS22ZSozy+JgM8UpRVyMoMKywWfHQBCTc34enALSO5i6c9/+2Fy/Q6Hh2+N3f
+	SCnq0VJiUBwu6Huwygm36tV/oJUu+E9yCdNVRKvCzCXE+5FiU6a7H67juPuqD+L43Cwdu0rruKPPE
+	n1I1/+IQcIa5Z3iEY+/nLmHWmu/wK2TmEGof9RroQs0xKW+3FTSivRG3JFjAnDToXK8bUWuIaEUV8
+	vmrQavKHoNN1luk+iGnvXQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:54872)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xb5l9-000000005dr-1QET;
-	Wed, 09 Dec 2026 06:12:15 +0530
-Message-ID: <fd26b6ec-f719-4bf8-a1b7-cbb4a7f56607@roeck-us.net>
-Date: Tue, 8 Dec 2026 16:42:13 -0800
+	id 1xb5oI-000000008Ev-34P6;
+	Wed, 09 Dec 2026 06:15:30 +0530
+Message-ID: <2bdaa32d-61df-44a7-9605-f1bcc849d218@roeck-us.net>
+Date: Tue, 8 Dec 2026 16:45:29 -0800
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -77,12 +76,11 @@ List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] watchdog: ath79_wdt: don't leave a stale wdt_base after a
- failed probe
-To: Rosen Penev <rosenp@gmail.com>, Wim Van Sebroeck
- <wim@linux-watchdog.org>, Gabor Juhos <juhosg@openwrt.org>
-Cc: Wim Van Sebroeck <wim@iguana.be>, linux-watchdog@vger.kernel.org
-References: <20261208233906.194386-1-rosenp@gmail.com>
+Subject: Re: sp5100_tco: HP t630 (Family 15h, efch): BIOS leaves WatchdogTmrEn
+ clear, 0xfeb00000 overlaps the GPU BAR
+To: Adam <banko.adam@gmail.com>, Wim Van Sebroeck <wim@linux-watchdog.org>
+Cc: linux-watchdog@vger.kernel.org
+References: <CADzV645QcOFzH7Nub9aSatxkM7No5vxf5r40EWGP4F+OpGqyPw@mail.gmail.com>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -128,7 +126,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261208233906.194386-1-rosenp@gmail.com>
+In-Reply-To: <CADzV645QcOFzH7Nub9aSatxkM7No5vxf5r40EWGP4F+OpGqyPw@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -139,40 +137,84 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xb5l9-000000005dr-1QET
+X-Exim-ID: 1xb5oI-000000008Ev-34P6
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:50602
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:54872
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 2
+X-Email-Count: 8
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfPZiFWz8RDu1YELCOS6aHKmVU08KC0r6eVu0w9gak4Xmx/Aoh/ZtOQiYeCsc4hThLfX8jtfDb+Wiq6aqK3HoqgAvE/R91JmO2nc3CDqIPU5D1b02hKLz
- MPGiPzRF1lx3oPvFQ6NAAYGYRH0ctRO+2KQbAxXcSjpeD0CFx2okF/9stJhF1KVvSaa2nYRL8kY8cacobdJ4aJzW1VAlbKjbHMWkoVLeAJVb8vPiy1oHkEHV
+X-CMAE-Envelope: MS4xfKNI/Sm9ixqaNjhyzr0MiB2AYRqhfsy2VgRb45ZpBIuzFx3rb3yARkEyQTF3RGk7oZAGqcoK4JL53SPZ4gmRzCZIejXGhvx3X9qdjMQMJvdVmkYfz9VO
+ QA2SJubRLc7hbxVs/HtvnLuJahdm1bLmfQ4uTzVKHDfwpuBHAUntZ0OCA5YhZMpBP2mP7bISr3D++rFvp4kZz0rYqb1uW4rkAS2vyc09qJZqmkHb5xmCsuLf
 
-On 12/8/26 15:39, Rosen Penev wrote:
-> ath79_wdt_probe() sets wdt_base from devm_platform_ioremap_resource()
-> before getting the clock, and never clears it. When a later step fails,
-> devres unmaps the registers but wdt_base keeps pointing at them, so
-> every retry, such as after -EPROBE_DEFER from devm_clk_get_enabled(),
-> fails with -EBUSY and the watchdog is never registered. Unbinding the
-> driver leaves it set the same way, so it can't be bound again.
+On 12/8/26 16:22, Adam wrote:
+> Hi Guenter, Wim,
 > 
-> Map the registers into a local variable, set wdt_base only once nothing
-> but misc_register() can fail, and clear it when misc_register() fails
-> and on remove.
+> Before writing a patch I'd like to ask which direction you would
+> accept for sp5100_tco on the HP t630 Thin Client.
 > 
-> Fixes: 09f5100a592d ("watchdog: ath79_wdt: get register base from platform device's resources")
-> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+> Hardware: HP t630 Thin Client, BIOS M40 v01.17, AMD GX-420GI
+> (family 0x15, model 0x60), FCH SMBus 1022:790b rev 0x4a, so the
+> driver uses the efch layout.
+> 
+> Two things go wrong there with the stock driver:
+> 
+> 1. The BIOS leaves PMx00 bit 7 (WatchdogTmrEn) clear. The driver
+>     then uses 0xfed80b00, and per the code it stops with "Watchdog
+>     hardware is disabled" if WDTx00 bit 3 is set; I haven't captured
+>     that log yet. With bit 7 set by hand (PMx00 0x77 -> 0xf7) the
+>     driver finds the watchdog enabled and it works at 0xfed80b00: a
+>     forced crash resets the box. BKDG 50742 only documents bit 7 as
+>     a decode enable; unlike the family 17h PPRs you cited in 2020,
+>     it has no note that bit 7 also enables the watchdog. So this
+>     looks like the same behaviour on family 15h, without
+>     documentation.
+> 
+> 2. With bit 7 set, the driver prefers 0xfeb00000, but the BIOS
+>     places the integrated GPU's register BAR exactly there:
+> 
+>       feb00000-feb3ffff : 0000:00:01.0
+> 
+>     Nothing claims the BAR (amdgpu is blacklisted here, and it
+>     doesn't request the region anyway), so request_mem_region()
+>     succeeds and the driver maps the GPU's register BAR; its writes
+>     would go to the GPU, not the watchdog. I tested the alias
+>     instead of that path, to avoid writing GPU registers.
+> 
+> I have run this since late September (about ten weeks, 31 boots)
+> with bit 7 set from userspace and a local patch that skips
+> 0xfeb00000, which is clearly not upstreamable as is. Two options I
+> see:
+> 
+> A) A DMI quirk for "HP t630 Thin Client", like the GA-78LMT-USB3
+>     one (though unlike that one it would set bit 7): set bit 7 if
+>     clear and use only 0xfed80b00.
+> 
 
-This driver does not use the watchdog subsystem. As I have said several times
-before, I no longer accept patches for such drivers unless the submitter can
-show that the problem was observed on real hardware.
+For whatever you do, its scope has to be limited to testable
+configurations,  so using a DMI quirk is really your only option.
 
-Please provide that information; without it, this patch is a NACK.
-
-Thanks,
 Guenter
+
+> B) A generic check that skips 0xfeb00000 when it lies inside a PCI
+>     BAR (so the alias stays the fallback otherwise), plus a DMI quirk
+>     only for setting bit 7 on this board.
+> 
+> Would you take either of these, or would you rather not have the
+> driver set bit 7 on family 15h at all? I can test on the t630 and
+> send the patch.
+> 
+> Disclosure: most of the analysis of the driver and the AMD
+> documentation, and most of this mail, came from Claude Opus 5.5.
+> This is my first kernel contribution, and I trusted Claude on the
+> details. What I can vouch for is my own box: the watchdog works
+> there with the setup described above and has reset it after a
+> forced crash. Please weigh the rest accordingly; I'm happy to run
+> whatever tests help.
+> 
+> Thanks,
+> Adam Banko
 
