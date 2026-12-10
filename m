@@ -1,74 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866202;
-	b=QSrco7DgEG7s8PUa4lmWeqz0ZnOFXbK0TD1fNRtk18fMxEXbuOH7HfAgYe7b3IbN8b3v
-	 /KjjKVEOjpR41sMb2O7y3E3/OezN1MG7TzABgv6ZDFB0DEaCx8j/2Bae5tLWJY60FwxzI
-	 p5R49AOM90hcrgi/ycnTzU9U3Cf9Qilba5FFdTDD97f++r+5KT5aVET+Tt51BceOlBOVk
-	 k4FUgLNCYN0NVIghVoztHOhdkecVn/6hdW+ShPKMi++V1EbToEPx10CJszyD0QAb15dRF
-	 RI2V1Rk0uW8SB/0dglQLIlX82YGENSDeHBi6RSHlH7mR1V1lA9VKPoZyFEpGzjjDTKQ==
+	t=1796866787;
+	b=VNvtjc6jZGDgfwTYMZrWoP5LCC9zxwiiLpdiYHK+zWmMIIrr4mttiTO2j+Cyg1nWtCUk
+	 Xvh6ElNqNvnoRuU9WqtQKGfAva6od8qTv+EHFGxUJCswVWdfdzgr52Lq8x+NMTKVohBfn
+	 KlkjgBKM8FcIJ8G3KdYRXu5TZYhObfjgoEr7KG2FCBzLfta9p/tW27SOzFKI+FrQ+S4R9
+	 pgmYaC9YB+LKR8K2WSTNbG7b21xXzQeCiq8D0sK6nH6xoYqOEQdjMurLlzujA6qD10dLa
+	 JJGWx37zKA1OUph5mutnn3umPgrNmJHlTg7NkVQMeUIY7KlvnPaszBqqtPC6SAqP3Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866202;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cN5ojWL42cQwnHCs4Kon7sMRHr39mjEtCClLSMrd6t4=;
-	b=gdEqDHNrU3hiLrYXfoRWVbPVO4jt6EcjYlTu4CZ1RKkgN2oC6/BcWjX1NrqZihvw3TYh
-	 Fh7s7TyPGZ2dAtft2OVclWvcYBMYstzzIZYbAdRkxMRwNlmUfxMdVpd/kf6nv6/NZezcp
-	 qaAZe8EUTni5bYrIQS8KZjsAqjqIn2gjT/UAqvgRWUAt//jYVfTReq8ye+A3KgBKMY32F
-	 7HspbpLWl7qT4dQcvt7d1/Jv81h/A/W6pSDByCAJuvlL2eqf2P2fJgFm5VtcEEhTchUIv
-	 2P5IqT/haqiSAl3S6aEAWoJK8mU4XrIQAsEhRrXGfBhNz6iTEFxPT/j9PutD91q6dCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866787;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=QQydr7GsSgxQHiHBWCJynGx8rXIYKfB0oxe/jc/H4Cw=;
+	b=vgVEAHMOjm0wMKfBRE2+I95pdnhxK2BAqWkKTrajBkr+tx6506Cn9fOehGWVnOKA8Etz
+	 Fyy8GYN9+PhkZkMBjsEMdo71RShEKIrvU6AalieqwPOI1U1dZekNuxeWmZwV3UisH+AQu
+	 h/l96LqgN3XMINgAoHE27veWxzmTFzE+fybaAuRd4Fotv03ZclCnD67Jp5hwukiJFql4a
+	 de/9mW/MgyJH4/ucb3eGqdcJSI/p58uyEBQNzBlBkKtsPc1bFPYzAMCHr6rjoZqTp4Yxf
+	 y27m0Ypt18hyIFk1rkar1Ree2xNWcDxTQ2V2F78kk6OFfC9qtxrzSSj3qs7IR8DXmAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lOs/XuEx";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=BYLXcndZ;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36E0606A31A;
-	Thu, 10 Dec 2026 01:30:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEAF3606A31A;
+	Thu, 10 Dec 2026 01:39:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEAF3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOs/XuEx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6BB21F0092B;
-	Thu, 10 Dec 2026 01:29:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796866201;
-	bh=cN5ojWL42cQwnHCs4Kon7sMRHr39mjEtCClLSMrd6t4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lOs/XuExVEO3vV/aJsAIYLU9IUQZFRJXasM9PqaAApFmzlvzWEwBcYoUbfZxggNQE
-	 O+iLI2DIwhiCpjMVDhATVjOYOWK8YndNhYbz3s5EkX8r7BSQba3R1XdRsNZ6WqfIwH
-	 9qkuGPlEbCzl8JiF59UfZArM95GtVuN9fYSNAfpbbj0qSVz2LIDmXsOfY8dZUCiTNV
-	 SHxaXO2aVOjmJUehUC6MgXDGoKys/TYrxwGTj4nghY2PEUDOridUXT4Zyg/E08LLSF
-	 +hDbYRCRliPJ0p9HWljIrWd8F/Y4mnl39KgofArRP3DvZi4if5Om8WP0QOq8tSXUYe
-	 V9YtHkjd53CkQ==
-Date: Thu, 10 Dec 2026 01:29:43 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: alexandre.belloni@bootlin.com, andy@kernel.org, asahi@lists.linux.dev,
- bhelgaas@google.com, bp@alien8.de, brgl@kernel.org,
- dave.hansen@linux.intel.com, dlechner@baylibre.com,
- dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com, griffin@kroah.com,
- hansg@kernel.org, hpa@zytor.com, ilpo.jarvinen@linux.intel.com,
- j@jannau.net, jarkko@kernel.org, jmorris@namei.org,
- keyrings@vger.kernel.org, lee@kernel.org, lenb@kernel.org,
- linusw@kernel.org, linux-acpi@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
- linux-security-module@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux@roeck-us.net, mfd@lists.linux.dev, mingo@redhat.com, neal@gompa.dev,
- nuno.sa@analog.com, paul@paul-moore.com, pavel@kernel.org,
- platform-driver-x86@vger.kernel.org, pv4k@odayny.com, rafael@kernel.org,
- roberto.sassu@huawei.com, serge@hallyn.com, sidemantoine@gmail.com,
- sre@kernel.org, sven@kernel.org, tglx@kernel.org, wim@linux-watchdog.org,
- x86@kernel.org, zohar@linux.ibm.com
-Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
-Message-ID: <20261210012943.5fd4abd4@jic23-hlaptop>
-In-Reply-To: <20261208085507.5348-1-atharvatiwarilinuxdev@gmail.com>
-References: <20261206225510.5bda292a@jic23-hlaptop>
-	<20261208085507.5348-1-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=BYLXcndZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796866784;
+	bh=QQydr7GsSgxQHiHBWCJynGx8rXIYKfB0oxe/jc/H4Cw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=BYLXcndZZXv7WeT1fJP11Xpms/psqBCyRnLSCZg7hIJdVr1OSPW/lUwE/PDFbrkZ3
+	 LAvPH3rfj4L/oFCaF9CFrq5D9h9Bv760l7aPl78Yci22sMA3YuNlGr0sLNmTat6N+7
+	 RxhltcXXWFhZCZZJ0jkrr0t6XqknXpKR7h9WnPemgxWlRgq1FuCNKGh4PejVQ53z4u
+	 EKsXd3G3sg+JuJWcVWcNJthap+GTg10dUdZK+dNKvmoNQbGV78sO8dskbkqHD7s2si
+	 9+f92cMSbjES9KKh4GgU/YYb0fnZHaS7mM9MNHQujbQumglT4EybOWtMUHUiW86Mv8
+	 0XmkGB00p1PJQ==
+Received: from [127.0.1.1] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 6BDBC6017F;
+	Thu, 10 Dec 2026 09:39:42 +0800 (AWST)
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Zi-Yu Chen <zychennvt@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jacky Huang <ychuang3@nuvoton.com>, 
+ Shan-Chun Hung <schung@nuvoton.com>, linux-watchdog@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20260804070351.1846165-1-zychennvt@gmail.com>
+References: <20260804070351.1846165-1-zychennvt@gmail.com>
+Subject: Re: (subset) [PATCH v3 0/3] watchdog: ma35d1: Add support for
+ MA35D1 Watchdog
+Message-Id: <179686678238.2363143.7633010150326459382.b4-ty@b4>
+Date: Thu, 10 Dec 2026 12:09:42 +1030
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -78,35 +69,22 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-On Tue,  8 Dec 2026 03:55:06 -0500
-Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
-
-> > This turns up quite a bit with devm_ actions added to unregister it again.
-> > Can we perhaps consider a standard devm_blocking_notifier_chain_register().
-> > I would be a little more complex as it would need to allocate storage for
-> > the two pointers needed to unregister but not too hard and there
-> > are a lot of devres examples that do this to copy.
-> > 
-> > If that's for some reason not acceptable outside this driver you could
-> > still have a local version.  
+On Tue, 04 Aug 2026 15:03:48 +0800, Zi-Yu Chen wrote:
+> This patch series introduces watchdog timer support for the Nuvoton MA35D1
+> SoC platform.
 > 
-> I agree that this should be a devm_ action but IMO it should be a separate patch
-> outside of this patchset, as it does not really make sense for a generic change to
-> be in a driver addition.
-
-A change like this can be done in two ways.
-
-1) Changes to existing upstream code as first user.
-2) Changes to make a forthcoming patch simpler.
-
-In this case we are on number 2.  It will simplify your code hence
-it is appropriate (though not necessary I think) to have it as
-part of this series.  I'd say 2 is the more common of the the cases.
-
-Jonathan
-
+> The MA35D1 watchdog timer hardware provides a programmable countdown timer
+> capable of triggering a system reset upon timeout expiration or generating
+> an interrupt to wake up the system from low-power states.
 > 
+> [...]
+
+Thanks, I've applied this to the BMC tree.
+
+-- 
+Andrew Jeffery <andrew@codeconstruct.com.au>
 
