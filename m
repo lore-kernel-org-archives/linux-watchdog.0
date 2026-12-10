@@ -1,93 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796886042;
-	b=sjFM23en4k4mSPN8ZMx2tMeXALmM/6nM27p+T6vBqqztfwEAiQc80t0TS4lO+QwcZxYk
-	 2hbTn7yETLBaGiErZSjtLCXqBwWotNTySJ8UcsehdF0Apz6Kwce5/6hmTF4PpttlhllZA
-	 cd8NBaFBCRkt2rKupEdU2if4+fVK2a973JtE491xXz/LZm9Bcs/JhivHUBu3cVAgTlNin
-	 QtBBLSdhYmARoR78rJaupzaoHAHasmEv7/6LcaMtgr/dGT0r0gxlM5M2HZIrMUbBP9dFz
-	 syrVAhfzxCTNR+ky/9P3eqHDm1lKK+L4mTz73fIYIIEhsr22WrPYkHPonPpLI3ovxZw==
+	t=1796892737;
+	b=q+WlGCWKcCaJhR3Slfe3wmuuSs+jQk1IaUZCNE2TqrqrRkzlS/9gHaldSr1myrsTg9Pz
+	 iHOvsPVqOVGy3iML8N+SZBQzMOtdDMeFu7ex6aEeni05s1MY4OIuDC5Nxyhm+Wms5h/bK
+	 mWaUIsbbVsjcmypQhkDniEpfPFFW6zwZMRzvn5jR8qpWE/S6AxchWRUV7bwPpqqnflPXJ
+	 ChN4hnOJYoL3qjvTXbO2yL4fophbQT9rgWL2MYe0P6oGc+9p5eidd7QYoud9IHj+5MgMa
+	 oaPrp8sPPxd+e7sOMBb4Oopy80fFlc0pqn1BywTYn2s1PNKdiV8ubP80s5AKt9wxcIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796886042;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=gqgW0fj7sxEmRCxdOBpE6foGINbQSyGTuP0T099tnp0=;
-	b=Krh++T+GjTKnOH7NxtPHIPDZfBICx0cPDj20cDlCo1s3RkyS8jkbIQ5R3WemzNJLdqDe
-	 ZtYTlxmBP2vCWkUuhOByOyZX6GU31Oip8E079+BIEwpipTeCNjFxHMdYZHYxSpGyQ8zw/
-	 8YDMkKV7UwK6xd2gMFcDXH3n3zrGyz9LwEuEuEEwDgES9o7q8qGA7qaHe3xW5EBLMAwFL
-	 25rd19cyKgtvxa6eT7ENLqrqCBR2BtxVMO9AYqsyNssOzCLqRXG33pSfC961Jt7C2mtTt
-	 ztKL4kXJwubrJu8f3iZTVuwSeJC4glyBRBPrqhUSAyAvgbJMZ2D88L7ngRGQM7GPMag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892737;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=7EkS3RWYcPSj6DrrKlsE7YzmS3Wn6s/Zf0+qWw/BrB4=;
+	b=oEmI1mCh8zixiLUdT0pxaF+05VdBfQx31g82odo/MdK6sUDqXCuIUmAujYa44IkAx+Ev
+	 u2UD1IQsgXN836WVYTenflAwfHX1wowyQGyDVma4YWYQ5jK2tP6q0cXHepHYNXdbZuJn1
+	 W5q+E5TAT1k36J8SPfKaOgpz9jS9h0sSV4Hiwz5/VPAAT8tG0YrLvKBFrq/mIbVFVwQJ7
+	 coMqZEsnMVolAMwOUBdR7V/WADelqkRY0E3BfcRjZtvt7EpicrwUp4uYRk8ipx8mzpDoH
+	 p6Yv/akNP8iTDBn+7qR6Mw5hkjxC9JqlICU+U+BsfuhSPPFucrs+dAwxfqDZikZHK9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nt9obbW2;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b="A2tc/pRj";
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 133B1606A31D;
-	Thu, 10 Dec 2026 07:00:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 133B1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CDBE606A330;
+	Thu, 10 Dec 2026 08:52:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CDBE606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nt9obbW2
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9Ne6SX1051836;
-	Thu, 10 Dec 2026 07:00:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=gqgW0f
-	j7sxEmRCxdOBpE6foGINbQSyGTuP0T099tnp0=; b=nt9obbW2xALyWwBXlSZTl7
-	vjTZAesStynZm5qFd9IA786w5S7VSBXf7m0A1AOz6/Ql6sZ6IpuJCfG4QGNIvRWV
-	g52iczrt48sSKlR9+BBfVfhyX8IHOFW6kx//ZmzVzKazx3U+Q8SK4YFWohIm6ftm
-	x+hAyB1Hd+UKDPPOqW+9CUFRK6rRzDH4JFQHUHS1vuY6MmNZfNh8bW1KrrMTfl9G
-	nhnfP0EHBzy/lN7/wCOKcYpzIr/uf5RQgX5xDwW+hOJmBzt+RI+/euilHMAuhfaQ
-	M6wHTJUxlgy7R6Ag9UrEI+0zDlZnR0r8GC3ECsY3qomuQEmGSvPonegF4QU0a0Yg
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca43g1fa-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 07:00:18 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA6ofme656065;
-	Thu, 10 Dec 2026 07:00:18 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jes84p2jy-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 07:00:18 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BA70Hgc19989170
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 07:00:17 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6945158059;
-	Thu, 10 Dec 2026 07:00:17 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A15E15805F;
-	Thu, 10 Dec 2026 07:00:11 +0000 (GMT)
-Received: from Linuxdev.damusercontent.com (unknown [9.43.115.185])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 07:00:11 +0000 (GMT)
-From: Madhavan Srinivasan <maddy@linux.ibm.com>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
-        kvm@vger.kernel.org, Wim Van Sebroeck <wim@linux-watchdog.org>,
-        Guenter Roeck <linux@roeck-us.net>, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH] powerpc/booke: use IS_ENABLED(CONFIG_BOOKE_WDT) for WatchdogException
-Date: Thu, 10 Dec 2026 12:30:09 +0530
-Message-ID: <179688591769.472712.15121442737095098639.b4-ty@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179635170533.74470.14039483594135636314@163.com>
-References: <179635170533.74470.14039483594135636314@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=A2tc/pRj
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=7EkS3RWYcPSj6DrrKlsE7YzmS3Wn6s/Zf0+qWw/BrB4=; b=A2tc/pRjNq0GDn+qjI7Y9q22AB
+	vbS0wmhD/trl0mwW64vFxd/ZBNewR8r7LzD4RklLGv3T6S+R5MWJMoFuNoX7yTt9nPbUOuhOxWl0Z
+	wt0SaAEm+aGKxdHODxVxqubgY0UhHQnhYdoScBq/it5GuAjyaBZsNKkx0qox7bMGUID3o7y47SFrV
+	KJXfbemt2wcI3QTL7zNUnwVTc1gJTD1A1fmXxzD4IwuD4qZDABzUqlnRLVfZ2eh+HLILMXssZDIY1
+	LM62zQK5OsRfJ59NCsa0jwZi5FeS3pHHu91ACoDUjj+9FvyWY5JcCr0sG3psvAVLuFF63xOZpdXbv
+	MTgxCxAw==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xbZsj-000Poc-0g;
+	Thu, 10 Dec 2026 08:52:05 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: Daniel Palmer <daniel@thingy.jp>,
+	Romain Perier <romain.perier@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-watchdog@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] watchdog: mstar: add the M7642 watchdog
+Date: Thu, 10 Dec 2026 16:51:53 +0800
+Message-ID: <20261210085155.7-1-emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -97,50 +74,37 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAyNyBTYWx0ZWRfX5uF0EUR7v7cn
- 227blqpAJm1Vn+4iNWa3QpEJ8ecb+cX8tzRETaN0FSZeqSelyBzzTGGewf2CB7Ttw55WOvQh0LU
- MHALJ/MdknW7HOwfMGadD1Lt4qCdbOGM9w7OOeEGSDDqT8paHX1HNeOixK8oRkN36ROmkaMjpbo
- 5ubMVxuz/UvVkw3wvKH5NkWyTf76x5fHjGUa8b7NrVlbtPnJChHqIpD4VS/S2gf+xdy84dnlzu0
- DxWnOR3TFNvpf7qJ5cEEYFAjhqOmNTkD2BmzimidzfS57fZSHKPDmc3kRIc4927zBMzCXp+njOn
- 8//FN8xb1QRp8+sxp73rJoEI0LM57492nSgP7jWDRpNVBXMX9tkX2ViJu7dy3pGAlhBg2bSMtgX
- 8qRehiKcOxcEy4LEscki+EP1tqkwst1op+hLmDk5EFGnuEEu1XVeQ3isyGr+TYD8Ct18Yzt5Vjy
- sRpAwRboedZem4uIJPw==
-X-Proofpoint-GUID: 70SWUgmGTg1qQuqJeDeJquObuSW7quBN
-X-Proofpoint-ORIG-GUID: 9H8gMy0NazlRXNPye_Km1Hx-hGalDIfx
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b1a4e03 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
- a=BSsarqAAfOKWU70jPawA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAyNyBTYWx0ZWRfX34rwtwW7rnOk
- 41ZVPNRT4kFqJuBjaBymepnKCwfYxsXo5Y9CXG5wFXMwVkfUpBxBfAXBiLELOLuiuQ/XnritiBG
- fDFpblYksh0dCRrzL+wZE9WG8A2RNoU=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100027
+X-Debian-User: emfox
 
-On Fri, 04 Dec 2026 10:35:05 +0800, Pengpeng Hou wrote:
-> A modular Book E watchdog driver can enable watchdog interrupts, but the
-> exception vectors and kernel handler currently depend on the built-in
-> spelling of the driver option.
-> 
-> Include the matching exception handling for module configurations too.
-> Keep the vector, C handler and KVM dispatch guards consistent.
-> 
-> [...]
+The M7642 is the TV SoC that MStar designed and that MediaTek sells as the
+MT9652.  SoC support is being submitted separately; this adds the watchdog
+described by that devicetree.
 
-Applied to powerpc/next.
+The block sits at 0x1f006000 and is clocked from the 12 MHz crystal: the
+timeout is a 32-bit tick count split across two 16-bit registers, writing 1
+to the kick register loads the counter and starts the countdown, and a zero
+timeout disables it.  There is no register that reads the remaining count
+back, so the driver caches the timeout it programmed and a ping loads the
+counter again.
 
-[1/1] powerpc/booke: use IS_ENABLED(CONFIG_BOOKE_WDT) for WatchdogException
-      https://git.kernel.org/powerpc/c/4e5ad12cf59e0c4bba7b474d04c1d282619712f3
+Tested on the board.  wdctl reports the driver with the expected identity
+and a 10 second timeout; opening /dev/watchdog and not feeding it reboots
+the machine when the timeout expires; writing the magic close character
+before closing leaves it running.
 
-cheers
+---
+ Documentation/devicetree/bindings/watchdog/mstar,m7642-wdt.yaml | 38 ++++++++++++++++++++
+ MAINTAINERS                                                     | 1 +
+ drivers/watchdog/Kconfig                                        | 12 ++++++++++++
+ drivers/watchdog/Makefile                                       | 1 +
+ drivers/watchdog/mstar_wdt.c                                    | 156 ++++++++++++++++++++
+ 5 files changed, 208 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/watchdog/mstar,m7642-wdt.yaml
+ create mode 100644 drivers/watchdog/mstar_wdt.c
+
+Emfox Zhou (2):
+  dt-bindings: watchdog: add the MStar M7642 watchdog
+  watchdog: mstar: add the M7642 watchdog
+
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
