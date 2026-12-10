@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.82.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796898072;
-	b=QubUhF2A1NKaJsFSxN/PudKGLIzFx47aB3JVKZzx41KoiyQIbfbn5daGq4ER+/CXMirj
-	 7AsglZNIDsEv0hVnB37ihvMc/pmP7SBPxGBsqBv3BovqfJYXlkQhX8dWatgUvmgEZDIZj
-	 UWVLStESaUhySnu1Wta8TGjTPZn2y+8GPgPE1MoycbrVLP2XJQdsW4eadldIW3I2o77SP
-	 ALWP4c1VsreoNmRuX7Z6YCZv6ubFXdPASlaBnGm3XWJA8VDnOpC5kAeOm2e0S7ITjnPQa
-	 kjGi/DezvdDiBxLH0E2Jo8p8wxwo4/FqgPhB4KZqAeevrP4ki4uV96dpRstZRo+kryw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898072;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=7u/XVRrgkFg2gedR0QnrVR0j80Hi5zz/8BnwwaGQOfw=;
-	b=q0G0rwKODslK/z3kKzNjNnIdTYwI9xkBvmKHWtRGo9oMNzSXBYCvjHJG20eXVcIdyF/9
-	 uJJ//ON6YYOx8TTNE4f3LSUIReDr6RX+qnjXwNA4VvCHrmkKJC7CcnMy2QMGjUz5BnvS4
-	 +vzxccBHLqnCOlSHYi0sik28qy2odKaA60MvGPaO1t8E4S6ADqVjoxrE+R7Wcrvh3AzKj
-	 DTUVt17OGPEY5dJJ+pugKtZCfLK74R6VUB8MHyh06NVPOW/LkSq4t4MZBYImJL2dWtWo1
-	 wICcbbSphlnp+n0VFeeZm46m3kOLCHvsjugiWzw1Qrc4vOwV0IS6RwixaaYatLX3R3A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=thingy.jp;
-	spf=pass smtp.mailfrom=0x0f.com;
-	dkim=pass header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=jjyf8Ks+;
-	arc=fail smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796902237;
+	b=TgNL0gP7APeI5wEbeiXF3RjzkzecXiRX6M8LJf5L5D21GvJfoLQuO+CVDik2E+KQvoLI
+	 p1SaG44+YBtzOgOsTmW3uyYj0xtL0Kd1ZYfFnxwt3rjVOxkFXAu9dil1ig0uFUxR8654p
+	 ghNBYxylF7ie2Nx1hYQ08JKy5JMGNgg8hAXa1glruS9NLyGMA6hNnM+Ubhnhyq8zd7tNd
+	 lRgC/fDOenfvmWtBaD/D4yA6v2we0tAXXHuuG8DBycG+y5I/BZxkbbeuF33qTM/6XzhM3
+	 zPjupPHjuDi6oEXxeqrTNDMg+e4TTfNwiZaZroZ+kE3khb9NPtVHq0Gngqw3UKMoUSg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902237;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YyWK04RH+aEmmH1OqxXVARu6SeopXcryDAGeW2E8jPc=;
+	b=zU968ar+irYSlsGGfLxtR3zOAbt0zQS3FINqj2f06pBXXCl7qzpkHi0ax3r9Xk4qs2rh
+	 2knJXBnKVkc7xH0tAitGUrA6S8OL+wnxOGC29JReD69KZ8cPm9O0YsTdUlKEu2g3DcODl
+	 cKk/H5A9cjtc/syCrnFW9TmzI6FKtbYtQ/Q9o/LfdNjlpPHx0gq5CDmTmBNjwm7ZMFJDS
+	 gt3R9YOi+SUmJpcw9JPGFHpIT2exfgxbr7/tWuUD4M9ldpQY7TocIbn4BwSkWaBH4NbGc
+	 Zn0MlvV0B02zrzIk/89r3m4SyCOwVFNeIJBo27V8fBidF2RiyWRLTTstXd/1ohI5UCg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bg0pML/x";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB26C606A327
-	for <linux-watchdog@vger.kernel.org>; Thu, 10 Dec 2026 10:21:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB26C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thingy.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04349606A31A;
+	Thu, 10 Dec 2026 11:30:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=jjyf8Ks+
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5ffcf160dso468723c88.1
-        for <linux-watchdog@vger.kernel.org>; Thu, 10 Dec 2026 02:21:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796898071; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UxOhmJyjEEQU4OmJOzDJTf2RuvbXwSYPt8nVNpCEstw2cP58gs6B82i9wCF50AyiqS
-         tUpcvt5mmI0RoY9Uq3h2jek38enUWYmqnytuBpfjpZYxDGgXlyGVbpA+rptLdX4bN1sA
-         Vp/yc6jLljMvBVkdK2/y242u2dWS4kCRvSt8DNGY253jWqVEbSkD47uQP/Cyuvn40QWG
-         hU6GLn6a16j/R8haKO0Wwqs0rKS0MghacnSsEqx1B5CcqS9K2LXdL/vNrsKNh4LXBEY2
-         5ekVp1btIstpgGhg68avQsWp9Hb3apgGWy0iPVTWfN9ntNroZHTM1xw9oJwLom0WdGDQ
-         BPnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=7u/XVRrgkFg2gedR0QnrVR0j80Hi5zz/8BnwwaGQOfw=;
-        fh=zVkFC/VQtmhQLzdHg4X5WxHDgly0Tgpia6Lp4dk5sMw=;
-        b=dzVOg/FapG/1EywudVWOai34+kH8ucREu0GPtFU/9AU2ousRt0MO7I1PCy6pm076Bv
-         JKYAxJoG0Jdo+T56omZIUuaIsv2JcKmSYfcKlhGl1uGuo/EdMQadevaTB2XUuj96oqF+
-         Cz6B+f58i31rhx/Gs4gUOINERpEUe437WFWbuNwQ/gsq72Hyek1HKE+JsB0fL9RSLp0u
-         urpf9cbFQyQtP/4OWgz5x63UEPeMNZ9wu3mYBlwCdHXFsL2Ktej046ggwxJUetHSG9dK
-         EJCMtuTUaSgzW9KvgUWDycYbqY7LEg+VYUWdt7GYsM7JlpZoUN6F6xaNdpiCFuONozuF
-         05HQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thingy.jp; s=google; t=1796898071; x=1797502871; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7u/XVRrgkFg2gedR0QnrVR0j80Hi5zz/8BnwwaGQOfw=;
-        b=jjyf8Ks+VwnjXOTNGK97PghL6d1PZgl5tHXdSP7gvg9l+WYMLEqPRDDBDBsf9km6VM
-         eMCxS7dJgA/X8ZxnXeaKp3W41qTPNjeLNI/zPRVO1G215vHY/p8MIJsf9JvNpkG2zW7S
-         iEwGy4uRN5QOJl9fu0ReauQJ5NaU6jWsDhIOk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796898071; x=1797502871;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7u/XVRrgkFg2gedR0QnrVR0j80Hi5zz/8BnwwaGQOfw=;
-        b=Ur3o3nS4ZKEJcVQw8Fcat2/UG78DRNpYob3oIulZLu/2ZpgRPy+MeggGxl7EMoSQhZ
-         6fl13ztkt/hKCO2u8RQL7vDm+A47dKHLwXi2UH5PKS8ICU5MTL5QnNN2OYX920yFd9dq
-         WPwMeWj6OVoL3J3m1eQzA4WmIr37yWLi0NyrC79zzhdgz5q/BJeDvFWub9/fhAe/5aG3
-         18NxNFvgQBtPNafksHax9bpikPb22K2FHT2JUm9MG1iK7AVKSuzcS7KWRuVV4fkR5BRw
-         PuZ/qc4Jyy/dWogezNbvKOgg6akR87xwC+OYmIjj1oo0LIH6gpMX3IwAKYLzpKwO7zzZ
-         cI0Q==
-X-Forwarded-Encrypted: i=1; AL+hErHmo7c4kBCAF4w2VSvSdMCAXjmQSOzdL9yo6MZjwN43BKuKDol9U7Q7KI+2oXcMh9lhlgeJhCIuH3IPI32RDA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/lpgC0FO08Pihels7IXOw8uG3hDu9BqXjeTkKE1xdFBFrlSk14
-	2TtlNPWGc7sx/bdfgRKFL7d3BxiIySbzwbnzY37uEGSRu6qz2SOO7UilvvhgfAszHcsAsPt1+ch
-	K3S3m36DB1rGNUdzKLaVQP3fIiE38Up3UlON/fNPifA==
-X-Gm-Gg: AZFdTZd4vhkkdFQNgDrlh8TILrK8gUjK8NiVrFH2uOCM2oGJgiQ+83JKcBIxIizJl1o
-	XPjFeV2WoaquVyYNyFzoLlzBMKGkVhr5CJSUOKzgX6kR7r7B9qvsnheOdjTsKE/81kTUL0ixJHC
-	WolUXgv8cYZci98YQFEhS6p9jvZGKGPOwl88ybagxNGblaX+N7oqOGGGaFzTLwT18BH7NMATprI
-	suL0Gm61T2oTE2yIadNeTlZSuDRycmYn0r4CJPMRiZENLa+69/yKMaKXpoii5k26IjjtCInKo8U
-	eflpPmM0qfZgCKh7SSahmuVeoQhi3Rv0k/pZ7mc4MQahX2Dt5MBy1nT3j8LHklNYPX7sBMqEZt4
-	xfh1SYfpwEkoEezuUqCNyHFLo0i9IzeKmvPcOhQ==
-X-Received: by 2002:a05:7022:1309:b0:1b5:2988:eba7 with SMTP id
- a92af1059eb24-1b5fe895817mr4427789c88.41.1796898070762; Thu, 10 Dec 2026
- 02:21:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bg0pML/x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5380F1F0092B;
+	Thu, 10 Dec 2026 11:30:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796902236;
+	bh=YyWK04RH+aEmmH1OqxXVARu6SeopXcryDAGeW2E8jPc=;
+	h=From:To:Cc:Subject:Date;
+	b=bg0pML/xJ+ta0mE3BHUkR9u2ZFhVQA7v9BIMYGQnUAck5Swm9F42jTuVXLfya/h7q
+	 7HzD13uC3tmt0l9UAW7yO1JwVWTc0y8cLn5kVTyF3VYdBWmJYy5t1f/Nd+NkcnZJOm
+	 zuJgK1RYNQL6jgpviDw9Wvk3U76y15WxeQszCc/LGb08KS+loEBj003+oui3evPt2F
+	 s6z1C7j2KpZtWwo1bmDvFiQWAkpFwZ2NfYijJTC53lew3NIDw9ThhVJhTPE2hAMfnn
+	 5e0MOTBBlUb+cqig+J2WK8MSvNzJwXB5xKleoZpCaolfs6F0w1rz+vYYEet2cG3pLr
+	 jeHmHs5ESTYQA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Serge Semin <Sergey.Semin@baikalelectronics.ru>,
+	linux-watchdog@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] watchdog: dw_wdt: Guard shared IRQ handler during system suspend and resume
+Date: Thu, 10 Dec 2026 11:30:23 +0000
+Message-ID: <20261210113032.2108990-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -100,34 +60,108 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210085155.7-1-emfox@debian.org> <20261210085155.7-3-emfox@debian.org>
- <CAFr9PXn_ofCNYdMWqA731izLX4KmJH7i-yFSiZSxot2qRj_Jcg@mail.gmail.com> <0ba9bac6e03da2006cec7bc55a10f510@debian.org>
-In-Reply-To: <0ba9bac6e03da2006cec7bc55a10f510@debian.org>
-From: Daniel Palmer <daniel@thingy.jp>
-Date: Thu, 10 Dec 2026 19:20:58 +0900
-X-Gm-Features: Aa3M54oygJN5X1EpADft9yb1bEHgF3URkEOLXxdu7H_fWH8pURnnHem7rbTcsBo
-Message-ID: <CAFr9PXnyeZ5fb_jjP--6XTSK7ut6M3D5KWjMUSAcqb22sQ8aEg@mail.gmail.com>
-Subject: Re: [PATCH 2/2] watchdog: mstar: add the M7642 watchdog
-To: emfox@debian.org
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
-	Romain Perier <romain.perier@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-watchdog@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Emfox,
+dw_wdt_irq() is registered with IRQF_SHARED and unconditionally reads
+WDOG_INTERRUPT_STATUS_REG_OFFSET.  Because dw_wdt_suspend() asserts
+reset and disables the clocks during normal dpm_suspend() before
+suspend_device_irqs() runs (and resume_device_irqs() runs before
+dw_wdt_resume() re-enables them), a shared interrupt firing in either
+window causes an unclocked register read while the watchdog is in reset.
 
-On Thu, 10 Dec 2026 at 18:16, <emfox@debian.org> wrote:
->So it is the same watchdog rather than a second one.
+Track suspended state with WRITE_ONCE()/READ_ONCE() and full I/O-capable
+barriers (mb()/rmb()) so the posted MMIO read-back flush in
+dw_wdt_resume() and the status register read in dw_wdt_irq() are ordered
+portably across weakly-ordered architectures such as RISC-V, and
+synchronise with any in-flight IRQ handler via synchronize_irq() before
+asserting reset and gating clocks in dw_wdt_suspend().
 
-I have a feeling you'll have a few things that are the same in the
-same block as the uart, wdt etc.
-It seems like they took the same template for that block of "low speed
-peripherals" and copy and pasted into multiple generations.
-The weird register spacing seems to be because it originally comes
-from an 8051 design. You might even have an 8051 in there :).
+Fixes: 46a1946314bf ("watchdog: dw_wdt: Add pre-timeouts support")
+Closes: https://sashiko.dev/#/bug/linux-f2a43bc3-4f5e-47b2-8d47-8fd4d6ed485f
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
-Cheers,
+v2 => v3:
+ - Add explicit mb()/rmb() barriers and WRITE_ONCE()/READ_ONCE() around the
+   suspended flag so hardware MMIO ordering is guaranteed on weakly-ordered
+   architectures (e.g. RISC-V)
+ - Drop already-applied da9063 and octeon-wdt patches from the series
 
-Daniel
+v1 => v2:
+ - Rework dw_wdt suspend/resume shared IRQ synchronisation
+
+ drivers/watchdog/dw_wdt.c | 27 +++++++++++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/watchdog/dw_wdt.c b/drivers/watchdog/dw_wdt.c
+index b9a34857810b..cca2415315a6 100644
+--- a/drivers/watchdog/dw_wdt.c
++++ b/drivers/watchdog/dw_wdt.c
+@@ -89,6 +89,8 @@ struct dw_wdt {
+ 	struct dw_wdt_timeout	timeouts[DW_WDT_NUM_TOPS];
+ 	struct watchdog_device	wdd;
+ 	struct reset_control	*rst;
++	int			irq;
++	bool			suspended;
+ 	/* Save/restore */
+ 	u32			control;
+ 	u32			timeout;
+@@ -363,6 +365,12 @@ static irqreturn_t dw_wdt_irq(int irq, void *devid)
+ 	struct dw_wdt *dw_wdt = devid;
+ 	u32 val;
+ 
++	if (READ_ONCE(dw_wdt->suspended))
++		return IRQ_NONE;
++
++	/* Pairs with mb() in dw_wdt_resume() before accessing MMIO registers. */
++	rmb();
++
+ 	/*
+ 	 * We don't clear the IRQ status. It's supposed to be done by the
+ 	 * following ping operations.
+@@ -384,9 +392,17 @@ static int dw_wdt_suspend(struct device *dev)
+ 	dw_wdt->control = readl(dw_wdt->regs + WDOG_CONTROL_REG_OFFSET);
+ 	dw_wdt->timeout = readl(dw_wdt->regs + WDOG_TIMEOUT_RANGE_REG_OFFSET);
+ 
++	WRITE_ONCE(dw_wdt->suspended, true);
++	if (dw_wdt->irq > 0)
++		synchronize_irq(dw_wdt->irq);
++
+ 	err = reset_control_assert(dw_wdt->rst);
+-	if (err)
++	if (err) {
++		/* Pairs with rmb() in dw_wdt_irq(). */
++		mb();
++		WRITE_ONCE(dw_wdt->suspended, false);
+ 		return err;
++	}
+ 
+ 	clk_disable_unprepare(dw_wdt->pclk);
+ 	clk_disable_unprepare(dw_wdt->clk);
+@@ -416,6 +432,12 @@ static int dw_wdt_resume(struct device *dev)
+ 
+ 	dw_wdt_ping(&dw_wdt->wdd);
+ 
++	/* Flush posted MMIO writes before unmasking the shared IRQ handler. */
++	readl(dw_wdt->regs + WDOG_CONTROL_REG_OFFSET);
++	/* Pairs with rmb() in dw_wdt_irq() to order MMIO before suspended. */
++	mb();
++	WRITE_ONCE(dw_wdt->suspended, false);
++
+ 	return 0;
+ 
+ unprepare_pclk:
+@@ -619,7 +641,8 @@ static int dw_wdt_drv_probe(struct platform_device *pdev)
+ 	 */
+ 	ret = platform_get_irq_optional(pdev, 0);
+ 	if (ret > 0) {
+-		ret = devm_request_irq(dev, ret, dw_wdt_irq,
++		dw_wdt->irq = ret;
++		ret = devm_request_irq(dev, dw_wdt->irq, dw_wdt_irq,
+ 				       IRQF_SHARED | IRQF_TRIGGER_RISING,
+ 				       pdev->name, dw_wdt);
+ 		if (ret)
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
