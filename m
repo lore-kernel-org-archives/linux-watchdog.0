@@ -1,90 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796883503;
-	b=DBTPmzZg6zIEag9bLHCCxIRCmJw2itIV/mPrsxhZ0k0R3IWlsfzpOK50hHS/bewHFfBD
-	 4HVhd1jmlFSdX8iL2tOX8STQwZzWTtzZ7sWV32YHd4jysXD8+Fd4zMiJetBkWV801VTgQ
-	 J6khTdAvOYB7D42sLR8OtrpgbnHfV+3fk5llXDwWU+eSSMcXbdtB2CsR7lG50vHKALxmn
-	 NQem4a0Jg/HUeGSsJXyccNlqCQEitHWNpZ0DCuTUpsu1hgnq2x+QS+cXhWTG2Et5psHXU
-	 OmesynCJjp/5/ewY50tRLLcgzr6En/edX2A7YAE9l+rq4Q4FkO2dZ3fUMWxM3FJ/J+w==
+	t=1796883504;
+	b=xCcCH+sbR9nb6HwWIaAMf8yr59OWJPERPonTJPFVr83tPUxbd7LsbGKXrPS+pZuaLn/q
+	 2qS15G7TLlvJocaruJe/cq5+ewRAsHrxfI8E7e50SAVz2yoVZeSPdcF8ruhbmtYCPyrm3
+	 ejn91B/HQMHznttpuz/QG1H96C1TTwkNZTP8Jiy72F7jdGgxMZk95fVLNhjf47TROfZY6
+	 Msjk9SHb7tpekRB115jdgQvuC9dd20sQKxzpGpczT7ooF+ltOEZNNlMyEQgX/euBSILlf
+	 4rkXw9eKS8grin68kNLIZEfN7+IWOnI6sTcN4XW/VJrYlAMURdyCO0MVnf6DJlxLfLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796883503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796883504;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=5I3prri0Mpu7SSAvK/cMR7xXb1nbC48tlYDZst5nx5Y=;
-	b=phov+yoKhf0c6glJKKjrxDdrzmMcyLibTfmzhWx8TA6FGA9qNZJigUz1u5NzW8/2vBqd
-	 K3iBja0m10eNrI4a9X+bK/ErSprJ87E9qtnXSgzs6m772J4Hmo5wR0AsveOt5bDR9yWQo
-	 pbCHF0Xf7y/XrNho0STSenz5t93K7yu3DzUOOPhaJNpkZB9aEJugrmIFwPaNYApCFLaif
-	 z2Nh8FMF+IxWqHPYyyfupmPp4X1p+WRTiGwoD9TnTj1vtdAnP8+LQM0PXG0EQ1CaKyOft
-	 XThbgYeyUVVmJ8ZiCZR3YogxZL24gBQixfJBIqjAwgqdAGED84tb9+qM0fS4goqo4jg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=M7gti9qBhTEivEmMxYMCdpKeleCNg5ffZtlMmXsPjXE=;
+	b=W/ttHGOLLfNKjwwqVpO2rL0/y5T0ATSRXtyJPydG6t1EOUq3tEXXXHoGkTJmWmzJWBty
+	 akj4uBI873DMxORoqLY0EFASGGcbbkpNsBF9HJH1izqxF/cwHOHxZWvOZzOZR9fpwG+0v
+	 SRE3TIyfyfVJHIDdE7vxiTE0oinDLZTUSEjNJfxj0BZN1XEVqt+yb7u0JDRqjD3UiX/jT
+	 8CPD4CIPgug20sJMGPDMg09nWHgg0Pr15kqfIbY8CLpyjS8FwNzCFYI1BX2O8hFGvvHLg
+	 vOBquzuY1ZKOy8y/++GBnxJHPuUrvuWYRs2JzhRlzgrns/iz6sQMUtHctP0k1ep7sww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LeynZYYZ;
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bqjo7+hr;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658E8606A31D
-	for <linux-watchdog@vger.kernel.org>; Thu, 10 Dec 2026 06:18:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 658E8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C68606A31D
+	for <linux-watchdog@vger.kernel.org>; Thu, 10 Dec 2026 06:18:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72C68606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LeynZYYZ
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce14f644f55so142460a12.3
-        for <linux-watchdog@vger.kernel.org>; Wed, 09 Dec 2026 22:18:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bqjo7+hr
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so1055214a91.1
+        for <linux-watchdog@vger.kernel.org>; Wed, 09 Dec 2026 22:18:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796883503; x=1797488303; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5I3prri0Mpu7SSAvK/cMR7xXb1nbC48tlYDZst5nx5Y=;
-        b=LeynZYYZzU0FWsxiOkNcjRhUSsPlWUthuTDkWyKh2DhKydZVvm0ErkYaNv9+xfkl2E
-         yMKotRfYEA5zM1k8Gkgf5POhS7n0zJ/IoBbA5UqXMQONk+yqjcM2wJEOdSa5pdgu+lKm
-         Yl8XgnX1ZkTDseIUcmI3iHh+Yc4PZQgvlkGELRblc7ui6E3emCxRXMJgNxg2HhB6XlED
-         Ow8GNsb8hK99z7c2z4lmejFE03OZ3/N8UdgOhbH1ZBkHjiWJtE79KVY5N8VQYZoJnKm2
-         yjUXXwTP4oN8wKX/FpsFoTuZV9Ksqp6N5AT9MPQeQPI4CEcO4jxalppt+oTEQzeY1U+T
-         BzKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796883503; x=1797488303;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796883504; x=1797488304; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5I3prri0Mpu7SSAvK/cMR7xXb1nbC48tlYDZst5nx5Y=;
-        b=AraP3jw/jGQt0DLDW3DPNuY56uiOcW99lXZFT+QqMKhyBARdiNK6/i3wI8+DHw0eJt
-         wcDjPnXAn2w6YiWgiNJIjfURSCd8qQvd/wZQhCfwEp8oKpdppUdNNXEkQ66zwRkMxb9j
-         EjLI8RTjtTIFJE/Vs0s7IqJy+Y/cNyToL1KPzka77JR3ZiGtVV6E+WWaWxSKKqGx5HHU
-         WWKWE+QguHWTxmX5curBMheqX7JJ5spcceou87XU3MNH7Raxv4mRScJzHy1I3/7FZx/M
-         QLSr7IdmwlMzcE2D3+khU50wzykUqcnwv3uz3R4cpJ1GD7ZYcukz2BVZHF4zR3BW59S7
-         xMxw==
-X-Gm-Message-State: AB4q+uHFIrChYMzPmubU6LEt4OLvWQ4hiG7zf4nIt5Dy+yYwdlV/mVHl
-	jWpsvDN1zk38DbCPWL3rmdUGzhUVyEvdgp6HmC2lGprallHHNYXCUfBG
-X-Gm-Gg: AZFdTZcDU8CDnFipoDhtPiw0Ugy7w8A3mT97qLC/3xdBjsRw8tWlZDa3StVJ3hK53Yi
-	HDP4l+P5jBUG/YYdJozlA95IKrYYdFYzfKxwaWh/fh0AYGtq+44xYvkqtzib0sGnLtQGNZsi2Lc
-	nkNxcQe+NW5//EgT3WiSK15kQdXtWbbq1A692rOxg275ULabcW9I9WR++YLs/QVJfjVPC0UPb60
-	V9ejO7z2ZCL1lMFg2fxSW39XUHec0AQMfnsuO7Mcl1bVVpYsHNDpvRvaQp7c+LvbMRSQLV3gTca
-	neNY20MxrB6tkZan/6WSV0TmM+jHTC4Qg6doKzKSTVhLiWnTnJQ6KBkEMV9rnSpyJfytlYlVIKw
-	RlKC7KViqs7SwVAWKoDoqR10nj8qlrmzuBD/6WcRd4NTMpz1wuKs5S0Z0RGo3i8r+YnirFR1ROQ
-	Z4b0gJKOaRYj+QYLbnPb8L/UJfMqe4mxMbpyOX2gPNwzZb7zymtX3H39wOua5AKy59kzqv1sLLN
-	KgMSMiRrqemSNWANA8sFwyw8PpBIMtunSoVQkNaf0lS4T/H5ai0p3+2ZbDDGCDyQzyL0YC3205G
-	wuZycw6WfvY1CLXIvVc3g7pzvlK05H8CKD7zG94Y1gLli51G9+3Mlohwb/2k+Xfdj9Zrwvnsz3e
-	cqvvWRWN3+CzBZH9uKj0XEKlVDUt9W2w+tECNFqFmHlWT7I6FtyUqo8OmVwcJqxkKb9LFdIiAFj
-	gH3Q==
-X-Received: by 2002:a17:90b:28c8:b0:3a4:6f38:f2a2 with SMTP id 98e67ed59e1d1-3b86f6ebdc0mr5287663a91.25.1796883502720;
-        Wed, 09 Dec 2026 22:18:22 -0800 (PST)
+        bh=M7gti9qBhTEivEmMxYMCdpKeleCNg5ffZtlMmXsPjXE=;
+        b=Bqjo7+hrL4vM1vcUYsKNBpWYs4S5Lb6yyhM+/enaPH9+ISRsEqtUINzB+iIGTJoI6u
+         X0WHBEDWnJ4iPozghZoTThhNvHu5FaxceIDGYxlRHXetMAWdUlRLXqKAvZC3I1O46vgJ
+         0zYzYkSa5H0/keJghd3GWI7fbryfJywpzcpFE4Av74CCOAMbScB+6Habj3XPdJaHtGBG
+         E+k+k+JsyPCLmi3t5RYLO7RU3vXUdSMXTLCtD5MM6im4KVOTdOteBEAb9+uj7OOlAnco
+         Ks95ArfUvyFr/kqjo73GE7u42RmspX/fVDgH2m7IyeVpPGhclUi5imazhGgF9qmdWk0B
+         GTeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796883504; x=1797488304;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=M7gti9qBhTEivEmMxYMCdpKeleCNg5ffZtlMmXsPjXE=;
+        b=pZnL06FMkIx+GQ/aniuPfO6+crAOiZEcgOh9VSIDocAUfGjGhNLwDlJaSUQGS5/UHf
+         wxJVXM/0j2k40ElvMeDZ1QeyzQV9SIHi3h5t3siej85q1wwmE3D9qR2o6YgL2Qfh+odf
+         gPeNs3yvmGSfwhKZ2mRXSRFHPvfxY9HfnkDqag4UsXFDldMIbcDGcIUPJYvDbdtskIjF
+         IJI7MXGJ2lJZqvPLIEcK80yST/U9vwxqedXXIvCVPGkJNiJLGGZ49apZfuOC3OfwDDsy
+         7RepRess24clnPa3huBgvJbGUhc9SuU8JJ1ngZnc0VOGuy0kTOnaWIObleRWLbNLi4cR
+         xZfg==
+X-Gm-Message-State: AB4q+uGPh89XUwSXuER3bxjIi80AA/p8zMH/G6oGhbYyPcA8nF5PEW5S
+	E+gbwnQwb0CzTcC89xgGgMellwu4LSbvh43ZpKbczeVJVr1Liy8Hl3hx
+X-Gm-Gg: AZFdTZeDuj/qJSCmyBNXouzo9K31Vel0Y9Dav5SGqHssHDB6klaX2pkmugHp1BtrrM6
+	hCPlO6h3DsYh103VtieN9laDyPBcy5I+SYpmpk343xYKiCCYmmPkHohYtDjjSWppYwLuvDr+qo7
+	5mP8/gQ4o4bAfQ6ZafqM37IUgFK8QfNHbwUUt+faOt6owHkShIDLvFdFuoZ/nExSHN+iJuNnbLI
+	nJ/gagLEIGLOYymtgFfsPA5/4VxfsKpgZ2aGKYxy9LZRDbB+Rxf8EqtqE0lTMA+SE7RdOeytRN3
+	TFGUC8UV5lG/loIM9xN2J1gsY8qx/HLAFSRfyHwZCy3CvFhVTc3ia2y4GnoWAhVtWfqirQdnizy
+	teK9aJK8h7gQlx/9GK7nRsMIgvqYoRQiMnCgXMVZ0OK+3kuH4yblWkt0NCVWURHYp01CHB9kdFh
+	XZFzT7NvvrmJY0qQf8QGf+oc+xD2mnWRpFH/+87K7f97yKo8zgMaGgYWtl4BIGvTOiDYAtWrEEB
+	BQg6QNFGVLrY+GCPdIUDBEmagMS9rLNzMs7wBUAWBKXUqINjvBxWS8Exq6ecw3yojPbV+cnJJiy
+	k3/CRcPIeldJ4TEQymzYLxxbE3c89LL9uZ7jj+OnPfw8BJUX2ByDJ7ZWXN0stg+ECV+SPigc4wM
+	QxKVK/dlnz3JARvSdLwQwxP0W8IfNltmPQ+EzxZ8JMhbt2sgBckc+UJcxI1mwA2P1fXqz1vpKHs
+	ZhUg==
+X-Received: by 2002:a17:90b:2884:b0:3b4:f260:72d8 with SMTP id 98e67ed59e1d1-3b86f4f3757mr4881667a91.58.1796883503689;
+        Wed, 09 Dec 2026 22:18:23 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e35])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89f5f7155sm1247124a91.0.2026.12.09.22.18.21
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89f5f7155sm1247124a91.0.2026.12.09.22.18.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 22:18:22 -0800 (PST)
+        Wed, 09 Dec 2026 22:18:23 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Guenter Roeck <linux@roeck-us.net>
 Cc: linux-watchdog@vger.kernel.org
-Subject: [PATCH v4 0/2] watchdog: ath79: convert to the watchdog core
-Date: Wed,  9 Dec 2026 22:18:16 -0800
-Message-ID: <20261210061818.306060-1-rosenp@gmail.com>
+Subject: [PATCH v4 1/2] watchdog: ath79_wdt: depend on OF and allow COMPILE_TEST
+Date: Wed,  9 Dec 2026 22:18:17 -0800
+Message-ID: <20261210061818.306060-2-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210061818.306060-1-rosenp@gmail.com>
+References: <20261210061818.306060-1-rosenp@gmail.com>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -96,71 +100,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Patch 1 makes the driver depend on OF, which it always needed, and lets
-it build with COMPILE_TEST on all architectures, not just ARM.
+This has always been an OF driver. Depend on OF in Kconfig.
 
-Patch 2 converts the driver from its own miscdevice to the watchdog
-core. Besides dropping the open-coded ioctl and open/release handling,
-this removes the global state that left a stale register pointer behind
-after a failed probe or an unbind, so deferred probing and rebinding
-work.
+Allow COMPILE_TEST on all architectures, not just ARM.
 
-Tested on a TP-Link Archer C7 v2 (QCA9558) RAM-booting linux-next with
-the driver built as a module: magic close, close without magic (board
-reset and WDIOF_CARDRESET on the next boot), a timeout beyond the 107 s
-hardware limit, a watchdog left running by the bootloader (with and
-without watchdog.handle_boot_enabled), WDIOC_SETTIMEOUT, rmmod/insmod,
-and the nowayout and timeout module parameters. Details are in the patch
-2 changelog.
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ drivers/watchdog/Kconfig     | 3 ++-
+ drivers/watchdog/ath79_wdt.c | 4 +---
+ 2 files changed, 3 insertions(+), 4 deletions(-)
 
-Patch 2 was written with the help of an AI coding assistant (Claude);
-I reviewed it and ran the hardware tests above.
-
-Changes in v4:
-- patch 1: say "depend on" in the subject rather than "select"
-- patch 2: drop .set_timeout and let the core update the timeout, so
-  it also clears an out-of-range pretimeout, and ping only once from
-  WDIOC_SETTIMEOUT
-- patch 2: don't reload the timer in probe when the bootloader left
-  the watchdog running; just set WDOG_HW_RUNNING. The core pings it
-  when handle_boot_enabled is set and otherwise leaves the
-  bootloader's countdown alone, and a failed registration no longer
-  touches the hardware
-- patch 2: retested the bootloader-armed case, also with
-  handle_boot_enabled=0, and WDIOC_SETTIMEOUT
-
-Changes in v3:
-- patch 2 rewritten:
-  - set max_hw_heartbeat_ms instead of max_timeout, so the core pings
-    the hardware for timeouts beyond the counter's range. This also
-    removes the v2 overflow of freq * timeout when the 15 s default
-    exceeded the hardware limit
-  - drop get_timeleft(): with the core pinging on the driver's behalf,
-    the TIMER register no longer reflects the time left
-  - detect a watchdog left running by the bootloader and set
-    WDOG_HW_RUNNING
-  - timeout module parameter is now unsigned and defaults to 0, so the
-    "timeout-sec" DT property is honoured; the default stays 15 s
-  - drop unused includes and pr_fmt
-  - changelog lists the hardware tests
-- drop the Assisted-by tag, see above
-
-Changes in v2:
-- fix the patch 1 changelog: OF is a dependency, not selected
-- keep WDIOF_MAGICCLOSE, set the watchdog_device parent
-
-v3: TODO-LORE-LINK-V3
-v2: https://lore.kernel.org/all/20260524015042.175271-1-rosenp@gmail.com/
-v1: https://lore.kernel.org/all/20260522232553.44748-1-rosenp@gmail.com/
-
-Rosen Penev (2):
-  watchdog: ath79_wdt: depend on OF and allow COMPILE_TEST
-  watchdog: ath79_wdt: convert to the watchdog core
-
- drivers/watchdog/Kconfig     |   4 +-
- drivers/watchdog/ath79_wdt.c | 274 +++++++++--------------------------
- 2 files changed, 75 insertions(+), 203 deletions(-)
-
+diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
+index e2b043bce2cd..637d08a5058f 100644
+--- a/drivers/watchdog/Kconfig
++++ b/drivers/watchdog/Kconfig
+@@ -1851,7 +1851,8 @@ config M54xx_WATCHDOG
+ 
+ config ATH79_WDT
+ 	tristate "Atheros AR71XX/AR724X/AR913X hardware watchdog"
+-	depends on ATH79 || (ARM && COMPILE_TEST)
++	depends on ATH79 || COMPILE_TEST
++	depends on OF
+ 	help
+ 	  Hardware driver for the built-in watchdog timer on the Atheros
+ 	  AR71XX/AR724X/AR913X SoCs.
+diff --git a/drivers/watchdog/ath79_wdt.c b/drivers/watchdog/ath79_wdt.c
+index 02783c1ec526..3c04fcd96beb 100644
+--- a/drivers/watchdog/ath79_wdt.c
++++ b/drivers/watchdog/ath79_wdt.c
+@@ -296,13 +296,11 @@ static void ath79_wdt_shutdown(struct platform_device *pdev)
+ 	ath79_wdt_disable();
+ }
+ 
+-#ifdef CONFIG_OF
+ static const struct of_device_id ath79_wdt_match[] = {
+ 	{ .compatible = "qca,ar7130-wdt" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(of, ath79_wdt_match);
+-#endif
+ 
+ static struct platform_driver ath79_wdt_driver = {
+ 	.probe		= ath79_wdt_probe,
+@@ -310,7 +308,7 @@ static struct platform_driver ath79_wdt_driver = {
+ 	.shutdown	= ath79_wdt_shutdown,
+ 	.driver		= {
+ 		.name	= DRIVER_NAME,
+-		.of_match_table = of_match_ptr(ath79_wdt_match),
++		.of_match_table = ath79_wdt_match,
+ 	},
+ };
+ 
 -- 
 2.56.1
 
