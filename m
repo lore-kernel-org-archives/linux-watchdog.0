@@ -1,61 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928366;
-	b=GbNq4rzFLbXee18bMKcfpHnV+UVhl5FwVKkIftwXUAC8xeCCLjNX7PewTSO4lXe8CeMH
-	 Yx0DRt4v4wGwmORvK3Vp7YXpI+LGB4itfNpvQsZ9Jo5JZxZ8CyF2viTknz+hCepMIGZXb
-	 SSYEVRLmD1kOi1eF2gvjXHybgtzNx92nhuM90GjcpvrTZx2HS2b9vLiLmLj8g1giYn9Bz
-	 n8fj3ydvoHi9fbjXd/fFthSvuzjoRjQgwR4/oIfODASQcztFnSfXGnDyZmHhlb70BbaL/
-	 cQ9z/Z1833ML4ZswQME0JSxalBvzfohDIYNeuagkyXX5JGRsVswxfCgPoudXPpCItUQ==
+	t=1796969950;
+	b=dJYIjclFQJRR0fPwl0hdJQtw1s7JdA/n/YysS4d/CwgrHdpJQbPsFJHbtgzVncIpG8r3
+	 ImR1CpCUNmFFEfEqr5U2Rn2FWDcNvg0RCrDfRzlVg8tCySAvDSMn38+cWF0sQjL3aPfUk
+	 4qh1PCVfEp77H8H719sNagW/+Y+wLPHUL5OuAOwRRsWR5bJIohwLkXiX7RDyh50r8CYCU
+	 Vi8DAw1Q/1jbbTxSF64yKZEhcBz7jELm0yaQSMSnCN5jfzLW6o8EHn4YXKdw6Mm5zynJb
+	 0E4hpN/PYQfCtx9Nm1Zl1fXjP2TFhXPQO2wC51WQNKtgk1QddhiLMTMWLTCDFLw3LLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928366;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jrTUDQSM6eWCl8aFEmTC6Q35zsS9gkBlGXePcAfGi/o=;
-	b=IGDH9NLOORRG0KBKRBTmoDgmsVsQLWrPOVq5Cmxe20Tiy6+agAUy+Zj8avtRa4fdYsEZ
-	 Eh49apwIyDN6Iv0Vqh2EMPuXTtdWLsv5eXl8m4vox+2Ondh41VnnMMXS41+yKMGBwEheS
-	 W1AvmBiqg6zzMPCvX4wLe/+35jvLM5ssFsiwlgbsV1GGm3dCX61iNjPGi/zxHcsCWVkpG
-	 N8AygXhvLKogjJdH5GThv1FBScJTHIV+YdNXPDEQTZvSm3lMfiyAkWyVAo70hPIJnZ+Vw
-	 zvYViHzqsVPCrqKvdhuJxfmjI3FMbTjuCgpnY5MeJQitYXN22M98LGAqcNqh0PYjjCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969950;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EtQE0j9UMrluSwwEOgaYsR4TfV7SKTYm3Z8ZsthWmSA=;
+	b=ztTDC/AquqPz9RJECzIpyyQ8yuwEEsSTbRu7a+8SR1XiBazqKpQqXmFHZqWe53/oTZhP
+	 dirVPxh/6YsxvmFGp445c/0mDSza+bzBC2ThDfwRh1OuPzwut9Fk5vfz/bK/VFnFJXzTK
+	 mbkCe90emFVW8iwMhE7SrkMhrlzXug/L2U1PaVoxWfE6bg+OZOdoEIod0XBEgYoD/5J81
+	 cowGK/YHcLbSZKE9ctwAqh5tA8OT8hhAArXwzhAV5iAUn+4606bEp5QdPI1f7t8H5Obto
+	 N8ccRfKlx6PVjxOSeeqV2jUVuHspABXuNU3yxBeYEx3vKfJcbn2138K6WUXUk7DWDxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QqGmbrGv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GCXkZjF6;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0624A606A32D;
-	Thu, 10 Dec 2026 18:46:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 380A2606A695
+	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 06:19:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 380A2606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QqGmbrGv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6582B1F0092B;
-	Thu, 10 Dec 2026 18:46:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928365;
-	bh=jrTUDQSM6eWCl8aFEmTC6Q35zsS9gkBlGXePcAfGi/o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QqGmbrGvLsOwac2wZ6R+aM7YSoLr1HNFQSOIb6OaN3CooR2BaRPDcBtIGH7WZFWS3
-	 BzVh5bBMHSF+8ov0898ve+unmvG7yKiMKMw2P0fssc5zKTXu87abOMdsT+8+pher1E
-	 pwyykSJkyP3CIPsoGeObUBhf/iKnTB0In5u3T3Rg0GFebRLCEPj9h/vWS6mwPrK6iE
-	 +sJKb6+zgegEtlLRD80Pqms9kOgIdqnC7R3qLVyn9//2u0h2rzK1Lajijz0eNX4nnt
-	 F1MbESCgZX7su+RjxqEaztxcw6t/driURSCQZZtHe0Q4KhY+9gkgCybRZJPmKaRcRg
-	 F7SS9K4gQ9MGg==
-Date: Thu, 10 Dec 2026 18:46:01 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Emfox Zhou <emfox@debian.org>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GCXkZjF6
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so985224c88.1
+        for <linux-watchdog@vger.kernel.org>; Thu, 10 Dec 2026 22:19:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796969949; x=1797574749; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EtQE0j9UMrluSwwEOgaYsR4TfV7SKTYm3Z8ZsthWmSA=;
+        b=GCXkZjF6ioedEePIEEOws2uW8u3S51lnvYYQ3mZWtSZcgLskvBX5zKCEZcd9ktjUa2
+         7rRLvJevZKAHZLaa5T4h+qeIIUDG+lvPIBYhAAY6D7Yr5uZiDl9qcpNQVMZNNnDT1EBL
+         orC4D9EbU7rivZPHMypiJI1qJGHIOE1upRYCium4JT+uHrgFt4Evf850YMKn6r1kkUdR
+         SWm4djBb9zFuMehQXrmwWDWrm0fzeBFK05xj8y4KRlw3lxnsU65r/Kms9QHrs4nvUeC3
+         7hs5Jr60Lrs2qdIe3dYJw6HpuSr4Nm22Pv8rcvItUUkOSDF5tSGdmWz84LOpq5ITDtn3
+         +ALA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796969949; x=1797574749;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EtQE0j9UMrluSwwEOgaYsR4TfV7SKTYm3Z8ZsthWmSA=;
+        b=HKi+rc79Oq+hJRAOcbJgLuDNBh0kzo2nYyFisQdCH9naKmzK6O/DTK3q8vQgOLvdEU
+         G90g9WoHBNv/IF3KvrIiDRpGyM2mUDZAo9lV2kZLStC0zuYbqSJtUvyccYccaay8LetU
+         z8C94svqGEPTVzCWQt9/YMzlUJIGenfq/EcYKqnL4Y8q4Gtmgv1cE0llTnblonzrfe3d
+         FYhG4rL5vn6l1zXVmWtE8+6d482OLjwboUw5K9EnF7/bvKIk8tX0+Soq9viCyloEV6B2
+         TI1JmvPCZqGzZr2zf2W1luPVwUaPQ26Gr2ymmXcHWofVq25Mk5lm5QT8/K5HesC9oxoP
+         gmvw==
+X-Forwarded-Encrypted: i=1; AL+hErEFMaoExM4XFCeZvv0D6NR32UuktKzvO31ElOQmzzf0k8D1yPo+sv/c+qzjdfuNOENE8QXyJZ4WUKgX5wHlPQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGac61+rBP7DC8b0iZchur7lv0V/lsRXXh2skxU1ZJRgYlP/0Aw
+	fwlku68FDl+eM+EoBaoL6tPfuLBdjwbYhKbm+yiaNhSUykQxv1Im922U
+X-Gm-Gg: AZFdTZc65ylPSNKrgfsRMPcM2frGwnffYOYaPTL1kDtHCmKm/5Vf8X3dnAKsKjB+JA2
+	QK4q13ltVEgSWQGPUtUUdc1RkiL5248i4WgrKxppCYisnHaPAH0bWfABswkz8GuTx7xlPf7mCZH
+	crZRNjQwIoa03Xunb0HYzqU5sLJEi4yIPBR9o5aZMXKwo9oEvp6X4p688kRYyFk8CCGvS8KwcPr
+	gsy8FzxjuXu9nvr5cqwo2REbZBjgtE9LImAIGaE2mhxN6DURj5YlQDXyG6Hx4JRsxhw/0A801tR
+	IJlrUZ8c/JuzsCiYLEKF7Z71FOr5poqNIjmg3USEw/HksUwH0YBeBREKrmgGARs7bRrh98SvvEj
+	TN9x17SaN8YVskw52kJ8QuQzwyVbaJacDTlL9ySFIo9bckv8J5jdOtpouBfDazVfmv/5AXJTL3p
+	0GHQA0JyTZ5R3YKX5A/2OgGYp7apKOAgFRapHRUjZaTkp5dE2QP5PkxPys5qSxgfKTZK+tXzJzZ
+	y1hOjvmKjHNvPWTjpKs9Cn3dB9+J6yklgmka3a0pzMrt3qny392SKU/I9Hwund/8JeV83d+qHJE
+	zydErMd8hiyD/oahtk3o6XU5pumXj2ZyMcbsmb/L+pDZDJ3RmK1qChPbBGKWsaHdQzNkUzLvMwr
+	x9CcG3J2aYN+KLl+I+uFbsKhNlT6qnwl4hPTNgBL1PcmvGGQiztBNncwxpp39ZvOiikx72vWvhw
+	YXJ4jpHn1XksRF/F7C1lAXeDTYXKnKa3LUQqb+RvO4iJnfDmtTfn0qGNhraNo=
+X-Received: by 2002:a05:693c:65c3:b0:389:e453:e859 with SMTP id 5a478bee46e88-389e453edc0mr925111eec.20.1796969949111;
+        Thu, 10 Dec 2026 22:19:09 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e7460535sm2430328eec.1.2026.12.10.22.19.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 22:19:08 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Guenter Roeck <linux@roeck-us.net>,
-	Daniel Palmer <daniel@thingy.jp>,
-	Romain Perier <romain.perier@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-watchdog@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: watchdog: mstar,msc313e-wdt: add the
- M7642
-Message-ID: <20261210-punctured-babied-2c38426a65c0@spud>
-References: <20261210115236.7-1-emfox@debian.org>
- <20261210115236.7-2-emfox@debian.org>
+	Jason Cooper <jason@lakedaemon.net>,
+	Ezequiel Garcia <ezequiel.garcia@free-electrons.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>
+Cc: Wim Van Sebroeck <wim@iguana.be>,
+	linux-watchdog@vger.kernel.org
+Subject: [PATCH v1 0/5] watchdog: orion: Armada pretimeout fixes and cleanups
+Date: Thu, 10 Dec 2026 22:18:31 -0800
+Message-ID: <20261211061836.888341-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -65,58 +100,48 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="fFZTthrItrZZUrJo"
-Content-Disposition: inline
-In-Reply-To: <20261210115236.7-2-emfox@debian.org>
+Content-Transfer-Encoding: 8bit
 
---fFZTthrItrZZUrJo
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Three fixes for the Armada timer events, found and tested on a Linksys
+WRT3200ACM (Armada 385), followed by two cleanups.
 
-On Thu, Dec 10, 2026 at 07:52:35PM +0800, Emfox Zhou wrote:
-> The M7642 watchdog is the same block as the MSC313e one: 0x00 loads the
-> counter, 0x10 and 0x14 are the two halves of the timeout, and it sits at
-> +0x6000 in both SoCs.  Add the compatible.
+1:   clear the expiry and TIMER1 events when stopping, so probe no longer
+     takes a stale event as soon as it requests the interrupts. A stale
+     expiry event panicked the board during probe.
+2:   arm TIMER1 only while a pretimeout is set. With no pretimeout it
+     fired with every watchdog expiry.
+3:   add set_pretimeout, so a new pretimeout, including 0, takes effect
+     immediately rather than at the next ping.
+4:   use device_get_match_data() and drop the fallback for name-matched
+     devices, which have not probed since v3.16.
+5:   use devm for the clocks and the watchdog registration.
 
-Please either note in the commit message why a fallback cannot be used
-or use one.
+The fixes come first so that they backport without the cleanups.
 
-pw-bot: changes-requested
+On the WRT3200ACM, the driver was built out of tree against an OpenWrt
+6.18 kernel. Patch 1 was tested by leaving a stale event behind and
+loading the driver, patches 2-3 by watching when the pretimeout event
+and the expiry interrupt arrive, and the whole series by running under
+procd's watchdog daemon and by letting the watchdog reset the board.
+Armada 370/375/XP, Orion and Dove are untested.
 
-Thanks,
-Conor.
+An AI coding assistant (Claude Code) helped analyze the problems and
+draft the code and commit messages. I reviewed and tested every patch
+as described above.
 
->=20
-> Signed-off-by: Emfox Zhou <emfox@debian.org>
-> ---
->  .../devicetree/bindings/watchdog/mstar,msc313e-wdt.yaml          | 1 +
->  1 file changed, 1 insertion(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/watchdog/mstar,msc313e-wdt=
-=2Eyaml b/Documentation/devicetree/bindings/watchdog/mstar,msc313e-wdt.yaml
-> index 33794711c594..67509adb8c2d 100644
-> --- a/Documentation/devicetree/bindings/watchdog/mstar,msc313e-wdt.yaml
-> +++ b/Documentation/devicetree/bindings/watchdog/mstar,msc313e-wdt.yaml
-> @@ -17,6 +17,7 @@ properties:
->    compatible:
->      enum:
->        - mstar,msc313e-wdt
-> +      - mstar,m7642-wdt
-> =20
->    reg:
->      maxItems: 1
+Rosen Penev (5):
+  watchdog: orion: clear pending timer events when stopping on Armada
+  watchdog: orion: arm the pretimeout timer only when a pretimeout is
+    set
+  watchdog: orion: apply a new pretimeout immediately
+  watchdog: orion: Use device_get_match_data()
+  watchdog: orion: Use devm APIs for clock and watchdog management
 
---fFZTthrItrZZUrJo
-Content-Type: application/pgp-signature; name=signature.asc
+ drivers/watchdog/orion_wdt.c | 156 +++++++++++++++--------------------
+ 1 file changed, 68 insertions(+), 88 deletions(-)
 
------BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxrzaQAKCRB4tDGHoIJi
-0qgDAQCta3d6KTxnnmhrbSnwVsTzaXh45MmoiUk8bveQwm0AFAEAswm6MwRPWejC
-rX+OmkqQrQfWPW+J4vOGNvvHVCUDaQo=
-=2svJ
------END PGP SIGNATURE-----
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+-- 
+2.56.1
 
---fFZTthrItrZZUrJo--
