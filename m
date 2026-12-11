@@ -1,59 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984231;
-	b=TBCTn4dfYrGyHqfFggh+k//3HuAm4k09xBde/3uS8LlC2gVjEboI8lEopZKlQa+i0Bla
-	 DbQf2MlrLX2EG/Y0VPkOmX5K8VFjlJJ7/svZ+BeCyyHiVE+/WGnLe/Y6jjJgaKrJ8VJEb
-	 a2YpnM8xUMA6AN+D3KCY1ErvERLc+ab6koSe8Pj3KrN0ZpNzdByFOa2QtYQwC7pwOSzAt
-	 bl8fIVj5LWUKRizyrq94O5iwdBP2LEkGQUwhtZDwNSrNrT7rnv82pQgTPCs9sKqQhWAlj
-	 kg086T7HY5BA7SawFGRy7OUlsefO129xzTtFiDljeR0Suf4UNxZXIJaJTU8TMn4xdkA==
+	t=1796985924;
+	b=Dxt8DxkDEQhW7yTra/y4881RduNjrOvNQ0V4Ff6snZFMQhJXhUppf+5axXUjSNKgYHkF
+	 wUEW3Qd+Jcu5Eo7H3OfI/ZvlCAMLO6VnN3/uNz9IFSwpNOhgJq4mqSXhZN7QYwZii1fLz
+	 Gxt+9uiH9RA7uV5XMxua9vlrIcUIBBRcSInv/m7uwIyLn+/PuW07I2PgEeMoL1wQdArvB
+	 tbCAWTkfmJYauAIXO6mIdMGsScFaT5werf+khuddTa1KZGZiKZzUG9XEMrSU4x1Ac0lFN
+	 +zn+dDb/b1ve4j52d57atW9X2GyPmefflc+GhBFG5Ro919vuYVFvTTRmmvLT6F1dRdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984231;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=q+8csmzeMpHBJkTvz8SV+xUW3D4yWodDtRuZNWoQHHk=;
-	b=plUs/wvqpRxvMnRWTw6FAuOLVJmQcY7WtphNMKlTr5Gu63WbETk4QAWtbWJCBrNSDlKr
-	 fpiexaTzp2diE2lDlLgf5pJ9mRh9raH+2h56GnD5qzVCMByP8ABQlolgPuzoiNcz1geIa
-	 PMJzP8p5IrL98q3ALFK1TXZwm2mM7qEo4DdEOy9c4Zv0rm0E+YNtHZKtbIvgVhMr77jjN
-	 IXAWrt/ezA2YBL8+mwh4sWuOgu/tnQOJMa+oPY227O0VcqJCNHLCmO3DK3aZPdWQQ1CI4
-	 trQ28e2H3kH3ws0ls/Cy5X6m42JyQPNwLIT/LDcJWZt5NsnrYlRw7wnUnc4xT9bDUEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985924;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=pJHFpu3ytCaLGrtl+gNZNBbADrnX9q2lFNE/sglFe68=;
+	b=Rv7V5xyfZJOx2zBVUDEhqB7RZuumQxLGOhQjoWayOWRRt5KCMCKG0EySeHZEy3H0I3n3
+	 KgAFq/u9LrFqi6ZIzMQ/iNq7CAL6dGTs5jn/GB01WmTOfS2/7bC1UPrBQtRoriC1M++yL
+	 naQ76wQNPl01k4VhJUwsfvCTgB2E9KA35PHTKPZQclHvY0tocADYU618pJZDtkHRu00nR
+	 /3xpu/Jcg9ZQNPYzzdtTibi+36T/QDSlN7CFxNYNbpiU5fkbHvvejLjeLj1htbEztFmpr
+	 m+5IDVwhS5MrEiTULKnHxv2FfbRBZF1Voci5AIm2un6wApfDdNXsMt+IT7onvFCUFUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lPSZzuZQ;
-	arc=none smtp.remote-ip=115.124.28.74
-Received: from out28-74.mail.aliyun.com (out28-74.mail.aliyun.com [115.124.28.74])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPA8ThtT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B70606A6B6;
-	Fri, 11 Dec 2026 10:17:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18B70606A6B6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BFD9606A31A
+	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 10:45:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lPSZzuZQ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796984222; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=q+8csmzeMpHBJkTvz8SV+xUW3D4yWodDtRuZNWoQHHk=;
-	b=lPSZzuZQXXyGS+ZCgwfrqToR67k3qoMImQsUiqpQsT9A0ID6mpyvPxX18IoyRaQJJiqqe8qQ/Ors2+gnIl82i6Y8fvdwDLb/ZdKiH6oQmrVJsahjs+aK63FhN8Rl+kPpbL4bbEnZKDMkEv/rlXLnC04dP7M5PdGOYRfQFUxjvZY=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08328839|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.010616-0.00267899-0.986705;FP=18180275396777503893|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034184;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kLYnitj_1796984221;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLYnitj_1796984221 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 18:17:01 +0800
-From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: wim@linux-watchdog.org,
-	linux@roeck-us.net
-Cc: guozh23@xiaopeng.com,
-	linux-watchdog@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Liu Chao <liuc63@xiaopeng.com>,
-	Guanglei Zhu <zhugl3@xiaopeng.com>
-Subject: [PATCH] watchdog: wdt: bound the heartbeat to the width of the counter
-Date: Fri, 11 Dec 2026 18:17:00 +0800
-Message-ID: <20261211101700.1859987-1-zhugl3@xiaopeng.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPA8ThtT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E27E31F0092B;
+	Fri, 11 Dec 2026 10:45:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796985924;
+	bh=pJHFpu3ytCaLGrtl+gNZNBbADrnX9q2lFNE/sglFe68=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kPA8ThtTAh+g93SNXYRmntAXBPgWNRDajXV8TMiKKyUi+nqI/IIi6dTmtxGxTXtwX
+	 J+U2TIi+lf7k+zI17NOS5ocDJl0JPcih3LqIE+ZOvcVpqxR5YiuatFJbzuWHk4dBI5
+	 Y7pFXhPgAmcTlPizk5HbxrhIPfiWHkAkKsXbZJ3/nhqpJcdAD4kY031KLawlkz/UlU
+	 TEOgKeKt3Ab7lS0E/Nofa+VE2KG5kL5qCdCNrGftM2n2pBdIUZjglncFnD8yvobgm7
+	 LZi3eDTt7KiBpLtv/U2Nl3VL/IW9+Y1KmMm2SKD49sCnCZ2GKrGgqsnmEIXd96q/Gs
+	 PRy6vyvxPUtuQ==
+Message-ID: <sashiko-outbox-263141@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] watchdog: pika: validate the heartbeat from
+ WDIOC_SETTIMEOUT
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guanglei Zhu" <zhugl3@xiaopeng.com>
+Cc: linux-watchdog@vger.kernel.org
+In-Reply-To: <20261211101658.1859933-1-zhugl3@xiaopeng.com>
+References: <20261211101658.1859933-1-zhugl3@xiaopeng.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -63,47 +60,80 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 10:45:23 +0000
 
-From: Liu Chao <liuc63@xiaopeng.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] watchdog: pika_wdt: pikawdt_ioctl() caps WDIOC_SETTIMEOUT at 2
+  seconds
+- [Low] watchdog: pika_wdt: missing Fixes trailer for commit
+  618efba999d0
+--
 
-The heartbeat selected by user space is scaled by 100 before it is written
-to the 16 bit counter of the WDT501:
+commit 0983ba9e6aea6b2f745f22a5d312b7864e4acde2
+Author: Liu Chao <liuc63@xiaopeng.com>
 
-    heartbeat = t;
-    wd_heartbeat = t * 100;
+> watchdog: pika: validate the heartbeat from WDIOC_SETTIMEOUT
+>
+> The user space timeout is taken from the caller without any check:
+>
+>     if (get_user(new_value, p))
+>             return -EFAULT;
+>
+>     heartbeat =3D new_value;
+>
+> It is then turned into the next deadline of the internal timer:
+>
+>     pikawdt_private.next_heartbeat =3D jiffies + heartbeat * HZ;
+>
+> A zero or negative value puts the deadline in the past, which makes the
+> timer stop patting the watchdog and reset the machine right away, and a
+> large value overflows the multiplication.
+>
+> The hardware is programmed for WDT_HW_TIMEOUT seconds and the timer runs
+> every WDT_TIMEOUT, so only a heartbeat within that range can be honoured.
+> Reject anything outside it.
+>
+> Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+> Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 
-    outb_p(val&0xFF, WDT_COUNT0+ctr);
-    outb_p(val>>8, WDT_COUNT0+ctr);
+[Severity: Low]
+This looks like a bug fix for unvalidated WDIOC_SETTIMEOUT handling.
+Should this include:
 
-The accepted range is taken from the unscaled value, so a heartbeat above
-655 seconds makes the product exceed the counter width and the watchdog is
-reloaded with a truncated, much shorter timeout.
+  Fixes: 618efba999d0 ("[WATCHDOG] Pika Warp appliance watchdog timer")
 
-Only accept a heartbeat that fits the counter once it is scaled.
+> diff --git a/drivers/watchdog/pika_wdt.c b/drivers/watchdog/pika_wdt.c
+> index 09fc76aaa0513..6cbfca0b38c82 100644
+> --- a/drivers/watchdog/pika_wdt.c
+> +++ b/drivers/watchdog/pika_wdt.c
+> @@ -196,6 +196,9 @@ static long pikawdt_ioctl(struct file *file,
+>  		if (get_user(new_value, p))
+>  			return -EFAULT;
+> =20
+> +		if (new_value < 1 || new_value > WDT_HW_TIMEOUT)
+> +			return -EINVAL;
+> +
+>  		heartbeat =3D new_value;
+>  		pikawdt_keepalive();
 
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
----
- drivers/watchdog/wdt.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[Severity: High]
+Does capping new_value at WDT_HW_TIMEOUT break WDIOC_SETTIMEOUT for
+timeouts above 2 seconds?
 
-Verified by compiling an x86-64 allmodconfig kernel with this
-change applied (zero warnings).
-Requires the ISA WDT501 watchdog card; not exercised at runtime.
-diff --git a/drivers/watchdog/wdt.c b/drivers/watchdog/wdt.c
-index 71517a9f8a7b..14cc17a2b239 100644
---- a/drivers/watchdog/wdt.c
-+++ b/drivers/watchdog/wdt.c
-@@ -182,7 +182,7 @@ static void wdt_ping(void)
- 
- static int wdt_set_heartbeat(int t)
- {
--	if (t < 1 || t > 65535)
-+	if (t < 1 || t > 655)
- 		return -EINVAL;
- 
- 	heartbeat = t;
--- 
-2.50.1
+WDT_HW_TIMEOUT is only the 2-second hardware reload period in
+pikawdt_reset().  pikawdt_ping() runs every WDT_TIMEOUT (500 ms) and
+pats the hardware until next_heartbeat expires, so timeouts well above
+2 seconds work, including the 15-second default WDT_HEARTBEAT.
 
+Rejecting values above WDT_HW_TIMEOUT breaks watchdog daemons using
+standard timeouts, even when writing back the default returned by
+WDIOC_GETTIMEOUT.
+
+To prevent heartbeat * HZ from overflowing without breaking longer
+timeouts, the upper bound should be a software limit (such as
+INT_MAX / HZ) rather than WDT_HW_TIMEOUT.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211101658.1859=
+933-1-zhugl3@xiaopeng.com?part=3D1
