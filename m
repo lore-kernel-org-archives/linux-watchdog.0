@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998270;
-	b=dLnD9bTmshHRiBtX/nJZ0Q1mBu22lSRYSmCuo+6qMAcIlBuNn/I7Cw3Sgyq2sxnk5oPS
-	 2kvrof1A/m1mSRViYo+MelYflKG56UTXUmVt7QAS6dDhAYIYtLQimp+rV5Hrgm+SF2aoT
-	 sqMm/ST+nBhLZrXVSDlL4o+hIv1yEJda7AudzCF+XKrw91jfFHszkF5W18+98ke+/bnkM
-	 zSkyl8bsWNLc1CwJjwmYD6BD7dKPDm4/Mcb3+NqbCP8yHGH5OFwTmPLFxuwINZTXGmVi5
-	 /U8yuMG7j760j3/Tpa4KqXMp9WENSAuf8JtYroE6b9/cug0GBdf7TdwJVqzs12s3oCQ==
+	t=1796998379;
+	b=olIWn6pvnAW7x2ir0TAh/DxB2rY5vG8BIyqfK4jzMk83WqNpjHSjQUS18Ma5bLIyRA30
+	 R8PmRz7iw/t4SfmWDC1kpGmskj9tHGjF+kVGV3Bz5JPX8BOg6x2rD1PCM61Dc/KaEcM5q
+	 r8JnWwu3Z9e5BXK615OFiDCtlO7miPpdhkrvDzqjHr239/Sa8p6T454EsEAf3GkOhFImW
+	 5NwmiYbP6q+Pc3dp/qT0TOrbWDj8mXHGIpFb62y0XLuDqHrSM1b2ryv4NpbcKR3Z7XlHk
+	 3ZJ3+VKymP+hGycsJ5xnX48fEbgzl3MHrdhikMC+dgM9hBUwV7e2ohFb2Awd7G/W5fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998379;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
@@ -15,68 +15,66 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
 	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
 	 X-Local-Domain:X-CMAE-Envelope;
-	bh=nJPK/xyWi0eVb7xnvUKBcTX/KIyDGTrSlSCRzx5WHVs=;
-	b=3SHlKnpZ3VVaJt1f4PQXl4egmvFelI8GWOoDBp8K7zXlQJDhh+AVs0dWh05NkiBS32uw
-	 feBbcHu+M5ckCUmEJ6hEIVbs/lByHIxmuXCpVjwKMTPLf9QVwrKAbYugamJvdZA9dRSMA
-	 aH/Xis+4902ljlpEBivE3W9eNIK2FFw41PyED1frZBj0hcEBkZqaJCa0w55flYddkT12H
-	 PQahC7CMhV9a188EW5k7+OIzfHrJGKi5uZCTGF9LLmocdnJtARUzHn+/Toy1ZW0lI1tDD
-	 ORJu6ioK6aemGJt4eISrXWpdzRDn4MEKLYdCrUVIASkjT3phsSEe43gbH2AggclItUQ==
+	bh=pf/RVeOy6vJKonkZzaKP76+vNTF796R2VB/KzzRpiB8=;
+	b=CjXr6em9250jSeUEP4Pqpm3v1weRQK5woNqFU6knBEbE/1r+dRYY5wh8mzz0WQvAFjl/
+	 8YGgBiOX4cYcIaYDw8TQGkwS0jdOSv1qCtTFVVIMB7mZbJTh/xHOVNL7/0GY7J8M0pZmy
+	 Rcb6QGfh/xoVuj/7RRJnH+dyI9bYk+1r5PrY1ZSjxCmLot6OhqGd6na7OUXyHPt24AtcJ
+	 51v+3wyZlz+WNSD05OgWj9F8XWK8HFpKkSi9DcpUEW5HOzGcRSxQriWOdrQAuURJN3arK
+	 f4EXno5oKYrIjQR9obPzj4pM6xpGmH+ALkS5BETgFG+zm5ISIQEopf8np78scWcbIRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RdtpLIzz;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="AwPax6T/";
 	arc=none smtp.remote-ip=35.89.44.33
 Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF49D606A31D
-	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 14:11:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF49D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F16606A31A
+	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 14:12:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3F16606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RdtpLIzz
-Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=AwPax6T/
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
 	by cmsmtp with ESMTPS
-	id c1FgxtL5gAR1ic1L3x5afU; Fri, 11 Dec 2026 14:11:09 +0000
+	id bmBJxqNRZAR1ic1Mox5beI; Fri, 11 Dec 2026 14:12:58 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id c1L1xyXdUYsqSc1L1xe1VI; Fri, 11 Dec 2026 14:11:07 +0000
-X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b1c047d
+	id c1Mnx21iIhDA5c1MoxXU6Q; Fri, 11 Dec 2026 14:12:58 +0000
+X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b1c04ea
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=0Y1Ws8CkgO-oB3N5obcA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=EgahoUkMAAAA:8
+ a=CS_KMxyOk4FwdYC9nhwA:9 a=CjuIK1q_8ugA:10 a=D2SkTF70-_n5gOfERQdM:22
+ a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
 	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
 	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
 	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=nJPK/xyWi0eVb7xnvUKBcTX/KIyDGTrSlSCRzx5WHVs=; b=RdtpLIzzyAbqyULfxFoaiscHu8
-	IFE1fXpgeAsq+tjMSnyPlTr2CIB08ZKvLopEI36DsPyqrRvqGfmwAIku40uQ6vFdj1Pj7Sniy1/P0
-	vHc2IKs/5K2DZxBrqRC3+G9ApY1lvmXsEn+8SbDd75cc86yoxubsyCb8EmYC7pg3R2kF8Jmvd5lzB
-	52qVw+a6Sr3/j9pHgXULhAX1C3AL6wt4BKHOgLkVNkaGQsg/nj0TZGPStkoyACB3mzmokHHoxmOMw
-	6BZ3CyfXV0NkEsycFLGjH7OmXUXNxlcuti6ilbqdCTIuZiLPFyuQkLQKWTed0xybIx6NXTPMXl+W+
-	fMYp6HEA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:42902 helo=server.roeck-us.net)
+	bh=pf/RVeOy6vJKonkZzaKP76+vNTF796R2VB/KzzRpiB8=; b=AwPax6T/gJlOu4FmIgOy1go+gU
+	P1vqf5CLQExL8fbsd1LckiGrOweJtN7PvWmuBwxVPjBdN1P0+QPZ7SyqqrV0pJAXt65DHI5qFOAYT
+	hB2swyVpoT5tSc1UtsW8g6gClWNPF85DdxNHWMJ52FDeRemtPSa3p6bhabIJXB6jGa/Tb7F9EEJPV
+	5cR3/HhP9H3M9V7+WvRlkS3SRVPB2eozFv0Qu0+W7G30YvaKVPX5uxiZqCKnfD92IdIctC3aEENQt
+	pQmbbJwdqMyMmmO3I3k0bv931QK77TM02/tLFJN47i+D0AosBJ0WuhWpuEhUFvAezlCQD7AwvLn4s
+	oIynGHAQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34592 helo=server.roeck-us.net)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xc1L0-00000001LgO-3vLw;
-	Fri, 11 Dec 2026 19:41:07 +0530
-Date: Fri, 11 Dec 2026 06:11:06 -0800
+	id 1xc1Mn-00000001MZh-2PC1;
+	Fri, 11 Dec 2026 19:42:57 +0530
+Date: Fri, 11 Dec 2026 06:12:56 -0800
 From: Guenter Roeck <linux@roeck-us.net>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-watchdog@vger.kernel.org,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	imx@lists.linux.dev, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] watchdog: imx2_wdt: request the pretimeout IRQ with
- the clock enabled
-Message-ID: <e1841bfc-3dcb-4f9a-9194-8112334fe128@roeck-us.net>
-References: <sashiko-outbox-263037@kernel.org>
- <20261211122440.1167525-1-yuanfuxie@stu.pku.edu.cn>
+To: Guanglei Zhu <zhugl3@xiaopeng.com>
+Cc: wim@linux-watchdog.org, guozh23@xiaopeng.com,
+	linux-watchdog@vger.kernel.org, joel@jms.id.au,
+	andrew@codeconstruct.com.au, linux-kernel@vger.kernel.org,
+	Liu Chao <liuc63@xiaopeng.com>
+Subject: Re: [PATCH] watchdog: aspeed: bound the pretimeout before scaling it
+Message-ID: <7da22365-e1d5-4efb-bc63-7a71f4472eed@roeck-us.net>
+References: <20261211101656.1859897-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -88,7 +86,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211122440.1167525-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211101656.1859897-1-zhugl3@xiaopeng.com>
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - vger.kernel.org
@@ -97,35 +95,38 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xc1L0-00000001LgO-3vLw
+X-Exim-ID: 1xc1Mn-00000001MZh-2PC1
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:42902
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:34592
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 17
+X-Email-Count: 24
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfCDIJY35Yq5zgt7gPf21O23OtwYQWLypjOtT/0iXVO2t/3GGgiYXM+XFQ00Z1vwplIySD3fZU8hC3+E5sf/z1N/o3/JTKSxORKndjaMRj7ldGaigHvWj
- MvC0H6AdU6bV5XQZjtjU5yzva1D50HeYHG6Lke2UXq7t4oB+wdKLDxcURaJWvYJlaX8nGFoeRSEqQTdku1FAdog0qJ1XVJFX8idnoBt+Wrkh0UFA2/ayFBfL
+X-CMAE-Envelope: MS4xfMkDJtoCKu2xlMLzEoh6PlOoAc7JRPKKIiVuLKcx/PW0mvb68iVGq8hEkjrgoBK4OIahq/Nvkad6myc8Ky2oWNcabxq9KxMi5BdU0VNcf8cS0K91hq6Z
+ yYvYLWH6wlqHgHdlSmJZMmkJGDCu6oedfL+MxKFRPyxbNw7dW6ou/XhRI6ZrHyVx8hWwcHhxiNlGnVNI7QFT64h46KTNeHgSLV84P8jihlXEsHSGgMDXiXtR
 
-On Fri, Dec 11, 2026 at 08:24:39PM +0800, Yuanfu Xie wrote:
-> imx2_wdt_probe() requests the pretimeout interrupt before
-> clk_prepare_enable() and before watchdog_set_drvdata().  A pretimeout
-> interrupt left pending by the bootloader is delivered as soon as
-> devm_request_irq() returns, and imx2_wdt_isr() writes IMX2_WDT_WICR
-> while the peripheral clock is still gated.  Registering the IRQ before
-> the devres clock action also makes teardown disable the clock before
-> freeing the IRQ on probe failure or unbind, leaving the handler able
-> to run with the clock off.
+On Fri, Dec 11, 2026 at 06:16:56PM +0800, Guanglei Zhu wrote:
+> From: Liu Chao <liuc63@xiaopeng.com>
 > 
-> Move the IRQ request after clk_prepare_enable(), the devres clock
-> action and watchdog_set_drvdata().
+> The driver stores the pretimeout of the watchdog in a 32 bit register
+> field as a number of 1MHz ticks:
 > 
-> Fixes: 39487f6688a5 ("watchdog: imx2_wdt: add pretimeout function support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+>     u32 actual = pretimeout * WDT_RATE_1MHZ;
+> 
+> The pretimeout comes from user space, and the core only checks that it
+> stays below the timeout of the watchdog. The timeout itself may be as
+> large as UINT_MAX / 1000 seconds, because the driver advertises
+> max_hw_heartbeat_ms. Multiplying such a value by 1000000 overflows the 32
+> bit type, and the truncated value is programmed into the hardware.
+> 
+> Bound the pretimeout by the maximum that can be scaled without
+> overflowing, the same way aspeed_wdt_set_timeout() bounds the timeout.
+> 
+> Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+> Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 
 Applied.
 
