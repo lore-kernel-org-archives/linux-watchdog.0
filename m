@@ -1,80 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797028759;
-	b=HDLSXxOkk6pFokdDhRP7Iv4Z77j+/ObDzZIbCBe9mI6y9B4Iul7SjZV7DgFVLI1l0+hr
-	 KtoMcS35ewIUc+anSRk0IN5hFuLe84zvDdZmNIY348O+ikimi+ryIAYqtGdANOiCdVP5x
-	 lDIElc3caYygrGIwx6xdXc5iP0ScLKcj0r53PcUP04grY+oUtH3RvtZh92mNAo99l0ck0
-	 voSRGrpPSYjlUs+jj18RrL+Dfy6B0FLJuJt0ai1MIXR6oIjtD8N9TjpurHtFBk5tQZCrW
-	 hZSH2vWGuuLNgpy7LgiiQUhg1oq0EedQub1fTlRUp7v48EARVKUlE5JZGulVVAkBSaw==
+	t=1797028762;
+	b=HG3djLpuACm2tDFpmq80dlm9IyJw0SikQqm5KE8fdIpBgLiwNkPt//AW/3veIzfFUA0r
+	 iM4mQji539CMAWrB+NeoXJOid85MJTNLuOsVrshyEHh1Asix21k0t8fDlwXJnhsQaXD0k
+	 cmvQSWZGXwT8NHC0hpHqpUvyhPwaQ+RZsusQDP1xRoS8HcblvL3PMDAL/CxYUhCdrAsXZ
+	 kNK6N0kBvweb48pdgJ7HIFh6uviim6aJkihjwFrSmWI78JxTFgBuJr2I+/2vrtWFwvNn6
+	 9hR8o31iQiDQoeIONfvU33bhmMvpiNJZoEm7PYUMdEs/BM+rOHgNhAGEcHW+Iu6e64Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797028759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797028762;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=kIrPHXTzOylCJz7qP/hzDartCXJypTN6d588gKlFSNQ=;
-	b=tAjAW45dOenegRY3IC/u/ZnNSaQ7iJiqqHGH82BGNgEQ+hwjUaUrWcGi5hR4Tdetzghi
-	 AjAgkiI5jXlrJVtlEYmFMlVlR56kYm5Y93GmtOg9fNyBmRHEer7Vxo74X5GCDmedUNyhm
-	 e+LxQz0q5o21XLE2SS5Tczo+heuCiiOqjkI08X3W3n9IxxlwsXAfPPkLolvJI6IAuetei
-	 STjFBZat+/pRxgBfadkEfsexm58xDkrFaw6aVie4Vd+cJLJYB1gtCiztT+GKcCkb28pzc
-	 +MNsPRxLPpGlo9vPl/TQmRbTrB4z/MpcUQz/RNPDfVhBATgYX5TSj9toM3OH0csa4vw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5KAp+jYu1hf9EvixZ0XvVv2oxsUAAfAyKWYBGqYylpg=;
+	b=DL9dJ1+RvyXrqCoSC0cqzyJTW2/1Y7DnGKQsXtrN1OELforT8sSIROkMMgoI4OMYndNe
+	 jRvaLkPa7wo9BJy1FouSxLeZmkVwtv+kR4zBsx5btYtmXs5fUL/4mvuTyrbrTRDeNj35C
+	 CgfLWlGw74kj7+x5REtPDGpuSX5pegbeTi0KAua1iEKpdxM5DJCfApSLIVcaJSPjDIGn3
+	 DREJZmpPqK9H6F6e5cT8GbqcYYnz/8Wub9R60i2CQtutrNhOnf68Kzg6qWOGCuP0QOHLH
+	 Zfk+MMem3M9iecykvgHqB6xj04T/BEzKSr1TCaLoVnI1r4mtudhQI2pODvDyZUV1TYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gTK1ODi+;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UNbbBXnQ;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7321606A327
-	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 22:39:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7321606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D49606A684
+	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 22:39:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6D49606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gTK1ODi+
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so917781a91.3
-        for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 14:39:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UNbbBXnQ
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so1003661a91.0
+        for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 14:39:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797028758; x=1797633558; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kIrPHXTzOylCJz7qP/hzDartCXJypTN6d588gKlFSNQ=;
-        b=gTK1ODi+dEANUf8Pm39OaFzs7zO1fcFUkFnPcH/FzcNYnWg1yDvnDVTxRBebi6gHi+
-         QEWEJca6M7ensaz2GJOZzpifyHnl/h9HSDjBTlGwMh7rGMaOD2sNnyuYWrE8EbYouaX+
-         IOHtrzw1oMwmZK28fX8BrrG32MKQKgdXj1JtZ1u/vv1a/hmgDNulZmSgn4OBIP3pJeh3
-         Y1IZ7ANQxJB4NUFqa1qqEEIPzjTKmv9rWe1XmohmCiQ1pLGVOdRoIlQRlQ/NISvhh/0f
-         xdODyQjb+qx8E5j0rzNm6vq9bKlpOX3fWfMJwq566QT1aYPPLy244aCSHcB8LDX4P26i
-         ceaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797028758; x=1797633558;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797028761; x=1797633561; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kIrPHXTzOylCJz7qP/hzDartCXJypTN6d588gKlFSNQ=;
-        b=0uG/vyE5KaJy4OD/csguoodXiYQ3Fw5CM76m7J5MmX4Y4eJ7Yp1X9cOnSDi3tk37Ns
-         yNaO+VmH1bia+2OZARqa/Xs9N6mu9VjIvLsJ1Ruo78C8kxwZPE1KmDvWZKdHCkGzrYlj
-         54iU5VcUj/hkpgDSZJEJedy1QLHvcrfvqRGmn++aBOu1Fv4ibgkM5ZrCywCFS3GlfIE1
-         nCLXw5sDYOn1+VbNcpOSuxApCKx3flVbgq1kPYS+oSKc7U43tz+j5sQ+zV0LKB4Y8VXz
-         xNecptl+M9bjSf8RHbsSx+MNZlj9aO2d6pRVCaItFcgEgjEz7LeCC+bfE6PoUMDmlV3R
-         wu1g==
-X-Gm-Message-State: AB4q+uHgFMuCmVFtQBo+uPkLg9GPiAngtTyOH8ywqheuok0CG6zNpGZo
-	L+U4j1TDX8DXgDaIv++UEvsPcrB8XWWH5Di1O7kj1rvUS+CXjFi2DaVcNR5vWw==
-X-Gm-Gg: AZFdTZdNCIMvFLgDoMKJMSSV6d+8qXxImBjHmpj7uUx+UqQMrLWiixaguWOZ2T4Zmbj
-	Vmxm2e76nfQY0v7hAfcFbx9eWpazs9ITII85Lrr+qJCDxELhYWK2P5CS6KjBJCWctiDuu0PKuZR
-	wdlvarOLYjsUh47v2AwHMvvzUlwiouKvNx0sBScMTM0uM5t2IJY74OvM4zxjk7Eyb602j+w0H3Z
-	qQhDtECKg35mEC/FUFlMD9bDuFEfLFNLPjufHk6Q1WfUg8/5InpioUdIBq5KwJIeChcCUzaZrKJ
-	aclQkBx7GdWp1JCh9HHdEkNN4wn9fXPObypwU2fMpwPaqNvWfAB1puyrtW2hvtn8JpK6IT7TN9N
-	LAg/GIo0E8nCF54sf/NMdTh7ONXwgDgVz7uLAJLnjumowWyWfD5AKRVjpmfoOxCVBX3Xr61eapd
-	unRyXk8vAGw3pBGOGeYA37pO5xhKkhADMYceVM7V7r89UDnQ/ch/tqZE7acpvkDEaLUfFo6Xqpw
-	WNakou3bD5pOBq/tOV0A/GAlmzQ0JEmn6GttVC/0ofLFWBcNiQVgKV7642Rrt57q4Xlaquxdas0
-	T7gYAp+qBokKxbnMUPFBEl/rb4rVgtXZwAyQ5u7v+trdbzEmHpoL1b3p
-X-Received: by 2002:a17:90b:2d48:b0:3b4:bef:9bc7 with SMTP id 98e67ed59e1d1-3b8ba1c732bmr3398756a91.7.1797028758058;
-        Fri, 11 Dec 2026 14:39:18 -0800 (PST)
+        bh=5KAp+jYu1hf9EvixZ0XvVv2oxsUAAfAyKWYBGqYylpg=;
+        b=UNbbBXnQzo8nwgR1BY11DgGK+0tjVJx6I29djCOlXC3g/bk9dnJgQfq15Figzlm+UP
+         IQfIefBnrlEaIZlNsC/s3aSBPAgHMPM2AcKzs16BhLCA86GEIZBclNk7NzijkH3uZL53
+         O+Ah+zosdgZp2O0Wj3RFU8AHRnqaO4etD/hrYdFrr8DbGsWoRZQGiCwBip2lzHh2zVQK
+         q3yKvXU4Q3Lub3YakdK40PprfFzQAt3dyyO12pNIfztBygsuHmQXdAf+0PxdQMslx3yS
+         pULhDIBfOvSDijhJ6adTWXIh2bC4JyuPJN7i6WP9w1G99kRm8EAAichLWYaSajOHHN8j
+         tTSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797028761; x=1797633561;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5KAp+jYu1hf9EvixZ0XvVv2oxsUAAfAyKWYBGqYylpg=;
+        b=VDuXbwj0uddBIpaPz7t4HvYJy9oSV3QNxlkaD4WRrhVvlZ9qXJ1PRMuHf7/wnhi7OR
+         FBn026mnX8Eutvznu6h0wvnux/UzrWWN/iEsCKDW1QkjzxzEpDDf85QgTcMZpveofSrJ
+         AVlmJK3FTqlIpXEIs0bfDf6JjbRITORqdnzK/CjqpDcW1sE5lZBFfrimHmeLycSem85g
+         0Esx1asUNnOdUWKom47YRkrAF087/E1TXd64QtIaXnfMxF8McJ29vCJzhM942HKXmkCt
+         ZJRnXURRpxtqioy7uhSFO/uWW2qMbPbkJ3Q9n9v0fksLv9o0tDKYXH3X1EFbBPQHoDUQ
+         9ZNA==
+X-Gm-Message-State: AB4q+uGKigKf/J7znWPOD6FAZACOTzJO1gxYw4Z9Bc336tMmq/4MtprU
+	/BcjacXGHoiS0UQqtXVFuDkvHZXS8IpKEC8gTwT+schA9GTCRw9rR+9e0YkZPA==
+X-Gm-Gg: AZFdTZeIZ0Du6Dabt1sbgN2ymUZfJAOQJU7Vs7Vt5+onJm/YTZDha4L/mtoH529Z5DR
+	sKFShRZ5hG3KYySRNG+hj20ZiO2DAJENlvWVR8V7V3JZQt7HNisT0V95OpH19/4Z8+1AU8ABmgW
+	xcLpq1DcPbjq9hiiLCLfWpv7Rbl2+Z7ooe/1JHyA6BfXkNMcPxuYRuf+XJ4N0V2GpEvRNvRFcaS
+	D4X2rn6m1jPMk5D4rbFhZLMDw6N1Ns6uP8FK+84QmmXPbJcLVlna/MBzT3Rmh7nZUrVO7Ytmclz
+	kuayEjLTOl961ybkn8/L3rWvhtnRE/q2PqU4U71ybWuIrCOCDYtw0Qkxj8wxBEUFuEeUClkzlxA
+	paiLNt4wY98CdVRzDyezq54O4586x2yPTOTelQjkq5JH9I6MR3QNIxpkgarWxrEaWfuyGFRuOn+
+	xsl++5sIw/7BCHNM2b7BMGKCeEQgEygoKIgTBoBDPwiVt4CHdMwcZkahfYusMDvEzAIX/OJbh19
+	MNmxVmlb6Y3rnz+osCg1ApzJOlFicXQzBkig/kHyVbBADAtsK5uyfbnuuKrgFM1WaFWQ+ztadLX
+	Zj9iY+9V06TeRacpC57ScdE2rYk2vL1j8No8mJOGMfyRPelK9vNqxTUA
+X-Received: by 2002:a17:90b:57eb:b0:3b4:d4a3:3a47 with SMTP id 98e67ed59e1d1-3b8ba695635mr3679152a91.13.1797028761100;
+        Fri, 11 Dec 2026 14:39:21 -0800 (PST)
 Received: from d.home.yangfl.dn42 ([2a09:bac5:661e:3050::4d0:31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bedf0949sm5537475a91.2.2026.12.11.14.39.15
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bedf0949sm5537475a91.2.2026.12.11.14.39.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 14:39:17 -0800 (PST)
+        Fri, 11 Dec 2026 14:39:20 -0800 (PST)
 From: David Yang <mmyangfl@gmail.com>
 To: linux-watchdog@vger.kernel.org
 Cc: David Yang <mmyangfl@gmail.com>,
@@ -87,10 +89,12 @@ Cc: David Yang <mmyangfl@gmail.com>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v3 0/4] watchdog: histb: Add HiSilicon STB watchdog driver
-Date: Sat, 12 Dec 2026 06:38:43 +0800
-Message-ID: <20261211223853.1543818-1-mmyangfl@gmail.com>
+Subject: [PATCH v3 1/4] dt-bindings: watchdog: hisilicon,hi3798cv200-wdt: Add HiSilicon STB watchdog
+Date: Sat, 12 Dec 2026 06:38:44 +0800
+Message-ID: <20261211223853.1543818-2-mmyangfl@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211223853.1543818-1-mmyangfl@gmail.com>
+References: <20261211223853.1543818-1-mmyangfl@gmail.com>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -102,36 +106,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The watchdog integrated on HiSilicon STB SoCs reuses the register layout
-of sp805, but deviates from the standard sp805 in several ways that make
-the existing sp805 driver unusable on these SoCs. Add a dedicated
-platform driver to handle these SoC-specific semantics natively without
-regressing generic SP805 users.
+Add Device Tree binding schema for the watchdog controller found on
+HiSilicon STB SoCs.
 
-v3:
- - drop "hisilicon,histb-wdt" and corresponding descriptions in Kconfig
- - reorder node properties in DT binding
-v2: https://lore.kernel.org/r/20261124012755.328774-1-mmyangfl@gmail.com
- - fix issues reported by sashiko
-v1: https://lore.kernel.org/r/20261122065549.3265519-1-mmyangfl@gmail.com
-
-David Yang (4):
-  dt-bindings: watchdog: hisilicon,hi3798cv200-wdt: Add HiSilicon STB
-    watchdog
-  watchdog: histb: Add HiSilicon STB watchdog driver
-  arm64: dts: hisilicon: hi3798cv200: Add watchdog node
-  MAINTAINERS: Add HiSilicon STB drivers entry
-
- .../watchdog/hisilicon,hi3798cv200-wdt.yaml   |  52 +++
- MAINTAINERS                                   |   8 +
- .../arm64/boot/dts/hisilicon/hi3798cv200.dtsi |   8 +
- drivers/watchdog/Kconfig                      |   8 +
- drivers/watchdog/Makefile                     |   1 +
- drivers/watchdog/histb_wdt.c                  | 305 ++++++++++++++++++
- 6 files changed, 382 insertions(+)
+Signed-off-by: David Yang <mmyangfl@gmail.com>
+---
+ .../watchdog/hisilicon,hi3798cv200-wdt.yaml   | 52 +++++++++++++++++++
+ 1 file changed, 52 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/watchdog/hisilicon,hi3798cv200-wdt.yaml
- create mode 100644 drivers/watchdog/histb_wdt.c
 
+diff --git a/Documentation/devicetree/bindings/watchdog/hisilicon,hi3798cv200-wdt.yaml b/Documentation/devicetree/bindings/watchdog/hisilicon,hi3798cv200-wdt.yaml
+new file mode 100644
+index 000000000000..189eeeff9328
+--- /dev/null
++++ b/Documentation/devicetree/bindings/watchdog/hisilicon,hi3798cv200-wdt.yaml
+@@ -0,0 +1,52 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/watchdog/hisilicon,hi3798cv200-wdt.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: HiSilicon STB SoC Watchdog
++
++maintainers:
++  - David Yang <mmyangfl@gmail.com>
++
++description:
++  HiSilicon STB SoCs integrate a watchdog device, which triggers an interrupt
++  after a configurable time period. If that interrupt has not been serviced when
++  the next interrupt would be triggered, the reset signal is asserted.
++
++allOf:
++  - $ref: watchdog.yaml#
++
++properties:
++  compatible:
++    const: hisilicon,hi3798cv200-wdt
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  clock-frequency:
++    description: Frequency of clock in Hz
++
++  interrupts:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/histb-clock.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    watchdog@8a2c000 {
++        compatible = "hisilicon,hi3798cv200-wdt";
++        reg = <0x8a2c000 0x1000>;
++        clocks = <&crg HISTB_OSC_CLK>;
++        interrupts = <GIC_SPI 29 IRQ_TYPE_LEVEL_HIGH>;
++    };
 -- 
 2.53.0
 
