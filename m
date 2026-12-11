@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986108;
-	b=Vn1EZ6eOX3yXNYPN1B5GQl1f0ti2d1DDMZJqVXX+wFGjmrr2IQJcp6HGIvxVlN6vYgtl
-	 a+2LWbXYF6YVjFvLSgnu6+d0oVPLLiA77Bu1TOaZ6IfSpNTFv4+o5cnl2ZOnkadG3ocG7
-	 4McAElgDnuS0zE2p1FiUVIhQN2zIeXFCoKKh2dEj9qA7DorlwAqePe/XFfaBrqG++6KGZ
-	 PB8mabxxo6eSp+Au5TSi+nlvOAEx7jco+OXagvG1N9fM7ruEAEJ/1WEbLijDXY9+uupKt
-	 ZGL7amKA7j42v1uxBqCbq168Mp9feBoZg4KefR7XYKwjfv6l8cF1Dp8CrLGEwq2XVSA==
+	t=1796986154;
+	b=QkE5xmSyo+9LthqkL2CeI9uiFhY/BTnptANZ8lozx+vwD7RXaTGjYhQGLh83RzidjzBm
+	 SlCh2fLw0KhFIpFZ2g0f+1KzmnsoZ9KIS/kTWsPcKpKpStRgSADWrRWGY/OrNp2li5KXg
+	 oL8GWkARHjyc9aSisnqH9Tzhly2TIu25XNroH2DHEUI2UKYiJVEhRDNJO+RzSflHw2Et5
+	 L/skdrAWYiHVvKtm0iXbPURypnsEkyk2Q+heJ+frUpyu3mjZqpNQjtPb+r2uvxTocAEZa
+	 4gLQ2s45NN2OFzNUTE6oeR3AQY29nrktmRHBHiVuCH6WfhuoVpm9qHSKaYfrlBa/deg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986154;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=6kJlZvAw2wzAtars8kboERczLbzXDg15+54nYdalIAQ=;
-	b=kU591EnKHL+HcUtKJYkYy2pTCKsDVQKXdiUyJhL82X29gyLRcx+DHXn4n0zic+w/dcqM
-	 umQ0faXRa2lHwSbUXzZYSX70ywb8k6FMEAftlbxDfOIgzvb/u6o8bl35CREGzBWiMh9lK
-	 iMx+FaZeBWCUfAgV9KWVZVebQABkvKfLO8CtoAIt+4hr9RhkefHKJ6w2XegpIvtdKReJI
-	 xbvqt/+IC4Y9yKA5rrOb3nrzgPr+e2Sx02MWe3TardmwoVZgHCJutIV5jygYTGiYq7c73
-	 O1kCLpPMyZ6WW5w62QN2pLO94TR5vS9a/2yUYRE2Mq0hEg78B6ujxhQgCn5Yz7kKyLA==
+	bh=urtH6Ygpoje113X35QUx6zutW84n/+7OpA79oAGtfk0=;
+	b=We6xrYdqgCW4iT/3Z9ipZpkhG2QrRY/aowpTfpQUUHt9d37N5J/ixZ9QsYT71hsvr0tZ
+	 eoebsMl/VQnkjL/QL1cezMF2eP0M/6r6aP4xQKT8kV7dLxhOVCukl5EEtBD1dlafrdcLW
+	 SdUEd/2UNcSxPpcthtR7lX3XqZqGkHnh5Q1wtgFZ3wtl2a7IfS/YVecybsle7+PKJQpvL
+	 usYNmMHKiz4gtJf5wxwd2pt0lVo/yFNrjI/80a09tCbF3wpuNQkhVpYj2egf99aKP59aw
+	 /Gyt1mwSZuTqjiQ4Evy5MfmRE/2yT+H6y2EduaUQoSqmkDPDScWSN3gzA6VLBusThUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Taz/flNK";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n/QragMv";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D8D606A327
-	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 10:48:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F840606A31A
+	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 10:49:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Taz/flNK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EB851F00A04;
-	Fri, 11 Dec 2026 10:48:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n/QragMv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D3A21F0092B;
+	Fri, 11 Dec 2026 10:49:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796986108;
-	bh=6kJlZvAw2wzAtars8kboERczLbzXDg15+54nYdalIAQ=;
+	s=k20260515; t=1796986154;
+	bh=urtH6Ygpoje113X35QUx6zutW84n/+7OpA79oAGtfk0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Taz/flNKmtn+4pphNUvPJ2AafZL/9iSwXB7kkUtiqVu87ZFWkD1kXV7u47yskj+aS
-	 Q1JUSsPyaL0ZdyvaMz4m9YnaYB4TrCRqvijsrpsBuPaTEdEtxNEO5jcNI295wXLGsd
-	 NmsH4yKs0jS+omq6zV7JbEKSMWG6TFYnajFmEKXAq0laPkNboxxL8F7moYj3URTBXA
-	 GU45EtVCVFXTvXFLITbenR7G7W03vS8kgWw4ASSasDn2DTRJhoPifOOrsfOYFC3syA
-	 s95eINJI7BqrlGwmiRZ7SzXV55jv2wEaDx0XuzV1XBya0gE8Qa+O1vM5OGpp6Rro4O
-	 K3Wxkbnl9O9Mw==
-Message-ID: <sashiko-outbox-263154@kernel.org>
+	b=n/QragMvlQ127piLVbF+JCKbXXXSyMTxPkmJ6skHXaSZBGlPIRdqIm1DkooTwo5nr
+	 V0M04G0DGhKz6Ml68CdK6rJhVXcVsaZfrJJtyZ1GEawnu4XrcLPM75PLEjz8v/nCNP
+	 PFi2ti+KmjmiI2DqTlFpECOA1Sevha7y9Konkuo9kFI306EGsHKsTIq/KMX+DrwSPY
+	 zKCgw+kJeDbv/oM2fsESEFcdObG1KRN8zg6T3X2YE/Ad0OnpLNZ75Q/v4IGHeM29HM
+	 JQo0VCo1QrhHlaqsYRVK4U4LyZY/O3t80T3g844FYJ40IVqqdjXE37D72/uyGqbqpi
+	 GR/Ubfu0jX7lg==
+Message-ID: <sashiko-outbox-263155@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] watchdog: wdt: bound the heartbeat to the width of the
- counter
+Subject: Re: [PATCH] watchdog: scx200: bound the margin to what the counter
+ can hold
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Guanglei Zhu" <zhugl3@xiaopeng.com>
 Cc: linux-watchdog@vger.kernel.org
-In-Reply-To: <20261211101700.1859987-1-zhugl3@xiaopeng.com>
-References: <20261211101700.1859987-1-zhugl3@xiaopeng.com>
+In-Reply-To: <20261211101659.1859966-1-zhugl3@xiaopeng.com>
+References: <20261211101659.1859966-1-zhugl3@xiaopeng.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
@@ -60,44 +60,35 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 10:48:28 +0000
+Date: Fri, 11 Dec 2026 10:49:13 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] watchdog: wdt: stale 65536 heartbeat upper bound in modinfo and
-  wdt_init()
+- [Low] watchdog: scx200_wdt: build note claims x86-64 test for
+  X86_32-only driver
 --
 
-commit 229b996e3be0522078f0c3a60062ce76a33d5520
+commit 9a1432df937866f9d0a6027037df1ae008112c1e
 Author: Liu Chao <liuc63@xiaopeng.com>
 
-watchdog: wdt: bound the heartbeat to the width of the counter
+watchdog: scx200: bound the margin to what the counter can hold
 
-This commit lowers the maximum accepted watchdog heartbeat in
-wdt_set_heartbeat() from 65535 to 655 seconds so that the value scaled by
-100 fits in the 16-bit WDT501 counter.
+This commit adds an upper-bound check in scx200_wdt_ioctl() so
+WDIOC_SETTIMEOUT rejects margin values whose scaled restart value would
+overflow the 16-bit wdto_restart counter.
 
-> diff --git a/drivers/watchdog/wdt.c b/drivers/watchdog/wdt.c
-> index 71517a9f8a7b9..14cc17a2b239c 100644
-> --- a/drivers/watchdog/wdt.c
-> +++ b/drivers/watchdog/wdt.c
-> @@ -182,7 +182,7 @@ static void wdt_ping(void)
-> =20
->  static int wdt_set_heartbeat(int t)
->  {
-> -	if (t < 1 || t > 65535)
-> +	if (t < 1 || t > 655)
->  		return -EINVAL;
-> =20
->  	heartbeat =3D t;
+> Verified by compiling an x86-64 allmodconfig kernel with this
+> change applied (zero warnings).
 
 [Severity: Low]
-Should MODULE_PARM_DESC(heartbeat, ...) and the fallback pr_info() in
-wdt_init() also be updated to match the new 655 second limit?  Both still
-state 0 < heartbeat < 65536, so modinfo reports the old range and loading
-the module with a value like heartbeat=3D1000 falls back to WD_TIMO while
-printing a message that contradicts the enforced bound.
+Did the x86-64 allmodconfig build actually compile
+drivers/watchdog/scx200_wdt.c?
+
+In drivers/watchdog/Kconfig, SCx200_WDT depends on SCx200 && PCI with no
+COMPILE_TEST fallback, and arch/x86/Kconfig restricts SCx200 to X86_32.
+An x86-64 allmodconfig build skips scx200_wdt.c completely, so an
+ARCH=3Di386 build is needed to compile-test the change.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211101700.1859=
-987-1-zhugl3@xiaopeng.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211101659.1859=
+966-1-zhugl3@xiaopeng.com?part=3D1
