@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983574;
-	b=CoOn1owTVG0y8bgYNpksV7S5SN5MLpkn46ycz2EhaYfe0qMJXs6OBEVbikyFR+xL6i5j
-	 CYC86ZfS4u6SGCtXdz/y+MyU1SObiOPN3lnhfmYUDJCeMZGGivXBwZRX0cO9LNJ/oQPIB
-	 JkC2m49qYaT61IEM638vo4OGTungMrH1pkpTqhHaFRqjmFxVkf0hbuUVmh1kX4FPgGieS
-	 ApdgiW42uhfAfbYIqZcXi1++zHPdUwiquXAdtPN1vRfpoeUaC+Ah0W1lpyFVNJwJNbd1s
-	 JG/tAuK/Nnbp2SgrT0brnDZxQc3WaNGOhKKqT3vjtyCfun/JsagvPlGiOtGSFHSewGw==
+	t=1796984221;
+	b=YESCQEDJ5Q2/b4IgEVjhz/q/Tp6frivcTXSSEkpyxZo/It8+aTLPAuFqrooZYaZnqADg
+	 a/3Vbx1Muc8hQPF/7u9PZdISlieDmSsyJZNkfPjrxnA7BHvWTfavXoXX7RTL8ri8KuKiE
+	 eoF4UjCdaVRhDVyX6mZsWKnTQgW6500ROme42mu7TWCJY0G/FLwFUSf7/rYU47peuAGhK
+	 4ry6oNTFmNYRLT8YvlLtSSu5BlNN3w828htxXcNjed3tk4VntH59ljH8IBntei7z1X/eX
+	 85Srk567cS87qJxD9pieXHWtx6BersN5egbafsnX0qtsDFFCn6xhYZgRDPxS8wq0m7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983574;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=vtfEIHrtHXyvib8vZ1r3bvWqqmDMFTvyN3SCfumsjQM=;
-	b=2TnwAP2Ktza7WZjm6CxZf+KDgrjmkixo99ylQ41tcxYoTOmaYJX+salUgUSYsqyb2l4u
-	 lGcjSIdIk4JUVsV8vhnwvyaL4GJzTblMdgga0QObXvvp6MBacGZOiiFvjF1jYUjE7mTbS
-	 bg6pEjVLW5avxyovjH8LaqWsEOgsGhPJyskBr+RQnmgebh67QHc5Y13NkqaqFrPTufIFi
-	 It5ZL7vgkMQ1Cth+T3d/EFrfotE2GIPEaQIQ6X6T7SkQ2ZPIBoyw/776SrIx4SyXnUROX
-	 nU3nYCkRjoxhO5JayTCdWxlkmRAoejSjxiWJ2rmgl1CNNVqB+7tdpzp+xBs2penOW7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984221;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=onrenVISoOBGzg9/mzs9Jz32L54dNqevECZt2Q4YN54=;
+	b=G+5++FEkijwILVSeRvVyZ92a7jaDvtPoU807b2Fq7by+fxv/t6P7PZnL5RXJcvVOpe9S
+	 Gskt0SSfX0ZXdvKou2/cA6Xbs7cR1JuHjX5yaqsPhiX5+Iz+9p/3nFGV64mkFj/+wsW8P
+	 8roiVaI5fg83A/4yXWjz7HGC5q4HVEBBTsCCmt9ChxR8uPGR0Zm6Up4Wo5dRVFH5PaCvA
+	 t4Y3sSsvovnp6I5nmmCUJ9Jttsp4gbP7BFikSd4Bn3F3Fq7OZzB02LQt6BxFr5663BYlk
+	 svLxachDxDOxmMsO2/5L62vE4HRHzu4OPzXMcK6hS2f4dDgH2tBOpV+zliBkqlx8f+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzRkuLGD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=um6ZC4Lc;
+	arc=none smtp.remote-ip=115.124.28.220
+Received: from out28-220.mail.aliyun.com (out28-220.mail.aliyun.com [115.124.28.220])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB10606A31A;
-	Fri, 11 Dec 2026 10:06:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FAA1606A33B;
+	Fri, 11 Dec 2026 10:16:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FAA1606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzRkuLGD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 819EE1F0092B;
-	Fri, 11 Dec 2026 10:06:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796983573;
-	bh=vtfEIHrtHXyvib8vZ1r3bvWqqmDMFTvyN3SCfumsjQM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TzRkuLGDGyzzJgGEF0JwP5dvZKvRhXeLPdyYGuE+McTktvLU9+pFyU5cv3l79YOUL
-	 LRYwqFpnxaXYYUQ3qXEy/eYgvXmfp5GEp6EQIc6qLFcI2ktxRbls1ucaBDCYfOgH92
-	 wjk3O3BCF8o4QggWIA6HMhBAB70uHrnR+ty+OIjOey9GVYap4LBYu+Hj2Ez3lco7Vq
-	 jfwIlrXn+Mk0JbVuo5Yk3P3zW/ukzJSe8Oeq0GvW0sFxKTNiq7E7aNywiTAin+Ymvc
-	 jeHY5Qo0rfs/PCK4ryry89UsWJvvwL1wvvhYZZeDgHHjzqUO6tOPut9lz/w+vsSl/6
-	 1h+eFh1QZrkrg==
-Message-ID: <sashiko-outbox-263037@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] watchdog: imx2_wdt: set the drvdata before requesting
- the IRQ
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, linux-watchdog@vger.kernel.org
-Cc: imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261211091851.556369-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261211091851.556369-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=um6ZC4Lc
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796984217; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=onrenVISoOBGzg9/mzs9Jz32L54dNqevECZt2Q4YN54=;
+	b=um6ZC4Lct9T49Hekjut/54BvsYsNRee4M4Q+Xa5Fo6trFQFz2TQB3MbFsMTna+CCmajt+u7jxY5S2NyYpYkSw/03e3RGI3NkXhUEVBS9f0Sr/rmZi0URqI2+sCZR8BJb/63EOmU4BllTWUsu14tsD1uNsBetMEcEKBZISzyl2PU=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07674485|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00713186-0.00165986-0.991208;FP=16313112086963244979|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kLhCDyN_1796984216;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLhCDyN_1796984216 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 11 Dec 2026 18:16:56 +0800
+From: Guanglei Zhu <zhugl3@xiaopeng.com>
+To: wim@linux-watchdog.org,
+	linux@roeck-us.net
+Cc: guozh23@xiaopeng.com,
+	linux-watchdog@vger.kernel.org,
+	joel@jms.id.au,
+	andrew@codeconstruct.com.au,
+	linux-kernel@vger.kernel.org,
+	Liu Chao <liuc63@xiaopeng.com>,
+	Guanglei Zhu <zhugl3@xiaopeng.com>
+Subject: [PATCH] watchdog: aspeed: bound the pretimeout before scaling it
+Date: Fri, 11 Dec 2026 18:16:56 +0800
+Message-ID: <20261211101656.1859897-1-zhugl3@xiaopeng.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -60,58 +65,53 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 10:06:13 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] watchdog: imx2_wdt: IRQ requested before clock enable and devm
-  disable action
---
+From: Liu Chao <liuc63@xiaopeng.com>
 
-commit b8c3f11da7821032ef02eea979bdbbfb287c1bd1
-Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+The driver stores the pretimeout of the watchdog in a 32 bit register
+field as a number of 1MHz ticks:
 
-watchdog: imx2_wdt: set the drvdata before requesting the IRQ
+    u32 actual = pretimeout * WDT_RATE_1MHZ;
 
-This commit moves watchdog_set_drvdata() ahead of platform_get_irq() and
-devm_request_irq() in imx2_wdt_probe() so imx2_wdt_isr() does not
-dereference a NULL driver_data pointer if an interrupt fires early.
+The pretimeout comes from user space, and the core only checks that it
+stays below the timeout of the watchdog. The timeout itself may be as
+large as UINT_MAX / 1000 seconds, because the driver advertises
+max_hw_heartbeat_ms. Multiplying such a value by 1000000 overflows the 32
+bit type, and the truncated value is programmed into the hardware.
 
-> diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
-> index 4240732b2c34f..58e82ae028ef4 100644
-> --- a/drivers/watchdog/imx2_wdt.c
-> +++ b/drivers/watchdog/imx2_wdt.c
-> @@ -305,6 +305,8 @@ static int __init imx2_wdt_probe(struct platform_devi=
-ce *pdev)
->
->  	wdev->data =3D of_device_get_match_data(dev);
->
-> +	watchdog_set_drvdata(wdog, wdev);
-> +
->  	ret =3D platform_get_irq(pdev, 0);
->  	if (ret > 0)
->  		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
+Bound the pretimeout by the maximum that can be scaled without
+overflowing, the same way aspeed_wdt_set_timeout() bounds the timeout.
 
-[Severity: High]
-Can imx2_wdt_isr() now access IMX2_WDT_WICR before wdev->clk is enabled?
+Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
+---
+ drivers/watchdog/aspeed_wdt.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-wdev->regmap is created with a NULL clk_id in devm_regmap_init_mmio_clk(),
-so regmap does not manage the peripheral clock, and
-clk_prepare_enable(wdev->clk) only runs after devm_request_irq().
+Verified by compiling an x86-64 allmodconfig kernel with this
+change applied (zero warnings).
+Requires the ASPEED SoC watchdog; not exercised at runtime.
+diff --git a/drivers/watchdog/aspeed_wdt.c b/drivers/watchdog/aspeed_wdt.c
+index d4bd41cb801e..bb00d3f438df 100644
+--- a/drivers/watchdog/aspeed_wdt.c
++++ b/drivers/watchdog/aspeed_wdt.c
+@@ -229,10 +229,14 @@ static int aspeed_wdt_set_pretimeout(struct watchdog_device *wdd,
+ 				     unsigned int pretimeout)
+ {
+ 	struct aspeed_wdt *wdt = to_aspeed_wdt(wdd);
+-	u32 actual = pretimeout * WDT_RATE_1MHZ;
++	u32 actual;
+ 	u32 s = wdt->cfg->irq_shift;
+ 	u32 m = wdt->cfg->irq_mask;
+ 
++	if (pretimeout > wdd->max_hw_heartbeat_ms / 1000)
++		pretimeout = wdd->max_hw_heartbeat_ms / 1000;
++
++	actual = pretimeout * WDT_RATE_1MHZ;
+ 	wdd->pretimeout = pretimeout;
+ 	wdt->ctrl &= ~m;
+ 	if (pretimeout)
+-- 
+2.50.1
 
-If a bootloader-started watchdog has a pending pretimeout interrupt while
-wdev->clk is gated off, imx2_wdt_isr() now gets a valid wdev and writes
-IMX2_WDT_WICR with the clock off, causing a bus hang or external abort.
-
-For the same ordering reason, devres teardown on probe failure or unbind
-runs imx2_wdt_action() to disable wdev->clk before freeing the IRQ,
-leaving imx2_wdt_isr() able to perform unclocked MMIO writes.
-
-Moving platform_get_irq() and devm_request_irq() after
-clk_prepare_enable(), devm_add_action_or_reset(), and
-watchdog_set_drvdata() avoids the NULL pointer dereference while keeping
-wdev->clk enabled for the entire lifetime of the IRQ handler.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211091851.5563=
-69-1-yuanfuxie@stu.pku.edu.cn?part=3D1
