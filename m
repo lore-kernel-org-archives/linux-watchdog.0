@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975803;
-	b=2FDoZGnKorNOL0veh9pdRTXbKmK0ES5ZErUGbGyuTyAHFJ84uDfadpy8mt9n6HQ0rTRi
-	 ikD5MjHbvysuWp/5UsMxtDkjyd504onBhNAEouS/3MprToG/4Mgl0kQHvLS/rmbB+QlfL
-	 UrRSNzufGx9iJxGP5hhbyr9PWHnJfExV2EulSCJokQtdRTlF5J58dScOR12Ky4Pi6MKL/
-	 VYWBLbOxscDzzs7cBXOxBiK3d0bMFN5xHUcHuSCboDM0XXWJB9UP8zXXfgMyMkZq9HwNm
-	 2ak0IwdA6ILCcr/F7LrjDjLDbj76QfMl8M54uubdetlgmZuvWamaiXIk99pcJ1qkKXA==
+	t=1796980736;
+	b=OYvhFdbq6B06ZA/QvWx0TwxDQZ7Xb0tZSvMuAPnxPkPMzpmmc3Kb954dOXQK0Sx6K/Qc
+	 Nca69FsdEJirpS8H52c/aNiN/D3yPAcBgprjmEPVlMG0OwiqN/LGn9X/c4bflBX0Mfo+g
+	 Dh+9eaCz0wvzws7HHIC9IfeBVxsIngwM42FnzAu2MYiWJssfneyStW2GImnBblYQqmS8e
+	 RDgkuLVXTGRUtXYikvCscCZO54HVXlbo367lSTmdlo3w/gHpapQANf94HnI7sfpfl2MjS
+	 PrQbfAwk0yvpbCnOGGiS9pu5Ru9wkckDb8tmtXNbSZDRD8Td1NKFlQkmNtaxzpa6/9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975803;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Tzu1POYoPboHvuZJtPyGvlT0PL6+hOE8mrd0w/WXql8=;
-	b=JF/nq/FrGUFFlVjJMJDnAGPUukoxcGbjJztD3Ye3v1ot4jrq+O4QyiPC/gnSdaUjtY/s
-	 +98XWMKQYRtuOtZT1caWA/Wv6duRTmTXPniRMWab3Y+O7GSzbhWpvoaylwruBk508uI8W
-	 WuNOd2IT0vhz9910JvMxp0TVcAf0iG/RAEMApmWKqX9GWGcnRqyoTJygm7o75FqRsTjY0
-	 d7EeOCqUWdIvk7JuLk3Z71dSesXsjxLwI0+k7pu/Vx3LVdObvkj4qiKDBmqbv/0EKQv/y
-	 whr7tcX9gVMqm+/0KnD6F4986bkjOXOSNPjVpk7H4YLQ1YipGE7IIUYxE3VELfymOLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980736;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=bFsJEWGAWhDRpTg5OcodYn4+J7Ojsh650kYgGfUGFrs=;
+	b=5sPTctBRjwWvozQcpnzjOFMA/UvjIOEAZXOIoujDR0Dg5bpqnGMFAJLC3fh9/88KHRb+
+	 Z4qQBg2RBvU1EU/OBnfZyx6nUpdZLDZwDTuOxNMxFqV2HjrbGvoovILuVEPgrP830SKqP
+	 4+mCjc3DvUKLdXYW70ZLPr/IC2L1HSYukvID8wKSmOAkr0e4bFDUftLYQfVQ8Hv05w/3R
+	 M9+IFhu0AZEN1HOlL6CR3E6EBgd7nGeajxTKWyMRXa0yO9tuFv2mj9Pc+r9YYrFbGC6ZK
+	 Fx6ncsh3l/qmm3g6S4PLy3P5sy79tmjDpEHLSi2odSVchmdEqAQFvR75tY8ot7S03GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi+CY7Cu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A2zxx2J9;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72AE7606A31D
-	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 07:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D7F7606A31A;
+	Fri, 11 Dec 2026 09:18:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D7F7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi+CY7Cu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32E841F0092B;
-	Fri, 11 Dec 2026 07:56:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796975803;
-	bh=Tzu1POYoPboHvuZJtPyGvlT0PL6+hOE8mrd0w/WXql8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Fi+CY7CuSMLgbhw1KGkvULk6O/JOVNYSGOn87AgRhh2nqOWbSjGo/GIzklCyuz5fg
-	 LVunR4EDAeUVHi8JJqy76t4XxMBzBkcyuSwUca7byQegRN/P938xHdl7WH4ZiLYfda
-	 /IbgpFQ4ox+TB08qV3oVU3Ioyr0rh7L5ZXXKmYlbv4es3qZwnlb+bdF+Yo95wHbMZz
-	 0CzLCZrydCvmedS3/3TsbrhA64JkIlXMD0AN8uTOVMhW0PPrALsUPn4NshqrqfedSp
-	 f5q17dYgRgr3g5I3rF/X746/zl/lA9zB/Lb8pupDbYfze+V5u3xefMzlPqdCL/DITo
-	 GlNtZjoWnKM3w==
-Message-ID: <sashiko-outbox-262825@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/5] watchdog: orion: arm the pretimeout timer only
- when a pretimeout is set
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rosen Penev" <rosenp@gmail.com>
-Cc: linux-watchdog@vger.kernel.org
-In-Reply-To: <20261211073929.976110-3-rosenp@gmail.com>
-References: <20261211073929.976110-1-rosenp@gmail.com>
- <20261211073929.976110-3-rosenp@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A2zxx2J9
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70964c94e;
+	Fri, 11 Dec 2026 17:18:52 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: linux-watchdog@vger.kernel.org,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	imx@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] watchdog: imx2_wdt: set the drvdata before requesting the IRQ
+Date: Fri, 11 Dec 2026 17:18:50 +0800
+Message-ID: <20261211091851.556369-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -61,99 +58,84 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 07:56:42 +0000
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26465f32b03a1kunm7cc272accf845
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQ05OVksdT0tOQktNQh9IQlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=A2zxx2J9cs4inMQFL/PmxIdJh0voh4G5YdMOi41emz5tgO4P14B3iDD+RXV8WBh8M+EXNf0gP0JKMWrErRCJkrS3sn6ImnNNdIu8pNCsmwuLFve3+NNzkGaYwyT6znvzB4VMl+FzC3wL8w/el/Li/9Xjigo5qgjlXN/ifVkC4rI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=bFsJEWGAWhDRpTg5OcodYn4+J7Ojsh650kYgGfUGFrs=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] watchdog: orion: orion_wdt_ping() can re-enable TIMER1 after
-  shutdown stop
---
+imx2_wdt_probe() requests the pretimeout interrupt and only later calls
+watchdog_set_drvdata(wdog, wdev).  The handler starts with
+wdev = watchdog_get_drvdata(wdog) and immediately dereferences
+wdev->regmap, so an interrupt delivered in between uses a NULL wdev.
 
-commit 16f66d8f29f864787bb13f4a12f597b8f1fded81
-Author: Rosen Penev <rosenp@gmail.com>
+The WDOG cannot be stopped by software once the bootloader has started
+it, and the driver does not mask or clear WICR before request_irq(), so
+a pending pretimeout interrupt is delivered as soon as the IRQ is
+enabled.
 
-watchdog: orion: arm the pretimeout timer only when a pretimeout is set
+Set the drvdata right after wdev->data is read and before
+platform_get_irq()/devm_request_irq(); drop the later assignment.
 
-This commit changes the Orion watchdog driver to load and enable TIMER1
-only when a pretimeout is configured, disabling it otherwise via a shared
-helper in the ping and start paths.
+The crash seen when a pending interrupt is delivered during the window:
 
-> diff --git a/drivers/watchdog/orion_wdt.c b/drivers/watchdog/orion_wdt.c
-> index 5125218b2d15d..74d5266096bab 100644
-> --- a/drivers/watchdog/orion_wdt.c
-> +++ b/drivers/watchdog/orion_wdt.c
-> @@ -181,15 +181,33 @@ static int armadaxp_wdt_clock_init(struct platform_=
-device *pdev,
->  	return 0;
->  }
-> =20
-> +/*
-> + * TIMER1 provides the pretimeout. Only run it while a pretimeout is set,
-> + * otherwise it expires together with the watchdog and reports a
-> + * pretimeout that was never asked for. Load its counter if needed and
-> + * return the TIMER1_ENABLE_BIT value for TIMER_CTRL.
-> + */
-> +static u32 orion_wdt_load_pretimeout(struct watchdog_device *wdt_dev)
-> +{
-> +	struct orion_watchdog *dev =3D watchdog_get_drvdata(wdt_dev);
-> +
-> +	if (!wdt_dev->pretimeout)
-> +		return 0;
-> +
-> +	writel(dev->clk_rate * (wdt_dev->timeout - wdt_dev->pretimeout),
-> +	       dev->reg + TIMER1_VAL_OFF);
-> +	return TIMER1_ENABLE_BIT;
-> +}
-> +
->  static int orion_wdt_ping(struct watchdog_device *wdt_dev)
->  {
->  	struct orion_watchdog *dev =3D watchdog_get_drvdata(wdt_dev);
->  	/* Reload watchdog duration */
->  	writel(dev->clk_rate * wdt_dev->timeout,
->  	       dev->reg + dev->data->wdt_counter_offset);
-> -	if (dev->wdt.info->options & WDIOF_PRETIMEOUT)
-> -		writel(dev->clk_rate * (wdt_dev->timeout - wdt_dev->pretimeout),
-> -		       dev->reg + TIMER1_VAL_OFF);
-> +	if (wdt_dev->info->options & WDIOF_PRETIMEOUT)
-> +		atomic_io_modify(dev->reg + TIMER_CTRL, TIMER1_ENABLE_BIT,
-> +				 orion_wdt_load_pretimeout(wdt_dev));
-> =20
->  	return 0;
->  }
+ BUG: KASAN: null-ptr-deref in imx2_wdt_isr+0x2a/0x70 [imx2_wdt]
+ Read of size 8 at addr 0000000000000008 by task insmod/80
+ Call Trace:
+  <IRQ>
+  imx2_wdt_isr+0x2a/0x70 [imx2_wdt]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_simple_irq+0xdf/0x100
+  resend_irqs+0xac/0xe0
+  tasklet_action_common+0x187/0x200
+  </IRQ>
 
-[Severity: Medium]
-Can orion_wdt_ping() re-enable TIMER1 after the watchdog has already been
-stopped during shutdown?
+Fixes: 39487f6688a5 ("watchdog: imx2_wdt: add pretimeout function support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/watchdog/imx2_wdt.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-During shutdown or reboot, device_shutdown() calls orion_wdt_shutdown() ->
-orion_wdt_stop() while userspace tasks and interrupts are still active,
-without holding wd_data->lock or clearing WDOG_HW_RUNNING.  A userspace
-process with /dev/watchdog open can still call watchdog_ping():
+Tested on Linux 7.3.0 (x86_64, KASAN + LOCKDEP).  That kernel is
+built without CONFIG_WATCHDOG_CORE, so a small module provides the
+three missing watchdog core symbols; the driver itself is unmodified.
+A platform stub with a fake MMIO page and a virtual IRQ plus
+kprobe_widen on devm_request_threaded_irq was used.  Before the patch
+three runs crashed with KASAN null-ptr-deref in imx2_wdt_isr (address
+0x8, wdev->regmap); with the patch the same run executed the handler
+399 times inside the window and completed the probe with no splat.
+Compile-tested before and after with W=1 and default options, no new
+warnings; checkpatch --strict clean.
 
-CPU0                            CPU1
-device_shutdown()
-  orion_wdt_shutdown()
-    orion_wdt_stop()
-      clear wdt & TIMER1 bits
-                                watchdog_write()
-                                  watchdog_ping()
-                                    orion_wdt_ping()
-                                      set TIMER1_ENABLE_BIT
-                                        <-- watchdog is stopped
+diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
+index 4240732b2c34..58e82ae028ef 100644
+--- a/drivers/watchdog/imx2_wdt.c
++++ b/drivers/watchdog/imx2_wdt.c
+@@ -305,6 +305,8 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
+ 
+ 	wdev->data = of_device_get_match_data(dev);
+ 
++	watchdog_set_drvdata(wdog, wdev);
++
+ 	ret = platform_get_irq(pdev, 0);
+ 	if (ret > 0)
+ 		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
+@@ -341,7 +343,6 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
+ 	 */
+ 	wdev->no_ping = !of_device_is_compatible(dev->of_node, "fsl,imx7d-wdt");
+ 	platform_set_drvdata(pdev, wdog);
+-	watchdog_set_drvdata(wdog, wdev);
+ 	watchdog_set_nowayout(wdog, nowayout);
+ 	watchdog_set_restart_priority(wdog, 128);
+ 	watchdog_init_timeout(wdog, timeout, dev);
+-- 
+2.43.0
 
-Previously orion_wdt_ping() only reloaded the counter registers, so TIMER1
-stayed disabled once stopped.  With this change, a configured pretimeout
-causes orion_wdt_ping() to set TIMER1_ENABLE_BIT in TIMER_CTRL while the
-watchdog itself remains stopped.
-
-If (timeout - pretimeout) elapses before interrupts are disabled later in
-shutdown, orion_wdt_pre_irq() fires and triggers panic() under the panic
-pretimeout governor during a clean shutdown or reboot.
-
-Serializing TIMER_CTRL updates between orion_wdt_ping() and
-orion_wdt_stop() and only setting TIMER1_ENABLE_BIT while the watchdog
-enable bit is still set would avoid re-arming TIMER1 after stop.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211073929.9761=
-10-1-rosenp@gmail.com?part=3D2
