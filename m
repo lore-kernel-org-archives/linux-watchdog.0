@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980736;
-	b=OYvhFdbq6B06ZA/QvWx0TwxDQZ7Xb0tZSvMuAPnxPkPMzpmmc3Kb954dOXQK0Sx6K/Qc
-	 Nca69FsdEJirpS8H52c/aNiN/D3yPAcBgprjmEPVlMG0OwiqN/LGn9X/c4bflBX0Mfo+g
-	 Dh+9eaCz0wvzws7HHIC9IfeBVxsIngwM42FnzAu2MYiWJssfneyStW2GImnBblYQqmS8e
-	 RDgkuLVXTGRUtXYikvCscCZO54HVXlbo367lSTmdlo3w/gHpapQANf94HnI7sfpfl2MjS
-	 PrQbfAwk0yvpbCnOGGiS9pu5Ru9wkckDb8tmtXNbSZDRD8Td1NKFlQkmNtaxzpa6/9g==
+	t=1796983574;
+	b=CoOn1owTVG0y8bgYNpksV7S5SN5MLpkn46ycz2EhaYfe0qMJXs6OBEVbikyFR+xL6i5j
+	 CYC86ZfS4u6SGCtXdz/y+MyU1SObiOPN3lnhfmYUDJCeMZGGivXBwZRX0cO9LNJ/oQPIB
+	 JkC2m49qYaT61IEM638vo4OGTungMrH1pkpTqhHaFRqjmFxVkf0hbuUVmh1kX4FPgGieS
+	 ApdgiW42uhfAfbYIqZcXi1++zHPdUwiquXAdtPN1vRfpoeUaC+Ah0W1lpyFVNJwJNbd1s
+	 JG/tAuK/Nnbp2SgrT0brnDZxQc3WaNGOhKKqT3vjtyCfun/JsagvPlGiOtGSFHSewGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980736;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=bFsJEWGAWhDRpTg5OcodYn4+J7Ojsh650kYgGfUGFrs=;
-	b=5sPTctBRjwWvozQcpnzjOFMA/UvjIOEAZXOIoujDR0Dg5bpqnGMFAJLC3fh9/88KHRb+
-	 Z4qQBg2RBvU1EU/OBnfZyx6nUpdZLDZwDTuOxNMxFqV2HjrbGvoovILuVEPgrP830SKqP
-	 4+mCjc3DvUKLdXYW70ZLPr/IC2L1HSYukvID8wKSmOAkr0e4bFDUftLYQfVQ8Hv05w/3R
-	 M9+IFhu0AZEN1HOlL6CR3E6EBgd7nGeajxTKWyMRXa0yO9tuFv2mj9Pc+r9YYrFbGC6ZK
-	 Fx6ncsh3l/qmm3g6S4PLy3P5sy79tmjDpEHLSi2odSVchmdEqAQFvR75tY8ot7S03GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983574;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=vtfEIHrtHXyvib8vZ1r3bvWqqmDMFTvyN3SCfumsjQM=;
+	b=2TnwAP2Ktza7WZjm6CxZf+KDgrjmkixo99ylQ41tcxYoTOmaYJX+salUgUSYsqyb2l4u
+	 lGcjSIdIk4JUVsV8vhnwvyaL4GJzTblMdgga0QObXvvp6MBacGZOiiFvjF1jYUjE7mTbS
+	 bg6pEjVLW5avxyovjH8LaqWsEOgsGhPJyskBr+RQnmgebh67QHc5Y13NkqaqFrPTufIFi
+	 It5ZL7vgkMQ1Cth+T3d/EFrfotE2GIPEaQIQ6X6T7SkQ2ZPIBoyw/776SrIx4SyXnUROX
+	 nU3nYCkRjoxhO5JayTCdWxlkmRAoejSjxiWJ2rmgl1CNNVqB+7tdpzp+xBs2penOW7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A2zxx2J9;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzRkuLGD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D7F7606A31A;
-	Fri, 11 Dec 2026 09:18:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D7F7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB10606A31A;
+	Fri, 11 Dec 2026 10:06:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A2zxx2J9
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70964c94e;
-	Fri, 11 Dec 2026 17:18:52 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: linux-watchdog@vger.kernel.org,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	imx@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] watchdog: imx2_wdt: set the drvdata before requesting the IRQ
-Date: Fri, 11 Dec 2026 17:18:50 +0800
-Message-ID: <20261211091851.556369-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzRkuLGD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 819EE1F0092B;
+	Fri, 11 Dec 2026 10:06:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796983573;
+	bh=vtfEIHrtHXyvib8vZ1r3bvWqqmDMFTvyN3SCfumsjQM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TzRkuLGDGyzzJgGEF0JwP5dvZKvRhXeLPdyYGuE+McTktvLU9+pFyU5cv3l79YOUL
+	 LRYwqFpnxaXYYUQ3qXEy/eYgvXmfp5GEp6EQIc6qLFcI2ktxRbls1ucaBDCYfOgH92
+	 wjk3O3BCF8o4QggWIA6HMhBAB70uHrnR+ty+OIjOey9GVYap4LBYu+Hj2Ez3lco7Vq
+	 jfwIlrXn+Mk0JbVuo5Yk3P3zW/ukzJSe8Oeq0GvW0sFxKTNiq7E7aNywiTAin+Ymvc
+	 jeHY5Qo0rfs/PCK4ryry89UsWJvvwL1wvvhYZZeDgHHjzqUO6tOPut9lz/w+vsSl/6
+	 1h+eFh1QZrkrg==
+Message-ID: <sashiko-outbox-263037@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] watchdog: imx2_wdt: set the drvdata before requesting
+ the IRQ
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, linux-watchdog@vger.kernel.org
+Cc: imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261211091851.556369-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211091851.556369-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -58,84 +60,58 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26465f32b03a1kunm7cc272accf845
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQ05OVksdT0tOQktNQh9IQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=A2zxx2J9cs4inMQFL/PmxIdJh0voh4G5YdMOi41emz5tgO4P14B3iDD+RXV8WBh8M+EXNf0gP0JKMWrErRCJkrS3sn6ImnNNdIu8pNCsmwuLFve3+NNzkGaYwyT6znvzB4VMl+FzC3wL8w/el/Li/9Xjigo5qgjlXN/ifVkC4rI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=bFsJEWGAWhDRpTg5OcodYn4+J7Ojsh650kYgGfUGFrs=;
-	h=date:mime-version:subject:message-id:from;
+Date: Fri, 11 Dec 2026 10:06:13 +0000
 
-imx2_wdt_probe() requests the pretimeout interrupt and only later calls
-watchdog_set_drvdata(wdog, wdev).  The handler starts with
-wdev = watchdog_get_drvdata(wdog) and immediately dereferences
-wdev->regmap, so an interrupt delivered in between uses a NULL wdev.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] watchdog: imx2_wdt: IRQ requested before clock enable and devm
+  disable action
+--
 
-The WDOG cannot be stopped by software once the bootloader has started
-it, and the driver does not mask or clear WICR before request_irq(), so
-a pending pretimeout interrupt is delivered as soon as the IRQ is
-enabled.
+commit b8c3f11da7821032ef02eea979bdbbfb287c1bd1
+Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-Set the drvdata right after wdev->data is read and before
-platform_get_irq()/devm_request_irq(); drop the later assignment.
+watchdog: imx2_wdt: set the drvdata before requesting the IRQ
 
-The crash seen when a pending interrupt is delivered during the window:
+This commit moves watchdog_set_drvdata() ahead of platform_get_irq() and
+devm_request_irq() in imx2_wdt_probe() so imx2_wdt_isr() does not
+dereference a NULL driver_data pointer if an interrupt fires early.
 
- BUG: KASAN: null-ptr-deref in imx2_wdt_isr+0x2a/0x70 [imx2_wdt]
- Read of size 8 at addr 0000000000000008 by task insmod/80
- Call Trace:
-  <IRQ>
-  imx2_wdt_isr+0x2a/0x70 [imx2_wdt]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_simple_irq+0xdf/0x100
-  resend_irqs+0xac/0xe0
-  tasklet_action_common+0x187/0x200
-  </IRQ>
+> diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
+> index 4240732b2c34f..58e82ae028ef4 100644
+> --- a/drivers/watchdog/imx2_wdt.c
+> +++ b/drivers/watchdog/imx2_wdt.c
+> @@ -305,6 +305,8 @@ static int __init imx2_wdt_probe(struct platform_devi=
+ce *pdev)
+>
+>  	wdev->data =3D of_device_get_match_data(dev);
+>
+> +	watchdog_set_drvdata(wdog, wdev);
+> +
+>  	ret =3D platform_get_irq(pdev, 0);
+>  	if (ret > 0)
+>  		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
 
-Fixes: 39487f6688a5 ("watchdog: imx2_wdt: add pretimeout function support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/watchdog/imx2_wdt.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+[Severity: High]
+Can imx2_wdt_isr() now access IMX2_WDT_WICR before wdev->clk is enabled?
 
-Tested on Linux 7.3.0 (x86_64, KASAN + LOCKDEP).  That kernel is
-built without CONFIG_WATCHDOG_CORE, so a small module provides the
-three missing watchdog core symbols; the driver itself is unmodified.
-A platform stub with a fake MMIO page and a virtual IRQ plus
-kprobe_widen on devm_request_threaded_irq was used.  Before the patch
-three runs crashed with KASAN null-ptr-deref in imx2_wdt_isr (address
-0x8, wdev->regmap); with the patch the same run executed the handler
-399 times inside the window and completed the probe with no splat.
-Compile-tested before and after with W=1 and default options, no new
-warnings; checkpatch --strict clean.
+wdev->regmap is created with a NULL clk_id in devm_regmap_init_mmio_clk(),
+so regmap does not manage the peripheral clock, and
+clk_prepare_enable(wdev->clk) only runs after devm_request_irq().
 
-diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
-index 4240732b2c34..58e82ae028ef 100644
---- a/drivers/watchdog/imx2_wdt.c
-+++ b/drivers/watchdog/imx2_wdt.c
-@@ -305,6 +305,8 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
- 
- 	wdev->data = of_device_get_match_data(dev);
- 
-+	watchdog_set_drvdata(wdog, wdev);
-+
- 	ret = platform_get_irq(pdev, 0);
- 	if (ret > 0)
- 		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
-@@ -341,7 +343,6 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
- 	 */
- 	wdev->no_ping = !of_device_is_compatible(dev->of_node, "fsl,imx7d-wdt");
- 	platform_set_drvdata(pdev, wdog);
--	watchdog_set_drvdata(wdog, wdev);
- 	watchdog_set_nowayout(wdog, nowayout);
- 	watchdog_set_restart_priority(wdog, 128);
- 	watchdog_init_timeout(wdog, timeout, dev);
--- 
-2.43.0
+If a bootloader-started watchdog has a pending pretimeout interrupt while
+wdev->clk is gated off, imx2_wdt_isr() now gets a valid wdev and writes
+IMX2_WDT_WICR with the clock off, causing a bus hang or external abort.
 
+For the same ordering reason, devres teardown on probe failure or unbind
+runs imx2_wdt_action() to disable wdev->clk before freeing the IRQ,
+leaving imx2_wdt_isr() able to perform unclocked MMIO writes.
+
+Moving platform_get_irq() and devm_request_irq() after
+clk_prepare_enable(), devm_add_action_or_reset(), and
+watchdog_set_drvdata() avoids the NULL pointer dereference while keeping
+wdev->clk enabled for the entire lifetime of the IRQ handler.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211091851.5563=
+69-1-yuanfuxie@stu.pku.edu.cn?part=3D1
