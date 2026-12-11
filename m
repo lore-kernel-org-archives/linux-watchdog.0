@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796970851;
-	b=hCJ2c3NX3CdmrlTKfo3NupIF8kqlUD3gxa1faf5750S9IlMNPh3UeNT/fty/eMoEsp0u
-	 M3f7a857b34uJXSRpM7QxBzYYwubfren0GJNmBimhoST1ubiyNCMvefpEQlFe0vcydNcZ
-	 S38O5XyGrIUw52hORRAVgt8t9BKemp+JGYnwVqhjAd18XbFMHKyoBxJlvMIwEQRIgPvWl
-	 UB9jmY9QtX6ZF3ZsOMYMvUNkXOIKL/4vx3yoBEseA7Yv+KReVYNI9BLDxCWEHC93hHzh4
-	 wHvSMXEE1VfW3nJL2/80LdxUXxcPkAUScrdC8aTP+1eLZTXEoTbfVBs5q0/s/dU/+qQ==
+	t=1796970882;
+	b=rwnDLJDbUsrL9mgjYgv5Ppf2c/ZVTbdnpoQIAUOjAyYVIyaWKX44qvUWgMddJlTL2TAI
+	 XUHpaiHZ3xO+MbDKQXqfASVwic9QfeloO/J+jqdjKkISA5mGQ9UQ7OKU+QzX6RBkietId
+	 HnYJTeKLGKo84235oMkWllhX9zM/qwPKBQ+DPKZ2c8gZ3yLz+ZgaRo9NSpAnyeqznwL25
+	 PWEh07zkjifaegcarXkkCbh+oPpBwk0MUUOKcLHrfTAoPt6OgWstXfN+9c3MFZ/eUSUH3
+	 aw82eJmd0NJrUJGgtC5buvz2bBTRrAtkDJT8fW4F/PjvktPDOCpn4zyRtcg9f8Zuwpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796970851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796970882;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GUDTa+QHp4+tBGpHBLACmphP9h/4hmP2EzxXXX8HZQA=;
-	b=CkoGXwFVZYtNI0WgE79DkB4KPynQ3qBw+Oj4d3R1oBu7yN6LOxgB1wGtPvuXX6Aovg02
-	 yNI04WcHsS97zW/ahdicvnygVqDy0p3Vm3vlMv/nlLhC72qk5jMC86KNrjpyv3zp+Cpj6
-	 39rIhw9tR9Jk0dXXOnbv8Z+mm2iAG8RwdrsDQdGrniasCwe7yLN8910IH/JsZ013Y0uB3
-	 IG/CTpT3CgNGI9IbTNkqu7aEqZ55CVNOt952qDHUSPqWP8+4NC2wLxHmnVDznX6uPFvg+
-	 uGWR+TdLdgfc/dsOWl4brlnwtqZmYlCDn/52KKd2YYx3rpI+XNoU2Rqma3RbAVzjVGQ==
+	bh=obShz4oGJwQyTnpDD3BgjWHC6kSxdYMOlx0kvJ5a6EQ=;
+	b=N2BPM9TssTiAXGNPauxQAZQM8KJXGMYaWSS2T6vvXrWkoeoSpTK8OYsENOvUGbVm0kau
+	 i3Jz+IQysxUdaIefYLfsuU4Mm4pRwgSsyGVR0148LtACrbSAPfO7LWNpEY0k4Gn5x1KYc
+	 xkI6+GD7sPIoygpY/UAOF2RXLDhSijIsI/nXW0+rISkJASY6nYj5y+BUW67PCgjX5ASMb
+	 Jqov4WK5nJ2NO7ouAHFtPF3AqWIFHoXxR6dd3JEJgE9opR3DDKps89PrCkAwL5I9ABbyt
+	 K/+1+bKQTNF1+azXxetO+LF32BJ3b+jYkPTAvP2+f0ZXtGEadZ17fWP9HxUjmD/WoSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImZHk5L9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lU2+r14j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B78DA606A680
-	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 06:34:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C05A606A32E
+	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 06:34:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImZHk5L9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31BAC1F0092B;
-	Fri, 11 Dec 2026 06:34:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lU2+r14j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CC0F1F0093B;
+	Fri, 11 Dec 2026 06:34:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796970851;
-	bh=GUDTa+QHp4+tBGpHBLACmphP9h/4hmP2EzxXXX8HZQA=;
+	s=k20260515; t=1796970882;
+	bh=obShz4oGJwQyTnpDD3BgjWHC6kSxdYMOlx0kvJ5a6EQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ImZHk5L9B7JuqvyBJq9B+5UiwyasjMJX59D+nUWvheGSbbXgzpzk2h5KEEoBHHMNp
-	 TmNmuHXhlzNyNOHdp8smk8j8vzjojNmmdzn0ORIV3DkUf4K4K1jQB4YG98HPKlhAKZ
-	 CvZr4s40oD5hH/QtC3d7vCxA8tYrqQNKI5VQhV2QcIa5mupJj4bI7IsEltqw1H8TDN
-	 L0z5v+Nxf4PIWkvZUwn3fsMjK5gHPTm7Mj1WtyKdC8NlWXqz6tHR/zghfdTyGZmUwf
-	 1Pfz+CQgZJzmVLq6kCSco302NGnxSvQYz+IRxbK1+nByEueWVQYGazO+yiC/RCb6Ez
-	 ogQnXhV0LkHXg==
-Message-ID: <sashiko-outbox-262706@kernel.org>
+	b=lU2+r14jyGRCVd04stLw3Lzq50zxz7DkkkQBPphbSgMt1Hr5aC036nGJd2XiIR42Z
+	 l10lzmXyVKXQSmLhmYQMRbDoiU29lq/HqhQBPoTBlqmWfepwuKKxLm4HmcofUPlNXS
+	 JvAfaJ6FfIX6Xr8V5fDhvSQVC8WowO7uf2LtNd6JLJKc+sVpC50uRkBZMuVmgJ+e+4
+	 D40SqWZS3e8Bf3GCEOLD2WdJozKTEjTFKN6N6ZTn9Uil4Y27d2M8/Y0eaLtZi+djMx
+	 52T985lQ9Rosi6KIlbVI+fO41p1dJ0Uvo3nYXDcOmL/caRmZSrlm1N3rLhM8JQ75Bq
+	 4/x+utQ04cCqg==
+Message-ID: <sashiko-outbox-262708@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 2/5] watchdog: orion: arm the pretimeout timer only
- when a pretimeout is set
+Subject: Re: [PATCH v1 1/5] watchdog: orion: clear pending timer events when
+ stopping on Armada
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Rosen Penev" <rosenp@gmail.com>
 Cc: linux-watchdog@vger.kernel.org
-In-Reply-To: <20261211061836.888341-3-rosenp@gmail.com>
+In-Reply-To: <20261211061836.888341-2-rosenp@gmail.com>
 References: <20261211061836.888341-1-rosenp@gmail.com>
- <20261211061836.888341-3-rosenp@gmail.com>
+ <20261211061836.888341-2-rosenp@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
@@ -61,97 +61,71 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 06:34:07 +0000
+Date: Fri, 11 Dec 2026 06:34:42 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] watchdog: orion: start paths enable TIMER1 before status
-  clear and WDT enable
+- [Medium] watchdog: orion: armada stop clears TIMER1 status before
+  TIMER1 is disabled
 --
 
-commit f006acec880db7006358e1bb5871138dd83109f3
+commit df1a663de9031eca7778b32afc223ed7208ffe49
 Author: Rosen Penev <rosenp@gmail.com>
 
-watchdog: orion: arm the pretimeout timer only when a pretimeout is set
+watchdog: orion: clear pending timer events when stopping on Armada
 
-This commit adds a helper orion_wdt_load_pretimeout() so TIMER1 is loaded
-and enabled only when a pretimeout is configured, and disabled otherwise,
-across orion_wdt_ping(), armada375_start(), and armada370_start().
+This commit clears WDT_A370_EXPIRED and TIMER1_STATUS_BIT in
+TIMER_A370_STATUS when stopping the watchdog in armada375_stop() and
+armada370_stop().
 
 > diff --git a/drivers/watchdog/orion_wdt.c b/drivers/watchdog/orion_wdt.c
-> index dacd29b43fc86..7f88783594e52 100644
+> index 3417e22d71e29..dacd29b43fc86 100644
 > --- a/drivers/watchdog/orion_wdt.c
 > +++ b/drivers/watchdog/orion_wdt.c
-> @@ -181,15 +181,36 @@ static int armadaxp_wdt_clock_init(struct platform_=
-device *pdev,
+> @@ -310,6 +310,10 @@ static int armada375_stop(struct watchdog_device *wd=
+t_dev)
+>  		mask |=3D TIMER1_ENABLE_BIT;
+>  	atomic_io_modify(dev->reg + TIMER_CTRL, mask, 0);
+> =20
+> +	/* Don't leave an expiry or pretimeout event pending */
+> +	atomic_io_modify(dev->reg + TIMER_A370_STATUS,
+> +			 WDT_A370_EXPIRED | TIMER1_STATUS_BIT, 0);
+> +
 >  	return 0;
 >  }
 > =20
-> +/*
-> + * TIMER1 provides the pretimeout. Only run it while a pretimeout is set,
-> + * otherwise it expires together with the watchdog and reports a
-> + * pretimeout that was never asked for.
-> + */
-> +static void orion_wdt_load_pretimeout(struct watchdog_device *wdt_dev)
-> +{
-> +	struct orion_watchdog *dev =3D watchdog_get_drvdata(wdt_dev);
-> +
-> +	if (!(wdt_dev->info->options & WDIOF_PRETIMEOUT))
-> +		return;
-> +
-> +	if (!wdt_dev->pretimeout) {
-> +		atomic_io_modify(dev->reg + TIMER_CTRL, TIMER1_ENABLE_BIT, 0);
-> +		return;
-> +	}
-> +
-> +	writel(dev->clk_rate * (wdt_dev->timeout - wdt_dev->pretimeout),
-> +	       dev->reg + TIMER1_VAL_OFF);
-> +	atomic_io_modify(dev->reg + TIMER_CTRL, TIMER1_ENABLE_BIT,
-> +			 TIMER1_ENABLE_BIT);
-> +}
-
-[ ... ]
-
-> @@ -202,17 +223,13 @@ static int armada375_start(struct watchdog_device *=
-wdt_dev)
->  	/* Set watchdog duration */
->  	writel(dev->clk_rate * wdt_dev->timeout,
->  	       dev->reg + dev->data->wdt_counter_offset);
-> -	if (dev->wdt.info->options & WDIOF_PRETIMEOUT)
-> -		writel(dev->clk_rate * (wdt_dev->timeout - wdt_dev->pretimeout),
-> -		       dev->reg + TIMER1_VAL_OFF);
-> +	orion_wdt_load_pretimeout(wdt_dev);
+> @@ -329,6 +333,10 @@ static int armada370_stop(struct watchdog_device *wd=
+t_dev)
+>  		mask |=3D TIMER1_ENABLE_BIT;
+>  	atomic_io_modify(dev->reg + TIMER_CTRL, mask, 0);
 > =20
->  	/* Clear the watchdog expiration bit */
->  	atomic_io_modify(dev->reg + TIMER_A370_STATUS, WDT_A370_EXPIRED, 0);
-> =20
->  	/* Enable watchdog timer */
->  	reg =3D dev->data->wdt_enable_bit;
-> -	if (dev->wdt.info->options & WDIOF_PRETIMEOUT)
-> -		reg |=3D TIMER1_ENABLE_BIT;
->  	atomic_io_modify(dev->reg + TIMER_CTRL, reg, reg);
-> =20
->  	/* Enable reset on watchdog */
+> +	/* Don't leave an expiry or pretimeout event pending */
+> +	atomic_io_modify(dev->reg + TIMER_A370_STATUS,
+> +			 WDT_A370_EXPIRED | TIMER1_STATUS_BIT, 0);
+> +
+>  	return 0;
+>  }
 
 [Severity: Medium]
-Does calling orion_wdt_load_pretimeout() here enable TIMER1 before
-TIMER_A370_STATUS is cleared and before the watchdog timer is enabled?
-The same ordering change applies to armada370_start().
+Can TIMER1 still be running here during orion_wdt_probe()?
 
-Both start paths run in preemptible process context (for example from
-watchdog_open()), and timeout - pretimeout can be as small as 1 second.
-If preempted after enabling TIMER1_ENABLE_BIT, TIMER1 counts down while
-the watchdog is still stopped.
+In orion_wdt_probe(), orion_wdt_stop() runs before
+platform_get_irq_optional(pdev, 1) sets WDIOF_PRETIMEOUT, so both
+armada375_stop() and armada370_stop() skip TIMER1_ENABLE_BIT on initial
+probe and clear TIMER1_STATUS_BIT while TIMER1 may still be enabled.
 
-TIMER1 can then expire into orion_wdt_pre_irq() before the watchdog or
-reset output is enabled, or have TIMER1_STATUS_BIT cleared by the
-read-modify-write of TIMER_A370_STATUS.
+If a bootloader or prior user left TIMER1 running while the watchdog was
+disabled, it can expire again after orion_wdt_pre_irq() is requested,
+causing a spurious pretimeout or a panic under the panic governor.
 
-Loading TIMER1_VAL_OFF before clearing TIMER_A370_STATUS and updating
-TIMER1_ENABLE_BIT together with wdt_enable_bit in the single
-atomic_io_modify() on TIMER_CTRL would keep both timers started
-atomically.
+Unconditionally clearing TIMER1_STATUS_BIT also touches it on platforms
+without a pretimeout interrupt, unlike TIMER1_ENABLE_BIT above.
+
+Querying the pretimeout IRQ and setting WDIOF_PRETIMEOUT before calling
+orion_wdt_stop() (while still requesting the IRQ afterward) would let both
+stop paths disable TIMER1 before clearing its status and gate both bits on
+WDIOF_PRETIMEOUT.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211061836.8883=
-41-1-rosenp@gmail.com?part=3D2
+41-1-rosenp@gmail.com?part=3D1
