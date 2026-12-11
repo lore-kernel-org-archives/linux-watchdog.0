@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997017;
-	b=h1lvOWuceO6T5iof/GNFBrcMMYUrnivlK9Z6qoqZERe6DJc7sfUdYbt++8L/mtoY4acv
-	 yGw5UTmvw+2F3q9D/jCqZ5/7P7d+IPNaziFNlUvu8taAM2knbp6M+0o4mjv/FQsAR3RIL
-	 VHrhUVq0hYzB+oGtjZNUFTxF/c9rI34M7r66+gezAUqbvOKEbF9dy3wesbZav30rv10kS
-	 HV34FjhG1HGN8yNbDjO74gx3PkqhW+8IK2yuzfyV0u21DAfuz4q0CHwn5CP5HUhbKhwr3
-	 P8M7Zbh45tS3dApJK+3X2kIsAuJvxs8X9uPZYupQMlSxI3bMXaZteBYnFlZm6rnDf8Q==
+	t=1796997107;
+	b=D7/lcOVGR7619lOJ3PeSkFH4/RESmKYzOkY0BIE06UAAV/rhQ13MlPGuPjAhjUSeMXPP
+	 atgtqpdNzz0NGuCL4EINfrQqCwSLUWquBkEhvFRrBBv6QaFAXSdcDGE1HsvFQoJnT4RFg
+	 EkrnGcCTbD9XHmFl+wTx2KsL6F4nPPO+WJk8H9IeZ6JT5oHnJz7/04PBnH0HUCEkbpwyy
+	 A8CQitV99zP37OIQOrn1u47hBKkZlGqXVPJfEm7v2q7+gpCxmLMIwUCo2MgrY6rpfIpsR
+	 eJ3xZVo330OSCAQV9tyfiOpgg3NOGzTB6cSHVyHDncAzSkxc7kOZEbkEMH32/s5S+tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997107;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,58 +15,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=1cZUoovYZzMtFYUTblPvdxq8ZOrk+xYJnPM80t4wyq8=;
-	b=n7wkPF/UQ4h1QuFIjCa2r/xsmndKFSoJPJBr0v3mGitux7giyU6czYk0NswzF9zOoB4P
-	 DR/qklchXlZdRi/Vpet8RPst7+Cj2zXBMsvuzmdAJPAUOm+SyaKZPbaIrqm63SMYoRljQ
-	 fgPFsQhQY0IICMMzqG+sbr3HSGNIIumByridvwkzh/xsnEwM2zhOqRnXF/mRY+JXJT5nB
-	 oxiJG+YNItc1nk5Bfc8J7iniY06Fk00b1nTmvbTlAyj7P3B0suNJEwxZrdKyVCIy/KeHv
-	 fggVL0AK1NUfYgWnjXjKtgC+qyJHh0fo+ako5fXC/mX1FqRzkeGo0VyB8mWGvscjHUw==
+	bh=JYvG0NOZ0V9TVO+4f1wRdiXxzZNmOF6wV4HpUeU/hUA=;
+	b=MVl6afPfizzn8N/1f9ofxStudwLt0tYyes/PSjFbNz0am5WKtxqCmdCwlvJXxFX1PXpx
+	 TBVBF6ssssvgdczcJpACPSMCxF+STt6BLwuynta44rP9A21WxF5nPTXdMWWRpVXiuIdsh
+	 gxRGiIVFzX4vBil+cDoYznvQfBUyzOKDRb9ma4vEGqy4+Pmrkhxziw7DfN5JGE+VOyo8f
+	 hGTWbhOqvB17DkNL+7Sx3nA8SPvsBaIXBS/GhYwkdeMq5JPWHXgOO4d17Kkwi1WWUDPSz
+	 sd67Yc4lwgccG/fuzgcT2WFAzmTVtZiqfOcYJeQhuSAzpvG1+RPEdGKlHDD2XjX/eSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=wY9rXAFx;
-	arc=none smtp.remote-ip=35.89.44.37
-Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Z6mWu2mQ;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 246F1606A327
-	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 13:50:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 246F1606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88754606A325
+	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 13:51:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88754606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=wY9rXAFx
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Z6mWu2mQ
 Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
 	by cmsmtp with ESMTPS
-	id bozTxU0C8VK9Uc10qxTPzR; Fri, 11 Dec 2026 13:50:16 +0000
+	id bxLwxWe1r4vCDc12HxhgaT; Fri, 11 Dec 2026 13:51:45 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id c10pxwwTbDPUgc10qxaAkg; Fri, 11 Dec 2026 13:50:16 +0000
-X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b1bff98
+	id c12Hxx0ExDPUgc12HxaCn9; Fri, 11 Dec 2026 13:51:45 +0000
+X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b1bfff1
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=EgahoUkMAAAA:8
- a=JAvKSIzPfkAc1nriKq8A:9 a=QEXdDO2ut3YA:10 a=iu1RdAkWPggJNXp73yw7:22
- a=D2SkTF70-_n5gOfERQdM:22 a=KPbNTLLc3YvdawN95zVk:22
+ a=IQaeGfSq9bnksPv-eOYA:9 a=QEXdDO2ut3YA:10 a=D2SkTF70-_n5gOfERQdM:22
+ a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=1cZUoovYZzMtFYUTblPvdxq8ZOrk+xYJnPM80t4wyq8=; b=wY9rXAFx9jRr
-	XVYNwT0n95IhUeyi0ikUhDUXZ75zS3jcSSZ6iTerbX66b19uFpi9QMZGSNzPhqvVjKOAhwqSGcEN+
-	ajj02zm5GsMLdQEdVpcyJIoh8o8E1rhY+VxQ1VBbJuizFyJsKJQHUoCmM12Ela9gpq6qHXjF4ZimU
-	YdauHzYnC6rrU6EQEn4fUQkL7pUBc4dKfW1IoHe09zoXJNtr3kAzNS1FSTY1nDHGgVs9UAgZk1H3Z
-	aT8u28kc8JIL5R3qwQ7A1GAJ+yt1V2MFoRu69fhgEdYZCgwy+FvBxJXea5ldr/d497XhLCe7mh9rU
-	u16df9lZVJCeO6OpCLDm6A==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:46560)
+	List-Archive; bh=JYvG0NOZ0V9TVO+4f1wRdiXxzZNmOF6wV4HpUeU/hUA=; b=Z6mWu2mQEnvi
+	yqE7QteLkFH3FBE6SqwOFAWx8W4TsJ0DAbnWwvu7DAlAn0CiKgoFnWDMC76KATt00wjJzx52Lyi3t
+	+p6NHx1vpSMY5u9Ntt/drigO4/6l8JP5Ldm1sYXNM6EaVEPCTLK/rEgf8rOpj4eapPStSt1L3atOS
+	uS9yFcX27VV7OXr8IRbUF8XGOIwLT/lSJLjBCJnxhF8Yzlmq66X7ZDYtPOCXQdjg7P1tQOKYfAmoV
+	aKBLaGa9GYGN0sUKy8k1dqfHPYmZuK8gUhKczp/KdPyHvjBC6gx1HeshmnE9TEVpG+RRvzkrWXSys
+	PD1k6e1MM8tqH/xI5q1TyQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:33370)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xc10p-000000017Y8-20yK;
-	Fri, 11 Dec 2026 19:20:15 +0530
-Message-ID: <a098ca15-d609-4a16-84c6-a48225498db9@roeck-us.net>
-Date: Fri, 11 Dec 2026 05:50:14 -0800
+	id 1xc12G-000000018T5-3Rd7;
+	Fri, 11 Dec 2026 19:21:44 +0530
+Message-ID: <fd079da3-7edd-4ea5-abd3-6a8d18f43310@roeck-us.net>
+Date: Fri, 11 Dec 2026 05:51:43 -0800
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -77,12 +77,12 @@ List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] watchdog: pika: validate the heartbeat from
- WDIOC_SETTIMEOUT
+Subject: Re: [PATCH] watchdog: wdt: bound the heartbeat to the width of the
+ counter
 To: Guanglei Zhu <zhugl3@xiaopeng.com>, wim@linux-watchdog.org
 Cc: guozh23@xiaopeng.com, linux-watchdog@vger.kernel.org,
  linux-kernel@vger.kernel.org, Liu Chao <liuc63@xiaopeng.com>
-References: <20261211101658.1859933-1-zhugl3@xiaopeng.com>
+References: <20261211101700.1859987-1-zhugl3@xiaopeng.com>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -128,7 +128,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261211101658.1859933-1-zhugl3@xiaopeng.com>
+In-Reply-To: <20261211101700.1859987-1-zhugl3@xiaopeng.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -139,72 +139,65 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xc10p-000000017Y8-20yK
+X-Exim-ID: 1xc12G-000000018T5-3Rd7
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:46560
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:33370
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 3
+X-Email-Count: 10
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfEdd/KpfkomUrNFmJI6yvAB+A5eB9w6YItH5tYi1KlQkhu8IAMruIDdpkL9cvtd0o4G2XWWsBufo/oJHcoLgaXkm+kN6n9+IC1vP3wmNxdZ8UQa1RbF0
- gnYpCbe5ie06nKzME9auHq6umLYnhfILSF9XMKD526pNc5r8p9RZLf3sfjXkt7+gKXnZsPILnjl/Ky90SXBjVxir5m+Oz4cifAcNngqN0/NvQC2QY270lbTq
+X-CMAE-Envelope: MS4xfPc5roPAMdy6QBnp7mZmcvIKNPKlzQs/fDH2p+8vgF19kFMsHBVzri4PjkGcjktrc8h1OvwYDtopJh1Js39N0zlrRBn7WTe1ObDwcnIe8Nvnh7qORe1M
+ zJepfT7+s1+qda3mlyackgi9Qfml2tmnNzxPwl0QMmnN46HJ2zqUTchvCr7et7EWy174/MXVoz6GlKWmoUDuu5qQcIPcVQvQhpqiSuMLk9FgztMpgTYVA26P
 
-On 12/11/26 02:16, Guanglei Zhu wrote:
+On 12/11/26 02:17, Guanglei Zhu wrote:
 > From: Liu Chao <liuc63@xiaopeng.com>
 > 
-> The user space timeout is taken from the caller without any check:
+> The heartbeat selected by user space is scaled by 100 before it is written
+> to the 16 bit counter of the WDT501:
 > 
->      if (get_user(new_value, p))
->              return -EFAULT;
+>      heartbeat = t;
+>      wd_heartbeat = t * 100;
 > 
->      heartbeat = new_value;
+>      outb_p(val&0xFF, WDT_COUNT0+ctr);
+>      outb_p(val>>8, WDT_COUNT0+ctr);
 > 
-> It is then turned into the next deadline of the internal timer:
+> The accepted range is taken from the unscaled value, so a heartbeat above
+> 655 seconds makes the product exceed the counter width and the watchdog is
+> reloaded with a truncated, much shorter timeout.
 > 
->      pikawdt_private.next_heartbeat = jiffies + heartbeat * HZ;
-> 
-> A zero or negative value puts the deadline in the past, which makes the
-> timer stop patting the watchdog and reset the machine right away, and a
-> large value overflows the multiplication.
-> 
-> The hardware is programmed for WDT_HW_TIMEOUT seconds and the timer runs
-> every WDT_TIMEOUT, so only a heartbeat within that range can be honoured.
-> Reject anything outside it.
+> Only accept a heartbeat that fits the counter once it is scaled.
 > 
 > Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 > Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 
-Old driver not using watchdog subsystem. As I have mentioned
-several times before, I will only apply patches fixing problems
-in such drivers if they are severe and if they are observed
-with real hardware.
+Old driver, not using watchdog subsystem. NACK.
 
-NACK.
+If the other patches also affect old drivers, I won't reply anymore
+and just drop the patches.
 
 Guenter
 
 > ---
->   drivers/watchdog/pika_wdt.c | 3 +++
->   1 file changed, 3 insertions(+)
+>   drivers/watchdog/wdt.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
 > 
 > Verified by compiling an x86-64 allmodconfig kernel with this
 > change applied (zero warnings).
-> Requires the PIKA FPGA watchdog; not exercised at runtime.
-> diff --git a/drivers/watchdog/pika_wdt.c b/drivers/watchdog/pika_wdt.c
-> index 09fc76aaa051..6cbfca0b38c8 100644
-> --- a/drivers/watchdog/pika_wdt.c
-> +++ b/drivers/watchdog/pika_wdt.c
-> @@ -196,6 +196,9 @@ static long pikawdt_ioctl(struct file *file,
->   		if (get_user(new_value, p))
->   			return -EFAULT;
+> Requires the ISA WDT501 watchdog card; not exercised at runtime.
+> diff --git a/drivers/watchdog/wdt.c b/drivers/watchdog/wdt.c
+> index 71517a9f8a7b..14cc17a2b239 100644
+> --- a/drivers/watchdog/wdt.c
+> +++ b/drivers/watchdog/wdt.c
+> @@ -182,7 +182,7 @@ static void wdt_ping(void)
 >   
-> +		if (new_value < 1 || new_value > WDT_HW_TIMEOUT)
-> +			return -EINVAL;
-> +
->   		heartbeat = new_value;
->   		pikawdt_keepalive();
+>   static int wdt_set_heartbeat(int t)
+>   {
+> -	if (t < 1 || t > 65535)
+> +	if (t < 1 || t > 655)
+>   		return -EINVAL;
 >   
+>   	heartbeat = t;
 
