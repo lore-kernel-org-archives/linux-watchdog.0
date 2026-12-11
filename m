@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797027374;
-	b=OptiDTt7r/J+bKH6duAsqxFXc27Gx8IoeE6FAmskrkglGnI+nDTVcSC3QTVIacJM6VLo
-	 KIIKqCP2nWmZUEsaR1NowvVLMZ9+9in4Z06MmaPu2Qcw6YesEu7Ghn2zqFsjSxEaHCC4D
-	 TUA783EKLkqxNC95EzLIuSZZXTdx3XQXvXgWC21tkY8MSkEEtTRubUa4aQSQIXdDRGoBW
-	 O7ri0YjNelQ+/tnYmzDPM6+MbXFbZRdrq1SOoa4Ne4lHIgaeZyt/R/xKxf4FYOKDpwgc+
-	 N9Aq8Ob2ob8TWnDfgbHK/mgtHB9YqlX1OijT70jiybsQrZAUeROgeFrfKeCaVWiGOKA==
+	t=1797027375;
+	b=UdzhefK1wLMB8t9K5f93JLv3y4sxNAhVSO0F+89y8q8P5l/Lh2WEpqP2/zBT6r3YLOnB
+	 5fAnFsX5PqUUFXJ0+J77zn+Hqp8uRzSAOn0/Luti7QfG+RuChICtsjIMRus8Vn9/mf9dy
+	 /KHhSegHSjNMfi581nhl5P94yWlmtyQ2ZQ/w71gmAgJbk1fKbb1WNNClPo0M3O68Pr0yo
+	 fP4t9xphWjtEpeOndFErRDfd5PA8UcQOpwA7BwMMQnZUFbjk+c0/W23Nt2htVxZzdA9Gt
+	 EqsVYZ8b5LmiW2hUByit7WBqEv3aq2oRkJIKYmHHdSgQU2SQU9OlpGM4cEuDITce1pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027375;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3rRG9ofzDQoqDNhvpqqwjcnaiUxFs8avVC7qemQ11Xk=;
-	b=Wy3nTf6O97SbCyHdnAZ4dkxLd4PlUVtkr/n+T2C6wczRA5iEOJPiPtAddJ8RdRqgcud4
-	 xReJFh8X7/dGYMz4T8Ztrc8+YGbV+jA6JdrVwoYearSWzYR1iz6cIrpiuomyRVgyoeVv5
-	 0TctQT7T5UvB2dn3qsoDQIuUbT3r0UEzEIneW4QTqVJ+01O4PA+bQWcnnZXu1USbSFf9g
-	 8uITaoEkK/nhTzVl0waGDIWTe6cLkYS8sKiSZP67r1+KPx+go6YgOae+y58t2rkdb9r6k
-	 4Ia+6gZS2/qSV4yprtXu7w+m/6CqjUXlHKhqPpUot4UJHG7OZbN6lKgR1XsNteWh5tg==
+	bh=dwvdeae0scfC7VWHq2UyB8p24p/xlKWyl/ykyPWUAr4=;
+	b=gqDxGOenRkyHU33iP6OC6Pn0dm1kZesUcYhsYrdlscw8xxVc5EP8/Bm/UVqZg34T2CRz
+	 SX8DuJ92G29AHddgMALfoPkgtIBkA9+m3EqM/MhGvothfmvVgeZb3samGjy2cy0Q/l3L+
+	 V9AUjRpyJoELp5tlw5DGt/uD9kPSY3R0taZrPj+rbpmwqkQXj7rlqTsNjCm2r1XfTYIGi
+	 WPGfNZTdXkQ1YPj0szT6KFoQDDChGatwTbqfuEZKYFMYwFVvxloJ/EK+1Qsr+6czdxLXA
+	 ekGLW3E8aloYOrur7fFsHd9zUEll88v7c/vYDApdw3sCP+slKHK31skUUiEeOV4FYbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0dHKzy+k;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LFJXqXeu;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C516606A31A
-	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 22:16:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C516606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CA81606A31A
+	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 22:16:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CA81606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0dHKzy+k
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f045b921caso8736455ad.3
-        for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 14:16:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LFJXqXeu
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f49f3fe7fbso9085ad.2
+        for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 14:16:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797027374; x=1797632174; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797027375; x=1797632175; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3rRG9ofzDQoqDNhvpqqwjcnaiUxFs8avVC7qemQ11Xk=;
-        b=0dHKzy+kuZ5ZwV8XJMQKXXK9l9nelrKvTqObNTUTQwd4eUnpV3f5p+jMDF2i+GHZwx
-         AlTxFx4kqtoqjVJHgEhOxV32LlSmvVosBp8VM/kzXhwm979pq9udfPkZ6G1rQn9vfJM0
-         nG9cONPZlTt+Idff47gBeOc0xxGv7tZiRdcNkfqe3CxCwWv0nIcSJr07iABGV/r7iaCf
-         9mOezosJydmWUdlvPZxoMU6rS0LphVDVQIrnQ9BSZ6eyNRV1EUpClK5hJQIj6q3QJq9r
-         9BMZNpjGw6PQVYbF1b8xHUMltsNg3Tz9UpqD7BIF7X6zoeTMt3bbYY4bWOgPYgt69OWI
-         1RCg==
+        bh=dwvdeae0scfC7VWHq2UyB8p24p/xlKWyl/ykyPWUAr4=;
+        b=LFJXqXeugt62EOO2gDwyFAEk3R4nQatXXl6zU6SlaQ6edRkVtnuuotrVnE6KXoPz/a
+         LnUcz1NrYFxVKURso+s3L1mD4lCdAsssEFekVjOEDHO9X4j0BkkV+W/A9ga5HKh9Hvvs
+         yb54rT/HVepqgtLutU9V+zwHGXByns4wE7P2q6/vhUgjDxtd5B02NsJS/ybU92ALPVxK
+         wlRANZ4Jqxq9yzH6xrSMgm/3qWkXH0OGOmZstCgRCU2CAf/wSM0m8NDkcNUvZwQvm+K4
+         H43OWmxV4sxRhpA/DGzK16iyEkyJTv2PUkldVimwIOKv7BZfmb3C1hhoTWRgs6+StHWB
+         3yeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797027374; x=1797632174;
+        d=1e100.net; s=20260707; t=1797027375; x=1797632175;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3rRG9ofzDQoqDNhvpqqwjcnaiUxFs8avVC7qemQ11Xk=;
-        b=UxkbYxlBV7L7jGVBtg2SR07FGqyGHMys/K0lH4hRpREZmgncNnHLYmmS28sAjNmrgw
-         YH29bJvDRvbSbIj+Epz4ZVAxGf3BKJr6L8zwgpFt261umteVA/JDFzq7r9vxRJF+FkVd
-         EQD5aTHQS2RdMm/fu9Brm+CH/QfH/CR6ex6LHovCJqXscobLJfN81wlSRxOImZiWH5tT
-         3Ql+/LXyfHZrai8+b8k6Xl1ALmKnDdUUc+kU5W8ylsHBj1b2H5K0xj1AHE4HrsNvxdE9
-         8ARAzhPs6ErjbcWWcNBU2eN0hQBWoqarujB3Lp4fepvQgIZzMLPgZcV9JAmTSP9Z71Pc
-         tUcQ==
-X-Forwarded-Encrypted: i=1; AL+hErFeR0gKIkmBAPhIJBYIouHy1Xjwq1yPaGgl+X+5Bb1WgsHPF7MlspNwM85Cg+9XUOe8hmn7rbCNUUSFdVapVQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEbBOTbYndz5F749OpFE6eoHaW/fmvziTXkP1Kec6m3y6HAJZZJ
-	sz/b9gVIj6BvP7jKYKlwwAab8UGW6VVTLUQNtLho4WMtdKnXioskH6Ku
-X-Gm-Gg: AZFdTZcqJDAGEDeF9IXcxBiLI9SU/IEIbF5TaZL0FX4P7sUwq/xx+yqZasmnUhKw/rY
-	pUG5VpYnR74ofDjnnjQK329P9cGA4ekLzPpLwFj0AwRZIaP9L+OMwJ2ziHneV2m9crcYTtC9UpK
-	l3S8zswjypzkqSQ08Ej1mNvmE+cPyoROEVKRb/8mjwqtWNhrPyx9indOh+X3CAUvKF99KimhdVw
-	Oo9+ttkfZTOE8w8jv9xScP79O1HS60BK96LEWNM1S3pAxEub4eVNGBRPJdATfe79jC78Rfwshh7
-	fAv4d2rxcZT7UwH9svrd71XXuzMdcOe0DNpMlm1YWZCgQoYxb2Hn81OIWuP5/xWeFxJh2RSnKSf
-	8G25BzuR4xLtIZ5oCUSA2sccm3H0HG/6Tj5xq1vpsMI2QarOoi2DOdzMb8yXmUYilDHrNTMRdCj
-	uvN/RTFzPKq8YcnKNj+0DVbw8BBIwWxRQH/bPxswvd4zpmjd8KwleNO96EcK1vMIIzUT6LlpS6C
-	kbn1CBB7nVyalN8oFRaZ+pSoPeEQcrHNlDjrlHp03n02VcCOfh0bFuwX4QDE/ufh7Ks8LU7HpL0
-	Jlx0JBQYMx9r3k0LB45BZi8dbTpySirsfC4qC9eWP69Oj9sKomPg2f2ncsf8LvR36nyPpjxZ56p
-	sAUI1g+Hvsbvv5W7AoNiLJ+Mib5dRqkgMZoibUonKPN5lXCRPzVmEEi7hD2cSIOt8zlMcdmFOx1
-	Bs+Hfx3KVaPvfIl7J9zLDxtv4/qrEBK4ZQJ9rDfPSbAvetzzFYnFiLgC0f6952
-X-Received: by 2002:a17:903:2c07:b0:2ef:e465:5049 with SMTP id d9443c01a7336-2f47b7f0e06mr37314855ad.10.1797027373468;
-        Fri, 11 Dec 2026 14:16:13 -0800 (PST)
+        bh=dwvdeae0scfC7VWHq2UyB8p24p/xlKWyl/ykyPWUAr4=;
+        b=o+DNjz9IajJ5NAid4v/de52tSOuHHr9yJAyGcYX1TfBq7sc8W4m6Gdfw0ma19FSdub
+         jzPvjF+WHFwoDSBI153Z4P/C7EEonntfpFMRZisBjzK4Z5ABLGgmzDx0wRC+oGhGKpZv
+         lQyN69KkCZ5m0a03e8o+pVShVAL3EQMPjkWms5wbn3q3z9nDzpml8TRdlFujkKcNHnWR
+         KTJrECo1wCLMPfFiZ9QKfQFv6nYlZkjsVveZi2udJJg4PlkxjP417/gFyQi0++WdbVgX
+         ZtiLIi/voEaDE27//kVRDYY67uS5mxKATWR5xK7+YIu6XN1KTwsHSzZ6cH+icveCF5xY
+         1Oug==
+X-Forwarded-Encrypted: i=1; AL+hErGgyJqakVBXqTBUapmhjZ3dBaczAbcP6qJ/wiweHER9udP8jOmgK6LuS72RF2fBt6g56T7j0XPsTsi7hiyy1g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhUS3gcTFOvG/X4WCiP4YF1IeJUyvU1RMVc538N7IN+99sMniP
+	NN/6AKHR0OUfdofhK4q/LBbG7HMzJuFkrTo1LLud0MPUTNu6RYs9X8Gv
+X-Gm-Gg: AZFdTZdJpFAMo6+mM+gI3Jpks3Qtlz4v+9JWpPtI9kHlmhIwoCIEyVlRmOP9f/IvT61
+	gUuA5izcGwZvS4Fal1ktprAqaYOu279qlw0FFh1P6QWKUG8xy+zSwldCWQIkEDBNSvgkcwapTcE
+	A/6kA93usy4B70Khd1DTGWpVvvCRn+eUZFuvM8hjZr6YjWgPm/F33mhatDs4c0msSJQSQlvJF/B
+	jlhRRSjuaHUuqblYYTi/fh3jauGbtpjF1E8+EsdFJLnwfb7cbJuVYlrdVpksQ7YOBdF6+Ia2qH9
+	4pzV+OSADQgxEqhEF9xQt+9XRqn5Ag2RBsNk3GyIwdio3fkbev4Gj4Y36Z9fiG1AHEXXYyuZCOn
+	+W9IfMQv6Spchkm0IM1v9G7xIezlhjcaU19ARMPaoRci/AXe1N+KniiPAbLHzyd1bKv9C78a3Em
+	m9CZfGFb+wTEe/XORIFNLhnKJqoB+/vhSJ28JIjRMu6HnBeD45S+7PmeikbyYrQ0/hNXn4BNyLj
+	9opSxIbUA4au21a0UMYiGlF4TIjWDCSGHfbJHdqLUmRFxnN6JZxCAkEqRJALEtxlw59YmZyGhE7
+	vcisN1vB9i6aAF0B/578AF8dNjnMafcgeRmJAZ2loKJXCJOuVTa2pR7yOwljxQTtavES1TmvYOa
+	LJhh+yfxZ/LfmnqcwHUMHRELv/S4j2+11vNb4CuoiDvYdr6ATyQv9fDAYAyUp7IGPKaC0l1s6NF
+	PoKloDtB9uM+KD5CaTFLJ2ZrPut7bdi8THMY0WzVwKVPMHKIkpB10qAfEZe90=
+X-Received: by 2002:a17:903:32ce:b0:2f0:2c63:8bff with SMTP id d9443c01a7336-2f47bc644f5mr40518825ad.39.1797027374589;
+        Fri, 11 Dec 2026 14:16:14 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a365dsm26453865ad.48.2026.12.11.14.16.12
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a365dsm26453865ad.48.2026.12.11.14.16.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 14:16:13 -0800 (PST)
+        Fri, 11 Dec 2026 14:16:14 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Guenter Roeck <linux@roeck-us.net>,
@@ -88,9 +88,9 @@ To: Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Chris Packham <chris.packham@alliedtelesis.co.nz>
 Cc: Wim Van Sebroeck <wim@iguana.be>,
 	linux-watchdog@vger.kernel.org
-Subject: [PATCH v3 3/5] watchdog: orion: apply a new pretimeout immediately
-Date: Fri, 11 Dec 2026 14:16:02 -0800
-Message-ID: <20261211221604.263555-4-rosenp@gmail.com>
+Subject: [PATCH v3 4/5] watchdog: orion: Use device_get_match_data()
+Date: Fri, 11 Dec 2026 14:16:03 -0800
+Message-ID: <20261211221604.263555-5-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211221604.263555-1-rosenp@gmail.com>
 References: <20261211221604.263555-1-rosenp@gmail.com>
@@ -105,59 +105,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Without a set_pretimeout operation the core only records a new
-pretimeout, and TIMER1 keeps counting towards the old one until the
-next ping. On a Linksys WRT3200ACM, setting an 8 s pretimeout one
-second after pinging with a 10 s timeout produced no pretimeout event
-before the next ping, and setting the pretimeout back to 0 did not
-cancel an event that was already counting down.
+Use device_get_match_data() to fetch the per-compatible data instead of
+open-coding an of_match_device() lookup, and replace the of_device.h
+include with property.h.
 
-The watchdog API only allows omitting set_pretimeout when the driver has
-nothing to do but store the value, which is not the case here.
+Also drop the fallback to the first match table entry. It was meant for
+the Orion5x and Dove board files that registered a plain "orion_wdt"
+platform device, but such a device has not probed since
+commit 92d4fc1a1f56 ("watchdog: orion: Introduce a SoC-specific RSTOUT
+mapping") made orion_wdt_get_regs() pick the RSTOUT mapping by
+compatible, which returns -ENODEV for a device without an OF node. The
+last of those board files went away in commit cfaa75f0c08f ("ARM:
+orion/dove/mv78xx0: remove all board files"), so the driver only binds
+through its OF match table, and every entry of it carries data.
 
-Add set_pretimeout. The pretimeout counts from the last ping, so when
-the watchdog is active restart both counters with a ping.
-
-Fixes: e07a4c79ca75 ("watchdog: orion_wdt: use timer1 as a pretimeout")
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/watchdog/orion_wdt.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/watchdog/orion_wdt.c | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/watchdog/orion_wdt.c b/drivers/watchdog/orion_wdt.c
-index 54fb22a94ffd..7dcb415b938b 100644
+index 7dcb415b938b..b28435de1d47 100644
 --- a/drivers/watchdog/orion_wdt.c
 +++ b/drivers/watchdog/orion_wdt.c
-@@ -226,6 +226,21 @@ static int orion_wdt_ping(struct watchdog_device *wdt_dev)
- 	return 0;
- }
+@@ -21,7 +21,7 @@
+ #include <linux/clk.h>
+ #include <linux/err.h>
+ #include <linux/of.h>
+-#include <linux/of_device.h>
++#include <linux/property.h>
+ #include <linux/spinlock.h>
+ #include <linux/stringify.h>
  
-+static int orion_wdt_set_pretimeout(struct watchdog_device *wdt_dev,
-+				    unsigned int pretimeout)
-+{
-+	wdt_dev->pretimeout = pretimeout;
-+
-+	/*
-+	 * The pretimeout counts from the last ping, so restart both
-+	 * counters to apply it now rather than at the next ping.
-+	 */
-+	if (watchdog_active(wdt_dev))
-+		return orion_wdt_ping(wdt_dev);
-+
-+	return 0;
-+}
-+
- static int armada375_start(struct watchdog_device *wdt_dev)
+@@ -616,7 +616,6 @@ static int orion_wdt_get_regs(struct platform_device *pdev,
+ static int orion_wdt_probe(struct platform_device *pdev)
  {
- 	struct orion_watchdog *dev = watchdog_get_drvdata(wdt_dev);
-@@ -425,6 +440,7 @@ static const struct watchdog_ops orion_wdt_ops = {
- 	.start = orion_wdt_start,
- 	.stop = orion_wdt_stop,
- 	.ping = orion_wdt_ping,
-+	.set_pretimeout = orion_wdt_set_pretimeout,
- 	.get_timeleft = orion_wdt_get_timeleft,
- };
+ 	struct orion_watchdog *dev;
+-	const struct of_device_id *match;
+ 	unsigned int wdt_max_duration;	/* (seconds) */
+ 	int ret, irq, pre_irq;
  
+@@ -625,16 +624,10 @@ static int orion_wdt_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	spin_lock_init(&dev->lock);
+-
+-	match = of_match_device(orion_wdt_of_match_table, &pdev->dev);
+-	if (!match)
+-		/* Default legacy match */
+-		match = &orion_wdt_of_match_table[0];
+-
+ 	dev->wdt.info = &orion_wdt_info;
+ 	dev->wdt.ops = &orion_wdt_ops;
+ 	dev->wdt.min_timeout = 1;
+-	dev->data = match->data;
++	dev->data = device_get_match_data(&pdev->dev);
+ 
+ 	ret = orion_wdt_get_regs(pdev, dev);
+ 	if (ret)
 -- 
 2.56.1
 
