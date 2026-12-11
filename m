@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985924;
-	b=Dxt8DxkDEQhW7yTra/y4881RduNjrOvNQ0V4Ff6snZFMQhJXhUppf+5axXUjSNKgYHkF
-	 wUEW3Qd+Jcu5Eo7H3OfI/ZvlCAMLO6VnN3/uNz9IFSwpNOhgJq4mqSXhZN7QYwZii1fLz
-	 Gxt+9uiH9RA7uV5XMxua9vlrIcUIBBRcSInv/m7uwIyLn+/PuW07I2PgEeMoL1wQdArvB
-	 tbCAWTkfmJYauAIXO6mIdMGsScFaT5werf+khuddTa1KZGZiKZzUG9XEMrSU4x1Ac0lFN
-	 +zn+dDb/b1ve4j52d57atW9X2GyPmefflc+GhBFG5Ro919vuYVFvTTRmmvLT6F1dRdQ==
+	t=1796985925;
+	b=D5r86n17L3HktwqseX/v9jEPNniLun3rOqT6FfQpnIIauZhIloPvHIDURaV9MGjjOeco
+	 Lkig9HfLkP+GxJsXgAK0R2ywtaIEFteZFSrYucKvZ4pYgOaZVK3yfi57DhLjWJmPzG7uG
+	 4DZGPdiJbIXwvMb410Gm9yXB2DNtfoypovzLZ04upMadJvd4JLfgUpZR8waGUowCiEnyl
+	 bEbtFTmrG6MRbSHdgoutOTApmeJf7H/rJeIQgZQS0hqtx/zUljCRnYf29iEULoeROoP8C
+	 geoTdP7gG6fFqbBM3ZXFU/V3iw9ll7kprJp5/vXJ56ziVbXAFqZhIay389XhVCKkRGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985925;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pJHFpu3ytCaLGrtl+gNZNBbADrnX9q2lFNE/sglFe68=;
-	b=Rv7V5xyfZJOx2zBVUDEhqB7RZuumQxLGOhQjoWayOWRRt5KCMCKG0EySeHZEy3H0I3n3
-	 KgAFq/u9LrFqi6ZIzMQ/iNq7CAL6dGTs5jn/GB01WmTOfS2/7bC1UPrBQtRoriC1M++yL
-	 naQ76wQNPl01k4VhJUwsfvCTgB2E9KA35PHTKPZQclHvY0tocADYU618pJZDtkHRu00nR
-	 /3xpu/Jcg9ZQNPYzzdtTibi+36T/QDSlN7CFxNYNbpiU5fkbHvvejLjeLj1htbEztFmpr
-	 m+5IDVwhS5MrEiTULKnHxv2FfbRBZF1Voci5AIm2un6wApfDdNXsMt+IT7onvFCUFUQ==
+	bh=h9WwpPjtMdDQw0AhT1fIwlWRuPz1nGUhokfCI+mR41E=;
+	b=OC6V5yTW/HNyq5Vw9vOoVPJKKX8T9gJFpIjI8yM+SUZ45428tPyMwrL4yjw2FkzTHQDE
+	 LxYoFeACvX9MiscktaFMgl2ou9PA9h1AQ0cr1DYTZwx2UpDH6IvqyXYOzmJCgzndPbaz1
+	 p/mCSUJmXDlDELjRizBr3Q+mW6PkoHtH+5fXoCTxkSxrAGuTJXFD89ii0T8GceHecEM8R
+	 9UGLWlKLCKwRhHzZsh1ijLx41RTBfyirOj8pJGl/wRdJZr9wxXk38QVlqg0NfR+O1baPW
+	 ltsqqUy/R/DlaTByw02jQIe2115THYY1y0FcyDMJl94e5g9qUphTELIHbuZYyfTR4aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPA8ThtT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfJA7GVQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BFD9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC769606A31A
 	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 10:45:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPA8ThtT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E27E31F0092B;
-	Fri, 11 Dec 2026 10:45:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfJA7GVQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75FD71F0093B;
+	Fri, 11 Dec 2026 10:45:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796985924;
-	bh=pJHFpu3ytCaLGrtl+gNZNBbADrnX9q2lFNE/sglFe68=;
+	bh=h9WwpPjtMdDQw0AhT1fIwlWRuPz1nGUhokfCI+mR41E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kPA8ThtTAh+g93SNXYRmntAXBPgWNRDajXV8TMiKKyUi+nqI/IIi6dTmtxGxTXtwX
-	 J+U2TIi+lf7k+zI17NOS5ocDJl0JPcih3LqIE+ZOvcVpqxR5YiuatFJbzuWHk4dBI5
-	 Y7pFXhPgAmcTlPizk5HbxrhIPfiWHkAkKsXbZJ3/nhqpJcdAD4kY031KLawlkz/UlU
-	 TEOgKeKt3Ab7lS0E/Nofa+VE2KG5kL5qCdCNrGftM2n2pBdIUZjglncFnD8yvobgm7
-	 LZi3eDTt7KiBpLtv/U2Nl3VL/IW9+Y1KmMm2SKD49sCnCZ2GKrGgqsnmEIXd96q/Gs
-	 PRy6vyvxPUtuQ==
-Message-ID: <sashiko-outbox-263141@kernel.org>
+	b=nfJA7GVQeXhS+eg0RLlpWt8NVdo0WDLd6Y8ybIsvPC7VOLg3VkUOJ+0l8oWDQ3EDR
+	 44XK3iUS10MLP1OU4axAI53YQZDSJUVMIst3K0DS+DkaoSIpLPkeTjiLV4vaj9nCvE
+	 QAHQxJMKrj89lS4aId7DSG3XvhEd+GqAJsybkUSxeIxM6b8huzMBQqWj6By88Lr6MJ
+	 80i1gBGFugHWmtKO5FtnkfzBzdVLB9L57tfQWGJM9YC1C8/m3e9wgx6PkQ9LeqNKxh
+	 sTLkMBa3H8K6oDdkm2CC8/93qg2FmQwYaQMiQiWyYLud+D5rg0sSBLQPiNIC7fMYKo
+	 KE+qWQfHnlG2g==
+Message-ID: <sashiko-outbox-263142@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] watchdog: pika: validate the heartbeat from
- WDIOC_SETTIMEOUT
+Subject: Re: [PATCH] watchdog: aspeed: bound the pretimeout before scaling
+ it
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Guanglei Zhu" <zhugl3@xiaopeng.com>
 Cc: linux-watchdog@vger.kernel.org
-In-Reply-To: <20261211101658.1859933-1-zhugl3@xiaopeng.com>
-References: <20261211101658.1859933-1-zhugl3@xiaopeng.com>
+In-Reply-To: <20261211101656.1859897-1-zhugl3@xiaopeng.com>
+References: <20261211101656.1859897-1-zhugl3@xiaopeng.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
@@ -60,80 +60,98 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 10:45:23 +0000
+Date: Fri, 11 Dec 2026 10:45:24 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] watchdog: pika_wdt: pikawdt_ioctl() caps WDIOC_SETTIMEOUT at 2
-  seconds
-- [Low] watchdog: pika_wdt: missing Fixes trailer for commit
-  618efba999d0
+- [High] watchdog: aspeed: aspeed_wdt_set_pretimeout() clamps to reload
+  value
+- [High] watchdog: aspeed: aspeed_wdt_set_pretimeout() shift overflows
+  on AST2500
+- [Low] watchdog: aspeed: missing Fixes trailer for commit 9ec0b7e06835
 --
 
-commit 0983ba9e6aea6b2f745f22a5d312b7864e4acde2
+commit 292f9d5cd14073ae62b45a2f4c1910161cb8426c
 Author: Liu Chao <liuc63@xiaopeng.com>
 
-> watchdog: pika: validate the heartbeat from WDIOC_SETTIMEOUT
+> watchdog: aspeed: bound the pretimeout before scaling it
 >
-> The user space timeout is taken from the caller without any check:
+> The driver stores the pretimeout of the watchdog in a 32 bit register
+> field as a number of 1MHz ticks:
 >
->     if (get_user(new_value, p))
->             return -EFAULT;
+>     u32 actual =3D pretimeout * WDT_RATE_1MHZ;
 >
->     heartbeat =3D new_value;
+> The pretimeout comes from user space, and the core only checks that it
+> stays below the timeout of the watchdog. The timeout itself may be as
+> large as UINT_MAX / 1000 seconds, because the driver advertises
+> max_hw_heartbeat_ms. Multiplying such a value by 1000000 overflows the 32
+> bit type, and the truncated value is programmed into the hardware.
 >
-> It is then turned into the next deadline of the internal timer:
->
->     pikawdt_private.next_heartbeat =3D jiffies + heartbeat * HZ;
->
-> A zero or negative value puts the deadline in the past, which makes the
-> timer stop patting the watchdog and reset the machine right away, and a
-> large value overflows the multiplication.
->
-> The hardware is programmed for WDT_HW_TIMEOUT seconds and the timer runs
-> every WDT_TIMEOUT, so only a heartbeat within that range can be honoured.
-> Reject anything outside it.
+> Bound the pretimeout by the maximum that can be scaled without
+> overflowing, the same way aspeed_wdt_set_timeout() bounds the timeout.
 >
 > Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 > Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 
 [Severity: Low]
-This looks like a bug fix for unvalidated WDIOC_SETTIMEOUT handling.
-Should this include:
+This looks like a bug fix for aspeed_wdt_set_pretimeout().  Should this
+include:
 
-  Fixes: 618efba999d0 ("[WATCHDOG] Pika Warp appliance watchdog timer")
+  Fixes: 9ec0b7e06835 ("watchdog: aspeed: Enable pre-timeout interrupt")
 
-> diff --git a/drivers/watchdog/pika_wdt.c b/drivers/watchdog/pika_wdt.c
-> index 09fc76aaa0513..6cbfca0b38c82 100644
-> --- a/drivers/watchdog/pika_wdt.c
-> +++ b/drivers/watchdog/pika_wdt.c
-> @@ -196,6 +196,9 @@ static long pikawdt_ioctl(struct file *file,
->  		if (get_user(new_value, p))
->  			return -EFAULT;
+> diff --git a/drivers/watchdog/aspeed_wdt.c b/drivers/watchdog/aspeed_wdt.c
+> index 13e3b80f61b03..2d9dd818bd2d2 100644
+> --- a/drivers/watchdog/aspeed_wdt.c
+> +++ b/drivers/watchdog/aspeed_wdt.c
+> @@ -229,10 +229,14 @@ static int aspeed_wdt_set_pretimeout(struct watchdo=
+g_device *wdd,
+>  				     unsigned int pretimeout)
+>  {
+>  	struct aspeed_wdt *wdt =3D to_aspeed_wdt(wdd);
+> -	u32 actual =3D pretimeout * WDT_RATE_1MHZ;
+> +	u32 actual;
+>  	u32 s =3D wdt->cfg->irq_shift;
+>  	u32 m =3D wdt->cfg->irq_mask;
 > =20
-> +		if (new_value < 1 || new_value > WDT_HW_TIMEOUT)
-> +			return -EINVAL;
+> +	if (pretimeout > wdd->max_hw_heartbeat_ms / 1000)
+> +		pretimeout =3D wdd->max_hw_heartbeat_ms / 1000;
 > +
->  		heartbeat =3D new_value;
->  		pikawdt_keepalive();
+> +	actual =3D pretimeout * WDT_RATE_1MHZ;
+>  	wdd->pretimeout =3D pretimeout;
+>  	wdt->ctrl &=3D ~m;
+>  	if (pretimeout)
 
 [Severity: High]
-Does capping new_value at WDT_HW_TIMEOUT break WDIOC_SETTIMEOUT for
-timeouts above 2 seconds?
+Should aspeed_wdt_set_pretimeout() return -EINVAL for out-of-range values
+instead of clamping pretimeout to wdd->max_hw_heartbeat_ms / 1000?
 
-WDT_HW_TIMEOUT is only the 2-second hardware reload period in
-pikawdt_reset().  pikawdt_ping() runs every WDT_TIMEOUT (500 ms) and
-pats the hardware until next_heartbeat expires, so timeouts well above
-2 seconds work, including the 15-second default WDT_HEARTBEAT.
+Unlike set_timeout(), where the watchdog core heartbeat worker extends
+virtual timeouts beyond the hardware maximum, there is no worker to extend
+hardware pretimeouts.  WDIOC_SETPRETIMEOUT also does not pass the clamped
+value back to userspace, and the watchdog API requires returning -EINVAL.
 
-Rejecting values above WDT_HW_TIMEOUT breaks watchdog daemons using
-standard timeouts, even when writing back the default returned by
-WDIOC_GETTIMEOUT.
+When userspace sets both timeout and pretimeout above 4294s,
+WDT_RELOAD_VALUE is capped at 0xfff13d80 ticks while AST2600/AST2700
+programs 0xfff13c00, firing a pretimeout interrupt 384 us after every
+start or ping (and panicking if the panic pretimeout governor is active).
 
-To prevent heartbeat * HZ from overflowing without breaking longer
-timeouts, the upper bound should be a software limit (such as
-INT_MAX / HZ) rather than WDT_HW_TIMEOUT.
+[Severity: High]
+Can ((actual << s) & m) still overflow on AST2500 even with this new
+bound?
+
+On AST2500, ast2500_config uses irq_shift =3D 12 and
+irq_mask =3D GENMASK(31, 12).  That 20-bit field holds at most 0xfffff ticks
+(1 second at 1 MHz).
+
+For any pretimeout >=3D 2, including the clamped 4294s maximum, shifting
+actual left by 12 discards the upper bits and writes a truncated threshold
+(about 81.3 ms for 4294s) while wdd->pretimeout reports the unshifted
+value.  The check needs to bound against (m >> s) / WDT_RATE_1MHZ.
+
+The commit message also states the pretimeout is stored in a 32 bit
+register field, whereas AST2500 uses 20 bits and AST2600/AST2700 use 22
+bits (GENMASK(31, 10)).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211101658.1859=
-933-1-zhugl3@xiaopeng.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211101656.1859=
+897-1-zhugl3@xiaopeng.com?part=3D1
