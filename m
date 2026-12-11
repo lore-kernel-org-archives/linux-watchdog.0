@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986258;
-	b=22Gvd2YK1ErBaUpGIr21Erghg82LVlMC5wiovkVM3I/kKMNKK+/lGoC2D69AetG2apCx
-	 yTdmRZKd4dJ3B9rXXpjJUtBfGyEFWz8ctTPvnvH30sjzwdKIKglTDGLwo2mIVjJsLf4wy
-	 AX6KATEpm9l15zg3+vo6lBL+UfKut5F8xymjApsf84sYWvKAcJunInjfS153yFpQngOf7
-	 BldiiR93vnddYQN4n2Z9I/ueIbf6gO7sKYW8SkfFHS9eQDjcWl6afkySSRIIsWCZcWO6N
-	 nXstwR96kKeX00R29t6H8F9OzRAQiXAnktwthBCvBdZQzkT2BSFnOjtZI/Bmyzqm9ug==
+	t=1796991889;
+	b=oxelZ5YDaKUIjev/hE9su3xA3NfC00uUp5XXLMhcOvsMg6e6q/EzrObArVkkNcnjRO7C
+	 GyjbUcW7aKHmey7qmbfiRbwXvw7wj3ZxRB/qgA7WrtNDfuekaVT/yvOwNhgKa8SySfO5h
+	 hCd2Y0/MZOw8hWdledHgsr10CX0f0OMTOvIJfzEmZ+91tKgYs3V1gLQqyS5p++0cZeRW0
+	 NXc7XyvbG4z7nc+Z2Ipj1wV8QlYFEHJNfX9/4vOHaDZjG0tjGVrweAmLjUkyvi4iFkUXF
+	 3imdEMTB2pCry+MBuAahHqeDYcu59foF7/SGi62mhKMRDp5KWh+4g+uPCmBvxCyFYQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986258;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=NaXyv6/5zibgWt14tgqxLkBKwmf/oI0bnrxdecVn2gI=;
-	b=cEfCRF63W6X1Ns4LgHQ1UI+uEek/O3O/oW2d2qP6wvWlifctZ6T7zWctoD/Vwb4AQVbW
-	 DyQk55hh85jUhREkv8ek6gsSjH3BLVutFHb5+M++wCLvk/T6VMVqCZCG7UASiO+jq8PGH
-	 cMvsSQ1MQNZuvjvZ0Ine7L+R21mtTaN5BoUIb0jaFXJjJRDdjkDALGb8vQRaN9HY5N/qp
-	 4RVwE5ooWhthySp4pA1vFoa9QHeZGJhB+Fo2JS39u8fjfg1KrwnPXnRhrJ87c+drJLbl6
-	 TFyWH5AWMSwOebFzuQgYinrWAZY2CRJjG5eiFIjMDEKW2g75DQTxZYhAjISRBlz6/sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991889;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=niSr6agE/UF5tVgVV27hD/P3ke+WBAehnLU7SUQNty4=;
+	b=ptjclOmhlQzGgWy6547gAVw6ivUop2rKSzqDIt07lq6LyE6s7WpCo93Y/HlrbKWTHY2n
+	 mLeOjNHbU5M95AY3Txq99/qorfFqSydHr2LHPB6VfQCt3jK7TzAkGPnRqBDIjIA9IR2fe
+	 sayaSNo+akHcWBoq+HfATUB85DNZWbQT5F3TB/yv1i99v1V4DdMQjFZ8NuFZHYKRpQapg
+	 k4MD9XSK182g1sVdPSgRDwMDj73TBtCgvQ1AaHAIeAnOrsWwsMLp1JaAAQ4fT/Qyj+i2r
+	 9ECV6vM4ZY7aKWu/FMKY36+sS5Ap1kWCV9TE3ZdI+ktwlVwSF2NeYTCGzo/+i245b5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPjm9jzi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=GGnSTXNX;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1F0606A31A
-	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 10:50:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E15CA606A31D;
+	Fri, 11 Dec 2026 12:24:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E15CA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPjm9jzi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 349871F0093B;
-	Fri, 11 Dec 2026 10:50:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796986258;
-	bh=NaXyv6/5zibgWt14tgqxLkBKwmf/oI0bnrxdecVn2gI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JPjm9jziKfzIXfuVDcn/hggDZmj10O0Qf2MAschikPpd7RD+XSKbvwrFrV1wc9N9K
-	 7hHn/V8qSXlypWqSLI29pLOvfQKUJBPvVE7sOvwHXtQM0jOc47WOx6DnDz1G9ePxDr
-	 M94YErX0Y1L1Ni8C84fTRWwU1zTMWHw0u0cfuvhZpBL2t/kOWVOYEcQUUK1zrStwQw
-	 HLYKTvfLy2DT59PE6F2GDOu6nhfaoGDmUNrBQaGZFi6hvkVDUzbBPJ7zb4iHQkC2jQ
-	 oU3JWgw26lJuGNI1MXHpgCzWtkum7y+XJGEY/M7xQb3pfOuwVIOnq/9THZ/j1gWKQD
-	 l9+0CmtHDUanA==
-Message-ID: <sashiko-outbox-263160@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] watchdog: alim7101_wdt: honour nowayout in
- WDIOC_SETOPTIONS
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Guanglei Zhu" <zhugl3@xiaopeng.com>
-Cc: linux-watchdog@vger.kernel.org
-In-Reply-To: <20261211101655.1859879-1-zhugl3@xiaopeng.com>
-References: <20261211101655.1859879-1-zhugl3@xiaopeng.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=GGnSTXNX
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709bbcd82;
+	Fri, 11 Dec 2026 20:24:42 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: linux-watchdog@vger.kernel.org,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	imx@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] watchdog: imx2_wdt: request the pretimeout IRQ with the clock enabled
+Date: Fri, 11 Dec 2026 20:24:39 +0800
+Message-ID: <20261211122440.1167525-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-263037@kernel.org>
+References: <sashiko-outbox-263037@kernel.org>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -60,66 +60,85 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 10:50:57 +0000
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26510155203a1kunm8cd104dfdbca7
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHkwfVhlMHRhNSU1CGE9KHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=GGnSTXNXJLhMTP9eROV4SvDmyHrAmutyspx1E7u29oYv5ASHjYjqsHObHcJ3ewErBkrEF0M+tKGtIUBlxwnTtOF/NL6JJfpbwFQsDTwFiJldjl7KkB888nkvsXBHz/kS/MTeFz5zwFhwSvbG2xEUKUCq9XV6uaIwvyahOpxobvc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=niSr6agE/UF5tVgVV27hD/P3ke+WBAehnLU7SUQNty4=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] watchdog: fop_ioctl() returns -EINVAL instead of -EBUSY on
-  nowayout
-- [Low] watchdog: alim7101_wdt: commit message misstates nowayout checks
---
+imx2_wdt_probe() requests the pretimeout interrupt before
+clk_prepare_enable() and before watchdog_set_drvdata().  A pretimeout
+interrupt left pending by the bootloader is delivered as soon as
+devm_request_irq() returns, and imx2_wdt_isr() writes IMX2_WDT_WICR
+while the peripheral clock is still gated.  Registering the IRQ before
+the devres clock action also makes teardown disable the clock before
+freeing the IRQ on probe failure or unbind, leaving the handler able
+to run with the clock off.
 
-commit 8f2ebcf815005afb5254962595d2833821578863
-Author: Liu Chao <liuc63@xiaopeng.com>
+Move the IRQ request after clk_prepare_enable(), the devres clock
+action and watchdog_set_drvdata().
 
-watchdog: alim7101_wdt: honour nowayout in WDIOC_SETOPTIONS
+Fixes: 39487f6688a5 ("watchdog: imx2_wdt: add pretimeout function support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/watchdog/imx2_wdt.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-This commit rejects WDIOS_DISABLECARD in fop_ioctl() when the nowayout
-module parameter is set, preventing userspace from stopping the watchdog
-via WDIOC_SETOPTIONS.
+V1 -> V2: Move the IRQ request after clk_prepare_enable(), the devres
+    clock action and watchdog_set_drvdata() instead of only moving the
+    drvdata assignment, so the handler can neither run with the clock
+    gated nor outlive the devres clock action.  Suggested by the sashiko
+    review of v1.
 
-> The driver stops the watchdog from fop_ioctl() when the caller asks for
-> WDIOS_DISABLECARD, and the close path and the write path both consult the
-> nowayout module parameter before they let the watchdog be stopped:
->
->     if (!nowayout) {
->             ...
->             wdt_turnoff();
->     }
+Link: https://lore.kernel.org/r/20261211091851.556369-1-yuanfuxie@stu.pku.edu.cn
 
-[Severity: Low]
-Is this description of the close and write paths accurate?
+The v2 module was rebuilt out of tree against the v7.3 forensic
+source; default and W=1 builds report no compiler warnings (the three
+modpost warnings are watchdog-core symbols that the test shim provides
+at runtime).  With the same fake imx2-wdt platform device, the same
+3 s window after request_threaded_irq() and a pretimeout injection
+every 20 ms, the handler ran more than ten times inside and after the
+window without any KASAN report or Oops, and the guest powered off
+cleanly.  Reproducer available on request.
 
-fop_write() is the only path that checks nowayout, and it only gates
-setting wdt_expect_close =3D 42 on the magic 'V' character.  fop_close()
-checks wdt_expect_close =3D=3D 42 before calling wdt_turnoff(), so the quot=
-ed
-snippet does not appear in the driver.
+diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
+index 4240732b2c34..f3655f2a391c 100644
+--- a/drivers/watchdog/imx2_wdt.c
++++ b/drivers/watchdog/imx2_wdt.c
+@@ -305,12 +305,6 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
+ 
+ 	wdev->data = of_device_get_match_data(dev);
+ 
+-	ret = platform_get_irq(pdev, 0);
+-	if (ret > 0)
+-		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
+-				      dev_name(dev), wdog))
+-			wdog->info = &imx2_wdt_pretimeout_info;
+-
+ 	ret = clk_prepare_enable(wdev->clk);
+ 	if (ret)
+ 		return ret;
+@@ -342,6 +336,13 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
+ 	wdev->no_ping = !of_device_is_compatible(dev->of_node, "fsl,imx7d-wdt");
+ 	platform_set_drvdata(pdev, wdog);
+ 	watchdog_set_drvdata(wdog, wdev);
++
++	ret = platform_get_irq(pdev, 0);
++	if (ret > 0)
++		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
++				      dev_name(dev), wdog))
++			wdog->info = &imx2_wdt_pretimeout_info;
++
+ 	watchdog_set_nowayout(wdog, nowayout);
+ 	watchdog_set_restart_priority(wdog, 128);
+ 	watchdog_init_timeout(wdog, timeout, dev);
+-- 
+2.43.0
 
-> diff --git a/drivers/watchdog/alim7101_wdt.c b/drivers/watchdog/alim7101_=
-wdt.c
-> index e9611c76a2696..be1fe5ded7df2 100644
-> --- a/drivers/watchdog/alim7101_wdt.c
-> +++ b/drivers/watchdog/alim7101_wdt.c
-> @@ -256,6 +256,8 @@ static long fop_ioctl(struct file *file, unsigned int=
- cmd, unsigned long arg)
->  		if (get_user(new_options, p))
->  			return -EFAULT;
->  		if (new_options & WDIOS_DISABLECARD) {
-> +			if (nowayout)
-> +				return -EINVAL;
->  			wdt_turnoff();
->  			retval =3D 0;
->  		}
-
-[Severity: Medium]
-Should this return -EBUSY instead of -EINVAL when nowayout is set?
-
-The watchdog core (watchdog_ioctl() -> watchdog_stop() in
-drivers/watchdog/watchdog_dev.c) returns -EBUSY when WDOG_NO_WAY_OUT
-prevents stopping the watchdog.  Returning -EINVAL diverges from that
-convention and conflates a blocked disable with an invalid option mask.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211101655.1859=
-879-1-zhugl3@xiaopeng.com?part=3D1
