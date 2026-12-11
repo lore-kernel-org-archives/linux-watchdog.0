@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984224;
-	b=QhlQcthqm8Ajl1b80LukEDY425nIggxp/LoMqcLskWGfQvo2wrgxgA+sUvtTkzcxgngf
-	 RlOx0rQiZs7dyM0U9cjnwcY7Emplci78pclja6ZjL1GFcKmyVgZp6bFOdaBb9zvpBF3I/
-	 GnsjqXsB4lQeJneGo1Yhk9C67xXKsrDGpXhH8CFUW8lZWguhi9eVCY/HhkREiftDit3MC
-	 U+lSaTKvRVoenGfIKP1vqUifJSlvuVbDD/nYlS5aM/cg1cuGG5cen4ELAh97Rao6xh8Cn
-	 PETgalAEWkhojEfAwMn+WK1Av/EWrzxg0UmaILTfBAwOcU2ua3Cqm2P6kznGKuEh3fg==
+	t=1796984228;
+	b=I38780apJXGLG8SS9tbtNd/8WAbBUjmb+akgjHx2oEjgB+DaF6sc8RfwS7QODVE3emU7
+	 iWywGQ9y1vMepg+XUVuv/moBbHdmy22VpqQFmm2kTen+ZNTKveQhYT0PnSnzd/qSY9r0k
+	 AF4+o9HqsScWotXvqvilNniJmN0K9KvtJUAGJvjIZSXrLZHvY/i3qtwCLmBdnstfryrWx
+	 24FqbeOL+CMd0PfeneLh/s0l7RnwHQSHhremlL5dJwkVsIL9pe3ubCtPvlwqpwjWkZneY
+	 MJ2UwGAACYXeYGwzjuEG24iUhDsgYlFnW7eMvBBvMdDxDnaISC8n+HK+K/fgiGuUepw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984228;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TI3jT8rwPDCvxky+vejN7cQOvEoluvUzD5TggT9rur4=;
-	b=KYdEAbof16pZMsfgGWK3bCNwFuelKQOe2AlVcZFm4cs7nOSaOyhqGzE2Dzd3uR4AjDw0
-	 oQLWLReERHQ4eKkYuUvpzF2YJU758bklxZRNjdkZd0HFlU6TeLPiV3Pn0v6VkX20aK5nE
-	 vEAgzZKKDxmQS7+ZHWWCjVCefOuQTHTDTGpvKoGBABGVHvaQafh5jtmsfKHF53WpJdeQN
-	 W3yZs7GzdPpZDqwIhqsUOjtNPHM53DuPm6rOFoBS6NxSFn9k/2FvlQGaHHjXMqmP7P7dp
-	 LvInAUt2lDAaalIJ4A2yCUCYObuyG3AP4X32jn2At0nyyjaK1UdgqwQWOqDLkN0QIfA==
+	bh=+nw3moFVoQojCcMrXu/NnlWbTr+w/LvfdNOMzIRHTA8=;
+	b=1UwO/7VCl2XR0R0RNCTFNksOZK25mB1U2pftrrIlPF/glByCTFu8UyvYgeHjZGaNHO3v
+	 WVzlZZMiKWtRTplhO806m+lqMpb5SE93BBI6pbipLJqZ8hi5h/ex2Jra8uxRQOnfH4LsJ
+	 IS3Jlg/9Z/a+ocen4qIqU+nYAyJjl0Ddec2PtZT6UQe6DR+qYnoRUFYoZpC5VMlfuPNDd
+	 OePZlzUh+5cp/UP1JrGLbB/W15WWoIjmizRghMhsgDefvlaC2yxfnQ+/eEkfL8rs80VLs
+	 hGWDjKyzi+2WjQWiwgEPcVDZDxRcPyNcCOMawGKoCtXPOIO6RhOvIB6ck5TTV0dYVlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=Vqo04jpr;
-	arc=none smtp.remote-ip=115.124.28.75
-Received: from out28-75.mail.aliyun.com (out28-75.mail.aliyun.com [115.124.28.75])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=atZiYoLy;
+	arc=none smtp.remote-ip=115.124.28.76
+Received: from out28-76.mail.aliyun.com (out28-76.mail.aliyun.com [115.124.28.76])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A2C606A6AA;
-	Fri, 11 Dec 2026 10:17:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3A2C606A6AA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 248DD606A6A2;
+	Fri, 11 Dec 2026 10:17:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 248DD606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=Vqo04jpr
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=atZiYoLy
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1796984216; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=TI3jT8rwPDCvxky+vejN7cQOvEoluvUzD5TggT9rur4=;
-	b=Vqo04jpr23qN/X8qO0dbIHNOMOJfzj9erzyY9tPGX0Mdyr5QrPA7hH4Tt+3gmDup/t+DfXYVJqra+dPHxrprtz30NXxrV6GOz7Slq3SnxRSs9vVj4P7rv8ZCLumH16hp24v4RGSUoFODxlNqD65GK8bDot9EXUj6INuuPRZ6HzI=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08018447|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00481653-0.000245279-0.994938;FP=17931313636121964027|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kLYAyoI_1796984215;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLYAyoI_1796984215 cluster:ay29)
+	t=1796984218; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=+nw3moFVoQojCcMrXu/NnlWbTr+w/LvfdNOMzIRHTA8=;
+	b=atZiYoLy08+Lr04X27IGzY+3IzS3EJTn1CUDVR8v+98YYniU1AO9DA59OYAOf/UFtAtZYFSqKBjq1Nf+RCGYtwgkQID1f6SI1LUyrOJ0W1K6Czi4br4eTeIVIhR0JUklsy4l4quSzCSAhKO+XUlCT0oN5dxV9dL6xKD1HQ6+xWs=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.0765167|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00870574-0.00189178-0.989402;FP=11692426619550060499|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037028158;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kLXO2xP_1796984217;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLXO2xP_1796984217 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 18:16:55 +0800
+          Fri, 11 Dec 2026 18:16:58 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
 To: wim@linux-watchdog.org,
 	linux@roeck-us.net
 Cc: guozh23@xiaopeng.com,
 	linux-watchdog@vger.kernel.org,
+	joel@jms.id.au,
+	andrew@codeconstruct.com.au,
 	linux-kernel@vger.kernel.org,
 	Liu Chao <liuc63@xiaopeng.com>,
 	Guanglei Zhu <zhugl3@xiaopeng.com>
-Subject: [PATCH] watchdog: alim7101_wdt: honour nowayout in WDIOC_SETOPTIONS
-Date: Fri, 11 Dec 2026 18:16:55 +0800
-Message-ID: <20261211101655.1859879-1-zhugl3@xiaopeng.com>
+Subject: [PATCH] watchdog: aspeed: bound the timeout before programming the reload value
+Date: Fri, 11 Dec 2026 18:16:57 +0800
+Message-ID: <20261211101657.1859918-1-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
@@ -67,42 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 From: Liu Chao <liuc63@xiaopeng.com>
 
-The driver stops the watchdog from fop_ioctl() when the caller asks for
-WDIOS_DISABLECARD, and the close path and the write path both consult the
-nowayout module parameter before they let the watchdog be stopped:
+aspeed_wdt_start() programs the reload value of the watchdog from the
+timeout in seconds:
 
-    if (!nowayout) {
-            ...
-            wdt_turnoff();
-    }
+    aspeed_wdt_enable(wdt, wdd->timeout * WDT_RATE_1MHZ);
 
-The WDIOC_SETOPTIONS handler does not, so a watchdog started with nowayout
-set can still be stopped from user space and the protection is lost.
+The driver advertises max_hw_heartbeat_ms, so the core lets a timeout of up
+to UINT_MAX / 1000 seconds through and expects the driver to clamp it. The
+register holds 32 bits at 1MHz, which is exactly what
+aspeed_wdt_set_timeout() accounts for:
 
-Return an error instead of stopping the watchdog when nowayout is set.
+    actual = min(timeout, wdd->max_hw_heartbeat_ms / 1000);
+
+aspeed_wdt_start() does not, and a large timeout makes the multiplication
+overflow so an unrelated reload value is written when the watchdog is
+started.
+
+Clamp the timeout the same way as aspeed_wdt_set_timeout() does.
 
 Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 ---
- drivers/watchdog/alim7101_wdt.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/watchdog/aspeed_wdt.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 Verified by compiling an x86-64 allmodconfig kernel with this
 change applied (zero warnings).
-Requires the ALi M7101 PCI bridge; not exercised at runtime.
-diff --git a/drivers/watchdog/alim7101_wdt.c b/drivers/watchdog/alim7101_wdt.c
-index e9611c76a269..be1fe5ded7df 100644
---- a/drivers/watchdog/alim7101_wdt.c
-+++ b/drivers/watchdog/alim7101_wdt.c
-@@ -256,6 +256,8 @@ static long fop_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 		if (get_user(new_options, p))
- 			return -EFAULT;
- 		if (new_options & WDIOS_DISABLECARD) {
-+			if (nowayout)
-+				return -EINVAL;
- 			wdt_turnoff();
- 			retval = 0;
- 		}
+Requires the ASPEED SoC watchdog; not exercised at runtime.
+diff --git a/drivers/watchdog/aspeed_wdt.c b/drivers/watchdog/aspeed_wdt.c
+index d4bd41cb801e..175e1e81c2a7 100644
+--- a/drivers/watchdog/aspeed_wdt.c
++++ b/drivers/watchdog/aspeed_wdt.c
+@@ -184,8 +184,9 @@ static void aspeed_wdt_enable(struct aspeed_wdt *wdt, int count)
+ static int aspeed_wdt_start(struct watchdog_device *wdd)
+ {
+ 	struct aspeed_wdt *wdt = to_aspeed_wdt(wdd);
++	u32 timeout = min(wdd->timeout, wdd->max_hw_heartbeat_ms / 1000);
+ 
+-	aspeed_wdt_enable(wdt, wdd->timeout * WDT_RATE_1MHZ);
++	aspeed_wdt_enable(wdt, timeout * WDT_RATE_1MHZ);
+ 
+ 	return 0;
+ }
 -- 
 2.50.1
 
