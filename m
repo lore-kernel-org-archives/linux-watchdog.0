@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796974775;
-	b=Ku3PqpSO/vUrF3XZ+Cx1rLXXJnnWKTDdJ4ZdA+QbHf1sUA2KCYCdExD6FeFiVcPHetSW
-	 LsWQMCJHMSVmICxgaYIw52O3TORkUUNqWwQWDYbVK+dzfGIXSudSGJV8SHX6CtaXP030c
-	 kQ/6R7k7dsQ/bbiVbf41tmY0Abd7eOVuj07IAGJ8AwLUiN/xntd8P/GDih94hUJOfZgsW
-	 c20PraNBoLA/G7R+uDQBl9heMk0t9uBFfUubs/aTQJWSTF5q9BgOeFTNU2yinxl/cY0zn
-	 6ziCYxDVpmXV1nxz/MrKwGw97VQ6y5L6NjIWysVuaB3f5TJofSg4mvvnd/bex6flL+Q==
+	t=1796974776;
+	b=zD18SPy57HPBVZPDQvJ3hpLvVFmmM4mmO88UEn3Lsx9mxtpa2dcwRAEyy684GY870O6Q
+	 Uzlg8N8Sr8JIqAmTCiqz0e8HPpy9lgx1PHHg7eAnYvTcl6IsdXNohp9Vqkg7qzhK7wAe9
+	 A07q43qBIyqgOtZuwja3X53Tc9y/lETfIRgmtSIzE80b7pIpZZ3thlKYx5imHFZFFVoKE
+	 hNpE//GsFWQ4YmUmkBKEYWEwb8JBbZhgmPVET4Odk6uoGYGeMdi740oQW530jQ1uRoYzQ
+	 hESJTafe5sDcN3D666jY5ixf1I3Z0y1yGnLxiL8nCby0xQCPHUbXUTixlZWvTF8wEDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974776;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8PsqXNFZJH5XMO7c7yyTNM7JETBSM9WK3S9HM05Cep4=;
-	b=wc2dj2HZFIrmrrBdAWZDMiAx4Fms6a0QkufqKK0KKbAefWGTwAdRbg2Hk0ePe2y8zLsw
-	 XLM0VpIda9zzFwEZq085ZgZXhBVol0uNkATXv4E4CQboWiC8aDjpIwXAtgJFWkOrDpvBG
-	 82KY9bsAwze/gdo54hnHaHwK15mDMNiZvvHWrKZV2859/NDnZDzLRVqDltyGBUYzAbp/T
-	 raen9aV6Ut15o/8v72BljrG74ZYvVAbHdWwiRMLA+aSftq1bCph/CdyIPulvUICLYUqGP
-	 d1Ktd06LtI0OZdqRWm0zbDrE8YWMhBkXnWqfPgbN9w1rtFY5eYfhsjFOvWfipCCBcjg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GvMcva2M1fJnHSnc4CP04g98f2NabHT6W9Q/pkqKQPY=;
+	b=L9OB/LTlNlD2Stio9lzA9y80H1OQ7F03QHUfQBFGPidLBfUsP7Uw8jZGKyJ0EF9v0FUw
+	 62eW8nX+gxIxO3c3IBndt5eJdO455y94t0PpwfLosJ47jqeZQZqa1xsjiIFhlrqz8uh9B
+	 b2TGAfsHB8k9i4Ptk/MCQyvba3u5YQ6d6Ng354KbDXXU3OLzDbWqU55jK7461AD83b+HC
+	 avMwhHgQe6uC+Gy9er7Qz25/xugPxwosjhDPkV/ABKR5aRMv8kEaYeMX2iT+jPuIF3O2E
+	 vPgNkhiGCQky+3JgzpIcWND4izn2dhuayPCzBfXo+pADpGX1E6sARH1hCPyYWuNmrXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cJTOjuIx;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MfNNYalh;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5870F606A31A
-	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 07:39:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5870F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55DD9606A31A
+	for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 07:39:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55DD9606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cJTOjuIx
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8d1aec63541so321836b3a.3
-        for <linux-watchdog@vger.kernel.org>; Thu, 10 Dec 2026 23:39:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MfNNYalh
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so425575a91.0
+        for <linux-watchdog@vger.kernel.org>; Thu, 10 Dec 2026 23:39:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796974774; x=1797579574; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8PsqXNFZJH5XMO7c7yyTNM7JETBSM9WK3S9HM05Cep4=;
-        b=cJTOjuIx3ldACIzhCZ3A2kQOFIkodMotpi2d4OuFMuw57LbxOlOBhAJl59fSQe4FiF
-         shia7UCNtljmui3dymqWB5JHsCr7MZmrMDbvOFoyEXDd2sdRokNsVO6eegVToWtWjhdI
-         vAVFskj+Hv74Lb1sPrjjXGuCX4ilo4Os96GXeOcUFxSD7YBowjdbMqIYSuwphwNcVzzL
-         qf3dMBMys+z3YumS1Yk8jGganXkt1SUAz5gVxoLi/CEHr3gm1VPbZR2NK2z5JRE2UxEa
-         6RDQK+9WIavJOl0+XswNTRuXYL/wrOLO+45LiQc8x57JG4cO1TnruA4ui7nl36/40Uw7
-         TQxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796974774; x=1797579574;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796974776; x=1797579576; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8PsqXNFZJH5XMO7c7yyTNM7JETBSM9WK3S9HM05Cep4=;
-        b=YzxtqnDNt0HuaWfNzf42f7eSngnLkDVqpWivDOYyff6s4BG3wivdDTx4dAOuGzrp3t
-         IJ5yQyo9LpzzEMWHunCWOnxR2GbwIGqwbi3u31nIYPQMCrACzXT68a76OUpgc4YywD6f
-         47aj2NP52GRHKTYBPn2dn4BntfiOUzmZ3bqzb9GbsCRe3+ivwV9TCUQLhtEyU+Pu32Sc
-         bgss3i3IVV/NfL0DY/tAgBLY9bUwS2YFR7zIEiVhLvpNGkuMl6n3ja9mLc9JQ8Du9qYS
-         zMx3uDrViqmFjP15NU0mWcjAHgrjqId+XZQBnKYDdAPloX3zIWV+t5RhTo86VVv0BiIJ
-         2DcQ==
-X-Forwarded-Encrypted: i=1; AL+hErFfnABVkPvemOKJ5yHm+aJA5BT0MAZfzpxZ8+GrzCAN5bUSTrnTo7ljF8bR7zkXxI9xAXnZ24+qc7fdW1KAcQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEDMITW6xgOdcS65+g/OJK4k+oHAlgFvES0u8JP6/zt75PkiKrR
-	MjstfJylQuDPEzAuKCUUecFpcabuNFexAoNwAaBcwKGRQ7CeUYCc9O4t
-X-Gm-Gg: AZFdTZdesqTgdHRZ06EYy60iV4HbBnfKCjmo00nqbU6DdZwU7G/i5bVeHPlde+FC3Gn
-	gkwwQSCYRgDRGQv+ZhHbIDxd/mftLo1ogb53F9odJEgaLXFaw9NYFAcMsDY4qo0YQ7m80n9ul95
-	x7fN4Y4z0pw8Jv8qFFJIOmzSCmRaV1m0Qm2qMF8rfEID15hCX+k5e97ks+3qgyxw9HfyxIo6H6v
-	EvXTnD5basJWjm0BDBXu03xH1Yj9v7aKsGByg9d+AdtcsgpL1Pv5X1Kavjltk8xbfvcZVhJk7dA
-	imFyGgPQSQBMXsgLN9wAt8lcC0tNLl1t1TJ6e2GrD7+w+tL30VySZ7KYOA5IJvVEXwH2/P/BdGK
-	CW6jQX+GbgymqwX6Ufa8Os10nPJ/xADHHXzTx5c2DxqP3lvwleDa/PoPlonDc51DstIZY0tKCgY
-	DNrn+nN8gvyWsDdLn1GMsfZjkNTqsxTuCF9BqP9CN0GeMpgnDTtPOhHbYmke6U2od39hdMzy8DX
-	9weR4NAync4pWqo3/hxmB+5XVULgtcgxMx1lzPoKH/dik398tnLh4oqCt7oSV1iWzD4cZsFLeXt
-	vurkSuclCtf2WMck8leXGJBxwnasMHdrl11WzSez57iEcNZoFMXbF+DHtaGiek63bbsHRcvHIwF
-	KGw5O+uPgs/CQI7a4O5ebYJ7R6nX7znrBOAT7BpiFiOeBwxkVC1g9rHcYzRT9ZKjW/sI3A48fP1
-	U3IgyZ8C34sm+HhQC0HCdjaER84L3PiqgNmW1t/xPcM9xls0ha1UppCfAgWdc=
-X-Received: by 2002:a17:90b:48c6:b0:3b3:b858:cc92 with SMTP id 98e67ed59e1d1-3b8ba87ecd0mr1327996a91.63.1796974774372;
-        Thu, 10 Dec 2026 23:39:34 -0800 (PST)
+        bh=GvMcva2M1fJnHSnc4CP04g98f2NabHT6W9Q/pkqKQPY=;
+        b=MfNNYalhFYJINIuWmnZgHLvEcNOvXS4D9gJtZMTS2vkrcJ0cSJxnDARuvVP5wIPB+c
+         Tk+oD0mC7MVrs8ksGxXjLnZ6OdC2Y76F4bqflh9cZfBf5zWh+ZCEuKXh5qedrDrK8zbj
+         IScq4TTJXlQ7gVFLAiG+jopjYi2Z4BZG0rSAyccg6+NtNE4rVIROppg/ZCT3l1hmyIYN
+         zpS1ULtVykhl/DQAGZeEgBK2pk+8IEkT3+W6900fHfJpBTPJmCLa65G494Zl84h3Ke2w
+         yR5tB1/57bDWwJNq48dPLcwXlcfuy9/S3glPN9cLpazaPbvXbkP0UmzqTsK96GB1Xcc+
+         I7yQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796974776; x=1797579576;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GvMcva2M1fJnHSnc4CP04g98f2NabHT6W9Q/pkqKQPY=;
+        b=J5LEl0AJhN2oHbYVtDY4/m3FwgDNJHMvQ2QTmukUFymQDpJyOC3SBpJ0LUe4sHq3c1
+         Jtp4joQhY3qU9pjMWi049Xwa/b+udKTbIOzkvnKMG+V0k1GsvRBORSNVK6mcjb934U/l
+         Z1jzs3x/68ZUGxCLPG52DWtUoEz2pmSQ208RdJBnjFSgsNbR6eS1Y7hmDDfKmvM0NkYL
+         RwOzFz+kmOre/F9plrb6t73hrIEdmlwKNTyoekM+/4Rxwale9cYBfzKqYGchipGCxcnQ
+         7gb+kXap9ZDpWJqEqaheOVO5uMtIBgi8v7WynAUpdy2EIx8q6ji5DsjWh8Nkt3wjCG3F
+         oj5Q==
+X-Forwarded-Encrypted: i=1; AL+hErHSy9QcBk/aazg0kaAYalteB9ptvEznah8dvBGY35ib16FtZ8nIRmi22tl98satW9tX5Jqc3SDvCgbnhEwq3Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkwOQVLo9R/4S/XmrQTfy4fHUPoG6Oj5xz0UE8efkd70QSdZIy
+	4mu6JZO3iWLhyi1XLVa9l9FPYtsoRnJIy3oJ2d3WK1wM0xO7q3v0x7aG
+X-Gm-Gg: AZFdTZdrj0mC1zOKz6AfYkj1IFRP0RGBPDbHpOEJAXZmAfdCFNnAbYwaMO75SIb0KH0
+	sbFaRgavQIb48H4eWxYVsamQJV5rYRdjyN6AA3OWrVZXNWPNBNaMPeSYAXIiLK187JCUUaz1mq8
+	PiYnXYIZTPeNGwb/BbSExIlFcQlUNemuWrafnMGevNxhbWEX6bDHHwQq1JFEi2xLo/7NZlFXm+p
+	mWf+jGJNk/phmWlTqKNTSX+yAoIaJtKX/SIeElRG7e8E5N3pUuOX6j1AqcIXbD9Xt7rT+oQstf7
+	Vm8To+h+N2KykWxAWzJB53hSr1kbQDpRO7rYm1e0mpnS2ZybHDFlbmXghRlKvI0caur+X1Z/PtT
+	hQIX52XHolnlK0x2jCFEW4tKsOxC1kH48LWuVRJLFc+DEDJn7ls7iU7EvG4SU8dqBAgq4DyW1N+
+	yN7ghomvwHO102ATPm0iRFk7soOKLcBmH2PIJtYW1rvR56m26K6c2dHb8IjjfprgdHawRpeHvhu
+	iCB20lwRaEi46zLOEyDnyKC4V1+kh9EM3XfKzO0qJ1TlDwCeKpYybnKxdYDxKhZVVfgJHnMj3Ya
+	qiuJkv2NVi8fdqo4uneaEohR9je2BdIvmIkFZbdmc1SZA78OrGUf6pj1mjyLkxg2G7bKMj8PSPe
+	JiMgLkt6nnHBepwBJ04LaH47PztufC9yW1NJUbEl8RN9vUIb/gGohAkp8bM5jPpYu9o6v+j8Naa
+	4dK4v+3IeFpTCwc/amkWe+4uQmTqxlIl4UXI81Q2eW1/JUDVQLRGm1k0MnoVX9
+X-Received: by 2002:a17:90b:1c8f:b0:3b0:91ce:6726 with SMTP id 98e67ed59e1d1-3b8ba6d6855mr1481089a91.21.1796974775527;
+        Thu, 10 Dec 2026 23:39:35 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3cabc9sm1313094a91.2.2026.12.10.23.39.33
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3cabc9sm1313094a91.2.2026.12.10.23.39.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 23:39:33 -0800 (PST)
+        Thu, 10 Dec 2026 23:39:35 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Guenter Roeck <linux@roeck-us.net>,
@@ -87,10 +88,12 @@ To: Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Chris Packham <chris.packham@alliedtelesis.co.nz>
 Cc: Wim Van Sebroeck <wim@iguana.be>,
 	linux-watchdog@vger.kernel.org
-Subject: [PATCH v2 0/5] watchdog: orion: Armada pretimeout fixes and cleanups
-Date: Thu, 10 Dec 2026 23:39:24 -0800
-Message-ID: <20261211073929.976110-1-rosenp@gmail.com>
+Subject: [PATCH v2 1/5] watchdog: orion: clear pending timer events when stopping on Armada
+Date: Thu, 10 Dec 2026 23:39:25 -0800
+Message-ID: <20261211073929.976110-2-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211073929.976110-1-rosenp@gmail.com>
+References: <20261211073929.976110-1-rosenp@gmail.com>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -102,60 +105,141 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Three fixes for the Armada timer events, found and tested on a Linksys
-WRT3200ACM (Armada 385), followed by two cleanups.
+On Armada SoCs the expiry and pretimeout interrupts are driven by the
+WDT expired and TIMER1 bits of the timer events status register, and
+nothing clears them while the watchdog is stopped. Probe stops a
+watchdog that is not running and then requests both interrupts, so a
+pending event left behind by an earlier user is delivered right away:
+the expiry handler panics the machine, and the pretimeout handler
+reports a pretimeout for a watchdog that is not even registered yet.
 
-1:   clear the expiry and TIMER1 events when stopping, so probe no longer
-     takes a stale event as soon as it requests the interrupts. A stale
-     expiry event panicked the board during probe.
-2:   arm TIMER1 only while a pretimeout is set. With no pretimeout it
-     fired with every watchdog expiry.
-3:   add set_pretimeout, so a new pretimeout, including 0, takes effect
-     immediately rather than at the next ping.
-4:   use device_get_match_data() and drop the fallback for name-matched
-     devices, which have not probed since v3.16.
-5:   use devm for the clocks and the watchdog registration.
+Seen on a Linksys WRT3200ACM (Armada 385) by letting the watchdog
+count down with reset output disabled, then loading the driver: the
+expiry interrupt fired during probe and the board rebooted from the
+panic. With a pending TIMER1 event, probe logged "watchdog0: pretimeout
+event".
 
-The fixes come first so that they backport without the cleanups.
+Clear both bits in the Armada stop paths, so a stopped watchdog never
+has an event pending and the interrupts are requested without one.
+Only clear the TIMER1 bit when the pretimeout interrupt is in use, as is
+already done for the TIMER1 enable bit.
 
-On the WRT3200ACM, the driver was built out of tree against an OpenWrt
-6.18 kernel. Patch 1 was tested by leaving a stale event behind and
-loading the driver, patches 2-3 by watching when the pretimeout event
-and the expiry interrupt arrive, and the whole series by running under
-procd's watchdog daemon and by letting the watchdog reset the board.
-Armada 370/375/XP, Orion and Dove are untested.
+The stop paths disable TIMER1 only when WDIOF_PRETIMEOUT is set, but
+probe set it after stopping the watchdog, so a TIMER1 left running was
+not stopped and could raise a new event after its status was cleared.
+Look up the pretimeout interrupt before stopping the watchdog, and still
+request it afterwards.
 
-An AI coding assistant (Claude Code) helped analyze the problems and
-draft the code and commit messages. I reviewed and tested every patch
-as described above.
+Fixes: 463f96e0cdac ("watchdog: orion: Add support for Armada 370 and Armada XP SoC")
+Fixes: e07a4c79ca75 ("watchdog: orion_wdt: use timer1 as a pretimeout")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ drivers/watchdog/orion_wdt.c | 45 +++++++++++++++++++++++++-----------
+ 1 file changed, 31 insertions(+), 14 deletions(-)
 
-Changes in v2 (both from review of v1):
-- 1/5: look up the pretimeout interrupt before probe stops the watchdog,
-  so that the stop also disables TIMER1 before clearing its status, and
-  clear TIMER1_STATUS_BIT only when the pretimeout interrupt is in use.
-- 2/5: enable TIMER1 in the same TIMER_CTRL write as the watchdog again,
-  after the expiry status is cleared, instead of before it.
-Retested on the WRT3200ACM. With TIMER1 left running and the watchdog
-stopped, v1 probe reported a pretimeout event once TIMER1 expired, while
-v2 probe stops it. Starting with a pretimeout set now enables TIMER1 in
-the same TIMER_CTRL write as the watchdog (the start race itself was not
-reproduced), and the v1 tests above give the same results.
-
-v1: https://lore.kernel.org/linux-watchdog/20261211061836.888341-1-rosenp@gmail.com
-
-Rosen Penev (5):
-  watchdog: orion: clear pending timer events when stopping on Armada
-  watchdog: orion: arm the pretimeout timer only when a pretimeout is
-    set
-  watchdog: orion: apply a new pretimeout immediately
-  watchdog: orion: Use device_get_match_data()
-  watchdog: orion: Use devm APIs for clock and watchdog management
-
- drivers/watchdog/orion_wdt.c | 192 ++++++++++++++++-------------------
- 1 file changed, 90 insertions(+), 102 deletions(-)
-
-
-base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+diff --git a/drivers/watchdog/orion_wdt.c b/drivers/watchdog/orion_wdt.c
+index 3417e22d71e2..5125218b2d15 100644
+--- a/drivers/watchdog/orion_wdt.c
++++ b/drivers/watchdog/orion_wdt.c
+@@ -295,7 +295,7 @@ static int orion_stop(struct watchdog_device *wdt_dev)
+ static int armada375_stop(struct watchdog_device *wdt_dev)
+ {
+ 	struct orion_watchdog *dev = watchdog_get_drvdata(wdt_dev);
+-	u32 reg, mask;
++	u32 reg, mask, status;
+ 
+ 	/* Disable reset on watchdog */
+ 	atomic_io_modify(dev->rstout_mask, dev->data->rstout_mask_bit,
+@@ -306,17 +306,23 @@ static int armada375_stop(struct watchdog_device *wdt_dev)
+ 
+ 	/* Disable watchdog timer */
+ 	mask = dev->data->wdt_enable_bit;
+-	if (wdt_dev->info->options & WDIOF_PRETIMEOUT)
++	status = WDT_A370_EXPIRED;
++	if (wdt_dev->info->options & WDIOF_PRETIMEOUT) {
+ 		mask |= TIMER1_ENABLE_BIT;
++		status |= TIMER1_STATUS_BIT;
++	}
+ 	atomic_io_modify(dev->reg + TIMER_CTRL, mask, 0);
+ 
++	/* Don't leave an expiry or pretimeout event pending */
++	atomic_io_modify(dev->reg + TIMER_A370_STATUS, status, 0);
++
+ 	return 0;
+ }
+ 
+ static int armada370_stop(struct watchdog_device *wdt_dev)
+ {
+ 	struct orion_watchdog *dev = watchdog_get_drvdata(wdt_dev);
+-	u32 reg, mask;
++	u32 reg, mask, status;
+ 
+ 	/* Disable reset on watchdog */
+ 	reg = readl(dev->rstout);
+@@ -325,10 +331,16 @@ static int armada370_stop(struct watchdog_device *wdt_dev)
+ 
+ 	/* Disable watchdog timer */
+ 	mask = dev->data->wdt_enable_bit;
+-	if (wdt_dev->info->options & WDIOF_PRETIMEOUT)
++	status = WDT_A370_EXPIRED;
++	if (wdt_dev->info->options & WDIOF_PRETIMEOUT) {
+ 		mask |= TIMER1_ENABLE_BIT;
++		status |= TIMER1_STATUS_BIT;
++	}
+ 	atomic_io_modify(dev->reg + TIMER_CTRL, mask, 0);
+ 
++	/* Don't leave an expiry or pretimeout event pending */
++	atomic_io_modify(dev->reg + TIMER_A370_STATUS, status, 0);
++
+ 	return 0;
+ }
+ 
+@@ -560,7 +572,7 @@ static int orion_wdt_probe(struct platform_device *pdev)
+ 	struct orion_watchdog *dev;
+ 	const struct of_device_id *match;
+ 	unsigned int wdt_max_duration;	/* (seconds) */
+-	int ret, irq;
++	int ret, irq, pre_irq;
+ 
+ 	dev = devm_kzalloc_obj(&pdev->dev, struct orion_watchdog);
+ 	if (!dev)
+@@ -596,6 +608,18 @@ static int orion_wdt_probe(struct platform_device *pdev)
+ 	platform_set_drvdata(pdev, &dev->wdt);
+ 	watchdog_set_drvdata(&dev->wdt, dev);
+ 
++	/*
++	 * Optional 2nd interrupt for pretimeout. Look it up before stopping
++	 * the watchdog, so that the stop also stops TIMER1.
++	 */
++	pre_irq = platform_get_irq_optional(pdev, 1);
++	if (pre_irq < 0 && pre_irq != -ENXIO) {
++		ret = pre_irq;
++		goto disable_clk;
++	}
++	if (pre_irq > 0)
++		orion_wdt_info.options |= WDIOF_PRETIMEOUT;
++
+ 	/*
+ 	 * Let's make sure the watchdog is fully stopped, unless it's
+ 	 * explicitly enabled. This may be the case if the module was
+@@ -624,15 +648,8 @@ static int orion_wdt_probe(struct platform_device *pdev)
+ 			goto disable_clk;
+ 	}
+ 
+-	/* Optional 2nd interrupt for pretimeout */
+-	irq = platform_get_irq_optional(pdev, 1);
+-	if (irq < 0 && irq != -ENXIO) {
+-		ret = irq;
+-		goto disable_clk;
+-	}
+-	if (irq > 0) {
+-		orion_wdt_info.options |= WDIOF_PRETIMEOUT;
+-		ret = devm_request_irq(&pdev->dev, irq, orion_wdt_pre_irq,
++	if (pre_irq > 0) {
++		ret = devm_request_irq(&pdev->dev, pre_irq, orion_wdt_pre_irq,
+ 				       0, pdev->name, dev);
+ 		if (ret < 0)
+ 			goto disable_clk;
 -- 
 2.56.1
 
