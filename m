@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797041232;
-	b=E+fmUns5YngaNXZ/9FXnKji/Jw2CAY/SgwFTdAtg62VtiVgim4r3VPyRfGNEQ8ECHqJb
-	 yqcI0U15vEITCxkvXTKxXMCcvdRH7t2BpvHedGPJMfKUGcUTwLWhL0SNa7l/6UosZh0dz
-	 7vPCjeFTkHcOQqufCozm/O19HrKQRAq5t252LfU5LvVj6cT5KDfW6/r6+rc+NYCct9fCC
-	 cy1McquBXY3fZ59enBtIBKWZF1p+ho3BQDmdf2dXEIPX1FMvjyQQK3AAiMWnSfFB2X3sZ
-	 Nzgg/yH+2vxbg8OKQGQmOq28OKnkWHS1YwtjUmOb7E5wFu1CfCO7T3LG3q2DFWNqYSw==
+	t=1797041233;
+	b=XlpG4prvO8c5m/o+LEGo8WNr7fGEkHXytKkvp2eXdyGZ/PrSSs/xY6ePnGBWo1dZAlqE
+	 WGpY4ERuu5gCRMiCfjn4dAc+IXKKhthkI8lNUzskAtAFOZrXQG0OhbcM5l3TgdUp09qGE
+	 BM+TRCM7zWJLTaO0BG4sm9RaZPogn4PgzCMeazxuf0yhetnA55ynotTZgOTtdNLVrpzwT
+	 XFUcbMjrfuyBCsuwJQ6IOZ1OBfAhsF/AodHJqB4MUXmqFsLeUddtWEeV7XvdydAdK8FBK
+	 A/Sa0AIwdoLZmnx+SKHZD2mpSfb//dk2NBmL4g5RyGTvnJsMXyp9tpUyb08uX/hh2ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797041232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797041233;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=WSpNXzQ6bDe0RW0sybpzmd+egeg3mPsaZrifObJI5xs=;
-	b=YHUHQLWrN6BGRNc3t6DdFJNLVkvnXFfwe9/VmJS7XTxLGVCHwvt1TeXwQpbZ1MSTHvlR
-	 f9SKTw8oKiSqr5U/1JtYofiOqE5UXYgFZgc3aALZ9fH0xsx+9xvanH27al5ccErjl4ITU
-	 rghrwSkQfqpfN75SYedDfGeyTyZofpIatP6xNzih2RYnb13FBnIdZV4OmyXjcgKuYkqFO
-	 Wymq/UG2RAEt/5rchpru7RV3twfCvXCsisnD2d8awachvu1SeMqRQMJxQAWgkhgFwubGf
-	 3skv7Y2+277PbwGHcG/NsxiHzs9MzuN+qmwW/Ff1Jmf30fzvtc919mcAAQ0CcStLBAA==
+	bh=QrxTGF4lgh9HIR9FdKbo1CsVvhWdU3+AjQKSADaQ9zw=;
+	b=OdYtFeo+t8QCiL94KgGpLO1YKe4314PCvvcXdBSnV0GhRTnP20xYwNfk1NbA2wgFMsAq
+	 kw3ATXylyqnkSw2iTJKx44vAcdXCZM/fX+fFpebNAYLFmZgBpKpcbqhHAGyzoM7nDM4Pl
+	 T6TI6JpaIYpWYAxOC1HbpXbCeEw9K5txX84tPXmy71ELvlcOcTajABPa4tWNeM5eErf0U
+	 DkIdHeTmL+DfI77Xwnr6HBuGFi+s8eaT0bs+k4LZkxx68orC0zsZ/sOgSVU3LCX4Znca7
+	 HG2DiIStOAL4qy+d/aJcDKoVKNFXA/NHce2Cqq+0UZD6KTeolb7HyfmtKChWT5idBPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZdjyU0bo;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rH1bG6Gv;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D123606A31A
-	for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 02:07:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D123606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B8A606A31A
+	for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 02:07:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67B8A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZdjyU0bo
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f037bc348dso12655245ad.0
-        for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 18:07:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rH1bG6Gv
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f0213202fdso9385295ad.3
+        for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 18:07:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797041232; x=1797646032; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797041233; x=1797646033; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WSpNXzQ6bDe0RW0sybpzmd+egeg3mPsaZrifObJI5xs=;
-        b=ZdjyU0bo8DMEREVLuAhv+e1goysUBlf6umLX1Q6ShcHA3IfZsbdrPVWecPyvQdM0oP
-         HMuokwmdfKVDDW11dg03mQuBafEXlZ9f7B4Jtny4GOjfqTiqtu/Mu/G0VaLXCV8L+gtz
-         YwouwW0uReQ5IBeWaXUU/l5HSymrM43Ot3Z4evZtuwakZjdR6X9c7w0mkkiZwQs/E4IN
-         CkcVd9uh+U0Rpt8TkbRxckdQ6NO/nnTP5dDfdmlI+/aElFOirdt9vNzKdEAvk/Oou4Rj
-         ixTuZntVqsBhyt2VjPUj+2Cmd8UWY97YdHX69/jvkmkO1TZfot1yj348eoyDfRnqPr+I
-         eCrg==
+        bh=QrxTGF4lgh9HIR9FdKbo1CsVvhWdU3+AjQKSADaQ9zw=;
+        b=rH1bG6GvmZgT68IGew4fTfGTCLE6QU2UpKw0wuInmu+fJhxhckcjQoc5x9C3bizsla
+         u6nuYEiaHiilUw+5P7Q9WBn5Vbc8Wq0Bfi2N3jBTw4TzPtXlgn9pEgGevulWHce7nItr
+         3vtxV/f2aa0Xg3jBmBfNBIWEURUgf4cDB58ll312cYL4sxTDoh06138yS1Pm237pa+yu
+         4Sgj00GPIjCs3A7gOT+x3nvkvo9cw6R0NjNIDlWcFKeA3UTE0H1l6Yey8e7K/YpMglwN
+         oQeqlnF25xWWVSSIIIggaZi9FW95qOTFNuWDJrYd8e1Tr+sfwJ6RS4/DbuREqZcrkyib
+         4sLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797041232; x=1797646032;
+        d=1e100.net; s=20260707; t=1797041233; x=1797646033;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WSpNXzQ6bDe0RW0sybpzmd+egeg3mPsaZrifObJI5xs=;
-        b=v1iSoWRb82EkexXFMVctfbrfhw55+tTeapoXVsvDHja7iCmf2Kewr0joeEuMZLqX4H
-         tkJ3qzCQ9jzARLAOaS2mnQlZwDHAWL9DgFxXw/1h0rRiEZY1gGzniR39jgtrw+FLfxeH
-         T1gVV8rDV3BeXI/Wg1XcyOWCEAng+MAsPx0ctBbncU1ae1N9TQMgGrHAA4y+NWhGC6uH
-         C8Tl3vhCY/GzNBRKARt6t8vRRdtVuUC897/H+R6dZPm1zuYY5+wLRI2hVKzzQZK5szX0
-         2ahSbqNH3L8lb6jVhYexMPIojVjTZGgZR5usz3mo/iBbF05nkZVXLDA44Am/ISr1kVBv
-         lRcA==
-X-Gm-Message-State: AB4q+uHifvmy3NM1CwT4A6EbIWmAKJaqdOpm8niMpIXm0YWKXfdaaljG
-	Vtpjd4UcQcM99lKQ9zayrsb8s8Yy3KMKk4pg/vzsk20oC09Tuzq7PZx57mcP5Q==
-X-Gm-Gg: AZFdTZdZYwnCdLQWRQ7Shi2uKtysbtulnh0zJZCnZVB656Nee3zXn60gqqlcI+jDgbA
-	eFixKYFNWrn5MnXBZtnPumH08eqXdcuLWq7eO1Qc1c2Yks3vpckrOorNfmiOTGW8uv9Sm7C1tA1
-	gsexCtWn4W9uHOZUUaUCVJ3HfVtBwoHsVeiswfUuvtzVN21PS8QBt5GVziSaweATPcmQ9HZ7him
-	L+uIuWFtAD2bjijp5auMcCSwi9jwvRtkMx7t5ZInRrEgf84p39lTsZTGHh67+uqcoMcd2oDGag+
-	4bs7Eb51Q8sEwnULz9FEJ4rmr+7pPHWydp0KgoMY8heDgESOuD5U0eNaqCuytOCYWkt8sB9ownl
-	991e2n6My5yATywPyxbBCXlrmPoSSOcpRsuFKB/Q+2ogaHZDxFJ/CSHutBXHWWy78K1f++oPhX8
-	siwejWDGNPH2+3fO5nnbfPygdOkR4lMdpzzYBK+iWlDLelcrX+OUqUTacM2t6PO2VeXBiXhdtdZ
-	nPI+ZbCjI6M2eluugJNPAJbidGPsz7l8A/gguWe0Z+s3hNeuQySUSRcZRcO/ubVwWwLW/5gIymy
-	qJRmTjdIBaf/vGnftOQ1JACH5jTl3CYliGKNslSgYJXM7HUVN4YLzSc47GOwG+Z4UCe7G40edgS
-	tIogHrzXcQw6iKnahGUyOK+Fwrnkb5pTUrKh0KMHMt+HrBC6qo9zVPG+S02kSTMCu0/VZ0QDDmh
-	1MNTsKlZs5bSUE6J36EmUpT2nGbS2B9DFU4sGnVX2xzK37Qq6IWMu6bdqcCl0=
-X-Received: by 2002:a17:902:f606:b0:2ef:e25e:e13c with SMTP id d9443c01a7336-2f49f388e06mr4532785ad.5.1797041231625;
-        Fri, 11 Dec 2026 18:07:11 -0800 (PST)
+        bh=QrxTGF4lgh9HIR9FdKbo1CsVvhWdU3+AjQKSADaQ9zw=;
+        b=A4+FLww1wPeLE6Tj3X4Wqk7wmGU9J0fxMcOhSHaMk4ht756pHZSH7omNtLqU659xy2
+         X5/inRvEyeJH0himu/FLr3vkzfe+oFhUa2hSXryDnRi+eDOyrlKAPqCMBORKBZ9HhNdc
+         hH5cc5C/s+rCAyqP3ZC57S0IdCAfbu1W11yLwBTvJIFwrQiAETnJjrQ6fvySnvCMRSQo
+         nGp6Mu3r4iGzBNLVGTmkHZ5N8L9cWz5hOmcx/PHTnwTBEOuvm0bt+oj1eynhy+Wqksxo
+         QT4aT7M4uClZAw4edAlgs3sm3Pd7m9odAYYgGsOtWZXxK+4TFwQOmgFL3GbVEq88wq7a
+         YO6g==
+X-Gm-Message-State: AB4q+uH/Z12W2RGFGZefk86HYjLw4wkKUS3hdOm/uhB9AA6DwHB6IS8y
+	rGQOI5mXBN/5A8Bl3p1RGwzyhOZ4cpsTRN1Tc4exJjC/zBk/cCy/TCNa
+X-Gm-Gg: AZFdTZcjg+MwSHFUcWxjIl77lMJngPGhCXoSSCJ77Jf8tGBTd7a/s7IS1DMvkXDsOif
+	NCgLg5AIw85934k2eyYL6WLuuwKVa0Zdr1qKStb7HCv3uFmBY6Fk3XwXo9kyfIGr0kB0y9ZdhOI
+	6cKujlptZszCYRTM2x6ZVMMGIcpaIjX9kRXFyDfneAi8hnjuUtQJbtZHNf4jfmV8D8FkeylsOxN
+	DSB50mzWJ0p3Gy6Kcs+VsDhvcpG+Y1/CC8V3/QNesb1/4KDLex0TJvr9XFOYjQXvz3si+0HtQUQ
+	DPviBI/ijaB7LbPLNW1eeAhTV6VrQafmou8iRZAZO553gwHjWm1A1oA8dnHmzgOfHau4ROUkr7R
+	HZT+C602JvBWyeyttQcFwd1hnDqv4oHsW+XC43+qdCK9MiAMbdPon8q51L68EWVvwYIR93dCELD
+	IhlU5837eFBVoR4rjhXG36NFGNjReVmw0sRa8opjv/jineWhUUyc/6ISD7v0PDdlOyPFBuuc++O
+	ycGIDlB2WsEe5kzCDgCD0nHNpFIbGpvbHQE9KekEJWwTyY0+efSfKjEwkP67iwar7rFUtJ2MqEL
+	EoJtFaPihmVQtYcs5/q+SVEBYhQZTAboglN8DKuiVQRdRqXmOPhDr0KYi5YgD6b6K/e22DPdCuv
+	unaQmVhEzu7kvzII1e4jvTae1TLS9Mk40f4aH7T/V7g0S7R10QlDdEWItP5r7Hmx8LgFA7BptxU
+	gs3B8cYF3t4iGKpDMThLNrJ352nmlDQW3LytFQS/LuS1l6nbLZlPWl7d/QBLY=
+X-Received: by 2002:a17:903:1447:b0:2f1:9311:2da6 with SMTP id d9443c01a7336-2f49f5f74e1mr3210925ad.59.1797041232637;
+        Fri, 11 Dec 2026 18:07:12 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9760e5sm28989415ad.12.2026.12.11.18.07.09
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9760e5sm28989415ad.12.2026.12.11.18.07.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 18:07:10 -0800 (PST)
+        Fri, 11 Dec 2026 18:07:12 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Guenter Roeck <linux@roeck-us.net>,
 	Kumar Gala <galak@kernel.crashing.org>,
 	Timur Tabi <timur@freescale.com>
 Cc: linux-watchdog@vger.kernel.org
-Subject: [PATCH v1 4/5] watchdog: booke_wdt: use seconds for the timeout on 4xx
-Date: Fri, 11 Dec 2026 18:06:51 -0800
-Message-ID: <20261212020652.777628-5-rosenp@gmail.com>
+Subject: [PATCH v1 5/5] watchdog: booke_wdt: clean up stale comments and messages
+Date: Fri, 11 Dec 2026 18:06:52 -0800
+Message-ID: <20261212020652.777628-6-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212020652.777628-1-rosenp@gmail.com>
 References: <20261212020652.777628-1-rosenp@gmail.com>
@@ -102,141 +102,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On 4xx the driver passes the timeout in seconds straight through as the
-TCR[WP] period index, so the timeout is 1 to 3 "seconds". The 440 core
-manuals (PPC440x5, 440x6, 440) define the periods as 2^21, 2^25, 2^29 and
-2^33 time base clocks, and the board resets two to three periods after
-the last ping. On a Meraki MX60 (APM82181, 800 MHz time base) the
-measured periods match: 2.6 ms, 42 ms, 0.67 s and 10.7 s. A timeout of
-"3" is really 21 to 32 seconds there, and userspace that asks for one or
-two seconds gets a reset within 0.1 or 2 seconds. procd asks for 30
-seconds, which fails with -EINVAL.
+The comment at the top refers to wdt and wdt_period kernel parameters,
+which do not exist anymore, and so does the Kconfig help of the default
+period. The period values on 4xx are not explained anywhere.
 
-Convert between seconds and periods with the time base frequency, using
-the shortest period that does not reset the board before the timeout.
-Set max_hw_heartbeat_ms to the longest hardware timeout instead of a
-maximum timeout, so the watchdog core handles longer timeouts. The
-booke_wdt_period parameter still selects the initial period, except that
-periods shorter than the one second minimum timeout are rounded up to
-it. Check its range, as larger values now overflow the conversion
-(period 0 already did on e500, so its Kconfig range now starts at 1).
-
-The 47x cores use the same code, but I could not find their TCR[WP]
-definition, so the 47x periods are unverified.
+Describe the booke_wdt_enabled and booke_wdt_period parameters and the
+4xx periods, drop the outdated maintainer line, the "driver loaded"
+message and the MODULE_ALIAS() that matches the module name.
 
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/watchdog/Kconfig     |  4 ++--
- drivers/watchdog/booke_wdt.c | 45 ++++++++++++++++++++++++++++++++----
- 2 files changed, 43 insertions(+), 6 deletions(-)
+ drivers/watchdog/Kconfig     |  6 ++++--
+ drivers/watchdog/booke_wdt.c | 16 ++++++----------
+ 2 files changed, 10 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
-index f65b1e487373..f72a11b407d5 100644
+index f72a11b407d5..b4d1bf401292 100644
 --- a/drivers/watchdog/Kconfig
 +++ b/drivers/watchdog/Kconfig
-@@ -2121,7 +2121,7 @@ config BOOKE_WDT_DEFAULT_TIMEOUT
- 	int "PowerPC Book-E Watchdog Timer Default Timeout"
- 	depends on BOOKE_WDT
- 	default 38 if PPC_E500
--	range 0 63 if PPC_E500
-+	range 1 63 if PPC_E500
- 	default 3 if !PPC_E500
- 	range 0 3 if !PPC_E500
- 	help
-@@ -2129,7 +2129,7 @@ config BOOKE_WDT_DEFAULT_TIMEOUT
- 	  Book-E watchdog driver.  A watchdog "event" occurs when the bit
+@@ -2130,9 +2130,11 @@ config BOOKE_WDT_DEFAULT_TIMEOUT
  	  position represented by this number transitions from zero to one.
  
--	  For Freescale Book-E processors, this is a number between 0 and 63.
-+	  For Freescale Book-E processors, this is a number between 1 and 63.
- 	  For other Book-E processors, this is a number between 0 and 3.
+ 	  For Freescale Book-E processors, this is a number between 1 and 63.
+-	  For other Book-E processors, this is a number between 0 and 3.
++	  For 4xx processors, this is the TCR[WP] value between 0 and 3, a
++	  period of 2^(21 + 4 * value) time base clocks.
  
- 	  The value can be overridden by the wdt_period command-line parameter.
+-	  The value can be overridden by the wdt_period command-line parameter.
++	  The value can be overridden by the booke_wdt.booke_wdt_period
++	  parameter.
+ 
+ config MEN_A21_WDT
+ 	tristate "MEN A21 VME CPU Carrier Board Watchdog Timer"
 diff --git a/drivers/watchdog/booke_wdt.c b/drivers/watchdog/booke_wdt.c
-index 1594aca4e13e..7e2aba4d0945 100644
+index 7e2aba4d0945..11f7b0ad5cfe 100644
 --- a/drivers/watchdog/booke_wdt.c
 +++ b/drivers/watchdog/booke_wdt.c
-@@ -10,6 +10,7 @@
+@@ -3,7 +3,6 @@
+  * Watchdog timer for PowerPC Book-E systems
+  *
+  * Author: Matthew McClintock
+- * Maintainer: Kumar Gala <galak@kernel.crashing.org>
+  *
+  * Copyright 2005, 2008, 2010-2011 Freescale Semiconductor Inc.
+  */
+@@ -20,15 +19,14 @@
+ #include <asm/time.h>
+ #include <asm/div64.h>
  
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- 
-+#include <linux/math64.h>
- #include <linux/module.h>
- #include <linux/smp.h>
- #include <linux/stringify.h>
-@@ -87,21 +88,49 @@ static unsigned int sec_to_period(unsigned int secs)
- 	return 0;
- }
- 
-+#define MIN_WDT_PERIOD		1
-+#define MAX_WDT_PERIOD		63
- #define MAX_WDT_TIMEOUT		period_to_sec(1)
-+#define MAX_HW_HEARTBEAT_MS	0
- 
- #else /* CONFIG_PPC_E500 */
- 
+-/* If the kernel parameter wdt=1, the watchdog will be enabled at boot.
+- * Also, the wdt_period sets the watchdog timer period timeout.
+- * For E500 cpus the wdt_period sets which bit changing from 0->1 will
+- * trigger a watchdog timeout. This watchdog timeout will occur 3 times, the
+- * first time nothing will happen, the second time a watchdog exception will
+- * occur, and the final time the board will reset.
 +/*
-+ * TCR[WP] selects time base bit 2^(21 + 4 * WP), so the watchdog period is
-+ * 2^21, 2^25, 2^29 or 2^33 time base clocks. The first watchdog event after
-+ * a ping comes up to one period later and only sets TSR[ENW], the second one
-+ * sets TSR[WIS], and the third one resets the board. The reset thus comes
-+ * two to three periods after the last ping.
-+ */
-+#define MIN_WDT_PERIOD		0
-+#define MAX_WDT_PERIOD		3
-+
-+/* Minimum time from a ping to the reset */
-+static unsigned int period_to_ms(unsigned int period)
-+{
-+	return div_u64(2000ULL << (21 + 4 * period), ppc_tb_freq);
-+}
-+
- static unsigned long long period_to_sec(unsigned int period)
++ * booke_wdt.booke_wdt_enabled=1 starts the watchdog at boot, and
++ * booke_wdt.booke_wdt_period selects its period: the time base bit whose
++ * change from 0 to 1 is a watchdog event on e500, the TCR[WP] value on 4xx.
++ * The first event after a ping does nothing, the second one raises a
++ * watchdog exception, and the third one resets the board.
+  */
+ 
+-
+ #ifdef	CONFIG_PPC_E500
+ #define WDTP(x)		((((x)&0x3)<<30)|(((x)&0x3c)<<15))
+ #define WDTP_MASK	(WDTP(0x3f))
+@@ -264,7 +262,6 @@ static int __init booke_wdt_init(void)
  {
--	return period;
-+	return period_to_ms(period) / 1000;
- }
+ 	int ret = 0;
  
-+/* Shortest period that does not reset the board before secs */
- static unsigned int sec_to_period(unsigned int secs)
- {
--	return secs;
-+	unsigned int period;
-+
-+	for (period = 0; period < MAX_WDT_PERIOD; period++)
-+		if (period_to_ms(period) >= secs * 1000)
-+			break;
-+
-+	return period;
- }
+-	pr_info("powerpc book-e watchdog driver loaded\n");
+ 	booke_wdt_info.firmware_version = cur_cpu_spec->pvr_value;
  
--#define MAX_WDT_TIMEOUT		3	/* from Kconfig */
-+/* Longer timeouts are handled by the watchdog core */
-+#define MAX_WDT_TIMEOUT		0
-+#define MAX_HW_HEARTBEAT_MS	period_to_ms(MAX_WDT_PERIOD)
+ 	/*
+@@ -308,6 +305,5 @@ static int __init booke_wdt_init(void)
+ module_init(booke_wdt_init);
+ module_exit(booke_wdt_exit);
  
- #endif /* !CONFIG_PPC_E500 */
- 
-@@ -248,10 +277,18 @@ static int __init booke_wdt_init(void)
- 		mtspr(SPRN_TSR, TSR_WRS(3));
- 	}
- 
-+	if (booke_wdt_period < MIN_WDT_PERIOD ||
-+	    booke_wdt_period > MAX_WDT_PERIOD) {
-+		pr_warn("invalid booke_wdt_period %d, using %d\n",
-+			booke_wdt_period, CONFIG_BOOKE_WDT_DEFAULT_TIMEOUT);
-+		booke_wdt_period = CONFIG_BOOKE_WDT_DEFAULT_TIMEOUT;
-+	}
-+
- 	booke_wdt_set_timeout(&booke_wdt_dev,
--			      period_to_sec(booke_wdt_period));
-+			      max(period_to_sec(booke_wdt_period), 1ULL));
- 	watchdog_set_nowayout(&booke_wdt_dev, nowayout);
- 	booke_wdt_dev.max_timeout = MAX_WDT_TIMEOUT;
-+	booke_wdt_dev.max_hw_heartbeat_ms = MAX_HW_HEARTBEAT_MS;
- 	if (booke_wdt_enabled)
- 		booke_wdt_start(&booke_wdt_dev);
- 
+-MODULE_ALIAS("booke_wdt");
+ MODULE_DESCRIPTION("PowerPC Book-E watchdog driver");
+ MODULE_LICENSE("GPL");
 -- 
 2.56.1
 
