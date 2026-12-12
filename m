@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797098480;
-	b=B+0c1hh8qodNL/0sMzHP56WhfzBGd5T//P4TK8ea3sWhbzxh9KNyd2l9J600H9j1jq61
-	 Ug4f4ZEde3/AOzMElXo9sHDzD8ijRdY3LaqR9E7l18hL2wCARqDYqXb7YLsLGXly2vJ4K
-	 YACAlRAWZM2OULxfdq6VgWdbldHVq4gi+9a5Fyfk1wUwRwM7VSMiV97dz5z01LaoIVYWY
-	 nPwl9j8q0x5Jfr9hy6iDZeCJFCJc4F0yho6qlrwn4F7w3XeUPVaj2hYinM/T5S8AigQD7
-	 AKkowtTQU4eBRWvcaaqra8b29l8K/fu/OTwL9ozU82D+ro1Oa1+teSp80IHhP22ciiA==
+	t=1797098692;
+	b=1hWAEPeA305BteYxsLtcTUOwCBlyIhMNKjIeq8UL/huqnYoHocHJrQ+aE0f/EfG4UtUs
+	 URIRUwAbhc4zvxatEJdYwShk6dBNZriLbvLCLvmh8fFBZoUzFSD9nFI4VZo4YywBmxsOp
+	 Yh027R5b4O380bAT+ERQtvRoGIqzAEXJb54HnT9KFSfGHHKlD0KZ7631vZ2OLc2EULfRi
+	 cpcqNf6dK8SmSvn3frbi+ii6/W6h3Dj3bx74+y77CyBA3CwS8peO5+pB3vZi8zX0Rhzqi
+	 SAE025eb6Z6JLJ9H1yFyROyjynUazOHrxgUI0l9M4iHCurAs2CtvYkFD+8tWA3LHWvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797098480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797098692;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,57 +15,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=cb6WGeRp+B+oYem+v24URa34xOE+MTtkeBN7m6LB1l4=;
-	b=4VpdfU6xEoYmHhkTejAp6WH211BjHNKBBKc+fubzwuerXjBbPaL+lNAiDlNLhkXKPpdd
-	 6CbqA2JHPjhebXH1JJIqGvNSxzlnrSFq1gzKSAHb4YijnWQ4Ktz8Cr3utiAnLBa3q4cWl
-	 fmu4umyer0aKvZtaBnmzHqmBviRpJOJw4T0od3fo4iawbUv3Y6CyIQ53KoJ1Mv2l/swkF
-	 5xtXhh//31EOVztuivaiZpalnqWSUURZWBAcLJ5XOUHtwE20xGWnHrl2wTZ7tqS7N+0OC
-	 y0u8FznxNUibHBxYD4gX71KTg4ohH/D8Jo2SdfWdd5S5UE9Wk6L60Hckx/7z1mpHZ4g==
+	bh=6U5cvwQ2VP1wwcM7GFTcotABHVhCdcnWaZR83eh4t8w=;
+	b=ke2reAsODCXP9lwdZ0Gx3afB4n/qpg5iTDLT3jq12eRYwCYalS7Y6Pc/WHIT3vYvN7oY
+	 lKjeKje4eYvgQqROP7o1ElJNI+fyNU7psbcKpVVG4EB79ZvbAwUPD/GVaLi7vpsF8xGKK
+	 NxFUf0oVSwBU7p45mP0XME6O/GrEHubTdYt6qEp2dMtxMelnlrNEJAVbh+a4p6b7v7nPY
+	 dNO4kQejJFY87tnj+DMKVpGVXo52M3X37aqsyBVr6yx4bRYhvjMmLcUuNGqNjT1or7e9Z
+	 QIe2iu6NHmEIv+iONVgBW/keiKycxwr8gL7pQtO6bDepKv9KUfKDaNzgwUGih6iD2Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=cZRPLe3Q;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=QU6KR81d;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4AF606A31A
-	for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 18:01:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE4AF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F166606A31A
+	for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 18:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F166606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=cZRPLe3Q
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=QU6KR81d
 Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
 	by cmsmtp with ESMTPS
-	id cP3uxdy1y4vCDcRPKxq6Bb; Sat, 12 Dec 2026 18:01:18 +0000
+	id cRO7xdv5dV16IcRSlxUgwu; Sat, 12 Dec 2026 18:04:51 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id cRPKxaZkBl0cZcRPKxGVFH; Sat, 12 Dec 2026 18:01:18 +0000
-X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b1d8bee
+	id cRSkxagV0l0cZcRSlxGZxE; Sat, 12 Dec 2026 18:04:51 +0000
+X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b1d8cc3
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
- a=l9Y6BHF0xhH_C1psE4IA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=wMNdZWldAAAA:8 a=YwVIej_ei3r7BPA-VRIA:9 a=QEXdDO2ut3YA:10
+ a=FUarYpL4UH3yWsho8X8J:22 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=cb6WGeRp+B+oYem+v24URa34xOE+MTtkeBN7m6LB1l4=; b=cZRPLe3Q1loc
-	NTtFOqAyMf+bOOEs5Nd1QCxj0mnk296qJup/Or0uWebm2OFXFgpolO7XgIbLv+ILI6kgghp8H+/BQ
-	OmHXXb09Mx5eUWHETYNVXmvyjqMFrvzTCtFLaoGdGnLDS7kBhuYGinTWGqasB2aHu+JlYRUrZ8LkG
-	tiyTsXZUL7lAbT0VhWNJ14AN/+BYAhBwLgUsFSK7SYDnpGKs0WlbA+lpI4pLuQk+ykmxn/FWNJN4+
-	TScnH2o3n2HxmWxJfWrrGC7VtgW0rEsSngGckn5PrjAt+Bt4WF+8McU/ZaVe0LzteCPbglwHrLZbZ
-	HkgFwszBpgx+bMJlURQMKw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:45064)
+	List-Archive; bh=6U5cvwQ2VP1wwcM7GFTcotABHVhCdcnWaZR83eh4t8w=; b=QU6KR81d+51u
+	AVcmqw2swUakeeQTpIJxyrKZ8Omh2+PCZEIsyDsGmtkp8Uz/5aLAdM5bmcGcUSGjI6bjyiolcIOy2
+	ylQ/RyVSdJzJWcAeZaQL1MfWIHaJkvFkfz/kliijHl06IDqgG1c+8QT5mXo0oNGlCQ0TUdc3VWibg
+	wmJqzBtrXVC1zqEFdLLHzjl1960mTGtSK/SCdhihdeRWVQDf/c8/srwiUQ/5lz9z/D/SZ+fXKbz6u
+	/vVKK/Ou1hJimshjAFWUmtQK4yLFYx+UO5C6vZSP3BsDNxfdRjrfHWsg+7CReqk+QbffwPAgZN9O1
+	u9cpvUYT/c+oh3CLMX/C/Q==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53990)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xcRPK-00000001YSG-0LI1;
-	Sat, 12 Dec 2026 23:31:18 +0530
-Message-ID: <5e7bb7c8-3bd1-4691-a756-af7b60df9d2a@roeck-us.net>
-Date: Sat, 12 Dec 2026 10:01:17 -0800
+	id 1xcRSk-00000001Zy9-2V1i;
+	Sat, 12 Dec 2026 23:34:50 +0530
+Message-ID: <378eda88-9377-49b9-a5a9-f7f63325449b@roeck-us.net>
+Date: Sat, 12 Dec 2026 10:04:49 -0800
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -76,14 +77,14 @@ List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/6] watchdog: booke_wdt: use seconds for the timeout
- on 4xx
+Subject: Re: [PATCH v4 6/6] watchdog: booke_wdt: clean up stale comments and
+ messages
 To: Rosen Penev <rosenp@gmail.com>, Wim Van Sebroeck
  <wim@linux-watchdog.org>, Kumar Gala <galak@kernel.crashing.org>,
  Timur Tabi <timur@freescale.com>
 Cc: Wim Van Sebroeck <wim@iguana.be>, linux-watchdog@vger.kernel.org
 References: <20261212094845.605218-1-rosenp@gmail.com>
- <20261212094845.605218-4-rosenp@gmail.com>
+ <20261212094845.605218-7-rosenp@gmail.com>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -129,7 +130,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261212094845.605218-4-rosenp@gmail.com>
+In-Reply-To: <20261212094845.605218-7-rosenp@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -140,71 +141,112 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xcRPK-00000001YSG-0LI1
+X-Exim-ID: 1xcRSk-00000001Zy9-2V1i
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:45064
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:53990
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
+X-Email-Count: 8
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfOW27td/+V44NYRNZwrAbffb5b/fAwPmZSLcgbBdjZdtFTGEzFt8iG/P4dQFB1LUQmtlYTNxhzrUFIKC0fBZi9y0+Nr/nDbCs1D7WxFeSXTriOAnoZMR
- DVTltTNA7K76VYNzQb9YjbZKV3wgYQlN/7QtFfCFYIsUNyFsXn4ZTvEeNYEbK+1C9zx0xEzh3v1DJm/O4pKDrVf4I47gzSBk7Rn5KEf9kggD471V+go0yFsK
+X-CMAE-Envelope: MS4xfG7ZjVFU1Gir/d1sB8IRyZoN+eQxFXvDIdL8Z+XOZ6UsnAEd+twZLBiRwedEzVS/Wqe2ej+aEuLcLhTRnSuOgBYCmV3rWokVDBJ11LeeIzJCDDSxiYsQ
+ EKH+VSHeIQFGvDQ+gcgnKwULVvcImnOEeEARVoz/W7bk8zKHz0jTCgR6A0H3vx0RgSOjm5U3PST1vL5PGf2roIFx6bl59j9GUhlzL4o0uf2AcI7RbJewhHq9
 
 On 12/12/26 01:48, Rosen Penev wrote:
-> On 4xx the driver passes the timeout in seconds straight through as the
-> TCR[WP] period index, so the timeout is 1 to 3 "seconds". The 440 core
-> manuals (PPC440x5, 440x6, 440) define the periods as 2^21, 2^25, 2^29 and
-> 2^33 time base clocks, and the board resets two to three periods after
-> the last ping. On a Meraki MX60 (APM82181, 800 MHz time base) the
-> measured periods match: 2.6 ms, 42 ms, 0.67 s and 10.7 s. A timeout of
-> "3" is really 21 to 32 seconds there, and userspace that asks for one or
-> two seconds gets a reset within 0.1 or 2 seconds. procd asks for 30
-> seconds, which fails with -EINVAL.
+> The comment at the top refers to wdt and wdt_period kernel parameters,
+> which do not exist anymore, and so does the Kconfig help of the default
+> period. The period values on 4xx are not explained anywhere.
 > 
-> Convert between seconds and periods with the time base frequency. Use
-> one period as the hardware timeout: the watchdog exception comes one to
-> two periods after the last ping, so a ping within the timeout, from the
-> watchdog core or from userspace, always comes before it, and the board
-> resets two to three timeouts after the last ping. Use the shortest
-> period whose hardware timeout is at least the requested timeout, and
-> report the hardware timeout as the timeout. Set max_hw_heartbeat_ms to
-> the longest hardware timeout instead of a maximum timeout, so the
-> watchdog core handles longer timeouts. At an 800 MHz time base, timeouts
-> of one to 10 seconds use period 3 and report 10, and longer timeouts are
-> handled by the core, which pings every 5.4 seconds. The
-> booke_wdt_period parameter still selects the initial period, except that
-> periods shorter than the one second minimum timeout are rounded up to
-> it. Check its range, as larger values now overflow the conversion
-> (period 0 already did on e500, so its Kconfig range now starts at 1).
-> 
-> The 47x cores use the same code, but I could not find their TCR[WP]
-> definition, so the 47x periods are unverified.
+> Describe the booke_wdt_enabled and booke_wdt_period parameters and the
+> 4xx periods, drop the outdated maintainer line, the "driver loaded"
+> message and the MODULE_ALIAS() that matches the module name.
 > 
 > Signed-off-by: Rosen Penev <rosenp@gmail.com>
 > ---
->   drivers/watchdog/Kconfig     |  4 +--
->   drivers/watchdog/booke_wdt.c | 56 ++++++++++++++++++++++++++++++++----
->   2 files changed, 53 insertions(+), 7 deletions(-)
+>   drivers/watchdog/Kconfig     |  6 ++++--
+>   drivers/watchdog/booke_wdt.c | 16 ++++++----------
+>   2 files changed, 10 insertions(+), 12 deletions(-)
 > 
 > diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
-> index f65b1e487373..f72a11b407d5 100644
+> index f72a11b407d5..b4d1bf401292 100644
 > --- a/drivers/watchdog/Kconfig
 > +++ b/drivers/watchdog/Kconfig
-> @@ -2121,7 +2121,7 @@ config BOOKE_WDT_DEFAULT_TIMEOUT
->   	int "PowerPC Book-E Watchdog Timer Default Timeout"
->   	depends on BOOKE_WDT
->   	default 38 if PPC_E500
-> -	range 0 63 if PPC_E500
-> +	range 1 63 if PPC_E500
->   	default 3 if !PPC_E500
->   	range 0 3 if !PPC_E500
+> @@ -2130,9 +2130,11 @@ config BOOKE_WDT_DEFAULT_TIMEOUT
+>   	  position represented by this number transitions from zero to one.
+>   
+>   	  For Freescale Book-E processors, this is a number between 1 and 63.
+> -	  For other Book-E processors, this is a number between 0 and 3.
+> +	  For 4xx processors, this is the TCR[WP] value between 0 and 3, a
+> +	  period of 2^(21 + 4 * value) time base clocks.
+>   
+> -	  The value can be overridden by the wdt_period command-line parameter.
+> +	  The value can be overridden by the booke_wdt.booke_wdt_period
+> +	  parameter.
 
-If max_hw_heartbeat_ms is set, limiting the range here becomes
-meaningless. The default timeout could be anything from 1 to
-UINT_MAX / 1000 and is no longer bound by hardware capabilities.
+Changes here should be part of patch 3, at least if max_hw_heartbeat_ms
+is used.
 
+>   
+>   config MEN_A21_WDT
+>   	tristate "MEN A21 VME CPU Carrier Board Watchdog Timer"
+> diff --git a/drivers/watchdog/booke_wdt.c b/drivers/watchdog/booke_wdt.c
+> index a02527f811dc..883b23a8f4a1 100644
+> --- a/drivers/watchdog/booke_wdt.c
+> +++ b/drivers/watchdog/booke_wdt.c
+> @@ -3,7 +3,6 @@
+>    * Watchdog timer for PowerPC Book-E systems
+>    *
+>    * Author: Matthew McClintock
+> - * Maintainer: Kumar Gala <galak@kernel.crashing.org>
+>    *
+>    * Copyright 2005, 2008, 2010-2011 Freescale Semiconductor Inc.
+>    */
+> @@ -19,15 +18,14 @@
+>   #include <asm/reg_booke.h>
+>   #include <asm/time.h>
+>   
+> -/* If the kernel parameter wdt=1, the watchdog will be enabled at boot.
+> - * Also, the wdt_period sets the watchdog timer period timeout.
+> - * For E500 cpus the wdt_period sets which bit changing from 0->1 will
+> - * trigger a watchdog timeout. This watchdog timeout will occur 3 times, the
+> - * first time nothing will happen, the second time a watchdog exception will
+> - * occur, and the final time the board will reset.
+> +/*
+> + * booke_wdt.booke_wdt_enabled=1 starts the watchdog at boot, and
+> + * booke_wdt.booke_wdt_period selects its period: the time base bit whose
+> + * change from 0 to 1 is a watchdog event on e500, the TCR[WP] value on 4xx.
+> + * The first event after a ping does nothing, the second one raises a
+> + * watchdog exception, and the third one resets the board.
+
+I think any changes here should also be part of patch 3,
+at least if max_hw_heartbeat_ms is used. In that case, booke_wdt_period
+would become virtual and is no longer associated with the actual watchdog
+behavior, so this would have to be reworded.
+
+Thanks,
 Guenter
+
+>    */
+>   
+> -
+>   /*
+>    * The driver builds for e500 and for 44x/47x only. TCR[WRC] cannot be
+>    * cleared once it is set, so the watchdog can only be stopped by setting a
+> @@ -305,7 +303,6 @@ static int __init booke_wdt_init(void)
+>   	unsigned long running = 0;
+>   	int ret = 0;
+>   
+> -	pr_info("powerpc book-e watchdog driver loaded\n");
+>   	booke_wdt_info.firmware_version = cur_cpu_spec->pvr_value;
+>   
+>   	/*
+> @@ -353,6 +350,5 @@ static int __init booke_wdt_init(void)
+>   module_init(booke_wdt_init);
+>   module_exit(booke_wdt_exit);
+>   
+> -MODULE_ALIAS("booke_wdt");
+>   MODULE_DESCRIPTION("PowerPC Book-E watchdog driver");
+>   MODULE_LICENSE("GPL");
 
