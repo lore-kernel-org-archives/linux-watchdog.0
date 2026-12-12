@@ -1,96 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797046435;
-	b=MXxeQFLLEiZUQf9In0UaPTAqT8ezPFAoBwdPnSGrUmPeqaW8EcmbehKu36kfUzdC2Lmf
-	 9zZ6x1UqkPmj4rBkh9B1vB3yvwmx0kuhh8J1MbzDFvZyosVRYw0iRpECtYchtE02lDJ00
-	 /PFLP/rhHCCHl93nV88nHOcuMMY/zqRKURV7ejMgYyb5j/eanJGDW0hu94s8YRv81yDT8
-	 0RUIzG3aBRM50QEvJNXaslV0DCD8A29aYMPEYe9escLjVIcb5eBWcJXI1C5QbQqmXl3bj
-	 UJl12buhzGYHEiaOghaKS1KetMv/aSRR4cYM3+rUgbdXQfcCQVOcPcLpWKaHy+k6uqQ==
+	t=1797046436;
+	b=wHyS9QZNpCoWbmEXKsFaJ1e2QoIjOHT3gFRypkdM9j7SxjRjIC6u973D00X0tUItCqMu
+	 F4J7DkwkkAUG+db5pvwkOw9KWVUvAON3G3DvfR7UX0kxZh3cX/OhUD4DUnxZYqRCw6i+c
+	 ll2SYZWsGeh4O83w/4njb4d1VohHLsszzpLovmyrmcfnN6IFhn4Aqp1+vu7nKZtClaeDD
+	 m5+aVhzHkB8MdsZK8jag6SCJeLm8wAlwp6u+zoTgs7nqiMmMqVIclx/GNK8OiuXk97u1I
+	 5+3rtxXALg9G7n2lVZFenM8iWOntpmj48Jl6vIh59bwj6wjWPeJ5cJQZGHs+Do+589g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797046435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797046436;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5W+EnDrumCoWwzdwBqmKnz/sOWiNPYE5lN8uCkkB6r8=;
-	b=FaAEpYE1FNnxbFfJtwIpaaDQjUEPTAhBCr1eafb3wuhoIvDmdULN0emb1G7ln724fv7/
-	 4CdrubM4pBwzEYYymUNPKZ1XPQqci7lA6uu4VuwjPYKcKvhRR3WVN0nxavhcD6gQPzgPP
-	 um4E3RATGHCjj3GgwIKhr1WsIhWFQc/6aNfyosk18VsCFEgQDzun0Qq57LuGefHcl2M7x
-	 YeaPYQN7dVKxxR1gQ769AN4sEZ9WHUTXaLZaldJ7j9vhQpy0jATM2V3GiIk1Qf5w5NWo4
-	 pYP8F7KAHOvGseUfjVOPpnxC8yQHxsjhP3ohc/93wGXuZL9+rn/wc4nKaZRpgk9Pz+g==
+	bh=UVpNUtZzd48c/4mLQiWBvUwjA6L547aLlu/W8VvMlvE=;
+	b=SOmry4YeVjqqS2JwpCESNQK+oFq7sLyVkPgPtbEyZyYUY9MybE17+NYMFQFlEBrAYTwG
+	 mSi6drppebZWB/IsM3XPSObiU60H5TpUEVHOEOKsTrQdufUpEhGQNb40TBhsqxMcbetVC
+	 p5Erwv60ok+pU/KS++Xs3TzEA4yM5ifQr1EKFfi11zV60L22QG0o/gk/u/wC5Vm6tzmJy
+	 //gz5kttS6SsTwsYVQtpzsNQPDDvAeLNiNN+3w2yyVWxshPCUDs7gss8m1cs9lSWliGsU
+	 lnNRPOQccNo2e0J/iOQQDpquGmGQnDKZVwXAEXWo3srBxjl9LY3o52rczNkox4QgKRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T9iwi3d3;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iOJ7+eeC;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F0D606A31D
-	for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 03:33:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6F0D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E00B6606A31A
+	for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 03:33:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E00B6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T9iwi3d3
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so975743a91.0
-        for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 19:33:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iOJ7+eeC
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f05b465cd1so9772365ad.3
+        for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 19:33:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797046434; x=1797651234; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797046435; x=1797651235; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5W+EnDrumCoWwzdwBqmKnz/sOWiNPYE5lN8uCkkB6r8=;
-        b=T9iwi3d3TmbzID9hV+dDm+7SamHgOMMjyM1ZhBFZC8hc4ImwfpC2NVhDB/Ls+m9vO9
-         cpMXaTFAszjZQhPReJirWLTdirVGtZ7gpMfNKt4knFP+EyMghnwlIpaGXKbMITiKb2ZN
-         /TK4uXCbPIBvxqz2XRjAfWZwXQmd8w/81Kq7NO5IHJUYoAWkmYc1dJ+hCchCA1HDNnWw
-         QXELCuP4tQCr5dp+e9W/hn0xB+OeGyLk5/W85PFBgZCDHY5rkpjaf3BWRErMFqFmQi9e
-         mlfsbGdmvUP0SbvYsU3H7StttkMJe3mCN5Dy70gck3v45Ih1FX9xwjH9Ql7qVLg/V2eZ
-         jIXQ==
+        bh=UVpNUtZzd48c/4mLQiWBvUwjA6L547aLlu/W8VvMlvE=;
+        b=iOJ7+eeCjBIEwiNhQX5uVnRZEL6sCOhfZsxXVUl++EWEL1hiVqrJiMHavCDo4RrNW5
+         ocBgQea49NqCwMSCnyBaMUGrtDKYAv4DLYpBVhLGe/pKTC5aFmuUWvz97JVy5aF93fDB
+         /+t0ol0/IKH87UBvGgJWSTQ9mixNf5Vg6EaPwAkLzrFYqmgyZ97yLPh0VcPrzgYfSbpe
+         IBEtPBKANMIemH2G21EIATO1QjdeDMZHMpCRdhEverpJ/hygb5vI5bpqwz/OkyL6wjUP
+         bcUaIdAZHJoSslx9t+a+dYDlW4VsfDsbyW33bwrxLLregkciYI6KvP1lXWb/wnsEsbMz
+         OFsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797046434; x=1797651234;
+        d=1e100.net; s=20260707; t=1797046435; x=1797651235;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5W+EnDrumCoWwzdwBqmKnz/sOWiNPYE5lN8uCkkB6r8=;
-        b=jRTFTVLYv5IYMxm4ie/BnPX0rT60dgzrmlJ9JMT1g2tmH32Es5IgiwuaWS58jEsQie
-         CoOHjpigCLBL3gNCQtvk9TGXUUvRlfjO9iKtMj8Vks9hH9JQpJ7Ygm9o4c2pikdz52T0
-         ijx41cNDC17bQLyYyzslEdTsKHS/Z0HfOupjsDv8dG95+KoN7uw99HydB4r0FRpd86YJ
-         JVEet3Ama58XFfUrXyiQH3NqPSjdfmjbXm3eRu/Ufre/owyy8ojt3FGQi/f5NfKQIyqZ
-         fHKoTuqe18UZW6XS3TYZrlZqCrzJW9kPjHDZ9sGL2QZyPO37ui7R1yabn27i92UY783M
-         t6mw==
-X-Forwarded-Encrypted: i=1; AL+hErGUl2L6t3Q4PR4BdPvn9BlAXMYf0QznGeVLzVqGJzF+v2+pE2X4Pii/Muj0Cb7gDKQtUb0Kaq59W6u+TwI85g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRhwUp0NFyCHfFrLqovnZUVpTPs9FV7tHoyU0X3KR0lgPiG/B2
-	TOt2KrjvwfY7W9icDnxG8lDf3nPm5u1hNb4QA7bsY2B9f58hOJr1vdM9
-X-Gm-Gg: AZFdTZcq+F8cQHX53RTB1OaPx6PYideU9ECqAhU4HLF4riX1N8NgfQ+mmKb0owF4qYL
-	1JkQXwABxA6EcnChINdeAgdrzT+Qr5nop2aNCZheQojvJrxnRhUWgYiVmz++/lL10rnbw1CHhy1
-	lXt3a0XQeMBKEvn0w9V26Bo6OiL4xZIC4zoIEtXeIiJyxHlyuDsrzNE8xglWGI/W5vbNRDAsxso
-	AZ4oSxTK5OPyBjKmKL67i0HMmy2lZDaHhtVWjBoCtC/2YFXzI6JIADmB9TU5em2KYdUxsB8iL9R
-	ltC81wqAmnHLju3PoEsyg2GlL8JBrFO3VpQAmr5HrHZFGpfsuf4Dl6C8m8MTal+LvSSjxX9q9jG
-	J6Ity5bYOh6OYGcVzopDQglP3l451r9AUs0cfA/LTfcdcMSlHu84VZXlGxnf4w4fRC+c/W+Rirf
-	2cEznDtNHMke2p8ExqQugt15L/TSkFqnv1SMEyIrhFAZZ/i5Nbo239StWJKM/sFwvEw69oosbrI
-	sE2A/BYC1kaWW6XizS3SaaZRrJD5l/acRS/ep8FR77JEk+1J+V8gHeHlkD/gBRd+3TgCed6XkBn
-	UaFaiRKk6cdlD/WlQqG1b/OqGRpMxHKcQ2bkqxdwW6xxnqZUgdRsDikcRvn2wHCxklwWQP2jknX
-	gcH+j1CtPfDsz/ibioopQQrGgFaCirS2bgAvKBLdFG9jFLLXfdy2VpVr+RIsmbSK0wmAo8KCBs4
-	s5NK6nl4R6fAKsoPeK3bihS51wZq31ttfkx0g9NqIRmd+h2tPLFMhH86ITzD4=
-X-Received: by 2002:a17:90b:2d07:b0:3b1:2237:3c93 with SMTP id 98e67ed59e1d1-3b8e0625ed5mr502504a91.18.1797046434204;
-        Fri, 11 Dec 2026 19:33:54 -0800 (PST)
+        bh=UVpNUtZzd48c/4mLQiWBvUwjA6L547aLlu/W8VvMlvE=;
+        b=gVZFG7J2Q+wm6Jd0kMKVkvM9ESa9ykAsHFD1w+M9uKzTW/Aio94ZHl3e7ksabH5svi
+         SWjSbKQdJD4wMCFZpNvExYIH4dCIjeLdf6IXu8QSzjbarynzGsCjh1Dw2IoKU8+FU7+9
+         ooWfe/yLUfOdxVYZaJJYJIA4NlbHvz/fiHaE7h/Jz0fji3wU0Uo4KBlKAgNmeCjKB1Sv
+         R8s0nRA2xApgR85AI4V3E19d+Zs/xG/apixaMHq/OEOJADQ/VF859uW9/fsw6cEBxTZM
+         0By4X4Y1s80PFI/mWem7lzu49/lPj84b/KB431Nenzp4C7sE6ghoIDkHCZZjl0Yhw8VJ
+         BQOQ==
+X-Forwarded-Encrypted: i=1; AL+hErFdzmtXiVdUJDI6o9nUJN52eD5v/zBOO/6k4rrYdr1QETZgT1h9PIYwQDuISc21f00Ez0fbcusc+Uc5LJHAqA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMn+vPASfiwAkiGO+sU3iwHr5qiF5zEY3FejKY3vtzczdhjYk4
+	ZVub6fmTWVf21lT7NSzlg+MkKKZtTaXbkBOAqgGeri0gyJH8aBBTQtQB
+X-Gm-Gg: AZFdTZepG54IAg99u+tmd/F8hUj7rdd3JVJa0NTZVQFcMAJwwCsIm3IlFk9uAlJy9Ny
+	+nHRm9rvZZst2tnWi0wcfE/5loOWuHX0w+ojWr1obsrASqoFgNKSrfvgo4nugBvZZHVLmjgLe5v
+	cdV1DyC4CILkyf79YWE6jxRm0z1v2jLmlTqgMHVRX7AOe7XzEpk/Dn/KWrn5BsdUopYh5rBC7KU
+	PmJjDd3sd11nDD9NZBkLc+//O6UB/lR2UwX58ooKYnTZWHYj93VLHygAZfdv91uSMium4fIMwWK
+	wyAQ/cPeQLB1+zFX1gltxqhD5aY1pFFc42kHoUYLWVHLepgKMr6Bu+aSfMHMJ2HrBYc0NQQCJ0R
+	0R9pXgfw58RJbx1f1lNcwf7quybyTTNmSmv4bPuNdKHAoKozDcv3/AyXNhqYQDhJUGFjJc3vv3P
+	2fRuyQceZLAaIZfHbr78n/hw9h/mGji/HKLmpRvGcSVaYfC3Y1WB1hH0r0uk+UP1uqHYx6/eUH+
+	yENoV9jxcBEv9DKsfPSv0p62mYGZxrlwstmqU/WIe0VQrzfE5iFdp0VSYJSlBzExxh1rhkn4PWB
+	UVDYa/2SUgJCRvrv+zLscnZyH08TGJs1bN7Gr4oK2aHfstQAZEHZFyOR11qmDziI14mRzubli7T
+	3A6HYBiIKLvUkznzEgFgz4dXGzHSqDuWYASePjeTRMEDexaWdaWrM9PT2bxnROp5nuBImqtaQmP
+	HeTPeSw1G2UUgb0VNrkUX2PEE0yTZ80FwaQDOZWVnG4aFUZDoBa53KbTLHnpM=
+X-Received: by 2002:a17:903:2acb:b0:2df:9655:fe24 with SMTP id d9443c01a7336-2f49f53c112mr4115165ad.30.1797046435226;
+        Fri, 11 Dec 2026 19:33:55 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d99247bsm29707945ad.40.2026.12.11.19.33.52
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d99247bsm29707945ad.40.2026.12.11.19.33.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 19:33:53 -0800 (PST)
+        Fri, 11 Dec 2026 19:33:54 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Guenter Roeck <linux@roeck-us.net>,
 	Timur Tabi <timur@freescale.com>,
 	Kumar Gala <galak@kernel.crashing.org>
 Cc: Wim Van Sebroeck <wim@iguana.be>,
-	linux-watchdog@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 1/6] watchdog: booke_wdt: do not reset 4xx boards when stopping the watchdog
-Date: Fri, 11 Dec 2026 19:33:41 -0800
-Message-ID: <20261212033346.1029423-2-rosenp@gmail.com>
+	linux-watchdog@vger.kernel.org
+Subject: [PATCH v2 2/6] watchdog: booke_wdt: report resets forced by the watchdog
+Date: Fri, 11 Dec 2026 19:33:42 -0800
+Message-ID: <20261212033346.1029423-3-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212033346.1029423-1-rosenp@gmail.com>
 References: <20261212033346.1029423-1-rosenp@gmail.com>
@@ -105,67 +104,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-TCR[WRC] cannot be cleared once it is set, so booke_wdt_stop() "disables"
-the watchdog by setting its period to 0. On e500 that selects the most
-significant time base bit, which practically never toggles. On 4xx, WP 0
-is the shortest period, 2^21 time base clocks, 2.6 ms on an 800 MHz
-APM82181. Stopping the watchdog therefore resets the board right away.
+TSR[WRS] records the type of reset the watchdog forced, but the driver
+does not report it, so userspace cannot tell a watchdog reset from a
+normal reboot. procd for example logs "Watchdog does not have CARDRESET
+support".
 
-On a Meraki MX60 (APM82181), a magic close from userspace
+The field is only cleared by software. A normal reset through DBCR0
+leaves it alone, so on a Meraki MX60 (APM82181) TSR[WRS] still reported
+a watchdog reset after two clean reboots.
 
-  ubus call system watchdog '{"magicclose": true, "stop": true}'
+Set WDIOF_CARDRESET in bootstatus when TSR[WRS] is set, and clear it.
+TSR is per CPU, so check and clear it on every CPU. 64-bit Book3E clears
+TSR in init_thread_book3e() before the driver can read it, so do not
+claim WDIOF_CARDRESET there.
 
-resets the board at once, and TSR[WRS] reports a chip reset forced by the
-watchdog after the reboot.
-
-The 4xx watchdog cannot be stopped once it is started. Leave it running
-and set WDOG_HW_RUNNING, so the watchdog core keeps pinging it. Ping it
-before that, as the core's first ping comes half a heartbeat after the
-stop, however long ago the last ping was.
-
-Fixes: fbdd7144cead ("powerpc/watchdog: Allow the Book-E driver to be compiled as a module")
-Cc: stable@vger.kernel.org
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/watchdog/booke_wdt.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ drivers/watchdog/booke_wdt.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
 diff --git a/drivers/watchdog/booke_wdt.c b/drivers/watchdog/booke_wdt.c
-index 1224d1737e87..e47427f35f67 100644
+index e47427f35f67..d4841c6a9162 100644
 --- a/drivers/watchdog/booke_wdt.c
 +++ b/drivers/watchdog/booke_wdt.c
-@@ -154,8 +154,9 @@ static void __booke_wdt_enable(void *data)
-  *
-  * This function is called on each CPU.  It disables the watchdog on that CPU.
-  *
-- * TCR[WRC] cannot be changed once it has been set to non-zero, but we can
-- * effectively disable the watchdog by setting its period to the maximum value.
-+ * TCR[WRC] cannot be changed once it has been set to non-zero, but on e500
-+ * we can effectively disable the watchdog by setting its period to the
-+ * maximum value, which is period 0.
-  */
- static void __booke_wdt_disable(void *data)
- {
-@@ -180,6 +181,19 @@ static int booke_wdt_start(struct watchdog_device *wdog)
+@@ -228,6 +228,21 @@ static struct watchdog_device booke_wdt_dev = {
+ 	.min_timeout = 1,
+ };
  
- static int booke_wdt_stop(struct watchdog_device *wdog)
++/*
++ * TSR[WRS] reports a reset forced by the watchdog. It is only cleared by
++ * software, so clear it to not report the same reset again after the next
++ * reboot.
++ */
++static void __booke_wdt_clear_reset(void *data)
++{
++	unsigned long *reset = data;
++
++	if (mfspr(SPRN_TSR) & TSR_WRS(3)) {
++		mtspr(SPRN_TSR, TSR_WRS(3));
++		set_bit(0, reset);
++	}
++}
++
+ static void __exit booke_wdt_exit(void)
  {
+ 	watchdog_unregister_device(&booke_wdt_dev);
+@@ -239,6 +254,20 @@ static int __init booke_wdt_init(void)
+ 
+ 	pr_info("powerpc book-e watchdog driver loaded\n");
+ 	booke_wdt_info.firmware_version = cur_cpu_spec->pvr_value;
++
 +	/*
-+	 * On 4xx, period 0 is the shortest period (2^21 time base clocks), so
-+	 * the disable sequence resets the board within milliseconds. The
-+	 * watchdog cannot be stopped there once TCR[WRC] is set: keep it
-+	 * running and let the watchdog core ping it. Ping it now, as the
-+	 * core's first ping only comes half a heartbeat later.
++	 * 64-bit Book3E clears TSR, and with it TSR[WRS], early during boot.
++	 * TSR is per CPU, so check all of them.
 +	 */
-+	if (!IS_ENABLED(CONFIG_PPC_E500)) {
-+		booke_wdt_ping(wdog);
-+		set_bit(WDOG_HW_RUNNING, &wdog->status);
-+		return 0;
++	if (!IS_ENABLED(CONFIG_PPC_BOOK3E_64)) {
++		unsigned long reset = 0;
++
++		booke_wdt_info.options |= WDIOF_CARDRESET;
++		on_each_cpu(__booke_wdt_clear_reset, &reset, 1);
++		if (reset)
++			booke_wdt_dev.bootstatus = WDIOF_CARDRESET;
 +	}
 +
- 	on_each_cpu(__booke_wdt_disable, NULL, 0);
- 	pr_debug("watchdog disabled\n");
- 
+ 	booke_wdt_set_timeout(&booke_wdt_dev,
+ 			      period_to_sec(booke_wdt_period));
+ 	watchdog_set_nowayout(&booke_wdt_dev, nowayout);
 -- 
 2.56.1
 
