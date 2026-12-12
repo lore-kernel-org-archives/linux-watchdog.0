@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797042283;
-	b=VCQz1ucUYLjWPEQzIFdSVEpxY8+W8xRjIV7eef3MkL7hvLd5ZmDpBkTZ6YdGAHhg74iE
-	 /6fcZMFO0SRS14AP8xb9o6kH6rqikOVyy+ziOoZx5QhOnWta1iB1AT5MDScc3EQdR5W7S
-	 r0le94eBmBxTdZzLOWRL3H4pyKhfgIlaM1ELNZU6GW4uGP1XB06tQ4eDNffCE5FePIBe6
-	 IsVlo2NfdTbBaK9A4hDTj7Gf4Q3AmL1eqDf+Wk+l7GSwOiek/FMNh3NLJAxzXY3boM9bd
-	 2bdcuD3EuLIAp5ijV6q2HKsWRMX7I7AHJvgI1vgNxl2z1ON8+b3Pn071mItBQQsNnaA==
+	t=1797046433;
+	b=MPVz2Q8pyt7105UHEhk9hOivxexPNXF6B0XYYPlErLPStwaFnvn8i8sDoF9+LyfI7Dtu
+	 5Au6LgyJscDOFsh3SgTfKaZCXW2JLJ8G63zIi7O1mZn6iBfmWhLuHHr2OklL0P/YSf42X
+	 bnbtvI0ymlWJrPUvQUIq1gPBkG/n8slBnAEnQPpgyIZdqMTwHa8zYdqvSVxrsGyvqF0eq
+	 gNhJ2YJNNSW+12T7TqL9ryJnPrOtBfaQUitjYb08iwfH5IglG70v5fcydRu9gZByTXgVb
+	 dxB1W0H/Mn0jRiizZshjRg7B415p+XAMPa2vBekVisfPby9CkkTy9hpjJzAVDW1d8MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797042283;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=oapqkMKULOQ+sDu3Tg28qG3CS8YfhFqChlgdlmDJ4mA=;
-	b=E+E8TkOxKwyRWy62wXXerKpbExSkbK8qCJBU7RFxaUXzUNDoR+ajJstuRonBRRME40SY
-	 i0UU3Yri0hPef05Z0idYOV7NTuFdh4KQEkedLcpe/CC1xg5yLUgLxpA51jxK+F+oHMSGZ
-	 Fpf+erIcnGue7wV9yRtNonoCYXZPUlvyqevyhDpMy/loV9pUmoMZrEdLDp/rO7HzAiEYV
-	 2PfU7dMClUYRrXtCNrHiPqx1KYIFm2HhyFDAD0yXTN9WXYT+Ha6OBkS5VYiH+uCz4w++v
-	 6KIkDS6rfKxxs1iG2oobnStdFml9b6BGQSBXmh3LHsIqRRbJyLvU6FGBYUUdxszGMCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797046433;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=3F8DthoAGt5+jFYfLec8WhW22l0nyYEgK1KCSR+Ue3U=;
+	b=UCtoXLOCz1mfE066NZ/zUEVhXwnQtPWtdPYxj/BgsXwY5rQ7Cnhq+aXKSzdPIBfILETE
+	 3q/2lzXdG96l5JilYmdF7eS1tAQZAlPj0ARh+Q9SkyFNHWgblCSV5iWNLbTpOvnM9L5a+
+	 uYXKJLtWby8H1YIBr2ZM6AE1Iyy3V76wBeKmTU5MTqLUpskBgtBLvQKAzNDap3IKi/6tk
+	 I6tUwxokeJ90QGjkRAETqFYm1WDpce6MxZdJcGPDmHD7WjFh11/hOTG420R1sj160lc96
+	 QNDAVa7G+7w/99VHwgoH7Y8DTkHO4x+Ucyy0ItlPCz60tfFl4XOREgYIihOdHQZoT2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7t9R3+R;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qzWA/MQu";
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C51A606A31A
-	for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 02:24:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8334606A31A
+	for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 03:33:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8334606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7t9R3+R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51B371F00936;
-	Sat, 12 Dec 2026 02:24:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797042283;
-	bh=oapqkMKULOQ+sDu3Tg28qG3CS8YfhFqChlgdlmDJ4mA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=L7t9R3+RB6AW/XTCyCTvIoa+KEuIA/vhvp6oyF3N5Z0gIeM5oxuuH4dbcY/dVd94H
-	 5WfPIChvLXMP/0g5WdCXlC/Z5DlRhsATg/b+SRtd6pxhupTzU6xe5/+GY7gq5T836D
-	 5aJvyQ/cvsWUGURjRi9mEi9Y0d5NQ2q9QHSNsB3XjHMkGreagDZSUGUN1a+FWOlPtO
-	 1l11AVzRejC5k4n5vdpgO15qOQu5GGfrQxGCXMfw3hygkZuoREcCGyvZnYPo+XGjZF
-	 7CUtFnNvRs3+J/KV2Xr+OGPHQqdZ7tegDAltg6TuZl7Lx/JhT5LRBQqyTpZh2zBxkk
-	 eUy47C7tLL+zg==
-Message-ID: <sashiko-outbox-264893@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 3/5] watchdog: booke_wdt: tell the watchdog core
- about a running watchdog
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rosen Penev" <rosenp@gmail.com>
-Cc: linux-watchdog@vger.kernel.org
-In-Reply-To: <20261212020652.777628-4-rosenp@gmail.com>
-References: <20261212020652.777628-1-rosenp@gmail.com>
- <20261212020652.777628-4-rosenp@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qzWA/MQu
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so677170a91.1
+        for <linux-watchdog@vger.kernel.org>; Fri, 11 Dec 2026 19:33:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797046432; x=1797651232; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3F8DthoAGt5+jFYfLec8WhW22l0nyYEgK1KCSR+Ue3U=;
+        b=qzWA/MQumh8gN8iYLX/J80ZUYwpnDdx724rvUUUHvQ4801gXOEghJqbEActCVeYlRU
+         fddSYpuILJp1AIgQ7zd3VfsEenDQLvG2Inya/cA6WarZ0n9WtXSoxU02dGijjcjZDGEh
+         oyqJkjDPPWmIm1UFvsgeOQuzp9dIeNE2CGXZnocs51KRvVig/lsnwqEt4heujBKm0RzV
+         V5+BLeneKPyImWt5sa4YnJyv5XvQJN4Bk0dlVUoViq/1eKoaYrzvTj9LK0xqkoJuhIZG
+         MpLSM5Y7BCo3AysBHajVW4VnYbKP3Kr2KZYCs5jgCipM+iGAkdOBDAHFeCUP/npFNi89
+         Eqcg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797046432; x=1797651232;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3F8DthoAGt5+jFYfLec8WhW22l0nyYEgK1KCSR+Ue3U=;
+        b=WbeYp8zUwdfMXD6kR6gc1r0FGtkdgwGLgoV9UU1X0Z/6leCi9TWeZfl5O0/lcBov+k
+         EnRGqI0XYktbIDTgj9qvQHPmX6a1cdQiRUN/YLJRXTgyjAfWfBpeSlBga8RSaI0Y1cog
+         DQbhd7aQLKqo9tHnZGi9IyawbQs52Xr6OEc0g8HkxlFUazJOqsDETD+6mf1+CZ59yPYi
+         o7fe32s4devQVnddkbxtGr6sCU13QWjPTew71iv4ZwrVRRgw5AezNQkb6PBRAcquwtOV
+         eeKf0pQV4i22dKHiIwVL7bzBfaKtoqdlsI230HymOJGFtL+K5HwdFLiPK9p7mtUNZj69
+         3rKg==
+X-Forwarded-Encrypted: i=1; AL+hErHwtNIVYhilVP/mF6dQ14Q+LeuuNjbuWFW7rdl/dJneTHecRkTPNZd34KjGyhJ1zls6Kqb1+KAog0Qi1/r/kA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEetX9AlY9wyAWMi0KXKyG+G2T88/hURNDiI/vvz1Lx6nj1SVtF
+	A2AFjRrdzDStY50Kwl5gNNNYfcG1YIIYoxjF94DZcjppV1R6+5ySFLNY
+X-Gm-Gg: AZFdTZfEaZjcD7blBEeRVWzs2J/apPdhMpk3mVAsCVTF/9dqXiQyrCfPgWJr7w8gMey
+	Mu1l+87p7CG5Ox1ttpFV1oLvs3cQrp50ZZIuN1lUSuW9GzsVGFOmJQgvkB31hUBE2WFb1T8SOch
+	MGU/u+L7KDQvXOcVI+xflqxqvqfQBiR0C/KdMday3isMdX7LZDedpjxIiKTOliNOP+fnXgMPNdi
+	t2Yn2YS1WwiQJ5mxYVGMRMAR/EcfFZAAlBfQzTS1lpcKs0OLg9eDKBpaxKwfbEbbq2CGMR3EfWl
+	Up0DlsszEnbOrPLQFKDnzYUKTQK/BjGJn76PgTD7oBBFnTf814FLKpzQEliHEEplAeZpjZRPMs3
+	9TT2KHOVl2/mLT/y+3qPlhPrsgRFJcqD+ZDbreOPdcgEeiMzIezdagCoqhkeabC8yPGKiQsaqzj
+	tT/nIB5yf6ymjQkeLsuXSqh9hAFf+u4X7XDMjmsFQSFlioLQXD0YqqQxweoz+AGimhV80x70luf
+	VM+KDYCozQZ/PLLQVjd4zl0QnYeA4U7DJtDTN5JAGFAzdAgyBBdw5TbI3tCW0dX7RlICZ3rRZ6k
+	LosRAvr8MT5Sko6sugx2amIhOA3VhcJNNxoNidIcYG2le618hnBd/Uv+MRD8dpDfw6klDSpKfvR
+	8kmoqd0PrjkLold8CFGrAH8C30G8u6uUx0fZpZdcFLPXhQXzNU0/Lt6gTkAlFSIYKjOwS03qNwE
+	fxs7sr+ZKly2pyG2uuhFSPtIEspE//SKpaBs1rN4FDtaCbYD5Jv4JeM1PFvAk=
+X-Received: by 2002:a17:90b:1b12:b0:3b3:afdc:2e5 with SMTP id 98e67ed59e1d1-3b8e069693emr492386a91.30.1797046432151;
+        Fri, 11 Dec 2026 19:33:52 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d99247bsm29707945ad.40.2026.12.11.19.33.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 19:33:51 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Timur Tabi <timur@freescale.com>,
+	Kumar Gala <galak@kernel.crashing.org>
+Cc: Wim Van Sebroeck <wim@iguana.be>,
+	linux-watchdog@vger.kernel.org
+Subject: [PATCH v2 0/6] watchdog: booke_wdt: fix stopping and the timeout on 4xx
+Date: Fri, 11 Dec 2026 19:33:40 -0800
+Message-ID: <20261212033346.1029423-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -61,148 +99,92 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 02:24:42 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] watchdog: booke_wdt: single-CPU TCR check misses SMP CPUs and
-  races start
-- [Medium] watchdog: booke_wdt: setting WDOG_HW_RUNNING skips
-  booke_wdt_start() on open
-- [Medium] watchdog: booke_wdt: init re-arms and pins stopped e500
-  watchdog via WDTP/TCR
-- [Medium] watchdog: booke_wdt: single-CPU preemptible TSR[WRS] check
-  breaks SMP status
-- [Low] watchdog: booke_wdt: e500 timeout exceeds UINT_MAX/1000 in
-  keepalive worker
---
+On 4xx (tested on a Meraki MX60, APM82181), the Book-E watchdog resets
+the board when it is stopped, never reports a watchdog reset, is not
+pinged by the watchdog core when the bootloader left it running, and
+takes the timeout in seconds as the raw TCR[WP] period index.
 
-commit 13d7f039fad0ae9aed4b6fe1657ea14b935ed1f0
-Author: Rosen Penev <rosenp@gmail.com>
+1:   do not run the e500 disable sequence on 4xx. Period 0 is the
+     shortest period there, so stopping the watchdog reset the board
+     within milliseconds. Ping it and let the core keep pinging it.
+2:   report TSR[WRS] as WDIOF_CARDRESET and clear it on all CPUs, as a
+     normal reset leaves it set.
+3:   limit e500 timeouts to what the watchdog core handles.
+4:   when TCR[WRC] is set on any CPU at probe, start the watchdog on all
+     CPUs and set WDOG_HW_RUNNING.
+5:   convert between seconds and TCR[WP] periods on 4xx using the time
+     base frequency, and let the watchdog core handle timeouts longer
+     than the hardware maximum (16 s at an 800 MHz time base).
+6:   update stale comments and Kconfig help, drop the "driver loaded"
+     message and a redundant MODULE_ALIAS().
 
-watchdog: booke_wdt: tell the watchdog core about a running watchdog
+Patch 1 is a fix for stable and comes first so that it backports on its
+own.
 
-This commit checks TCR[WRC] in booke_wdt_init() and sets WDOG_HW_RUNNING
-when the watchdog is already armed, so the watchdog core pings it until
-userspace opens the device.
+Tested on the MX60 with an OpenWrt 6.18 kernel (v1 and v2), under
+procd's watchdog daemon:
+- procd's 30 second timeout is accepted; asking for 2 seconds gives 16,
+  the hardware timeout of period 3 at the 800 MHz time base.
+- stopping the watchdog, with and without a magic close, no longer
+  resets the board: it stays up for over a minute without an open
+  /dev/watchdog, the core keeps pinging it, and TSR[WIS] stays clear.
+- a hang with interrupts disabled resets the board 31 seconds after the
+  hang started, with procd pinging every 5 seconds.
+- the watchdog reset is reported as WDIOF_CARDRESET once, and not again
+  after the next normal reboot.
+The TCR[WP] periods were measured with a test module: 2.6 ms, 42 ms,
+0.67 s and 10.7 s for WP 0-3. Not tested: booke_wdt_enabled=1 and kexec
+(patch 4), SMP, e500 and 47x, whose TCR[WP] periods are unverified.
+Every patch builds with W=1 for 44x, 47x, 32-bit e500 and 64-bit Book3E.
 
-> diff --git a/drivers/watchdog/booke_wdt.c b/drivers/watchdog/booke_wdt.c
-> index 020f72b1d548c..1594aca4e13e0 100644
-> --- a/drivers/watchdog/booke_wdt.c
-> +++ b/drivers/watchdog/booke_wdt.c
-> @@ -255,6 +255,14 @@ static int __init booke_wdt_init(void)
->  	if (booke_wdt_enabled)
->  		booke_wdt_start(&booke_wdt_dev);
-> =20
-> +	/*
-> +	 * TCR[WRC] cannot be cleared once set, so the watchdog is armed if it
-> +	 * was started above or before the kernel, e.g. by the bootloader or a
-> +	 * previous kernel. Let the watchdog core ping it until it is opened.
-> +	 */
-> +	if (mfspr(SPRN_TCR) & TCR_WRC_MASK)
-> +		set_bit(WDOG_HW_RUNNING, &booke_wdt_dev.status);
+On 4xx, unloading the module while the watchdog runs still leaves it
+running without pings, as it did before this series.
 
-[Severity: High]
-Can this single-CPU SPRN_TCR check miss an armed watchdog on SMP systems?
+An AI coding assistant (Claude Code) helped analyze the problems and
+draft the code and commit messages. I reviewed and tested every patch
+as described above.
 
-SPRN_TCR is a per-CPU register.  When a bootloader arms the watchdog on
-CPU0 and booke_wdt_enabled is 0, secondary CPUs come up with TCR[WRC]
-cleared, so running booke_wdt_init() on a secondary CPU reads 0 and leaves
-WDOG_HW_RUNNING unset.  The core then never pings CPU0, and the board
-resets before userspace opens /dev/watchdog.
+Changes in v2 (all from the automated review of v1):
+- 1/6: ping the watchdog when "stopping" it on 4xx, as the core's first
+  ping only comes half a heartbeat after the stop.
+- 2/6: check and clear TSR[WRS] on every CPU, as TSR is per CPU. Do not
+  claim WDIOF_CARDRESET on 64-bit Book3E, where init_thread_book3e()
+  clears TSR before the driver runs.
+- 3/6: new. period_to_sec(1) on e500 does not fit max_timeout, and long
+  periods overflowed the core's millisecond timeout once patch 4 lets
+  the core ping the watchdog.
+- 4/6: check TCR[WRC] on every CPU, and on e500 also require a nonzero
+  period, as a stopped e500 watchdog keeps TCR[WRC] set. Start the
+  watchdog at probe when it runs, so that all CPUs get the period,
+  TCR[WIE] and a reset type, instead of only setting WDOG_HW_RUNNING.
+  Keep a reset type that is already set. Only write the period in
+  set_timeout() while the watchdog runs, as on e500 that started a
+  stopped watchdog again when the driver was reloaded.
+- 5/6: use 1.5 periods as the hardware timeout instead of 2, so the
+  core's pings at half the timeout come before the second event raises
+  the watchdog exception. Report the hardware timeout as the timeout
+  when the core does not handle it.
 
-Even with booke_wdt_enabled=3D1, booke_wdt_start() calls
-on_each_cpu(__booke_wdt_enable, wdog, 0) with wait=3D0, so task migration
-before a remote CPU handles its IPI can still observe TCR[WRC] =3D=3D 0:
+v1: https://lore.kernel.org/linux-watchdog/20261212020652.777628-1-rosenp@gmail.com
 
-CPU0                              CPU1
-booke_wdt_start()
-  on_each_cpu(..., wait=3D0)
-    queues IPI to CPU1
-<task migrates to CPU1>
-                                  mfspr(SPRN_TCR) & TCR_WRC_MASK =3D=3D 0
-                                    <-- misses WDOG_HW_RUNNING
-                                  <IPI: __booke_wdt_enable()>
+Rosen Penev (6):
+  watchdog: booke_wdt: do not reset 4xx boards when stopping the
+    watchdog
+  watchdog: booke_wdt: report resets forced by the watchdog
+  watchdog: booke_wdt: limit e500 timeouts to what the watchdog core
+    handles
+  watchdog: booke_wdt: tell the watchdog core about a running watchdog
+  watchdog: booke_wdt: use seconds for the timeout on 4xx
+  watchdog: booke_wdt: clean up stale comments and messages
 
-Checking TCR[WRC] synchronously across all online CPUs via
-on_each_cpu(..., wait=3D1) and waiting in booke_wdt_start() (or setting
-WDOG_HW_RUNNING unconditionally when booke_wdt_enabled is set) avoids both
-races.
+ drivers/watchdog/Kconfig     |  10 ++-
+ drivers/watchdog/booke_wdt.c | 163 ++++++++++++++++++++++++++++++-----
+ 2 files changed, 148 insertions(+), 25 deletions(-)
 
-[Severity: Medium]
-Does setting WDOG_HW_RUNNING here without calling booke_wdt_start() cause
-opening /dev/watchdog to skip booke_wdt_start()?
 
-During early boot, start_cpu_decrementer() clears TCR_WIE on every CPU,
-and secondary CPUs have TCR[WRC] cleared.  When booke_wdt_enabled is 0 and
-WDOG_HW_RUNNING is set here, watchdog_open() -> watchdog_start() sees
-watchdog_hw_running(wdd) && wdd->ops->ping and calls only booke_wdt_ping(),
-bypassing booke_wdt_start().
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+-- 
+2.56.1
 
-Because booke_wdt_ping() only clears TSR_ENW | TSR_WIS, TCR_WIE stays
-disabled on all CPUs (preventing the pre-reset WatchdogException warning)
-and secondary CPUs remain unarmed.  Calling booke_wdt_start() when an
-already-armed watchdog is detected at init would configure all CPUs
-consistently.
-
-[Severity: Medium]
-On CONFIG_PPC_E500, does testing TCR[WRC] alone falsely mark a previously
-stopped watchdog as running?
-
-Because TCR[WRC] is sticky, __booke_wdt_disable() on e500 stops the
-watchdog by clearing TCR_WIE and WDTP_MASK while leaving TCR[WRC] set.  On
-module reload or kexec with booke_wdt_enabled=3D0, booke_wdt_set_timeout()
-earlier in booke_wdt_init() overwrites WDTP from 0 back to
-booke_wdt_period, re-arming the hardware timer before this check sets
-WDOG_HW_RUNNING.
-
-watchdog_cdev_register() then pins the module with __module_get() (so
-rmmod fails with -EBUSY) and starts periodic on_each_cpu() keepalive pings
-indefinitely, or resets the board if handle_boot_enabled=3D0 or open_timeout
-expires.  Checking SPRN_TCR before programming WDTP (requiring WDTP !=3D 0
-on e500) and skipping the hardware WDTP write when stopped would avoid
-re-arming it.
-
-[Severity: Low]
-Can setting WDOG_HW_RUNNING here trigger a 32-bit overflow in the watchdog
-core keepalive worker on CONFIG_PPC_E500?
-
-booke_wdt_init() sets wdd->timeout directly from
-period_to_sec(booke_wdt_period) without clamping to UINT_MAX / 1000.  With
-WDOG_HW_RUNNING set while WDOG_ACTIVE is clear, watchdog_cdev_register()
-starts the keepalive worker, where watchdog_need_worker() and
-watchdog_next_keepalive() compute wdd->timeout * 1000 in 32-bit unsigned
-int.
-
-If a long e500 period exceeding 4,294,967 seconds is configured,
-wdd->timeout * 1000 wraps, either disabling the keepalive worker or firing
-rapid on_each_cpu(__booke_wdt_ping) IPIs until /dev/watchdog is opened.
-Clamping the initial timeout and MAX_WDT_TIMEOUT on e500 to
-UINT_MAX / 1000 avoids the overflow.
-
-[Severity: Medium]
-Does the per-CPU SPRN_TSR check added earlier in booke_wdt_init() by
-commit "watchdog: booke_wdt: report resets forced by the watchdog" have
-the same SMP issue?
-
-drivers/watchdog/booke_wdt.c:booke_wdt_init() {
-	...
-	if (mfspr(SPRN_TSR) & TSR_WRS(3)) {
-		booke_wdt_dev.bootstatus =3D WDIOF_CARDRESET;
-		mtspr(SPRN_TSR, TSR_WRS(3));
-	}
-	...
-}
-
-SPRN_TSR is per-CPU, and booke_wdt_init() runs in preemptible context on a
-single CPU.  It can miss TSR[WRS] latched on another CPU (such as CPU0),
-clear TSR[WRS] on the wrong CPU if migrated between mfspr() and mtspr(),
-or leave TSR[WRS] uncleared on other CPUs so a later clean reboot reports
-a stale WDIOF_CARDRESET.
-
-Checking and clearing TSR[WRS] via on_each_cpu(..., wait=3D1) would handle
-all online CPUs safely.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212020652.7776=
-28-1-rosenp@gmail.com?part=3D3
