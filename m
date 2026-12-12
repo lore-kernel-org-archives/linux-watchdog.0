@@ -1,75 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797074366;
-	b=pZW0A9o7n1ynHOnfUk7aZQqiZ41RonBZ/bim/8v6pQTBksSiQ8IsVWlBG53nbzaGCTb1
-	 D3/4kQCxo9MgzfRnj/ORC3nHuddfVn0bE+6OiiR8jy7NN54cx1lhCRr8jcO8cfo3jERhu
-	 fBactIP+NwBQ3gn549EyI7dFhEkKYeT+v4dhTPXYz9BKPfPACjEvVKDsPo41GAY1a+ibw
-	 nTCLOBLwR26sBxvO+uW68U8QnsWwJBwO637+LZ+HKVROEJIY/HmSRamaojin2OmABRHlF
-	 D7Sd/y/w2VLmiKgeu8GFFSzRDm5zeiOW/FnP59M1xcJV2Iuriuhb/ZyqoSJx5Hvi1xQ==
+	t=1797094803;
+	b=0dQUPwHK89rftTlzyNL2xZ1T523GUl1GreHLCQwo77vqn2qYEw3dnxyCgrEEjTQLm8fk
+	 cSccygh+LjWrc4v/2MfyLSac1mryp/LhdLmElCLlj6xEJ9hfl+pDjTSQJXhuWRN/LlZ6a
+	 IKEt4qlR6TmRg407g2ugGLVgb5USnoOQp2H+7nh1n838lKvHL0Bwp4cTa6ZIbrVKUYs39
+	 dsBj4snGKgYOIDcAPVmdZTeOHBdfvQJRpMLELdrDacZjxgTlwYZo0pk41dr+wf0+Yy6wm
+	 euzqejW+6tBRymFX38YcIUIKskd21n+8F7igI4pnISiNVzjs2RGTDWcM9NLdLUmDuQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074366;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=EEIUKO1//f/r5UN8PccKQEGPp6UdtXvvThpEIY0RWX8=;
-	b=PUlPrwP3E6UdPIzA3RGBNGlL7aj5yzS6W9LCy9Djao4FEQU6xB/CYe6U0/rJZBMqaY6P
-	 A/Vj1mNHkykcLHdGnaoV9znXPmMXxgsSha0JefbUyX8MXswueVbO2LJ2kPC0L4AQ2vYRS
-	 Rbe/hHfga2AJqrfI/Q+pX+BYfyO4K+bnYcKQEYYeN9MqKwsmAby1KZFM8eMAvFTFUbhYL
-	 AsKQVOWtfU5cDX8CwD1PyOsOFYqPIlFYETpYdgrpCHMrXZwaF8E0EoCLcbBs1rPSJ/0NW
-	 fh7PEsvhVcya5ZahRFTG8MBjoeXZjBkOB8ad0xgPuKOcSIS+DKGHTETfanzJOXnL7dA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797094803;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=zjJSSyTNdXTHfNUCdA6ycuJXtBkq6qUh8wMS2Kt2m3c=;
+	b=kE3omsd4qZHE3c20sbh3bkngRAvvM5tFs2BD9oViKqAQCrEcBDHEVIBdo+2Ui7chLYph
+	 H6a1IOKlU+mz0pxu352w4wwZv6Z6wfeSSsOMVf1DuNDOr0InyRQ3BvusFevYQ3EABn1Mk
+	 hKBPM4/PNVoLanNkcqHW21qf+K8y+AQx7LSq5iPb0D/0W0Qzi+lJA6o/7ewKsrkpJbUvD
+	 3mtWGTgLONXi8Qtgf6xbx4lMhh7m4ifUmazTUYlIZk+38H56p9qHAzJhc4ZdSwsOFL4sY
+	 FgekD8RhDHNXznwAikj5OPe9xaDfWGtEl7j49xRVwonikZ5OkCmEh13GkFDaCSAW0Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b="a/tuzamo";
-	arc=none smtp.remote-ip=212.227.15.4
-Received: from mout.web.de (mout.web.de [212.227.15.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=YCbtDzcJ;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B6A0606A335
-	for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 11:19:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B6A0606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D0E606A32F
+	for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 17:00:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8D0E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=a/tuzamo
-DKIM2-Signature:  i=1; m=1; t=1797074363;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LXdhdGNoZG9nQHZnZXIua2VybmVsLm9yZz4=;
- d=web.de;
- s=s29768273:rsa-sha256:Aj/9REQqkDgCR/RNHBNQTN9z8lBt
-   3wddkScrHuVBJvQ/2b2FnHSRff66Fe67L/TIlXeMLo/wuFF/oKW1Puu3aHxXvUroLl71NxXOjac
-   wxKayro3XwltK/gQb6XSMdMmfIIu+yLD2jZ4SsBDnSiQ4VmltL4S4QhraQmSCORcX+6XbnQococ
-   AaVbkvNDR5NnDO5tx/0CE75nhYSKSMAxsWfa7RMP/fb97lUmQ5mW6+rwaQM9GeH9Hqi3uHHjgHt
-   P3sTNRZa5gwyotjfutWcaLz12iKWE5yI17+34M2tMglYxUAyr97owadcz6GVIzEv0xnx8j7JK7I
-   Ehktv2Jz82tQuw==;
-Message-Instance:  m=1;
- h=sha256:
-   YcbHHjvb74QgQdgq/GpHM+fS2ElKK/fGgb2b6YEj4xA=:
-   FP1zdEtueC7BrbtHXqyPt0BzIHrJQRzpNCzfzAYRCsY=,
-  sha512:
-   B35FOk2q+UfC30DYGYvgHhhkeiOoQW9RRDdxC1dPf5bmHoFrjWPLbeJAmjP0EWvOK/oHEqztFkEGhK/BWoWJmw==:
-   LyCFyhuPKufEvm2sRX98rprOOtWFojpsjEvvDuKjQB317+aH9YBTzQn278Z9UyvqQw1PAeR3p2k93eXUY+pC0Q==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1797074329; x=1797679129; i=markus.elfring@web.de;
-	bh=EEIUKO1//f/r5UN8PccKQEGPp6UdtXvvThpEIY0RWX8=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=a/tuzamoE+xmPImlmBk89wpCK3LN/0CCN3pWowpXcnZj4W43EqXg9yF6F2xCKub6
-	 w7zQZeFM7vUsF/F+kC954ev+Z4f7zd1KJoc9txYDk//qQWcqIv5frWeKPATKQYBPD
-	 r5dRIzVuAIgrdgsCQV0hZ/ywQm4Nququ0YT2abcowCBnE3+Y9vPqHdV8TEKTsYD8M
-	 CRQkF91afEVyBxfhKrtqvpQgLGyqjrxvhVk0VrpCkeYF4oWV8PDzqbCJxJs2q/9SE
-	 Z31qFF1asT9NY1lShpkFG1Ush940mORvq5dwzdJmhyEiLnnK/0qXt9cQIxoXbzs8h
-	 O3PXqxbNqrCmBDpb/A==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb005
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1MLRYd-1xuHeM2Ivz-00IVT6; Sat, 12
- Dec 2026 12:18:49 +0100
-Message-ID: <85479559-c822-412c-bef3-03aa3abdc782@web.de>
-Date: Sat, 12 Dec 2026 12:18:37 +0100
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=YCbtDzcJ
+Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
+	by cmsmtp with ESMTPS
+	id cFDGxnpHCyb4YcQS2xVdqo; Sat, 12 Dec 2026 17:00:02 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cQS1x2JDO2M28cQS1xztME; Sat, 12 Dec 2026 17:00:02 +0000
+X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b1d7d92
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
+ a=xRpeG1RAL5NQ1_0j4sUA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=zjJSSyTNdXTHfNUCdA6ycuJXtBkq6qUh8wMS2Kt2m3c=; b=YCbtDzcJmPzi
+	EWk7j42RtXTOP5ER33yIYvBi747ZyhQL5OQbC1B9063rMvvykvNTfKOBamW0kIPUk25q6mncKKWAk
+	0A2RTW6OWVTXTNlX3zR8yzdcknqLhRMxUALbHRP2yAZHJAGIIJgOzJUVw1nVHnKrOhxRIyxRey+pw
+	RXzg2o7ay3CUqxABiTYW8MlYgPWNsexb/jiguKGs5LtyNhohbP9HS+M9mzu1nemL/pu1kgrZ6FLWy
+	31dMJplFgQd33YFZ3+s87l2KgM+FUzA5KN1Kr2gOsFOXyGPM/rKi3C3JSoxQvMva1LT+1NTPVB50E
+	KdFVn6j65wkJ4wQtwolezA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:54810)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcQS1-000000016BZ-1DXb;
+	Sat, 12 Dec 2026 22:30:01 +0530
+Message-ID: <a739d658-4317-4edb-a8b5-54057225a25d@roeck-us.net>
+Date: Sat, 12 Dec 2026 09:00:00 -0800
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -80,156 +76,257 @@ List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-To: Rosen Penev <rosenp@gmail.com>, linux-watchdog@vger.kernel.org,
- Chris Packham <chris.packham@alliedtelesis.co.nz>,
- =?UTF-8?B?R8O8bnRlciBSw7Zjaw==?= <linux@roeck-us.net>,
- Ezequiel Garcia <ezequiel.garcia@free-electrons.com>,
- Jason Cooper <jason@lakedaemon.net>,
- Wim Van Sebroeck <wim@linux-watchdog.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, Wim Van Sebroeck <wim@iguana.be>
-References: <20261211221604.263555-6-rosenp@gmail.com>
-Subject: Re: [PATCH v3 5/5] watchdog: orion: Use devm APIs for clock and
- watchdog management
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261211221604.263555-6-rosenp@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:33q4xG6HWU6lOptLByb85bummHjT8RWbMDs0fsLDkEPTvX1HSES
- R9nmnl+QJBbGCn/udvKeqotJDGwfpiJ3OgaIRzWDVVC/cX7Ptsw+g/eIOB7TV1XIDXn1SGB
- p0HjRPW5jhaa7RyGstT/r1HYPs/DIIkUBq4FW53dtf4znaqQutu6DbU4a9O93T+o2v6/CEY
- oDUmUfZKEotGnrVdAVC+Q==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:vobeeaW3Ypc=;A9lyzEczh+Ody9Jqh4+myPIWF6I
- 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
- lX5g0fyWYvLiZR12Lp+14/UTuAVbCOdey
+Subject: Re: [PATCH v4 3/6] watchdog: booke_wdt: use seconds for the timeout
+ on 4xx
+To: Rosen Penev <rosenp@gmail.com>, Wim Van Sebroeck
+ <wim@linux-watchdog.org>, Kumar Gala <galak@kernel.crashing.org>,
+ Timur Tabi <timur@freescale.com>
+Cc: Wim Van Sebroeck <wim@iguana.be>, linux-watchdog@vger.kernel.org
+References: <20261212094845.605218-1-rosenp@gmail.com>
+ <20261212094845.605218-4-rosenp@gmail.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261212094845.605218-4-rosenp@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcQS1-000000016BZ-1DXb
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:54810
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 1
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfD1jEL7vvgTKzKWuVSAO3MNwaI7wu8NKet58AJW/vpM75HSXRtDcjgtscoSawvRZVY+IA5maqvgy4mDZVCnZZFVqhFFWpYQ3rPAFSi5YR4hiRIzylJED
+ 7XwOa98MCWH5268cx8LMQxrBP++XrV/U6+0xSkC8g7rxpUdmw2nvT8ao+0xHtF46KbOaSGl55vOQFzHCT7moHqh2V+hCNG4pOeSNQgAoig88HfZvMkftmEqv
 
-=E2=80=A6
-> +++ b/drivers/watchdog/orion_wdt.c
-> @@ -83,16 +83,9 @@ struct orion_watchdog {
->  static int orion_wdt_clock_init(struct platform_device *pdev,
->  				struct orion_watchdog *dev)
->  {
-> -	int ret;
-> -
-> -	dev->clk =3D clk_get(&pdev->dev, NULL);
-> +	dev->clk =3D devm_clk_get_enabled(&pdev->dev, NULL);
->  	if (IS_ERR(dev->clk))
->  		return PTR_ERR(dev->clk);
-> -	ret =3D clk_prepare_enable(dev->clk);
-> -	if (ret) {
-> -		clk_put(dev->clk);
-> -		return ret;
-> -	}
-> =20
->  	dev->clk_rate =3D clk_get_rate(dev->clk);
->  	return 0;
-=E2=80=A6
+On 12/12/26 01:48, Rosen Penev wrote:
+> On 4xx the driver passes the timeout in seconds straight through as the
+> TCR[WP] period index, so the timeout is 1 to 3 "seconds". The 440 core
+> manuals (PPC440x5, 440x6, 440) define the periods as 2^21, 2^25, 2^29 and
+> 2^33 time base clocks, and the board resets two to three periods after
+> the last ping. On a Meraki MX60 (APM82181, 800 MHz time base) the
+> measured periods match: 2.6 ms, 42 ms, 0.67 s and 10.7 s. A timeout of
+> "3" is really 21 to 32 seconds there, and userspace that asks for one or
+> two seconds gets a reset within 0.1 or 2 seconds. procd asks for 30
+> seconds, which fails with -EINVAL.
+> 
+> Convert between seconds and periods with the time base frequency. Use
+> one period as the hardware timeout: the watchdog exception comes one to
+> two periods after the last ping, so a ping within the timeout, from the
+> watchdog core or from userspace, always comes before it, and the board
+> resets two to three timeouts after the last ping. Use the shortest
+> period whose hardware timeout is at least the requested timeout, and
+> report the hardware timeout as the timeout. Set max_hw_heartbeat_ms to
+> the longest hardware timeout instead of a maximum timeout, so the
+> watchdog core handles longer timeouts. At an 800 MHz time base, timeouts
+> of one to 10 seconds use period 3 and report 10, and longer timeouts are
+> handled by the core, which pings every 5.4 seconds. The
+> booke_wdt_period parameter still selects the initial period, except that
+> periods shorter than the one second minimum timeout are rounded up to
+> it. Check its range, as larger values now overflow the conversion
+> (period 0 already did on e500, so its Kconfig range now starts at 1).
+> 
+> The 47x cores use the same code, but I could not find their TCR[WP]
+> definition, so the 47x periods are unverified.
+> 
+> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+> ---
+>   drivers/watchdog/Kconfig     |  4 +--
+>   drivers/watchdog/booke_wdt.c | 56 ++++++++++++++++++++++++++++++++----
+>   2 files changed, 53 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
+> index f65b1e487373..f72a11b407d5 100644
+> --- a/drivers/watchdog/Kconfig
+> +++ b/drivers/watchdog/Kconfig
+> @@ -2121,7 +2121,7 @@ config BOOKE_WDT_DEFAULT_TIMEOUT
+>   	int "PowerPC Book-E Watchdog Timer Default Timeout"
+>   	depends on BOOKE_WDT
+>   	default 38 if PPC_E500
+> -	range 0 63 if PPC_E500
+> +	range 1 63 if PPC_E500
+>   	default 3 if !PPC_E500
+>   	range 0 3 if !PPC_E500
+>   	help
+> @@ -2129,7 +2129,7 @@ config BOOKE_WDT_DEFAULT_TIMEOUT
+>   	  Book-E watchdog driver.  A watchdog "event" occurs when the bit
+>   	  position represented by this number transitions from zero to one.
+>   
+> -	  For Freescale Book-E processors, this is a number between 0 and 63.
+> +	  For Freescale Book-E processors, this is a number between 1 and 63.
+>   	  For other Book-E processors, this is a number between 0 and 3.
+>   
+>   	  The value can be overridden by the wdt_period command-line parameter.
+> diff --git a/drivers/watchdog/booke_wdt.c b/drivers/watchdog/booke_wdt.c
+> index 3565e7d55427..6f4de76406c9 100644
+> --- a/drivers/watchdog/booke_wdt.c
+> +++ b/drivers/watchdog/booke_wdt.c
+> @@ -10,6 +10,7 @@
+>   
+>   #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+>   
+> +#include <linux/math64.h>
+>   #include <linux/module.h>
+>   #include <linux/smp.h>
+>   #include <linux/stringify.h>
+> @@ -96,21 +97,54 @@ static unsigned int sec_to_period(unsigned int secs)
+>   	return 0;
+>   }
+>   
+> +#define MIN_WDT_PERIOD		1
+> +#define MAX_WDT_PERIOD		63
+>   #define MAX_WDT_TIMEOUT		period_to_sec(1)
+> +#define MAX_HW_HEARTBEAT_MS	0
+>   
+>   #else /* CONFIG_PPC_E500 */
+>   
+> +/*
+> + * TCR[WP] selects time base bit 2^(21 + 4 * WP), so the watchdog period is
+> + * 2^21, 2^25, 2^29 or 2^33 time base clocks. The first watchdog event after
+> + * a ping comes up to one period later and only sets TSR[ENW], the second one
+> + * sets TSR[WIS] and raises the watchdog exception, and the third one resets
+> + * the board. The exception thus comes one to two periods after the last
+> + * ping, and the reset two to three periods.
+> + *
+> + * Use one period as the hardware timeout: a ping within it always comes
+> + * before the second event, so neither the watchdog core nor userspace
+> + * pinging in time raises the exception, and the board resets two to three
+> + * timeouts after the last ping.
+> + */
+> +#define MIN_WDT_PERIOD		0
+> +#define MAX_WDT_PERIOD		3
+> +
+> +static unsigned int period_to_ms(unsigned int period)
+> +{
+> +	return div_u64(1000ULL << (21 + 4 * period), ppc_tb_freq);
+> +}
+> +
+>   static unsigned long long period_to_sec(unsigned int period)
+>   {
+> -	return period;
+> +	return period_to_ms(period) / 1000;
+>   }
+>   
+> +/* Shortest period with a hardware timeout of at least secs */
+>   static unsigned int sec_to_period(unsigned int secs)
+>   {
+> -	return secs;
+> +	unsigned int period;
+> +
+> +	for (period = 0; period < MAX_WDT_PERIOD; period++)
+> +		if (period_to_ms(period) >= secs * 1000)
+> +			break;
+> +
+> +	return period;
+>   }
+>   
+> -#define MAX_WDT_TIMEOUT		3	/* from Kconfig */
+> +/* Longer timeouts are handled by the watchdog core */
+> +#define MAX_WDT_TIMEOUT		0
+> +#define MAX_HW_HEARTBEAT_MS	period_to_ms(MAX_WDT_PERIOD)
+>   
+>   #endif /* !CONFIG_PPC_E500 */
+>   
+> @@ -210,6 +244,10 @@ static int booke_wdt_stop(struct watchdog_device *wdog)
+>   static int booke_wdt_set_timeout(struct watchdog_device *wdt_dev,
+>   				 unsigned int timeout)
+>   {
+> +	/* Report the hardware timeout if the core does not handle it */
+> +	if (timeout * 1000 <= wdt_dev->max_hw_heartbeat_ms)
+> +		timeout = period_to_sec(sec_to_period(timeout));
+> +
 
-How do you think about to convert the member =E2=80=9Cclk=E2=80=9D of the =
-data structure =E2=80=9Corion_watchdog=E2=80=9D
-to a local variable by another update step?
-https://elixir.bootlin.com/linux/v7.4-rc4/source/drivers/watchdog/orion_wd=
-t.c#L70-L78
+This is not the purpose of max_hw_heartbeat_ms. Its purpose is to
+disconnect wdt_dev->timeout from the hardware timeout, not to enforce it.
+With max_hw_heartbeat_ms set, the watchdog core pings the watchdog as
+needed if the userspace visible timeout (wdt_dev->timeout) is larger
+than max_hw_heartbeat_ms.
 
-Regards,
-Markus
+The above can be accomplished by setting max_timeout and not setting
+max_hw_heartbeat_ms, without driver internal check.
+
+In other words, if you want user space to be bound by the maximum
+hardware timeout, for whatever reason, don't use max_hw_heartbeat_ms
+and don't depend on the capabilities it provides.
+
+Guenter
+
+>   	wdt_dev->timeout = timeout;
+>   	booke_wdt_set(wdt_dev);
+>   
+> @@ -275,10 +313,18 @@ static int __init booke_wdt_init(void)
+>   			booke_wdt_dev.bootstatus = WDIOF_CARDRESET;
+>   	}
+>   
+> +	if (booke_wdt_period < MIN_WDT_PERIOD ||
+> +	    booke_wdt_period > MAX_WDT_PERIOD) {
+> +		pr_warn("invalid booke_wdt_period %d, using %d\n",
+> +			booke_wdt_period, CONFIG_BOOKE_WDT_DEFAULT_TIMEOUT);
+> +		booke_wdt_period = CONFIG_BOOKE_WDT_DEFAULT_TIMEOUT;
+> +	}
+> +
+> +	booke_wdt_dev.max_timeout = MAX_WDT_TIMEOUT;
+> +	booke_wdt_dev.max_hw_heartbeat_ms = MAX_HW_HEARTBEAT_MS;
+>   	booke_wdt_set_timeout(&booke_wdt_dev,
+> -			      period_to_sec(booke_wdt_period));
+> +			      max(period_to_sec(booke_wdt_period), 1ULL));
+>   	watchdog_set_nowayout(&booke_wdt_dev, nowayout);
+> -	booke_wdt_dev.max_timeout = MAX_WDT_TIMEOUT;
+>   	if (booke_wdt_enabled)
+>   		booke_wdt_start(&booke_wdt_dev);
+>   
+
