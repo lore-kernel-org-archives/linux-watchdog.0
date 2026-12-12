@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064153;
-	b=1h82VRSGH4S7e0EPJPPicFuDyhnjbafsOQtsyquIpQeg6FJrys9GKnK903tf627OSDKh
-	 1MrNHU2anycaCJSg9I9RxxcH+9aXd5vUIpvA8IZb0VVbI1ApVsXR7weD87sTtfoJP4H2i
-	 8KM3KjV7p+HMtZxHoId08OhDimajhfN0xPnlNIgmCKDZPNMg/XI0cknJ5zxwUrqvyjNcw
-	 78kF67Dl33CAenbJx/lr/ZJCxybyHV3AXnzwlPmzS7Q8FbQom0Tq6dPhgt81ftbebJ7iB
-	 0fzSE77mCwLQ40aQ/+6+S0QZ5oD0LttGJFHKnqRj7Nq/JGziV5Z9EWmp6iAldDE3OBQ==
+	t=1797064930;
+	b=G118xYOpZ0MIRecRXZrNAadRHxVcl2MyvxFbyFPKad5DQOoEGInGULJNpU0D1J1cQ9Tw
+	 4GFWzM/wJSOZNcsT2L/pwoUF+wocpyxYZDhdb5B/ce8X1lV6QoQRD3bLfqm76TBg9hwV/
+	 MlaOz7q4ocnqBnCXPQpsEQRY/5eX7jjAAHTz9Je8VVA6FmnY/ZcwUM37zbkrN2Yk4syYJ
+	 JqTsJ2ciQsnIHf381u+n9G9I8OdAVnchXFmZmCXJTx4npeuQ4tUSJLj9wVcBslJbJT5I4
+	 +y6khzP8SzQB9jy9dZZR7sg1ZMbehmxlBgqErncqK7DINhkaWRO5ZoNscSLA9j9Osmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064153;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064930;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,37 +15,37 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=fmRl1dyyeFAw8yrVKnizqi8nyTywpsrVPP5KVVnZwJo=;
-	b=Wm4b4nXzT57XEMXW+hZQd92OuFVXY5/dSI8oR8Z2QMTbxpvOCzneqaAIImD8oHh7QEog
-	 d79sd0FdQ5CrmChLBENWIbhs+6wpxkYbGaOXQaNaaYroabWJ+wPR6hkRwgtVj1uefivv3
-	 Dv3f2hZuXWy57LKsXqFHYQscqV38LnYkMaSH1KskVYvX2RMhcyq3ZpXXsPmm+sZfb0ZDQ
-	 1mIQPwTf9kotokM67pMsxdI5xEx9chatjCehP7g27m2mgkxd8bRNLeYHyj8ia9Z9kCNLX
-	 Q8OZMfSV4B77NbLy3yylkrf0OxHa2gw/92JrYI6W79iBL/B/bxRcoshxpZqCWLTdbCQ==
+	bh=u/8OcVvX0OjzYq7YrDG/UYaux2U5b1fUGmWwOhqISQI=;
+	b=LMkf0jtlDvssC3j8avd5BGuKxMFZelf8gVyhylA8Hj5uTVKDWsAPOK17/E1X/OzrUVu1
+	 H6D7qUrHjBQ5m5KM3UvlIMokNu5qb8/zYACInFIQ9du39FrYKOxDJdS5KrT+6fh+5jAqU
+	 8TJnkELkrWMBQYkIULtAOOOfhf/g9+lsDGVL7DoHPf4ptlcvQg8Kt5K56It0SRHSS4H4o
+	 qWq7wrTCy1nsIfDdhZOj2p15wPeJP0Kt3o6n6NmUvXebxv1Dg+A7F0etskYqh/OBQmeoj
+	 l9eFISVwT7zq8vNnDggo1AWjlrUFekzOcuasK5/LrMCwqHaXj9eX7leocFNHY111afg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Q9bYTJvZ;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=T+pXRcwe;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D651606A325
-	for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 08:29:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D651606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A74CC606A325
+	for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 08:42:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A74CC606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Q9bYTJvZ
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=T+pXRcwe
+Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
 	by cmsmtp with ESMTPS
-	id cH5Qxo431yb4YcITgxTiA4; Sat, 12 Dec 2026 08:29:12 +0000
+	id c4ubxuJybAR1icIgDxBfG3; Sat, 12 Dec 2026 08:42:09 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id cITfx4bFHdTimcITfxpV9F; Sat, 12 Dec 2026 08:29:11 +0000
-X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b1d05d7
+	id cIgCx9wz84QrncIgCxo866; Sat, 12 Dec 2026 08:42:09 +0000
+X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b1d08e1
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=7K_T5p_TrcnaJoUhF3oA:9 a=QEXdDO2ut3YA:10
+ a=pGLkceISAAAA:8 a=wN1EpSAOOSyyQQlABpMA:9 a=QEXdDO2ut3YA:10
  a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
@@ -53,20 +53,20 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=fmRl1dyyeFAw8yrVKnizqi8nyTywpsrVPP5KVVnZwJo=; b=Q9bYTJvZP9td
-	QoxV/RBbHQGrNqzZkwTJUVkRkF9gFMBeRFcxz6a/6Z/6A7IgIYc6qppJJqcOdkmonhs3U2s8OSXqJ
-	BLSsqHI5doQ6ddWsPx2+qlDy9hj9o8N93VhoNMAfgm9EoBmOFZHhGRaw9EONVkCPt3MCUSe/gkmvW
-	an9Kx3MGCrVQDsnxG/gImT92Y/c/6qbEVmztHediOPGBxjnEZOJ03f798EbUa3XtrxkVszXqUBZyW
-	2g8FBImS0WQrH/bjsWqSpZfkE32wa6HZRv0FfDYuYp0CXDVo+7DqRU3l/E7vbTuSPOxuLLuEj2W5k
-	URJAkFF9GGpIqb9N6vCn1g==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60604)
+	List-Archive; bh=u/8OcVvX0OjzYq7YrDG/UYaux2U5b1fUGmWwOhqISQI=; b=T+pXRcweNTD1
+	rApWaANjRVmEu7gAHmf2/Jr91KWzZn+gvgxBA5mKHyQetTgcKOOEe0ch5R0oF5pvrUuv/18CicLmS
+	7PwxTta/nXRsZL8ahdVcu8ZeEK7Ndss7u/jByaSHYYlhWc3xU3DIWh4+7atzydEtJS/wQByL0de5B
+	M3moBmPgEAAmWtXhtqHiST6tzelUn6Sm9fGWSN8cELqU262bf9R3HnT5KrQHgSKG91sMPk44RzTGH
+	I0QEl8hYu8rfdNVoWp8NQiYMavJS7o5j2spNUBr/yxPojpSvqP2WHAeEEwhFMz/l3Pd4sjTbU5Ksw
+	aWd5mwm9jn4Mh0Xkp6OXDg==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53896)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xcITf-00000001R7B-0NAW;
-	Sat, 12 Dec 2026 13:59:11 +0530
-Message-ID: <a6335d9c-fcec-4e51-ad32-a023f7234a87@roeck-us.net>
-Date: Sat, 12 Dec 2026 00:29:09 -0800
+	id 1xcIgC-00000001Yew-1FGH;
+	Sat, 12 Dec 2026 14:12:08 +0530
+Message-ID: <236a07aa-2903-4f3c-bf28-b0064c0fa02c@roeck-us.net>
+Date: Sat, 12 Dec 2026 00:42:07 -0800
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -77,12 +77,15 @@ List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] watchdog: pretimeout: Use raw spinlock
-To: sashiko-reviews@lists.linux.dev,
- ShanShanZhang <shanshanzhang711@gmail.com>, linux-watchdog@vger.kernel.org
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261212072755.52338-1-shanshanzhang711@gmail.com>
- <sashiko-outbox-265167@kernel.org>
+Subject: Re: [PATCH v3 1/6] watchdog: booke_wdt: do not reset 4xx boards when
+ stopping the watchdog
+To: Rosen Penev <rosenp@gmail.com>, Wim Van Sebroeck
+ <wim@linux-watchdog.org>, Timur Tabi <timur@freescale.com>,
+ Kumar Gala <galak@kernel.crashing.org>
+Cc: Wim Van Sebroeck <wim@iguana.be>, linux-watchdog@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261212044430.1401390-1-rosenp@gmail.com>
+ <20261212044430.1401390-2-rosenp@gmail.com>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -128,7 +131,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-265167@kernel.org>
+In-Reply-To: <20261212044430.1401390-2-rosenp@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -139,156 +142,88 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xcITf-00000001R7B-0NAW
+X-Exim-ID: 1xcIgC-00000001Yew-1FGH
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:60604
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:53896
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 3
+X-Email-Count: 8
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfCcGLMQH863zbggFgMdV3qNE2df898ZTzQwMJjd7d4Bj4r1lbd+gGnA32LkU00p4pSJbtTY7AwJRNKByJVCCAXoRAFtpa759FT5AUJsVzv/JglGLqU6r
- SlmUFopaImO3crEypPAeArdG9VUgujAy1oi6yjBIlTXRdx3tfI6XvyK0Ord1M7ky1GaQ6trjCh2VJEVhM7eFrQf1MewKCD8pDCr3Ze/znJmF+hfhk7d0yAGc
+X-CMAE-Envelope: MS4xfFmM65zaX4+VS/IYaaHHT3HuYlJm2eVklPYiwPaqsG7jKDRabJV4okBlOkOj7W5+gF1g+WNB5nM9TkyFu/N1QpXRCCX6QlWErLQ3/iJKNudb5a3ltQE6
+ bLBkI74nBf7ZwKvB1EPG3B/nf9m11l+LmSVgsUy6qddS8ixHUzJDDCIVebEwgAXw4LsK2JzWxgegpxOH2sgDYf6IXChbmMGu0SGoLlZZxWsAx6vvzoJZrPK4
 
-On 12/11/26 23:40, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] watchdog: pretimeout: kfree() called under raw_spin_lock_irq()
-> - [High] watchdog: holding raw pretimeout_lock across governor
->    pretimeout() callback
-> - [Low] watchdog: pretimeout: inaccurate PREEMPT_RT claims in commit
->    message
-> --
+On 12/11/26 20:44, Rosen Penev wrote:
+> TCR[WRC] cannot be cleared once it is set, so booke_wdt_stop() "disables"
+> the watchdog by setting its period to 0. On e500 that selects the most
+> significant time base bit, which practically never toggles. On 4xx, WP 0
+> is the shortest period, 2^21 time base clocks, 2.6 ms on an 800 MHz
+> APM82181. Stopping the watchdog therefore resets the board right away.
 > 
-> commit 21aaba7892ec77bd48226115b5721b0cc286bbdf
-> Author: ShanShanZhang <shanshanzhang711@gmail.com>
+> On a Meraki MX60 (APM82181), a magic close from userspace
 > 
-> watchdog: pretimeout: Use raw spinlock
+>    ubus call system watchdog '{"magicclose": true, "stop": true}'
 > 
-> This commit converts pretimeout_lock in drivers/watchdog/watchdog_pretimeout.c
-> from a regular spinlock_t to a raw_spinlock_t and updates all of its lock
-> and unlock call sites accordingly.
+> resets the board at once, and TSR[WRS] reports a chip reset forced by the
+> watchdog after the reboot.
 > 
->> watchdog_notify_pretimeout() is exported to watchdog drivers and is not
->> limited to process context.  It is called from hrtimer callbacks, the
->> generic hrtimer-based pretimeout support, softdog, and many hardware
->> watchdog interrupt handlers, including those used by aspeed, dw, imx,
->> keembay, marvell, mediatek, npcm, orion, pm8916, qcom, realtek,
->> renesas, sprd and stm32 devices.
->>
->> On PREEMPT_RT, pretimeout_lock is a sleeping spinlock_t.  Taking it in
->> a hardirq or hrtimer context can trigger sleeping-while-atomic reports,
->> stall the interrupt, or block delivery of a pretimeout event.  That is
->> particularly severe for watchdog handling because the event may be the
->> last diagnostic before a reset and the selected governor may need to
->> log, dump state, or panic.
->>
->> Protect the governor pointer and pretimeout list with a raw spinlock.
->> The governors only log, dump backtraces or panic, and the protected
->> operations are short list and pointer updates.  The raw lock therefore
->> matches the required atomic context without changing non-RT behavior.
+> The 4xx watchdog cannot be stopped once it is started. Leave it running
+> and set WDOG_HW_RUNNING, so the watchdog core keeps pinging it. Ping it
+> before that, as the core's first ping comes half a heartbeat after the
+> stop, however long ago the last ping was.
 > 
-> [Severity: Low]
-> Are the PREEMPT_RT context claims in the commit message accurate for the
-> cited callers?
+> Fixes: fbdd7144cead ("powerpc/watchdog: Allow the Book-E driver to be compiled as a module")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+> ---
+>   drivers/watchdog/booke_wdt.c | 18 ++++++++++++++++--
+>   1 file changed, 16 insertions(+), 2 deletions(-)
 > 
-> None of the listed in-tree callers run in hardirq or hard-hrtimer context
-> on CONFIG_PREEMPT_RT: watchdog_hrtimer_pretimeout and softdog use
-> HRTIMER_MODE_REL (softirq on PREEMPT_RT), renesas_wwdt uses a threaded
-> IRQ, imx_sc_wdt runs from a workqueue, and the remaining
-> devm_request_irq() drivers omit IRQF_NO_THREAD and IRQF_PERCPU so they are
-> force-threaded.
-> 
-> The last paragraph also states that only short list and pointer updates
-> are protected, whereas pretimeout_lock is still held across kfree() in
-> watchdog_unregister_pretimeout() and wdd->gov->pretimeout(wdd) in
-> watchdog_notify_pretimeout().
-> 
->> diff --git a/drivers/watchdog/watchdog_pretimeout.c b/drivers/watchdog/watchdog_pretimeout.c
->> index 02e09b9e396da..9a61dd64bbd33 100644
->> --- a/drivers/watchdog/watchdog_pretimeout.c
->> +++ b/drivers/watchdog/watchdog_pretimeout.c
-> 
-> [ ... ]
-> 
->> @@ -103,14 +103,14 @@ void watchdog_notify_pretimeout(struct watchdog_device *wdd)
->>   {
->>   	unsigned long flags;
->>   
->> -	spin_lock_irqsave(&pretimeout_lock, flags);
->> +	raw_spin_lock_irqsave(&pretimeout_lock, flags);
->>   	if (!wdd->gov) {
->> -		spin_unlock_irqrestore(&pretimeout_lock, flags);
->> +		raw_spin_unlock_irqrestore(&pretimeout_lock, flags);
->>   		return;
->>   	}
->>   
->>   	wdd->gov->pretimeout(wdd);
->> -	spin_unlock_irqrestore(&pretimeout_lock, flags);
->> +	raw_spin_unlock_irqrestore(&pretimeout_lock, flags);
->>   }
->>   EXPORT_SYMBOL_GPL(watchdog_notify_pretimeout);
-> 
-> [Severity: High]
-> Can holding raw pretimeout_lock across wdd->gov->pretimeout(wdd) violate
-> raw lock nesting and stall hard IRQs?
-> 
-> When the dump governor is active, pretimeout_dump() calls
-> trigger_all_cpu_backtrace().  On sparc64, arch_trigger_cpumask_backtrace()
-> acquires the non-raw spinlock_t global_cpu_snapshot_lock, which nests a
-> sleeping lock inside raw pretimeout_lock and triggers a lockdep invalid
-> wait context splat under CONFIG_PROVE_RAW_LOCK_NESTING.
-> 
-> On CONFIG_PREEMPT_RT, nmi_trigger_cpumask_backtrace() can also busy-wait
-> with mdelay(1) for up to 10 seconds (NMI_BT_TIMEOUT_SEC) while hard IRQs
-> and preemption are disabled.
-> 
-> On architectures whose backtrace IPI is maskable (such as arm64 without
-> SDEI or pseudo-NMI), another CPU spinning in
-> watchdog_pretimeout_governor_get() with hard IRQs disabled cannot service
-> that IPI until the 10-second timeout expires.
-> 
-> Protecting wdd->gov with RCU and waiting with synchronize_rcu() in
-> watchdog_unregister_governor() would avoid holding the raw spinlock across
-> the governor callback.
-> 
+> diff --git a/drivers/watchdog/booke_wdt.c b/drivers/watchdog/booke_wdt.c
+> index 1224d1737e87..e47427f35f67 100644
+> --- a/drivers/watchdog/booke_wdt.c
+> +++ b/drivers/watchdog/booke_wdt.c
+> @@ -154,8 +154,9 @@ static void __booke_wdt_enable(void *data)
+>    *
+>    * This function is called on each CPU.  It disables the watchdog on that CPU.
+>    *
+> - * TCR[WRC] cannot be changed once it has been set to non-zero, but we can
+> - * effectively disable the watchdog by setting its period to the maximum value.
+> + * TCR[WRC] cannot be changed once it has been set to non-zero, but on e500
+> + * we can effectively disable the watchdog by setting its period to the
+> + * maximum value, which is period 0.
+>    */
+>   static void __booke_wdt_disable(void *data)
+>   {
+> @@ -180,6 +181,19 @@ static int booke_wdt_start(struct watchdog_device *wdog)
+>   
+>   static int booke_wdt_stop(struct watchdog_device *wdog)
+>   {
+> +	/*
+> +	 * On 4xx, period 0 is the shortest period (2^21 time base clocks), so
+> +	 * the disable sequence resets the board within milliseconds. The
+> +	 * watchdog cannot be stopped there once TCR[WRC] is set: keep it
+> +	 * running and let the watchdog core ping it. Ping it now, as the
+> +	 * core's first ping only comes half a heartbeat later.
+> +	 */
+> +	if (!IS_ENABLED(CONFIG_PPC_E500)) {
 
-Does that mean that this is solving a non-problem ? Has an actual problem
-been observed anywhere ?
+That is a dangerous assumption. The presence or absence of CONFIG_PPC_E500
+does not mean that the board is (or isn't) a 4xx board. Also, this code
+is really unrelated to 4xx: It blindly assumes that the watchdog can not
+be stopped unless CONFIG_PPC_E500 is enabled, which is completely different
+and broader than the claim in the patch description.
 
 Guenter
 
-> [ ... ]
-> 
->> @@ -205,7 +205,7 @@ void watchdog_unregister_pretimeout(struct watchdog_device *wdd)
->>   	if (!watchdog_have_pretimeout(wdd))
->>   		return;
->>   
->> -	spin_lock_irq(&pretimeout_lock);
->> +	raw_spin_lock_irq(&pretimeout_lock);
->>   	wdd->gov = NULL;
->>   
->>   	list_for_each_entry_safe(p, t, &pretimeout_list, entry) {
->> @@ -215,5 +215,5 @@ void watchdog_unregister_pretimeout(struct watchdog_device *wdd)
->>   			break;
->>   		}
->>   	}
->> -	spin_unlock_irq(&pretimeout_lock);
->> +	raw_spin_unlock_irq(&pretimeout_lock);
->>   }
-> 
-> [Severity: High]
-> Does watchdog_unregister_pretimeout() still call kfree(p) while holding
-> raw pretimeout_lock?
-> 
-> kfree() enters slab_free() -> free_to_pcs() / __slab_free(), which acquire
-> regular spinlock_t locks (such as cpu_sheaves->lock and n->list_lock) that
-> can sleep on CONFIG_PREEMPT_RT and trigger lockdep invalid wait context
-> reports under CONFIG_PROVE_RAW_LOCK_NESTING.
-> 
-> Saving the unlinked entry in a local pointer and calling kfree() after
-> raw_spin_unlock_irq(&pretimeout_lock) avoids freeing under the raw lock.
-> 
+> +		booke_wdt_ping(wdog);
+> +		set_bit(WDOG_HW_RUNNING, &wdog->status);
+> +		return 0;
+> +	}
+> +
+>   	on_each_cpu(__booke_wdt_disable, NULL, 0);
+>   	pr_debug("watchdog disabled\n");
+>   
 
