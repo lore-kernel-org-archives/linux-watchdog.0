@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797097899;
-	b=Z06xig/eojvdCfUwjyaSPBz8DHcjZFZeeyYAAeenwrV144t8OXFQ3EvbvB/5AJ1+eSp6
-	 rRL1x3UL1XTxFypIfdiwTyYb81r6lXJI/NrBI1SvEsfERnSlW6B/viyfZTH5DngonQ1CD
-	 SbQWewE1Q1EyXTZxCBHwvUXsrg2dQUHoOMWfM+deCPz/rpmXT5bySQg9I4hRmS1nNL67q
-	 7n8FJXYUXjvg6DqnsMLDszxrYjrT3P5N4zA4xieiAXoji3RdUlAkv6+UM1rOkK5YjShS8
-	 Mb+jLcXU1Xfx4BAeXi3XGzQu69KMM3ugnWh70sbIwqUO0MhLfR+yQAfqAUVWUP1JAuA==
+	t=1797098084;
+	b=1Z7dcyC5YL/ZNkGUH9RBFFq7IWejNYS/InkgmJ2WLLMQ1Q+XhthuOnCMPE/JhGIneWG6
+	 bN9gU5TzlE2eTOV4pCmQ4n860TMusgil44NxGSJ5CJWN8DTI+XVzUWcnT43JFaOfpqk9X
+	 xYPrQYoelXkGYsYr840s3uByBAMKfL+f2CeiunFRt659gPkb/QfFhP6h7AjT3HQRtnSjz
+	 67LnwQsfV1/27C1cUjclPAA/12kBpDRgMitIByoHjYXcHpI+cn65Lkha9vT2J4FxTQ5S1
+	 3jwIMWqJGUO2XxOEk9yc9TQ+3VUA5wmzJBkox4GlYt75O/sM5DmNK7fUhs3FlQsN/Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797097899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797098084;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,57 +15,57 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=XwmDIv6CDowzA1HewAyT27rbbjysMaH3t2rf2uEk0Jk=;
-	b=Af9w05kKTScxk9O/JFaP3zjiZjH2QSsq9unXbQ4MkWw+SbBOJ3HTJ9axsrnuEaTbT66Y
-	 vmP7mnPA4sRFtcmvPUWYlvYJYYsydQolp0nT8P7E1eFSYuXY5EZUJwSLD9h6unDSkGFfu
-	 +sTKDhCvbsegBPYQE91gqR0UD2w2o6L5yFp1L53L14TFNNdas09RMFtz2cvR+1QD+tKx0
-	 Ex1VHYmG5crAQlwB8FHE33amHCi1HxTllto+ZRl3L9v29fuUcE+r1MTddZyO/Iqientv2
-	 PgR0Q44id5kCFL2KywjMdVl0i3TNCIaRCrhfnkvTL9cw1lPJjARAxh6EiJ3nQW0LIWg==
+	bh=XEupbRx5j2f254wcx50uCysKIibrEs/OIrrymSgBVi4=;
+	b=xPhJS20VqkJomcHk8F5vL4oL+pqudVVkupJMnJ2ChVDCP5x55f3S8cydW2Z8AI1nlVXN
+	 BowuRh/6kwJirfmVA8KThWvgq2CeNM+VNB9zJG93TvVrD8SDNegFHvNrw4MUR6wQyWkvj
+	 j0xb7DqIoQDTXRzDDIiQt9MwL7bQaF5g8Bg24UDbQgOTWbBj9CUJ7WwYutyEgqLM0jyIU
+	 dbvsncBO6G0FDbn3Zwhm1nH5ZVd3QaAK1vkt8krtAUPpg8goY+h/C0qew0v/KMUE2qHrP
+	 HiEdCOtsAxjL9qsunBq8B2PLbLcC0/MkZZhQ8tzYUbeeTM+c9R6ziy5GRw0bQz2kPkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Aok7IDp1;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=2GhhgAIg;
 	arc=none smtp.remote-ip=35.89.44.35
 Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D80606A31A
-	for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 17:51:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8D80606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C70B6606A31A
+	for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 17:54:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C70B6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Aok7IDp1
-Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=2GhhgAIg
+Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
 	by cmsmtp with ESMTPS
-	id c6mjxneXVX1kwcRFyxQU2o; Sat, 12 Dec 2026 17:51:38 +0000
+	id cQS4xs6O1X1kwcRIxxQUdH; Sat, 12 Dec 2026 17:54:43 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id cRFxxvuTakya2cRFyxFc6g; Sat, 12 Dec 2026 17:51:38 +0000
-X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b1d89aa
+	id cRIwxa8HFqJ31cRIxxCaCb; Sat, 12 Dec 2026 17:54:43 +0000
+X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b1d8a63
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
- a=FpIWQU3OF5HHCWJEAN8A:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=4KqvzrfCDW0Eaup_dzwA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=XwmDIv6CDowzA1HewAyT27rbbjysMaH3t2rf2uEk0Jk=; b=Aok7IDp1B4sI
-	QNa4MRxeXW0cgLyqk+hD/QgZBtbMSUrLIqp0jf+qxrl7XCc1bemDUlFudXErSD3uCmLRNkTuP07Cl
-	B2PouaosxILcthQnfxHfohkvURd1XyUPKpcJh6HrlmYvQnwFiJfijZq2PNSZ+QLz9rH1EU+HsoWx5
-	NjPbbtlpxMUrslfsOpRyw+VteTGiR4G44+4K21iz2eVYziIXgU13VR1fn5xxzkllCA2VQI+2AzVMx
-	LC8sTdSqjLt1oGJyPYnxOMJ2YPwu37zqqzG2JYq/9ZHRAU9zMCTAH7gmjAeSPwrg8bVwh3DxhuX2N
-	XMAZ8Fv+JEV4hkg4bHHe+g==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:45512)
+	List-Archive; bh=XEupbRx5j2f254wcx50uCysKIibrEs/OIrrymSgBVi4=; b=2GhhgAIgkXOI
+	OZAePto471OhivMmTivYmZv9OQr4LEN9c1Utm4iwfB3bjw4emi0BqXBPrapGa+JUzCKK04ICRsJZR
+	g5B5Sdb2xpwApbbvhX3Gp8SbdhJB41HYOdzA3T8DhQjuQKi+jb0cfdhRHVaP464CKu2DcwRjelreN
+	A2phVnoaSOWg7bfoT1T7kRaXkP5S0p3JIiZ2nh2l43vTbgHm7zb/aK+vRjv4BZcFW/92hJcVRNl3N
+	7jbYY+dTJIMvqH3d0uHtTeJ/gKl3QFyszbb7h4So3gI2l4M7kb/mST/O/UTvnnwbGxBA2X9cYZiBR
+	yLrddi1qdEWm1r3FGAOHdA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53148)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xcRFx-00000001TeC-2My6;
-	Sat, 12 Dec 2026 23:21:37 +0530
-Message-ID: <db40310b-17cd-41d5-a971-c897a146fa6c@roeck-us.net>
-Date: Sat, 12 Dec 2026 09:51:36 -0800
+	id 1xcRIw-00000001VXl-2d5v;
+	Sat, 12 Dec 2026 23:24:42 +0530
+Message-ID: <0afa21e6-942c-4f17-8422-1bbdf0d93989@roeck-us.net>
+Date: Sat, 12 Dec 2026 09:54:41 -0800
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -76,14 +76,14 @@ List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 4/6] watchdog: booke_wdt: use the 4xx timeout handling
- on e500 too
+Subject: Re: [PATCH v4 5/6] watchdog: booke_wdt: tell the watchdog core about
+ a running watchdog
 To: Rosen Penev <rosenp@gmail.com>, Wim Van Sebroeck
  <wim@linux-watchdog.org>, Kumar Gala <galak@kernel.crashing.org>,
  Timur Tabi <timur@freescale.com>
 Cc: Wim Van Sebroeck <wim@iguana.be>, linux-watchdog@vger.kernel.org
 References: <20261212094845.605218-1-rosenp@gmail.com>
- <20261212094845.605218-5-rosenp@gmail.com>
+ <20261212094845.605218-6-rosenp@gmail.com>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -129,7 +129,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261212094845.605218-5-rosenp@gmail.com>
+In-Reply-To: <20261212094845.605218-6-rosenp@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -140,42 +140,137 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xcRFx-00000001TeC-2My6
+X-Exim-ID: 1xcRIw-00000001VXl-2d5v
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:45512
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:53148
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 56
+X-Email-Count: 63
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfI8Hng0zYN5y3t/a/KntgI5jzcPUOLrkfGkJwt4vJYf1cKen1n6RhiA4v3M9s5ystD+bkGqwUnBKp0yIrYm8oWplro6BM7EvO8z9g2Z6ZiO6lMJVwceJ
- 2EXT28FCvJWuz6jinmoKOH6l3gi8TPxy3IfYd9IjqY+StyJuTXUfRrYDBFW4CvxVFuDV6NtqcLi2Vj0xDo9pbd8/Wg4ZmAqYfRvjA4Ujz0hRC1o8OLAYyaBe
+X-CMAE-Envelope: MS4xfAGILhYc3HU3FWI82tMVf4S9fp1OYt6fEDWrgsO8fES/wB5sZt9iThF5oxCf9AlfIgLh15SpjVVdU+rkIn+68HOMvSSkEY9uanmSQBlEFxLpEzL03gSu
+ m7//kynfhvK/wyxdk04dbWU72WXyWgVSe0GQbu8YH6ukcNy7ZLvR3P4b/TClxjnGZJ3BDF0h63BfaBJCts6edxqz+WjyQPdy8gztb+0QaLbDaC7SUJoYxrz9
 
 On 12/12/26 01:48, Rosen Penev wrote:
-> On e500 the timeout is 2.5 periods, the average time from a ping to the
-> reset, but the reset comes two to three periods after the last ping, so
-> it can come before the timeout. The watchdog exception comes one to two
-> periods after the last ping. A watchdog daemon or the watchdog core that
-> pings every half timeout, 1.25 periods, can thus raise the exception,
-> which clears TCR[WIE], so a real hang is no longer reported.
+> With booke_wdt_enabled=1 the driver starts the watchdog at boot, and a
+> bootloader or a previous kernel (kexec) can leave it running, but the
+> driver does not set WDOG_HW_RUNNING. The watchdog core then does not
+> ping it until userspace opens the device, and the board resets if that
+> takes longer than the timeout.
 > 
-> The driver also stores period_to_sec(1), which is far beyond 32 bits,
-> in the unsigned int max_timeout, and does not limit the initial timeout
-> to the unsigned int milliseconds the watchdog core works in.
+> TCR[WRC] cannot be cleared once set, so a set TCR[WRC] means the
+> watchdog was started. On e500 the stop sequence leaves it set with
+> period 0, which practically never expires, so that does not count as
+> running there. TCR is per CPU, and a bootloader may only start the
+> watchdog on one of them, so check all CPUs.
 > 
-> Handle e500 as 4xx: use one period, limited to UINT_MAX milliseconds,
-> as the hardware timeout, choose the shortest period with a hardware
-> timeout of at least the requested one, report the hardware timeout, and
-> set max_hw_heartbeat_ms instead of max_timeout. Only the time base bit
-> a period selects differs.
+> If the watchdog runs, start it again, so that every CPU gets the period,
+> TCR[WIE] and a reset type, and set WDOG_HW_RUNNING, so the core pings it
+> until it is opened. Opening the device then only pings it. Do not
+> change a reset type that is already set, and only write the period in
+> set_timeout() while the watchdog runs, as on e500 that would start a
+> stopped watchdog again, for example when the driver is reloaded.
 > 
-> Fixes: fa928ee8d4af ("watchdog: booke_wdt: Use infrastructure to check timeout limits")
 > Signed-off-by: Rosen Penev <rosenp@gmail.com>
+> ---
+>   drivers/watchdog/booke_wdt.c | 41 +++++++++++++++++++++++++++++++++---
+>   1 file changed, 38 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/watchdog/booke_wdt.c b/drivers/watchdog/booke_wdt.c
+> index 6974d4e76059..a02527f811dc 100644
+> --- a/drivers/watchdog/booke_wdt.c
+> +++ b/drivers/watchdog/booke_wdt.c
+> @@ -169,7 +169,10 @@ static void __booke_wdt_enable(void *data)
+>   	__booke_wdt_ping(NULL);
+>   	val = mfspr(SPRN_TCR);
+>   	val &= ~WDTP_MASK;
+> -	val |= (TCR_WIE|TCR_WRC(WRC_CHIP)|WDTP(sec_to_period(wdog->timeout)));
+> +	val |= TCR_WIE | WDTP(sec_to_period(wdog->timeout));
+> +	/* Keep the reset type set by the bootloader or a previous kernel */
+> +	if (!(val & TCR_WRC_MASK))
+> +		val |= TCR_WRC(WRC_CHIP);
+>   
+>   	mtspr(SPRN_TCR, val);
+>   }
+> @@ -232,7 +235,12 @@ static int booke_wdt_set_timeout(struct watchdog_device *wdt_dev,
+>   		timeout = period_to_sec(sec_to_period(timeout));
+>   
+>   	wdt_dev->timeout = timeout;
+> -	booke_wdt_set(wdt_dev);
+> +	/*
+> +	 * On e500 a stopped watchdog keeps TCR[WRC] set, so writing the
+> +	 * period would start it again. booke_wdt_start() sets the period.
+> +	 */
+> +	if (watchdog_active(wdt_dev) || watchdog_hw_running(wdt_dev))
+> +		booke_wdt_set(wdt_dev);
+>   
+>   	return 0;
+>   }
+> @@ -271,6 +279,22 @@ static void __booke_wdt_clear_reset(void *data)
+>   	}
+>   }
+>   
+> +/*
+> + * TCR[WRC] cannot be cleared once set, so a set TCR[WRC] means the watchdog
+> + * was started, by the bootloader, a previous kernel or this driver before it
+> + * was reloaded. Where WDT_CAN_STOP, a stopped watchdog has period 0, which
+> + * practically never expires.
+> + */
+> +static void __booke_wdt_check_running(void *data)
+> +{
+> +	unsigned long *running = data;
+> +	u32 val = mfspr(SPRN_TCR);
+> +
+> +	if ((val & TCR_WRC_MASK) &&
+> +	    (!WDT_CAN_STOP || (val & WDTP_MASK)))
+> +		set_bit(0, running);
 
-With the wrong handling of max_hw_heartbeat_ms in the preceding patch,
-I am not convinced that this patch is needed.
+Another use of set_bit() instead of just writing a value.
+If that is needed for some reason, it warrants an explanation.
 
+Thanks,
 Guenter
+
+> +}
+> +
+>   static void __exit booke_wdt_exit(void)
+>   {
+>   	watchdog_unregister_device(&booke_wdt_dev);
+> @@ -278,6 +302,7 @@ static void __exit booke_wdt_exit(void)
+>   
+>   static int __init booke_wdt_init(void)
+>   {
+> +	unsigned long running = 0;
+>   	int ret = 0;
+>   
+>   	pr_info("powerpc book-e watchdog driver loaded\n");
+> @@ -296,6 +321,9 @@ static int __init booke_wdt_init(void)
+>   			booke_wdt_dev.bootstatus = WDIOF_CARDRESET;
+>   	}
+>   
+> +	/* TCR is per CPU, and a bootloader may only start it on one of them */
+> +	on_each_cpu(__booke_wdt_check_running, &running, 1);
+> +
+>   	if (booke_wdt_period < MIN_WDT_PERIOD ||
+>   	    booke_wdt_period > MAX_WDT_PERIOD) {
+>   		pr_warn("invalid booke_wdt_period %d, using %d\n",
+> @@ -307,8 +335,15 @@ static int __init booke_wdt_init(void)
+>   	booke_wdt_set_timeout(&booke_wdt_dev,
+>   			      max(period_to_sec(booke_wdt_period), 1U));
+>   	watchdog_set_nowayout(&booke_wdt_dev, nowayout);
+> -	if (booke_wdt_enabled)
+> +
+> +	/*
+> +	 * Start a running watchdog again, to set it up the same way on all
+> +	 * CPUs, and let the watchdog core ping it until it is opened.
+> +	 */
+> +	if (booke_wdt_enabled || running) {
+>   		booke_wdt_start(&booke_wdt_dev);
+> +		set_bit(WDOG_HW_RUNNING, &booke_wdt_dev.status);
+> +	}
+>   
+>   	ret = watchdog_register_device(&booke_wdt_dev);
+>   
 
