@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797051613;
-	b=3sBSuOBybVdfoI5sgFaalJhOjO+gi086/QTPq0zaEXCbV7UTQ6skszpKogbAA/DUfOAH
-	 Bh7CPFBgehFpn6eXlEiheUuhfXB+RhUxE8IQvcpEYfg5QlGGHK0RHYvjdSDzTRnLv3YYi
-	 Q9XdVWUnkeOjhlEaQzGPvjygft/REzIcyAccxnjklIDhmJYnf5sngKRDZM0X/F9GANV9L
-	 ovG3SEru3C9WldnUaDj7ESo+ITTl/q89ewJQyaPA1y+oCukHGsmGPNUTQxF294VooiY5B
-	 FHeF6+e0G6E2fUrUzRk5p1C6y2s+ihD43TxaE69AtOwKM5dTFaTdxhPbUnbp/rLPWIg==
+	t=1797051735;
+	b=qR11XPEw8p0iEPagN8hBkG3aVekLGLTrdHjsvIIJuGrdmtP1U70ppBYl4jFFLB/Ahyi1
+	 G5IWxsvbwV8eO8RS23d36K1X97MfIVIONSq24diYqhWhecKTYbbZ7skC1/D39w3oPaKTn
+	 qu/jHAVz2kDYf7aag4LnyjRQaq1k/4cznd71KMwW+YA3Ctr68p8nEt7X4Ni7ug8/wBLz/
+	 p2S+Z1ILsI2dc8wvUX/MvAfcBGrQDJK0BVuqZn7KrEeDF1JcUyQXgJEa9v0OBqJpq1UCM
+	 dJ78T4DtlK4f5oCHE7cs5s4HpfRWL6btQITtgEpW3qNG//65E+YmHOSSmbm6OEBNvAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797051613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797051735;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=aEcsG9M7FMqSOly64r++N4q1eLryUD+Ij04v2oaxk84=;
-	b=H3UEt9xQIQgd1utgcf5IRqxxv7F221hOOYvU0kNHGp5WpXjtkKQFonZNIYiQypfg1DwZ
-	 LZW60r52tsHgWMYTq2FzqGJuoeqCoS4lqIhnHxUrQOyP7HhCEoIhlgNDwAyBI/PaZqjWc
-	 lSW+coeKMNO2Gw2+K4ulPN0tc5gJnX7uTeKGx3Bcky1O6EONd4Bgjc/I9dnKzm9wLGXIo
-	 Ur/Fa1dEjbhcxVVuVjXygExNFs5tRIKNjAqiqS+I4uSr+KWpPiLHJRMkM0DUczTJs7At/
-	 fxH/iBPEtOiry9PrYPmuceohWYN1QD1W3qaw6aePKZdQqfJ4tbW3Ra19aP/Jo4/6cdg==
+	bh=6UIzjt/RVL14CvWZZZkS6gAGMFhOPBbmiMJTMaRz4F8=;
+	b=3NQKTB+974q54XaBvAx/ULBgwZr2J/LtEIG9wG0soTWPAAK6sQqQ9LKPEfqj+LraxVg+
+	 cw72ryu8+IYFUCzkfZ+9YDmN4ONNu3A2pmz8SEzBgDM9yKX5pn/yjv0BgEv2dLdJLX88m
+	 6JItsP2+CRuEB3aLDzCodd/oWkMo0bYxos+Ujkt/I14Z0xGvK8DFN03+RKi+8yVtolBnZ
+	 xEQ7w7jcOP27DPwoN13PQ97bPinjQLfVMTruvfvIq/LsZ3ZzCRvChH3SmP944jvYwmhrq
+	 kqvH9+8aJ0BV+jLO3hQFh2knvoJ48ctuLsDNGyZfJ2QSk5O0Gsi2/6n+V2ypHZ/wkPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDtnZUJX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCa7OSeh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A27FE606A325
-	for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 05:00:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A44606A31A
+	for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 05:02:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDtnZUJX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0F81F00936;
-	Sat, 12 Dec 2026 05:00:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCa7OSeh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44B251F00936;
+	Sat, 12 Dec 2026 05:02:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797051613;
-	bh=aEcsG9M7FMqSOly64r++N4q1eLryUD+Ij04v2oaxk84=;
+	s=k20260515; t=1797051735;
+	bh=6UIzjt/RVL14CvWZZZkS6gAGMFhOPBbmiMJTMaRz4F8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gDtnZUJX8+maqsf9t7i4peH2nQxYJSjK2ung00CY0ltNVpmjUEnrXjxgRjNcsdXzs
-	 XQJZMtr37ScWjveWADzd/jP7n7yyBREPMUFRtharr7qCdianZqetOszp/B8RBqBsBE
-	 xsMurXXTaXcsCxCSl4lX6xw8q5dTVV3jxxPKXLCsj7i217YYxQCeAfPhqUhiJzWkvc
-	 L2TU8yy2lEDHEkLccQlMCJcE+aEl+h455HFDHrkGrQAaL2eF72IwANHRBLms4NcOI1
-	 XZrC9zLHuwMoONzXhQOdy60vEJqChTfz2O11v1ZWZ8PtKD3aBxEzjuDRgfE9qJisia
-	 3T93CPUiOeerg==
-Message-ID: <sashiko-outbox-265041@kernel.org>
+	b=nCa7OSehg1O+4oR6T070fnFLjM4gYXlSliVTe8+ddSUFU9uDH2MZ77YmjvzmEGFZG
+	 7CU594/C7SSJAdDC6EXln3mAQY5sSlEXDn0VuR6YfGsQVYpbSiZZIEkGqNU0MMIP7l
+	 aOtayqtBbsk/ZfGOERFw75mu7LlKaa66mLDrRAkcM7nRD/dWSPu5wn4VAEhADufrm5
+	 szx9u0rd4lfjgKeLxKajRBPKCNbk5xyrmqB5DdJBrv4Jva8ofununuPTOj6I48QX+U
+	 Ml/bwMq6pYZOQdFLttK+UjTV9AZnng0WA7wfifVh3LrZR/+yvc9gisfgfYwuG+1Bc6
+	 td63eFQ0XWcrQ==
+Message-ID: <sashiko-outbox-265046@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/6] watchdog: booke_wdt: tell the watchdog core
- about a running watchdog
+Subject: Re: [PATCH v3 3/6] watchdog: booke_wdt: use seconds for the timeout
+ on 4xx
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Rosen Penev" <rosenp@gmail.com>
 Cc: linux-watchdog@vger.kernel.org
-In-Reply-To: <20261212044430.1401390-6-rosenp@gmail.com>
+In-Reply-To: <20261212044430.1401390-4-rosenp@gmail.com>
 References: <20261212044430.1401390-1-rosenp@gmail.com>
- <20261212044430.1401390-6-rosenp@gmail.com>
+ <20261212044430.1401390-4-rosenp@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
@@ -61,91 +61,87 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 05:00:12 +0000
+Date: Sat, 12 Dec 2026 05:02:14 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] watchdog: booke_wdt: early boot clears TCR period before
-  running check
+- [Medium] watchdog: booke_wdt: 1.5-period timeout in period_to_ms()
+  triggers NMI early
 --
 
-commit 368e19e1682d96adc91d7c6ba4bd0a88ffbb494c
+commit 445b303452948610d4cfea5d0b0568b30e6acc76
 Author: Rosen Penev <rosenp@gmail.com>
 
-watchdog: booke_wdt: tell the watchdog core about a running watchdog
+watchdog: booke_wdt: use seconds for the timeout on 4xx
 
-This commit checks all CPUs for an already running Book-E watchdog during
-initialization, re-enables it across CPUs while preserving an existing
-TCR[WRC] reset type, and sets WDOG_HW_RUNNING so the watchdog core pings
-it until userspace opens the device.
+This commit converts 4xx watchdog timeouts between seconds and TCR[WP]
+periods using ppc_tb_freq, sets max_hw_heartbeat_ms so the watchdog core
+can handle longer timeouts, and validates booke_wdt_period.
 
 > diff --git a/drivers/watchdog/booke_wdt.c b/drivers/watchdog/booke_wdt.c
-> index db4c838129af7..f12610b998ae9 100644
+> index d4841c6a91626..a9cc7d1edc9d9 100644
 > --- a/drivers/watchdog/booke_wdt.c
 > +++ b/drivers/watchdog/booke_wdt.c
 
 [ ... ]
 
-> @@ -263,6 +271,22 @@ static void __booke_wdt_clear_reset(void *data)
->  	}
+> @@ -87,21 +88,53 @@ static unsigned int sec_to_period(unsigned int secs)
+>  	return 0;
 >  }
 > =20
+> +#define MIN_WDT_PERIOD		1
+> +#define MAX_WDT_PERIOD		63
+>  #define MAX_WDT_TIMEOUT		period_to_sec(1)
+> +#define MAX_HW_HEARTBEAT_MS	0
+> =20
+>  #else /* CONFIG_PPC_E500 */
+> =20
 > +/*
-> + * TCR[WRC] cannot be cleared once set, so a set TCR[WRC] means the watc=
-hdog
-> + * was started, by the bootloader, a previous kernel or this driver befo=
-re it
-> + * was reloaded. On e500 a stopped watchdog has period 0, which practica=
-lly
-> + * never expires.
+> + * TCR[WP] selects time base bit 2^(21 + 4 * WP), so the watchdog period=
+ is
+> + * 2^21, 2^25, 2^29 or 2^33 time base clocks. The first watchdog event a=
+fter
+> + * a ping comes up to one period later and only sets TSR[ENW], the secon=
+d one
+> + * sets TSR[WIS] and raises the watchdog exception, and the third one re=
+sets
+> + * the board. The exception thus comes one to two periods after the last
+> + * ping, and the reset two to three periods.
+> + *
+> + * Use 1.5 periods as the hardware timeout: the board does not reset bef=
+ore
+> + * it, and the watchdog core, which pings every half timeout, pings befo=
+re
+> + * the exception.
 > + */
-> +static void __booke_wdt_check_running(void *data)
-> +{
-> +	unsigned long *running =3D data;
-> +	u32 val =3D mfspr(SPRN_TCR);
+> +#define MIN_WDT_PERIOD		0
+> +#define MAX_WDT_PERIOD		3
 > +
-> +	if ((val & TCR_WRC_MASK) &&
-> +	    (!IS_ENABLED(CONFIG_PPC_E500) || (val & WDTP_MASK)))
-> +		set_bit(0, running);
+> +static unsigned int period_to_ms(unsigned int period)
+> +{
+> +	return div_u64(1500ULL << (21 + 4 * period), ppc_tb_freq);
 > +}
 
 [Severity: Medium]
-Can __booke_wdt_check_running() rely on WDTP_MASK surviving early boot on
-CONFIG_PPC_E500?
+Can using 1.5 periods in period_to_ms() trigger WatchdogException() before
+the reported timeout expires?
 
-During early boot, start_cpu_decrementer() runs on every CPU before
-booke_wdt_init() and preserves only TCR_WP_MASK:
+When the timeout fits within max_hw_heartbeat_ms (e.g. 16 seconds on an
+800 MHz time base, where one period is 10.7 seconds),
+watchdog_need_worker() disables the core worker, so a valid userspace ping
+between 1.0 and 1.5 periods raises WatchdogException().
 
-arch/powerpc/kernel/time.c:start_cpu_decrementer() {
-    ...
-	tcr &=3D TCR_WP_MASK;	/* Clear all bits except for TCR[WP] */
-	tcr |=3D TCR_DIE;		/* Enable decrementer */
-	mtspr(SPRN_TCR, tcr);
-    ...
-}
+WatchdogException() in arch/powerpc/kernel/traps.c logs KERN_EMERG from
+NMI context and clears TCR[WIE].
 
-Because TCR_WP_MASK covers only TCR[WP] and not the 4-bit e500 WPEXT field,
-this clears WPEXT while TCR[WRC] stays latched.  For any e500 period
-divisible by 4, WDTP_MASK becomes 0, so __booke_wdt_check_running() misses
-the running watchdog and leaves it stopped and unmonitored.
+Neither __booke_wdt_ping() nor __booke_wdt_set() restores TCR[WIE].  Since
+booke_wdt_stop() leaves WDOG_HW_RUNNING set on 4xx, reopening the device
+calls __watchdog_ping() instead of booke_wdt_start(), leaving TCR[WIE]
+disabled until reboot so later hangs go unreported before hardware reset.
 
-On 64-bit Book3E (CONFIG_PPC_BOOK3E_64, which selects CONFIG_PPC_E500),
-init_thread_book3e() clears SPRN_TCR unconditionally on every CPU:
-
-arch/powerpc/kernel/exceptions-64e.S:init_thread_book3e() {
-    ...
-	/* disable all timers and clear out status */
-	li	r3,0
-	mtspr	SPRN_TCR,r3
-    ...
-}
-
-This wipes both WP and WPEXT while TCR[WRC] remains set, so
-__booke_wdt_check_running() always sees (val & WDTP_MASK) =3D=3D 0 and cann=
-ot
-detect a bootloader- or kexec-started watchdog on 64-bit Book3E.  Early
-boot would need to preserve the full watchdog period field for this check.
+Using 1.0 period as the hardware timeout avoids firing the exception on
+timely pings.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212044430.1401=
-390-1-rosenp@gmail.com?part=3D5
+390-1-rosenp@gmail.com?part=3D3
