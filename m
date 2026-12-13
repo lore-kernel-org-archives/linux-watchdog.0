@@ -1,101 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797155562;
-	b=VlcSavtuJO6aLR1hCl1NOWyjGgTlb5jT/LjB6MDZDTJxUwfif22FrQYhp/sFQwNlwdit
-	 4gutwCy3FBVqaoWbHXSzy9L/b5Wq9URuGDQhoiap+Y3bAcP9SUUYihBNC6VTs0IIrlOu4
-	 mT7NqDRmbyDUlZOQ4/2W1931vErHPlyTXOta3JGWtP6wGLnW7tMdXGy4j+kaaSZln7b+t
-	 P4buiLV6jHa6t9lQAGmVkkMNsgDynJXyWdYk/1DJtiySpJ76JQmR4mgBfNVBXxVjAdwrH
-	 vgU4599H/izR8t+U9bKqhzZz++HquipozDzIMDJsiNDcehvX8lTzXy/Tb+1GJvf4kgg==
+	t=1797177841;
+	b=lU8LYajq4vuPKterrDbygWWdlY7h27vHF20MQi+3PyMzRf7MTh9a1na8XJd//z7KwLQ/
+	 nw7SR8NyD/spET828TgQUmCfDYvGx6g04SKneRBfTCSHekg7mBMsDxTSgGt+ZryRC8WKi
+	 hGgVhrAJn+eVGpMANJjwD9whV3m6SXqfXCTuFwzr3mL7CBSIbpc7gDnJBtB3+U68f5pUo
+	 YNjmzs3ti14PR8oihcFTShglGNetR/FEk+zZHK+s9LnFWAJ6GYZq9DUoHGN3br/kQkNDc
+	 HS0QleNV5pmTMKp55pl+5jWH7WpYEyfBPwKErtO8ipoSMUkl3Vbzv9OTJH4jmg93QRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797155562;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jFTO203ZwEYWCk2+iAk8kwhQoLWfv9B7z9HV6k2BlTU=;
-	b=y9FZ3OTtmnCoE0CIAAZvmRwR/X4//UAZUyNUitM7slD4dJsWOgcfcOAOGAl51exBrBde
-	 FWrhGVMj+lyYvh6pO17mbd84Dxr9s5Y6EumGcW+Lw+jxvJh5dpj+7Ym+CiauklnLsA3uf
-	 wHsgzMc433+NXwOlOd+5Y3ycl8wR8X0ovEUb3meGbxN3cwXmaIpKCXWxun1SoTS5liYby
-	 YMH33+VUz0Yz/GBy82AZ6kSZRdKGAg3+ZZtCqnI3+ODnPleTLYqnHcoBlXfuxhjeHZQpf
-	 Jj1JjQuxf6aPrf2iQ+iLAyysBoOAscz1ora00wYSW5LOSnKbDHTvfOpNBTgd0Su3h/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177841;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=03JtFZzmm5c8XljHO+fc0Fk0vjVr2/D4g/UzMA1XdUI=;
+	b=rBb6XihFVlt6+pHv3lyEP0t7AqH3pyvKwckorsJvnTfChP/3ilHhLJBqsts7KrBUl52v
+	 pdQCz7zurPuTc821VmD1poiCyFUITUIssLj6CKnT+WVpCR8xARs9/NVCozGS3cEJ2m90X
+	 +W5erCzyyntRQQfrnG+SuaJlmg/6FaU7dzY1wp/LXi/5MyYcSDfsk4ddBavv6MK2bQPvp
+	 trGUT3+W87xYmDs9fth+X/QMARhgdjqFtoA7F+De4tmdRoKNzcbbwdfG9brqwGDOQK2QV
+	 JwWb/l/wLQb9xHnLYau4jNQKZfGWKnPLPxNnzuM2reKhpxojmMpV1Lsg5AX3PntHH3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UsZoXIUE;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NfB2ewT5;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D5F606A692
-	for <linux-watchdog@vger.kernel.org>; Sun, 13 Dec 2026 09:52:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7D5F606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BCFF606A33F
+	for <linux-watchdog@vger.kernel.org>; Sun, 13 Dec 2026 16:04:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BCFF606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UsZoXIUE
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cded697ba49so958041a12.1
-        for <linux-watchdog@vger.kernel.org>; Sun, 13 Dec 2026 01:52:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797155561; x=1797760361; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jFTO203ZwEYWCk2+iAk8kwhQoLWfv9B7z9HV6k2BlTU=;
-        b=UsZoXIUEQVu1SfrSj7k9CRpygsnkUgD2n0QEkhP0e15YZAPc3fU2csXopguk/OO7py
-         /SSq9a8v9IoxQSQhWd0Xw37GyQumZCrA0rZBDBElo0yHBWhkBhVNv8TOBbi3MP5Ds6Zw
-         Yj211yo1mvQHg6KPRCJfQOD55yquh2f9QC/FQANoccHvLk00P1IZBWq/eVSmCou1eUcL
-         k9PZSQZB2sFclzEW8cNj0acCktc5Trkol5GuFJ2GUUspesYAFR3D31cbS5+aDsN+G+nZ
-         vq0kK/d420yEHiMv55W7EAqkv0yoUmm8sfBxQmFjFovkaP0gNzx4R3Dwp6m62c68ZVFx
-         Sy+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797155561; x=1797760361;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jFTO203ZwEYWCk2+iAk8kwhQoLWfv9B7z9HV6k2BlTU=;
-        b=cg4TPoEruFKrzsPk8tphB6Q71YAnjKT5o8okPJcYI2kBQZOIG0QdE+JkqDjQo5O7SI
-         XKe1q46P3IBa1RB5R+wmRWHnaCRR8XSVyG48urmwUIkM/tNQBVkoZpULyicv9+2da32+
-         gwc5KJ6x/dfn0+HEXy+RL1suHG8UCPK0unMURWvJj8CU32UxtEeNi5HTmKwlphAoMHrq
-         joxJpHvE/gv8nhXOr2pVPs+yWVT/mPrv5ryfEQsUoClP3W1dsZzc9b0o9gz9xOXi3uNY
-         wCXMesrRVufVWDR+mjqKuftzON5sBItclfhfoMquPT/8SVqtikE2lK2+wienQ0XhPkYs
-         /kjA==
-X-Forwarded-Encrypted: i=1; AL+hErHRWsSo2170009rzqV741L+SjDh/akYn4ufpjxlb4bGkvZdh/di1++cZGT6BdTn/QmVTgFaBRwxv3nAlqFzdQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMT6q+VVeZCt7H7BLUramc99EU40PwqampSG1knNbatXG3Nfco
-	oXAAsiULKady1l6xLdZm1QxHDRoMqYFiEa2oTBB5ouUZ0Ex5M+CKyO4d
-X-Gm-Gg: AZFdTZfT6rfP13mLJmJ0U7SQaGxU3PwDbe05E7iQa2+cyeZr+kLY6tYUsSuCNoZ23lM
-	q6HYquYldQuRXoe2E/5UR+ZZWq5AyMb+Pzmb0Yq0R2eI6erq1s3vrzCaBKvd/tNiFYJ1nB+1fRi
-	c23PlcJ9uaD2cNHin3uribRn3rWj3wdRU0WaE7yah4DfyTloZFquvJv/l+13a+ByBOkfRPzcgTc
-	kz+QcsKavyXfe4bsbtzCM9c948g4Zc2vpUnwIgEgfHEw2MsaoS7kgtBm528NCreQUuRozTu4I4B
-	PMiaftBiF2VfCuF/r3kJ63ZWy3dWcTceAK3MAkN3WmNjYqT/eJ3LQsJ8Z0TIxFGBYwrYgKYQAnF
-	hwR/v1Q69Yt3TDchTQTHxQwkhrhQAaote+q+bFtpl9E5kGYsFspkWdR16SqM8h9RL5x5i9z0TGT
-	y8sBeOAzPZbtm6yRkY3HOPJAO7imZ6Y6hJzs8IlLYBDD55oVQduweDAeonXxoDJ5xy5IkGBnFDe
-	aw2xbJIPKiFgb4wfKxmZmgTzXUm45y1lFZ8/gr0jsnNiKppy/xV5ksF6vKzRUF5VtSw9rKN6ytV
-	JvnOSj9dfoLrSa4Olze9pzuP7axCiUHq6GTyJYqy1K9+4ZpFzw91rtwt4zA8N3plfEPbp8E/xyW
-	COePVyOpzWHCbEJ2F4SSZII75dLLK0CNzhlnzYf5Q
-X-Received: by 2002:a17:90b:3fcb:b0:3b7:e5f4:2321 with SMTP id 98e67ed59e1d1-3b8e06267abmr2985395a91.19.1797155561215;
-        Sun, 13 Dec 2026 01:52:41 -0800 (PST)
-Received: from shan-YTG-XXX.. (ec2-16-106-84-210.ap-east-1.compute.amazonaws.com. [16.106.84.210])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4c2b03sm11766359a91.8.2026.12.13.01.52.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 01:52:40 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	linux-watchdog@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev,
-	Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	baijiaju1990@gmail.com
-Subject: Re: [PATCH] watchdog: pretimeout: Use raw spinlock
-Date: Sun, 13 Dec 2026 17:52:24 +0800
-Message-ID: <20261213082500.52338-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212072755.52338-1-shanshanzhang711@gmail.com>
-References: <20261212072755.52338-1-shanshanzhang711@gmail.com>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NfB2ewT5
+Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
+	by cmsmtp with ESMTPS
+	id cNcIxowsEyb4Ycm3MxZUW3; Sun, 13 Dec 2026 16:04:00 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cm3MxP05iZHbucm3MxxZsF; Sun, 13 Dec 2026 16:04:00 +0000
+X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b1ec1f0
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=CFK08d-iCcj1knPlhb8A:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=03JtFZzmm5c8XljHO+fc0Fk0vjVr2/D4g/UzMA1XdUI=; b=NfB2ewT5zVtEOacBRjxtlzAzwI
+	+c3lGHttGNnAztErJ2vhzRa64FVIzb/Di9xc2Wo798JWUIS9bd8074oN6JfZr2SmV72HS/D5NKhJc
+	mVg1VBAK38zAgGrXuluhwX6ICvn69QLQweJz1dQKfNi2aXyJhulX6OCm/QY3KPbh9gXE7lO5tROFW
+	fx4UDv3Fj5C/Etqj7tZobXz+6IVaPC7MT2xbdhT6sfixJU1b+7V0lOKMe2Ws20+E8bN/4+BQDGJ6x
+	5/qnaayAr4sSIHzzZq8lSBJkpqgf/nliLaUuoKv5ybLJ/Ys5L8aYqfQfOsybF35bTN1Zsy4R8ri/K
+	Z3CI74DQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:35006 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcm3L-00000003Vuw-3HzJ;
+	Sun, 13 Dec 2026 21:33:59 +0530
+Date: Sun, 13 Dec 2026 08:03:59 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: sashiko-reviews@lists.linux.dev
+Cc: Anatoliy Oleinikov <admin@wizle.tech>, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org,
+	robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH v3 2/2] watchdog: gpio: Support enable GPIOs
+Message-ID: <2aef69ea-35a1-4109-b3db-64545aca5263@roeck-us.net>
+References: <20261213-gpio-wdt-enable-gpios-v3-0-bed05f98a94c@wizle.tech>
+ <20261213-gpio-wdt-enable-gpios-v3-2-bed05f98a94c@wizle.tech>
+ <sashiko-outbox-266562@kernel.org>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -105,33 +84,40 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Message-ID: <20261213095224.HourSXEUynn6852veyey9WD8JS1mXzr8TyMvB4znAxg@z>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-266562@kernel.org>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcm3L-00000003Vuw-3HzJ
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:35006
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 11
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfJVmjXmgMwfjSOrNokTt8TMGi08GqMmXeNHklHix2U6NMD2y/+tESCpiYrtrR3A16GqVvz4g5mzEzwn6D811J4P7PRVJ5yxCFm/7DSolSY7K4/0s0BxC
+ kMyT6u7ParRmORDzrnR6JELgbQqkfHJchKEjD/vdpzZiiaBAfFdocq3Yfd+6BtSXT1gN4C3m9eIMx4WJqsbtNNxUmUesDJ8xYR80qOhEm0F5/Jdt0a9eD+dL
 
-Hello,
+On Sun, Dec 13, 2026 at 09:30:04AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] watchdog: gpio: gpio_wdt_start() leaves enable-gpios deasserted
+> - [Medium] watchdog: gpio: gpio_wdt_probe() disarms bootloader-enabled
+>   watchdogs
+> - [Low] watchdog: gpio: gpio_wdt_ping() reconfigures enable-gpios on
+>   every ping
 
-I am withdrawing this patch after rechecking the hrtimer modes and IRQ
-callers.
+Looks like real problems to me. Please fix.
 
-The two paths that led to the report are the generic pretimeout callback
-and softdog's pretimeout callback. Both timers are initialized and
-started with HRTIMER_MODE_REL; neither is marked HRTIMER_MODE_HARD. On
-a PREEMPT_RT kernel, non-HARD hrtimers run in softirq context by
-default, typically in the ktimers thread, not in hardirq context.
-
-The hardware watchdog interrupt callers named in the commit message do
-not justify the change either. They use ordinary request_irq() handlers
-without IRQF_NO_THREAD, so on PREEMPT_RT they are forced into threaded
-IRQ handlers. Therefore watchdog_notify_pretimeout() does not have an
-RT hardirq caller among the paths cited by the patch.
-
-The patch came from a static-analysis scan and was theoretical; I have
-no runtime stack trace or kernel log. The analysis incorrectly modeled
-all hrtimer callbacks as hardirq context without checking for
-HRTIMER_MODE_HARD. This also provides the discovery context requested
-by the automated netdev review, if it reached this series.
-
-I am withdrawing the patch. Sorry for the noise.
-
-Best regards,
-ShanShanZhang
+Thanks,
+Guenter
