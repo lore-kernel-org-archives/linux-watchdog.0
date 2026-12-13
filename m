@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797180629;
-	b=10TTFhQb4NNF4S6DzQ2mLCECwsZGs/5CT3gj43jo+wgvlyNNifIpA0vq2wHtONbG5bJI
-	 dZOY/VxuX1OSWIe6rH5mfVNSqqhm8p3o3G2rftF5kboZswM6E5B9EBNor3RESCUqYOPWc
-	 zpHA89rxJ+QkKe+1d/kXJSQDH3AiYlXWc6pS5+gHh3B0H75yYM1YVd5AI62vxiRxvWF5M
-	 6+buSzNFtVgVaBe5+sPVAkeElQznqk0m3DSC3buZOlcYIc0gJWSSHyXzG6dViFGQRpL+V
-	 GTxVPmUOkY3kuDEGYJuXH/wYO0phj5A4e2ygIBQYbl9PFQy4+EvLCr6idxrBJ4Ktm+g==
+	b=BLztmmVOWKEHsgVQozS2zgD3xDZ+lTpyWc8p763fo95tamN9J8u7BkaEf0HQUDSI9B9f
+	 rPo1wU+LkLPnIx4eI7frRQ+Wy9E+Dru6N7kfOAUsNOAcjjfnZ2wdBGSppzP+iqndyOId2
+	 0H/p63Ve1/Dx+RPsKR0ASsHlfAuDN3/wkgvt/y4GO0OhHT12NWH0RYkkU6tc/xoR8kHSM
+	 CTlD7zYjl+E12BXYI2E0D358p9bORUBdH2GZJs2a3jAvjw1D+CRa4whvqnqAzWQoY2ykx
+	 uzbKTbEDEuKOUjOObmsCd/Rd6u8eO9w42PeQD3ObqBXd7kcsYVXOVojN7QNU6gsNR5w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797180629;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NVIuwtVfX3+0YCOKGdG3znp7y0oOQRVyScLgeVApXLc=;
-	b=jAPZmNqM31BdCBCxpwYHocpU2J5+htQ2icXMgBK/SJvL2fIP2yaonuzUWt6J57WeaPbc
-	 ZqxZ+ZnxH1QXfgETp6+aITDv4TtqXDnA7SyvTWLjDnMKpB4ii87Z1/4IXCllzByNyRzGU
-	 t3VmhgJb6VMpQLovgixEg1VlKZcDL+27l8sCUmHsog0JapmT1aK8plg+w81goPUo14J5F
-	 P18xP0UCle1tPohAQmc4QCvhyiO2w5Cxme8ukWmk30XyQnZLEnfFFqGRcCItlPBecSc89
-	 5XKMVSXT/g7CSSGNG0BIdDVeAgz3prK9THq3iuCx5oBSYNYDP416xBhVczDMPyo3onw==
+	bh=OkgcURPMfKKesoEiFLxNTHk1iu5hfCtJZEHJqPzuCCY=;
+	b=x6qbc0Sb77AO8TzBSdWxuIk4eOXcAi1krbHoWJn1VVkB7A7gfG+koWCkoMb6jz383Xeq
+	 SJ6gGJDkDLrEgVjRnRjpo72aOoBqKKtJfIRdJdJfF2slc0YmGSnqGm6acSBoTADmjl4eM
+	 1LlzLchHpgxm0uA1OGWaCbPxfQ4/Rkdyi9Aq7WLvyZ08Db7bUAB6mox68mxWjInukZMJI
+	 rCn345Tymsq7oTiCrLSkBx0gokZ7cEj0vc/JLE4c+9eXjaC8NjNtMI1OkQ8+Le7eFsj/T
+	 jUNTfpbi3OvjO5QYmxMJftTxCnT1vJeR+BL13G6qGvMvfmTY0spc5YX6WTmGOKd+2VA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EyvQ+Ezb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDw739Ye;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 394CD606A339;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A7AE606A685;
 	Sun, 13 Dec 2026 16:50:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EyvQ+Ezb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDw739Ye
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797180628;
-	b=EEiLSse3OeeanQNFJwfGByPUmi7aaXzl9u1g6JMArQJ3f6DCp7R5/0j9H9h8AoU+rysZ
-	 +xcYvwGc6JJA1A6S9FK0gYHO9OnoxPWqHVnmkaS1fl/QVLTXV+7R6MqVjquZGCBR+otOg
-	 rO5NmP9iavyfbO3tABigJq1fpN1LiNJLJxI0abt+i7PJ6llt48Re+YRhaajq4IG0NlRXQ
-	 Uyy+RJIoxgwqUpOtRyGJLr4EE1XKiny4mR9st1IbxbM4/+Lqjj1KoAIkaFRXlXyQUu0Gc
-	 uJq3T6YOwwujun2m/nJE8wQxlYKc5d4catfSvkoZjDErQWaNouabp6UB2R+cFaTslGA==
+	t=1797180629;
+	b=sPUOunQNTrUmL9REHNugFDf0m3AkFBJydSZkN5I7eCAkOl5Vg2IPmvE9CXp2VTC/iX1y
+	 UgByEV6jQx56bW5cMaFbKTfarrxq0Gj8Mn7eYRZVqp8Cy298k3ZMWaELCRmdn1pFiVosM
+	 hnePBYhHSgASEWHsMzS0wURrG7up9H63JMvFdTSRL7GXxvcSP9R1VdOuBZ5DRVCR9tt1t
+	 +SpAvxw+05y/VNXdPZYnTTGHlCJcDamgkRR2eqIwahSGKrxOHat1eKk7ZAf7D1nenDEyB
+	 U5VSIGJKKsIa3NrZ8hSk6JXlh8OZMgwlZCAOcoYP87hVuaA38n4GY3eLkLnwX9D2uVQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797180628;
+	c=relaxed/relaxed; t=1797180629;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NVIuwtVfX3+0YCOKGdG3znp7y0oOQRVyScLgeVApXLc=;
-	b=YZsTxSeW6oAxvoORTXhUl9C2+ylVjbyKigAIip6rn+fIuvLLVaxx1uHToGGHl7EqrMCW
-	 ce4lnsT4MsjrIocC1+2K0cxkf1gY13cAfA+NeY48CGIDeAeEkhxhFTCBq7iM3nPaf5PeG
-	 NPzHR++Y4MzBPRaFWJ9lCCPY3BMBbd60DedNHLaNVmVKgeBN+HDkWqBefr5OxZwnCKPRe
-	 OUeXtcFvgVcXD/AyAQZXTOza4z4ilm3/CRIOw/gE2WOjHX/dBfpumjYIEeYIpbvjy1fPu
-	 t4b7POtvpx0dOk06zYlhTwEiYf5+i13mm9TBXZRamKANDb4IiE1j9/Z+22+aB/VcDDA==
+	bh=OkgcURPMfKKesoEiFLxNTHk1iu5hfCtJZEHJqPzuCCY=;
+	b=LxcyU85p4yTkUPSVCW7P+Q2C29Qiuz1SEhbokykpmpxY8HDRnkQ9Pry704tjcNit3O0d
+	 UEbpFQvod/Esqh/EsEXme29SEFZ2LWxf8BON36l+XhTD+DHlaO2byZd1IcWNqSNNvahle
+	 mHgBRScN1AGVXxP+2by0u6r8jAPu0xRLF++EhHy3aca1+OEXSnx0rfnbgEN7aMetDDktP
+	 cUAbzkn5kMznLAxl+ydFQd6ioP4WWtrYOycFeyOVZ0YbWn0G+bxJB1afFSV4zXlL9mDni
+	 isVKe23iiywGDhpJjgOTXLVL0YhJTtTAaL4xeJe5krlesdGV4ZnKxrTQZuuJtlxRHqA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 69C121F01562;
+	by smtp.kernel.org (Postfix) with ESMTPS id AAA581F01563;
 	Sun, 13 Dec 2026 16:50:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180628;
-	bh=NVIuwtVfX3+0YCOKGdG3znp7y0oOQRVyScLgeVApXLc=;
+	s=k20260515; t=1797180629;
+	bh=OkgcURPMfKKesoEiFLxNTHk1iu5hfCtJZEHJqPzuCCY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=EyvQ+EzbgWawcHu2OMZwtbqf34shoW1rUsBQNQD7+UQeDdCemUn7g8ompEHFlymSc
-	 CJSe01oOkt2Yd34g4WCZmHPnxXu/4rLI9Ysg4DnrIY84V145czVIO6Q/Y1hx5L2ihF
-	 7bY2R8aXtXR2xsl+86Wczq443oZsKuNstbffItT/TYjYhne9e7l5tq5J+e7/vV/TpA
-	 IiHiNYokL3AOVs2dwgowG4LXFqukxoUGfJuZFizuGu+hAo15vTxH0e4QWuPeHVobCj
-	 XadYgRDMIiO83hkNwxyI3hQrZUUU6BXU4ZkYz0W1xlpaSSGmEdAD1P6dufrwmNH6YH
-	 wln448HqsD5Sg==
+	b=SDw739YefPTEdqm4aFQ2aUyp3wu7E9gTpg6UND8HFqu5KvBxHsJrvIReHIojQElMu
+	 TmZ3VTQFdLzu4vc2nksXUbarszxTgEC2gPV/U9ymziziB1A9QCvDdKTKwy83KNEnX/
+	 IYndY/6PejrXjQuUqNserRsS23OcLRD5ctvY+pHSaD8akNwt/EB6xKxBkrXM8v2B1E
+	 8IoJ6baJUbygeFKNu7Ai3fRyb+gSZ0WdsCckUljRetCJr7si3w1VaYa8zBWqso1aH4
+	 gtfTTQCsHe/hvSzi13F+OaWD9bJzzJMyu/1VD09Nl5Sp/V/q0Iou4bbypuUljW3EMJ
+	 8rSivNjmyV+Qg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ECAF75358C;
-	Sun, 13 Dec 2026 16:50:27 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3B87B5358E;
+	Sun, 13 Dec 2026 16:50:28 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 22:20:27 +0530
-Subject: [PATCH v2 1/2] dt-bindings: watchdog: mediatek,mtk-wdt: Add MT6983
+Date: Sun, 13 Dec 2026 22:20:28 +0530
+Subject: [PATCH v2 2/2] watchdog: mtk_wdt: Add MT6983 support
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-wdt-v2-1-8c7bb9d40275@yahoo.com>
+Message-Id: <20261213-aries-wdt-v2-2-8c7bb9d40275@yahoo.com>
 References: <20261213-aries-wdt-v2-0-8c7bb9d40275@yahoo.com>
 In-Reply-To: <20261213-aries-wdt-v2-0-8c7bb9d40275@yahoo.com>
 To: Wim Van Sebroeck <wim@linux-watchdog.org>, 
@@ -97,11 +97,11 @@ Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
  linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180626; l=992;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180626; l=944;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=AP1XgJrPCwKClPpP+cvYD4M6itidAuADkFLINoVqiHI=;
- b=wH17PtcB4jErFiPgXfUcuk38Se8f0E+5SQI/Iu7DUV/ht4phyEJTaABDuwS0y79/Ijh1KFxPS
- 6Kqz+QZUwBRDFBoax5Z7IvBk0Op8m2+mZlTZmFPoUUcWH+IPOcrER2W
+ bh=1HPg3HcBdr6DZBw++lZMum9r87Issj0qyqwaIPrcIA0=;
+ b=iMBAj2AkqrXadJAsp9N++MeTMVh/WyMf2OhH/ik30UIDEnNcWhqovcjP6jfoavgFzbBk7VRUD
+ 3oHJa7YEfyaASFGJdKZmJtT2GnMWKQ0bkz25M5DvKwDG/Y8ufzcjp49
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -112,27 +112,26 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add a compatible for the watchdog of the MT6983 (Dimensity 9000). Like
-the one of the MT6895, it is not declared compatible with the MT6589
-one, whose TOPRGU reset layout it is not known to share.
+Add the MT6983 (Dimensity 9000) watchdog. Its TOPRGU resets are not
+described, so like for the MT6895, no reset controller is registered.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml | 1 +
+ drivers/watchdog/mtk_wdt.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
-index 55e687b4a6fa..9dbb4717a7e5 100644
---- a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
-+++ b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
-@@ -28,6 +28,7 @@ properties:
-           - mediatek,mt6797-wdt
-           - mediatek,mt6833-wdt
-           - mediatek,mt6895-wdt
-+          - mediatek,mt6983-wdt
-           - mediatek,mt7986-wdt
-           - mediatek,mt7988-wdt
-           - mediatek,mt8163-wdt
+diff --git a/drivers/watchdog/mtk_wdt.c b/drivers/watchdog/mtk_wdt.c
+index 45d56e8b5ef0..a2c9df202583 100644
+--- a/drivers/watchdog/mtk_wdt.c
++++ b/drivers/watchdog/mtk_wdt.c
+@@ -658,6 +658,7 @@ static const struct of_device_id mtk_wdt_dt_ids[] = {
+ 	{ .compatible = "mediatek,mt6797-wdt", .data = &mt6797_data },
+ 	{ .compatible = "mediatek,mt6833-wdt" },
+ 	{ .compatible = "mediatek,mt6895-wdt" },
++	{ .compatible = "mediatek,mt6983-wdt" },
+ 	{ .compatible = "mediatek,mt7629-wdt", .data = &mt7629_data },
+ 	{ .compatible = "mediatek,mt7986-wdt", .data = &mt7986_data },
+ 	{ .compatible = "mediatek,mt7988-wdt", .data = &mt7988_data },
 
 -- 
 2.56.1
