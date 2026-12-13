@@ -1,103 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797120754;
-	b=ej4ZRfbyYGAurVO3h60maiWLaHNzsc1UPIa9E/N6ezLG77JEpe+xpDzxTBQrE6Dhwf7n
-	 eoA8ccjFYCy46fZbYS7xljpM42Hu90JNsDy3c//CzfWKt0XTVjQRJQpvy1oOU0zOreId5
-	 LVJDkDQqQUbeOc4KHRkBqz1Tt2jYE7NassZDsQTkqTKS7Omq6434u/PIyfsOjACZ5e6I3
-	 n6r7ABWjMDv25Sf274FSf32Yukccr+rKyqz5DIp7eQf1m+4rJQR+7IgxlKohXL54WcPxU
-	 8RhmcAGx/FpQFQAwaEHPmnRm8Fb7j+xR6sEpDlgIXE/0pWje8jRceso2zcSMEzQfSew==
+	t=1797120872;
+	b=KvBdYICvssRvKI/u7epo6/b+Jg9avpZzHRnGrHtnffte5i2W/ecCDffQJQam9VJqYcMM
+	 nl79en4+x5Or02xf5TtE3dH9MinlTEAsqH2EAda3JnlIMZ+IeRSfIj64jBczAV+b2un62
+	 m03rI5DRbGMd2pzNvMxyJ9lRtDITPsm2ocJ4tPgMVT57zj7suolJHGHytWL+rTn1NHQPZ
+	 2jGWJZz1cXpWmLedRu8sKxH1BcwDfOyheMkX/D8sv0s3c703gmg3xhKZoekk3GBFwVqH/
+	 0zEqO6CuyahDr5zRK74b36B9oZIMuI35uW3HO0xXKEHz4JQ5c1pPkGjFOHQTmexNLdw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797120754;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797120872;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=7DX13vs5PJ4AD6G3JUBFdxpquQULfrXYwbkjgZkis/k=;
-	b=mcYVvAQJ9oQFcrkOhmVfTXf1aGivANeX6WTFE56QpOTeq0LFZpp7ZuF7KWeU7FpFzXEy
-	 5k6KL8OrfJjO6A+gjfzOi6v9u1d5APNhokjyZjXoBMvCGUccwwlwVnwVO4dgqzLt26td1
-	 rG/W6U0PWmcZHFcIuTF1MzPxjgqkuhPxXfJXGhgbMFNWmuP8NmnH+MzkQOgOi2P4f/AhW
-	 rpqyUaLsZZqjPFkgg/Yvo4eTbImgXWiPPC4Ul8JdmsRfrBaPQ515sdhCWEAdfcqZuWQPE
-	 08/g72kRWSUc2y9rh8oZx2qaSriiF1OsmKVDnhVyrij8ruy2NLUGM+g7JtnwDB2bzAA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Jg2DXeExyTjxKh2CZvzBfUvDcG+bUlAXqc+mHREnOUg=;
+	b=CfxAT1/kIiGjvFDAOUSSpF9aF/SIuj4xwSHQhaD/CGoufzwTeVy9BhpK5UXIoz2uCyfL
+	 PEHgSuTbOZJJoT35kKbtgkBHKf2MtwoihWuKjN1bdLi5rlxzzi9Y16LJVl+tBpMOkuGxB
+	 THG0+HkAGF2FAKRD18hM+t4T75bXMwr06aSn2BYSvXqzmRoaSwheLHQaY4i4lD3vpnfrR
+	 NV6t6vDiWMWeEo/UBEj/bE7dbuFYWujBod1kWuhbDzgCeoYJql9nV0JttZ+i115mJ5tYx
+	 3K3Fj60qicORi4GZhEEGONMlml6dwua9dzswYXGeuXwVQG3npcWCIgnPmAF6rQ/YxNQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SOssOHEH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=clnLyZXx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11B3B606A31D
-	for <linux-watchdog@vger.kernel.org>; Sun, 13 Dec 2026 00:12:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11B3B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5744606A31D
+	for <linux-watchdog@vger.kernel.org>; Sun, 13 Dec 2026 00:14:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5744606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SOssOHEH
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6bc48670259so2355170a12.0
-        for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 16:12:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797120752; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=clnLyZXx
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so2280844a12.3
+        for <linux-watchdog@vger.kernel.org>; Sat, 12 Dec 2026 16:14:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797120870; cv=none;
         d=google.com; s=arc-20260327;
-        b=OR3f3af832GtZhQXG0eWhnqtaadt+07dWTy6M2VHXOG5Ws9EtN1hZreRhxv3cfw75U
-         XJxted3cBYcIJ4vsqNzmeUlQ0n1oprPjPpNeqai0tOcOqzmE3Rs9hh35se4rK7XKqmmq
-         LR5V4ImP5mMNa1XSSuJ5/y6HlnmCmgYmwliL0o3Lk8fU1Zrvhp4kheNmD+OxSwhpkWNn
-         4M29cgyirLaDIRftDOWksla+sS3yQF59m8G7c6tQ1dIgJfi90/8BeYAOyr4cFj4HGu5Z
-         FYz6sizOoNwr5z7HoXxLNikH/VpT/E3NOyqUTJNMFVEQbjNsP9cUau49jxfd65JxoqrV
-         rz/Q==
+        b=o46bLYGWlvHwD6vxJy2aAWhZC+J56lcDvb/J9NK3pi8YlJAGYvrZOegH7edvu6b+Il
+         PbonxY8PcIOYCYrFKn2bKpsje2aHEt2W8VEld+dvmbpdkSRnRVzGTTKpMqO6IMf4raaz
+         KsnLw/0ZsdHJaHR+3ZFMhHCbHumPcgQeNxxIGH+hUJ+NhxlFEfOPy3FuW9gTEb4NVrZA
+         4IN7Mw7hLd1Tlh8i8T/H0gchnn7I2blzFBbrDgM23U3Lfn9ZbqWOMCL7sim7i9zlr3HN
+         XxVu1esfowuwfrvWknfhhqeNj8MTRJxkxGtp/mhHrFazcST/KvetyHR19s8RTOYeoYuf
+         J74g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=7DX13vs5PJ4AD6G3JUBFdxpquQULfrXYwbkjgZkis/k=;
-        fh=ERona5+hhTsq1K6NMxYRJs/J+D9wKEFu/EAC8s2ZE/U=;
-        b=rrT8/xPTWyh/vMILgr/vtleGf9PMf/VMGrmINJN5FQMnulFukYkUoJNzl1FRSybSza
-         RKhrkYe7mUOVwjSSiUZhcXadUw22CMpP5w8ODSb3tulKgz1XTydjF7uPKkJRkAQer0Pm
-         xb8mOdup9i9jsJOJROLkUrUUAZfrKMkDA6r0J09lF8XhM3xK4AXwLLJYxSh5kxXWUt+R
-         /N0kCwcYWy1g26F0Ff2S+A16FbLjJU7UXR6yRjkXGQ/xdarHjcYDFjczNrsxGcojWzvE
-         Gep/v7xxrlMcIlyxEHQawOr0I8jmmS/nGDmn2WpE0ZIMjFDYqWin/GA2gWU7VtWRAhse
-         Av+A==;
+        bh=Jg2DXeExyTjxKh2CZvzBfUvDcG+bUlAXqc+mHREnOUg=;
+        fh=zt2hjtFWVrBSbexOnXx/digRN2O0tNSOK4/ceCsrIlE=;
+        b=Al1mRgRXs9JZa6TpdOU+n2v+owDkkH+Iy00Se3p/i9/FOJxURWAitGJpbUWv1R2hX4
+         JdZuHMA8gB3RFMMzzIcaCjqN2q8KDoRzsV3LXwCxzODrv2EJ5EkIVxFWd+FCx/XwF9km
+         kj261x1vBOLoKFsbFyNaIlQcoBrkffl9qtLxHjwlDjB5gCin4xYM6W5qmBGzlwSNmL4/
+         nBD2NeMSP0ytNvQ3+DzU7E7JXb/ml8Aw2ga+ZJ59llFCW8kqKIBQxK4hZ4GK45sc5Rhw
+         AUXRvFx6ftMN1rMm8wfqp7i4hJOAbz527ePn1AgdKVnpbmLG+yoV8kP9GU20eSoc7GO9
+         a5fg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797120752; x=1797725552; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797120870; x=1797725670; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=7DX13vs5PJ4AD6G3JUBFdxpquQULfrXYwbkjgZkis/k=;
-        b=SOssOHEH3wU/4NEq2zfkvwONgBcExJAxBIVF5dLyvwPBny9H7ZTvOXJNTh2Fr8kyHG
-         epCNUPqr4WpQk7mtpTb82FG1IjpEUnLDsyquhI0vZDwECQe3V3RL3Ng0FSVkA6GjQyqb
-         HpMtw6oJgqr1I9jVve8FPmVz9PkdBv5JmSd2vbuIvnZwiSHNWpgeavwvmIwiAU0wMT1W
-         u/gmFiCct5By4AkdllMqFcOYY4sDee7YK1713c+x36WqvHCFkRin0jl15a7GKW+cTFdA
-         e27Z6HrUcoiqQ6qYdC0rh2Av4LNF4EtwdtOQf/XFXIiyoQsAT4oR8yhhVAiTbLPqg6kw
-         tfvg==
+        bh=Jg2DXeExyTjxKh2CZvzBfUvDcG+bUlAXqc+mHREnOUg=;
+        b=clnLyZXxuF316s0SxDjI1zeFM18RN328RHKoTbbPQqlwNKfTa1X22Qlfh2Ba3dkVnh
+         VRSSRrKBzBfkTz4hEQhYKPEwaEGVX71vZmINaosFu2I56kGVmGb4SZiF0NtgSOe15JPF
+         flY0JWoagdZR5h7ZcRs3dpuxtPR7w7mRz1/bDogDWynCGIlHcucxCwSWI9AFBpR2ejqn
+         w+yPZNzjLAcx6zwr4Lb3gc1YhBOu1X5FMYL+X62Y5E1Z3oDW8t/4Ra4ETBCpuB8TG+P7
+         MbaUfBpXkD3gkPsX+moSzfG34dSK+YiwbmwXRqU38mWK+cVrRIj/qJViW7afEQUcHSSN
+         cwRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797120752; x=1797725552;
+        d=1e100.net; s=20260707; t=1797120870; x=1797725670;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7DX13vs5PJ4AD6G3JUBFdxpquQULfrXYwbkjgZkis/k=;
-        b=I+I0duidiOQ7FRvUwsLX9ceAPCTdr762l14MKSl44mIJt2zwUfhjkeYJjXcjLPDxst
-         5pcrZz+pNyX7h07/n+AAEIqmkyIvE6UPnTxNPCn1hWx0SEvEPeqOri33xB10YtQ4cF1T
-         dXj1NTxx7lOl4yz41krzVxumb9eHYpxUKxWI236bax1guM5641o8wgmkK1NtUD9phSrj
-         KNpI/Y0Ay7+WpV64zFKQh84GpWHL2BXXzC3pqf1AOnURzkL0Ji635eTYF/AGcg/dBo9c
-         D/BJohb9NWoUpH93zgh/RasmzeY9wZ2b2E5I0FngIkrwpxs8/wm7PUwUpuW0SrdL16w+
-         5jCw==
-X-Forwarded-Encrypted: i=1; AL+hErFbRs1urHSrhT1HBisESSNklOMDhSkycTrKcyfWiCNktll/Al30zcsputDFBsksqSc0YoLmcZMrEFMFAtaQ0g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHE9RCvScEgRgSEPKPKsaX7LJ8Kja7OlHGXVxZebY/WXTnxLLRl
-	XVgPmutRRAzGokEumcnIbEcHVNc84XDY6oNsiN/m33d5QobXiLZnT962Cn8ndEA3H3NDz1Iwg+X
-	5c8lh2xb8PvVckBUMOMF4pOiYy0E+tP8=
-X-Gm-Gg: AZFdTZerPdSABrji5WkTjw9DkguvjBtb9W+LF0H7XKnK8QbsMSnzXYqiVcM8EcwZSYT
-	lBSC/j84Gf/h2NN3q+W66F9XnfRH7PFpm2wT10UCX980BsZGzPIrlFtKDyWiGPuofYuodWWXZVA
-	BI3FdgrYax7VKG07/HHrPqNtAFJHEkIFzraoY6DNCHXE0Vep8KMaACc1Hi0pnZSyjvkuGYt16Rz
-	XiKsIBTyiQcMHWfc0ujDh/eoxSxQqyi3i64MjS6pyPHU+ysNzsddArV/b7cxhQB0QeoDp0XjJq7
-	a1Y4wIy7Rfz4JLKrTu/MwN3qScz5HbXZXHZqKkNqESEcbE6PGih83YvccdcQOLDddmK+iw2FrT8
-	BzOhYKSO8fJOPnC6vEqk/TAhonrHjbQFM8fDUbrVFDiXEm9wsgc2cFFkPJUw+gABO721+NKTW+H
-	j6FO2B4bkO3+ApihIUgr95+lFeie+CtFPWjI89hnXWndiwMxZcX5wz94Hd0CQpJQPRJ+zNKYylF
-	GYB8VYKByPt1bJTCKxtqv4fd/v+5hZvgjENWnBnqkTFkzbRJndFsEt2EQ9NEnowULNPMhKCAa+3
-	0JF1xVpRgPNkZA7bAvOhmFID28DAv7g=
-X-Received: by 2002:a05:6402:50d1:b0:6b4:2806:b057 with SMTP id
- 4fb4d7f45d1cf-6c36d212873mr1628861a12.35.1797120752172; Sat, 12 Dec 2026
- 16:12:32 -0800 (PST)
+        bh=Jg2DXeExyTjxKh2CZvzBfUvDcG+bUlAXqc+mHREnOUg=;
+        b=o0lkzXHnj7dVPsJRqgM606vf1UBB25ThEUp92gKKrJTCSnlT9vGq6Bf1wfB/EbhUP2
+         Aw3yYgyKqbJbJqj3m5562KXoAuERPJmorhZe/I0h4TZ/6uOg9Ywtzu4A0plmjMdMBvXb
+         LwKiv8lU5HIVKUVq3HXb2CAlp3kPxG7NtRCShPHbedSULhh5wp9rxxn8+GvQfEzNJjAi
+         5qBjpusFIizpi9AqSlfjsoUonD8uXeTpyVeeksY+NjwAdsxfNjdNOgVKhBDbRnisX0+N
+         afAfIfSil5+6kODfoqJ7JolCZwl0h9Bl0k6U4chU2U3NWAhfQFalIeCnQLP3MM4Y2WGC
+         X6mQ==
+X-Gm-Message-State: AB4q+uGxxv29vT4DPR9gLDFPfGfrbJg5LTUZaMrz1hd851OPkhsvtzX2
+	GTPwsjRn56SR2dudQhEZHwiXmRPUQu9KR6mGPKelumniT+Tj3VnSMCl5BjWe2ajeDpCoMB3QPRt
+	3JPb0QqrM7kWHHFHXVYwin4ag74qyTtU=
+X-Gm-Gg: AZFdTZdES8Hp7ptGpSZwbHJPIb8cShRxy4+Krpz0N+OuFLu20PZRVASLaUYiBPVzven
+	0dQ2OUSU4JupugIqV+9IBIdySJwcFWw4l1n55r4ou96GIMpyFPHJnYs9Do27WdNYI1Eg0Hyv4pW
+	x8IlROJxOMajLiyUGePJq8K0FQvELrHCTbiOdXw90fQnmi8M5HoTugDZpqGMJpDwfpWkLBeOVJM
+	NX0YZGHrCSBo3F92fzFebBoTYcuy7XpDBaZh+A8/EBqQInYQ2FVXFk+iP1+pqlc0T7H4v1HFMDO
+	5MEfWf9yQirpKHUT67mv4HhT5A4ZEJ1J8FNcnqyY5zCkuTr1R/mz1O89wkoca5hVBm2jioBky4Z
+	wRqUaK87hSYZ6q66cWD8V7RRLGGywJS8BOwggyDCu4XUGha20swmAkTq8AnAqvagUWSDXiVx92s
+	ZLpJ54j8kieMgC6M7/8I7xX6m82jCkxlhBsZd7cTu2IeDm8jNxKrZE58InWNGt2wSEUkbVeIJgN
+	YYt0mC5jupdm6fkOmDF7QgZUOvSHUJw0ssfuqyew7NuT3Xz7L7EF6bAKrtAN7rlyJksYXbfGr75
+	tG9E0KBI0DrHJ9ZXS1Q+BPiy+q1sSgHI
+X-Received: by 2002:a05:6402:1d4e:b0:6bb:3e3f:52ec with SMTP id
+ 4fb4d7f45d1cf-6c3c59f7756mr914444a12.22.1797120869823; Sat, 12 Dec 2026
+ 16:14:29 -0800 (PST)
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -107,87 +106,57 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212233710.415874-1-rosenp@gmail.com> <20261212233710.415874-3-rosenp@gmail.com>
- <sashiko-outbox-266124@kernel.org> <d22a2bad-8d4d-4e1b-9d00-afe54931cdf4@roeck-us.net>
-In-Reply-To: <d22a2bad-8d4d-4e1b-9d00-afe54931cdf4@roeck-us.net>
+References: <20261212233710.415874-1-rosenp@gmail.com> <20261212233710.415874-5-rosenp@gmail.com>
+ <sashiko-outbox-266125@kernel.org>
+In-Reply-To: <sashiko-outbox-266125@kernel.org>
 From: Rosen Penev <rosenp@gmail.com>
-Date: Sat, 12 Dec 2026 16:12:20 -0800
-X-Gm-Features: Aa3M54pVp6Ol-hyLFGjpeSqNeDlHPl5s0nG6kqWVpmTpk62-8qLWorioJycyWkg
-Message-ID: <CAKxU2N8GS6a2xXygugTZdtVHboA8po-y1k9tE=YodE0fx2jdeQ@mail.gmail.com>
-Subject: Re: [PATCH v6 2/6] watchdog: booke_wdt: report resets forced by the watchdog
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: sashiko-reviews@lists.linux.dev, linux-watchdog@vger.kernel.org
+Date: Sat, 12 Dec 2026 16:14:18 -0800
+X-Gm-Features: Aa3M54o1ebFmpxgv1m6rxWytc9d0kS1QVn51tbk9nncUdMnSLE1avx70QR25xfY
+Message-ID: <CAKxU2N82QoWn74UN9pzKDZU0efGF9ac4bm2Ncan2hBmBTmb4KA@mail.gmail.com>
+Subject: Re: [PATCH v6 4/6] watchdog: booke_wdt: wait for the other CPUs to
+ update the watchdog
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-watchdog@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 12, 2026 at 4:10=E2=80=AFPM Guenter Roeck <linux@roeck-us.net> =
-wrote:
+On Sat, Dec 12, 2026 at 3:44=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
-> On 12/12/26 15:44, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [Low] watchdog: booke_wdt: booke_wdt_init() misses offline or onlinin=
-g
-> >    CPUs
-> > --
-> >
-> > commit 95c8a9fad048f86efb31cf57de5effc56507b9e8
-> > Author: Rosen Penev <rosenp@gmail.com>
-> >
-> > watchdog: booke_wdt: report resets forced by the watchdog
-> >
-> > This commit reads and clears TSR[WRS] across all CPUs during
-> > booke_wdt_init() on non-Book3E-64 systems so the driver can report
-> > watchdog-induced resets via WDIOF_CARDRESET.
-> >
-> >> diff --git a/drivers/watchdog/booke_wdt.c b/drivers/watchdog/booke_wdt=
-.c
-> >> index 993e811ff9d25..e9f049b2a883d 100644
-> >> --- a/drivers/watchdog/booke_wdt.c
-> >> +++ b/drivers/watchdog/booke_wdt.c
-> >
-> > [ ... ]
-> >
-> >> @@ -246,6 +261,20 @@ static int __init booke_wdt_init(void)
-> >>
-> >>      pr_info("powerpc book-e watchdog driver loaded\n");
-> >>      booke_wdt_info.firmware_version =3D cur_cpu_spec->pvr_value;
-> >> +
-> >> +    /*
-> >> +     * 64-bit Book3E clears TSR, and with it TSR[WRS], early during b=
-oot.
-> >> +     * TSR is per CPU, so check all of them.
-> >> +     */
-> >> +    if (!IS_ENABLED(CONFIG_PPC_BOOK3E_64)) {
-> >> +            bool reset =3D false;
-> >> +
-> >> +            booke_wdt_info.options |=3D WDIOF_CARDRESET;
-> >> +            on_each_cpu(__booke_wdt_clear_reset, &reset, 1);
-> >> +            if (reset)
-> >> +                    booke_wdt_dev.bootstatus =3D WDIOF_CARDRESET;
-> >> +    }
-> >
-> > [Severity: Low]
-> > Can on_each_cpu() here miss CPUs that are offline or coming online
-> > concurrently?
-> >
-> > on_each_cpu() targets only currently online CPUs and does not serialize
-> > against CPU hotplug, so a secondary CPU offline at boot (for example wi=
-th
-> > maxcpus=3D1) is skipped.  In arch/powerpc/kernel/time.c,
-> > start_cpu_decrementer() leaves TSR[WRS] untouched on secondary bringup.
-> >
-> > If only that skipped CPU recorded the watchdog reset, bootstatus misses
-> > WDIOF_CARDRESET on this boot.  Because TSR[WRS] persists across normal
-> > reboots, leaving it uncleared can also report a stale WDIOF_CARDRESET
-> > after a later clean reboot once that CPU comes online.
-> >
-> Nothing is perfect. Unless you have an idea how to resolve this, feel
-> free to ignore.
-Suggestion given was to implement cpuhp_setup_state which it did not
-want to do to avoid growing the series.
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] watchdog: booke_wdt: missing Fixes trailers for non-waiting
+>   on_each_cpu()
+> --
 >
-> Thanks,
-> Guenter
+> commit d592d6800c8d91ed16b99bde557484d4047a48a9
+> Author: Rosen Penev <rosenp@gmail.com>
 >
+> > watchdog: booke_wdt: wait for the other CPUs to update the watchdog
+> >
+> > The driver sets up, pings and stops the watchdog on all CPUs with
+> > on_each_cpu(), but does not wait for the other CPUs. When the module is
+> > unloaded, it can be freed while another CPU has yet to run the function
+> > that stops the watchdog there, and start, stop and timeout changes can
+> > return before every CPU has them.
+> >
+> > All callers can sleep, so wait for all CPUs.
+> >
+> > Signed-off-by: Rosen Penev <rosenp@gmail.com>
 >
+> [Severity: Low]
+> This fixes a module-unload use-after-free and incomplete cross-CPU watchd=
+og
+> updates from non-waiting on_each_cpu() calls.  Should this include Fixes:
+> tags for the commits that introduced them?
+>
+>   Fixes: f172ddc61ad7 ("[WATCHDOG] Fix booke_wdt.c on MPC85xx SMP system'=
+s")
+>   Fixes: fbdd7144cead ("powerpc/watchdog: Allow the Book-E driver to be c=
+ompiled as a module")
+>   Fixes: 6ae98ed186cb ("watchdog: Propagate Book E WDT period changes to =
+all cores")
+Should I resend just for this?
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212233710.41=
+5874-1-rosenp@gmail.com?part=3D4
