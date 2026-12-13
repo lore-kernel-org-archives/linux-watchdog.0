@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797153556;
-	b=w3XzEaGDbq1nAWEnFnm2jwuH9U/8Ar4smP8pgQxMGMR8ep51kK68u1fAVxL45L8PcJgp
-	 R662pv8zpf0MtPmbMAQ8h9IOp5/UXn8uRyO/xiZy56nHvpCHl17FI1SS3++oBbYgsOIha
-	 4XyYZx+EySixMfbTKP22WVSyoo2CJ3aEpC9a5l4HoE10jHtF2z+eLqt660u9NBW/4pXTc
-	 0Yea32kTM+0xlUu1wqxKMRFGdDNInW8gNyUMX8soiRViroY2bvOsx7CniJ7EiBKVNfDsl
-	 PpRfMRcPjOaJl7y7TO7EF1mI7TfLv9U9Rl0/QLp0Ge4xFc9upX2aoUs/8/kjr6M7tzA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797153556;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/1Nga5EpDV+DsUScDpO0L3ZsWw3aK8Z+qcPrCCzlOSc=;
-	b=iUkgAJJLE9mb8dAFJFDGlDPGnYzHj35EMa5n9vCuBtXvxjqehJz3eWTS45vw0eTuNhFX
-	 THN0jcTGf5COIk+GOZwYHWCIw6jr6ReLE3J8n6gFKmd5FB7ZecxapChzY2LMeUsSh+6H7
-	 PA2Wf6bQ+xARp1tKZYAEU1QIKn0aDFq65OBSHydEJIOBMp6U3NzzxRkudJ+w2dfM0UhPn
-	 uNKSKvevbbrJOd6UoEudZ7TVnqytVAbSb7WM+b26HOF/Gu47HeopnzUTAu/imqTWAlTFn
-	 ehhmvlMXSBYPxu98D5R/jFskdGVmO8GUb6uHFYJqME53b4rMROzOrHBN/Qm/6bUsATw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieUJ6Lyf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797154205;
+	b=mGyrSr3y9lCINCONBdbT3dBtxtwxa6e03E5EYkdoEPNwATVha9HeCz+h+4PyfNwn02hB
+	 4wYAUlyPfV4L1rOoTPi4aPGd2CTXh8w4QHM7FDWo4s0iWgBqdDnHyGLKuaUhIqusvDPU7
+	 1JEsOiksHjJAe8Jlb0PW8G84IEyBqnuSDAyC0LiSefYefTHFI+pxjLF2ggNzZeMZwTNmL
+	 SKY8DGq7sy5s/ZvzGzvt4mZGCQ/hYLmmkDuVIhMMz5NEwq1f3oOm6+lX13ov4l0zfAi6s
+	 RjlZmYOySDlvMSgHDoNCvJcHqi15PwA8Unu0VKdWXeB39uYAt8vtN+Utj/3H96aytiw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797154205;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=wIbZGUeAhGk6jyG6tnJ8RN/cQfG94rrrCWvcqCRYtag=;
+	b=m3doG7TfqquUuvPg6Vpc7imQPq197Nwg0rsYr3J+NfZ2oAYCe7sqELvDH1mrJxp2OyYu
+	 An7Pjc/BO0pjsuukogWYSvPepxoR9OZEWmHO8nFwvfUIJNTCTs3o6FKIDGwKfUL3zM++k
+	 EwRG/p1pAYoWyfeDaqkLxUkCv78nqCzUM7fPHoLU4ETfmohqiWjCcCkVVUtO0iIWgitIr
+	 WVYT7xWzpfSCjUEhkk24BZoY13ZgD86FqN2PjornsVnfBwPM+KibVGH11cJkoqpzJhN6t
+	 WkEhSp+NTRUdcyEjNyMVfLBAyb6WNCChhzufZ1WN30EPU3Stnafaysdc7PYLokgy1Ig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2ba9hKU;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB5D606A330;
-	Sun, 13 Dec 2026 09:19:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE3B606A31D;
+	Sun, 13 Dec 2026 09:30:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieUJ6Lyf
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797153555;
-	b=IhypJhFcT5lsBkz/hUc3xBux4g2R+6LEyeS9jVPmnwUu0jgk5Bq6YbhoBbD84swojHyT
-	 4GoLLF+9eZmItaUShIyIjfbL0QY7jb2YyYNoi0SoeGLUpkLyt/uBa7+dlwUuQ/3Lu4S1a
-	 V7S2+HHI7bwemr4zmFKiezIhg/+PL5x7NKi+Y/V/aU8qfjUc5OWkjpoB3ATNjnzANC22l
-	 8ga1K0m/YMENzcrL9nR1ti6OZDkGt0NrHD9q3Oj80B9fJQYxno8ZltfX8ScFPFlX3Atu/
-	 5bk+uPYOGchyHvE6BytYWaJTETuMghBvykSLY64ALjfbOEpNJLMI79YO2EW4A9x5/zA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797153555;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/1Nga5EpDV+DsUScDpO0L3ZsWw3aK8Z+qcPrCCzlOSc=;
-	b=3AUDueIsLMz+KrQNw9c4nPAOBSd6LiE4+Jm9Uj7xfkAaLZjS9451XeDpwxx47FyDgUJt
-	 8akwfJFGQCf9QRvrHxzFTilp0fwG90wbnEYHIKS8fjNGLmxZsk0ldhNtYM8xAaCvT1OIC
-	 uAxpQy1Rt2UvPgCuB7gohxwZqV7XAo7MJePGxMKYLnMTUa7UeXU4l3LgNaEcBEBD0KHfd
-	 XJD7kwkFI7va/lhh7FOX+rRQlxDohpfq6dlMr5+eQOwKESMGkHNsY2jlp5w2N1DcnbgFS
-	 ZYCz6c/N+gFk1zaNcJ6rbXFfoBJplg7ci03HkIEXcwsMsM9nZtPi1ZOHQkDK9XWCCHQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 54D691F01566;
-	Sun, 13 Dec 2026 09:19:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2ba9hKU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F179B1F00936;
+	Sun, 13 Dec 2026 09:30:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797153555;
-	bh=/1Nga5EpDV+DsUScDpO0L3ZsWw3aK8Z+qcPrCCzlOSc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ieUJ6LyfZjlhTNXF/oawNac4tg88UYv5T5FZyOX/0s71jLDEbdBEcmJoTpy9uqxJk
-	 KV83igj5c88R5pbeg39Z6xFiYMMybpXpyZJQTjvGYQtBeGVLJW2z3EhU140HIwNgdY
-	 spglyEXSK3oXVt9UjbbkaOkXOzj0FIXi6VC8uqpSIygCwJhi5mXO0ulSO3eh7xix85
-	 QOqYbLmMRT27ZFY7J1kj4RO9hfRMw6YrTfVYW2+K+iyT9pVEw09yD6de2y+YGPCPVI
-	 oTw7Sg45+H6yAtCkr4JKKMIaJcok0BKs4vejFbYp7Y5Z85MqbtdR3GW2oBjJ2eKdoR
-	 hn8fzlHljSJ6g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D41065340D;
-	Sun, 13 Dec 2026 09:19:14 +0000 (UTC)
-From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
-Date: Sun, 13 Dec 2026 09:19:12 +0000
-Subject: [PATCH v3 1/2] dt-bindings: watchdog: gpio: Describe enable GPIOs
+	s=k20260515; t=1797154205;
+	bh=wIbZGUeAhGk6jyG6tnJ8RN/cQfG94rrrCWvcqCRYtag=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=j2ba9hKUulH9RWGuFkTT9MgDPW5iBnVfbewh4I1fZ3X7PcV+n2h9GymBgphNeiySq
+	 z8CWjDv47QBZYRHk2xMhW5ch2/e2i0DFrhU7A33Zm5VkFYXz1ok6HxaJqHIQyY/MG5
+	 cbe25xVnxe0axECGhu/0x2PFo7Zo0LCHONcoz37S/HyQu+WV2lGMKcjx/xLLFb48HV
+	 Vqnzj/NVF7QNYqZbo4BiQFRf3PU5z6CP7wlVPj+f+FmomlzwBv+mz5U0JEXRXY8+eu
+	 YxOJXxXhcEa4lDmaTWquHQNRV+FnPZQdv6kNoo7Mud4Bd/upfaoD+wiG0fnF6U0vdm
+	 N8LOQuMmxXXEQ==
+Message-ID: <sashiko-outbox-266562@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/2] watchdog: gpio: Support enable GPIOs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anatoliy Oleinikov" <admin@wizle.tech>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213-gpio-wdt-enable-gpios-v3-2-bed05f98a94c@wizle.tech>
+References: <20261213-gpio-wdt-enable-gpios-v3-0-bed05f98a94c@wizle.tech>
+ <20261213-gpio-wdt-enable-gpios-v3-2-bed05f98a94c@wizle.tech>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -82,115 +60,133 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-gpio-wdt-enable-gpios-v3-1-bed05f98a94c@wizle.tech>
-References: <20261213-gpio-wdt-enable-gpios-v3-0-bed05f98a94c@wizle.tech>
-In-Reply-To: <20261213-gpio-wdt-enable-gpios-v3-0-bed05f98a94c@wizle.tech>
-To: Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Wim Van Sebroeck <wim@linux-watchdog.org>, 
- Guenter Roeck <linux@roeck-us.net>, Robert Marko <robert.marko@sartura.hr>
-Cc: Bartosz Golaszewski <brgl@bgdev.pl>, linux-gpio@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org, 
- Anatoliy Oleinikov <admin@wizle.tech>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797153553; l=2781;
- i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
- bh=jBQ512czid3QjTRAq9aefRL+Qy2ow3Iea9igclMydYQ=;
- b=ikUzhVAOTno9118/bFQpgEVgr0ojcHocfg0nk3XjPHakeRTrLclvsgIuu4WDCf3TOExwABY3t
- OC/EYXHLsQeDV/Geap/0PU1xqwUjHOVIUyWgn6DNraEAoR+e6nLWyxg
-X-Developer-Key: i=admin@wizle.tech; a=ed25519;
- pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
-X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
- auth_id=1720
-X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
-Reply-To: admin@wizle.tech
-Content-Transfer-Encoding: 7bit
+Date: Sun, 13 Dec 2026 09:30:04 +0000
 
-From: Anatoliy Oleinikov <admin@wizle.tech>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] watchdog: gpio: gpio_wdt_start() leaves enable-gpios deasserted
+- [Medium] watchdog: gpio: gpio_wdt_probe() disarms bootloader-enabled
+  watchdogs
+- [Low] watchdog: gpio: gpio_wdt_ping() reconfigures enable-gpios on
+  every ping
+--
 
-Some boards gate the reset output of a GPIO-fed watchdog with GPIOs: it
-resets the system only while those lines are asserted. The TPV706 on
-the TP-Link SG2218 switch needs two active-low lines.
+commit c4c24681d560a9e7a9caf29e5f76cc7a55c3448b
+Author: Anatoliy Oleinikov <admin@wizle.tech>
 
-Describe them as enable-gpios. They have to stay deasserted until the
-watchdog is fed, so a gpio-hog cannot drive them.
+watchdog: gpio: Support enable GPIOs
 
-The common GPIO consumer schema allows a single enable GPIO; allow two
-for linux,wdt-gpio, as it allows more reset GPIOs for mmc-pwrseq-simple.
+This commit adds optional enable-gpios support to the GPIO watchdog
+driver, asserting them from ping() and deasserting them in stop() under
+a new mutex.
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
----
- .../devicetree/bindings/gpio/gpio-consumer-common.yaml | 18 +++++++++++++++++-
- .../devicetree/bindings/watchdog/linux,wdt-gpio.yaml   |  8 ++++++++
- 2 files changed, 25 insertions(+), 1 deletion(-)
+> diff --git a/drivers/watchdog/gpio_wdt.c b/drivers/watchdog/gpio_wdt.c
+> index 4f4f9e9a70312..b31fe903adf4c 100644
+> --- a/drivers/watchdog/gpio_wdt.c
+> +++ b/drivers/watchdog/gpio_wdt.c
 
-diff --git a/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml b/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml
-index fa0148758b4b..3be0412ed230 100644
---- a/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml
-+++ b/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml
-@@ -18,7 +18,6 @@ select: true
- 
- properties:
-   enable-gpios:
--    maxItems: 1
-     description:
-       GPIO connected to the enable control pin.
- 
-@@ -60,5 +59,22 @@ allOf:
-       properties:
-         reset-gpios:
-           maxItems: 1
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - linux,wdt-gpio
-+      required:
-+        - compatible
-+    then:
-+      properties:
-+        enable-gpios:
-+          minItems: 1
-+          maxItems: 2
-+    else:
-+      properties:
-+        enable-gpios:
-+          maxItems: 1
- 
- additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml b/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
-index ae85f1b39206..c56f2f32d2be 100644
---- a/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
-+++ b/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
-@@ -18,6 +18,13 @@ properties:
-     description: gpio connection to WDT reset pin
-     maxItems: 1
- 
-+  enable-gpios:
-+    description:
-+      GPIOs that gate the reset output of the watchdog. It resets the system
-+      only while all of them are asserted.
-+    minItems: 1
-+    maxItems: 2
-+
-   hw_algo:
-     description: The algorithm used by the driver.
-     oneOf:
-@@ -73,6 +80,7 @@ examples:
-     watchdog {
-         compatible = "linux,wdt-gpio";
-         gpios = <&gpio3 9 GPIO_ACTIVE_LOW>;
-+        enable-gpios = <&gpio3 10 GPIO_ACTIVE_LOW>, <&gpio3 11 GPIO_ACTIVE_LOW>;
-         hw_algo = "toggle";
-         hw_margin_ms = <100000>;
-         hw-min-interval-ms = <1600>;
+[ ... ]
 
--- 
-2.39.5
+> @@ -64,19 +83,38 @@ static int gpio_wdt_ping(struct watchdog_device *wdd)
+>  		gpiod_set_value_cansleep(priv->gpiod, 0);
+>  		break;
+>  	}
+> -	return 0;
+> +}
+> +
+> +static int gpio_wdt_ping(struct watchdog_device *wdd)
+> +{
+> +	struct gpio_wdt_priv *priv =3D watchdog_get_drvdata(wdd);
+> +
+> +	guard(mutex)(&priv->lock);
+> +
+> +	/* The reboot notifier may have stopped the watchdog under a pending pi=
+ng */
+> +	if (!priv->running)
+> +		return 0;
+> +
+> +	gpio_wdt_feed(priv);
+> +
+> +	/* Enable the watchdog only from a ping of the core, which goes on feed=
+ing it */
+> +	return gpio_wdt_set_enable(priv, 1);
+>  }
 
+[Severity: Low]
+Does gpio_wdt_ping() need to reconfigure enable-gpios on every keepalive
+ping?
 
+gpio_wdt_set_enable() calls gpiod_direction_output() on every line,
+which re-runs direction and pinconf setup inside the global SCHED_FIFO
+watchdogd kthread (costly on I2C/SPI/MDIO GPIO expanders) and
+unconditionally emits GPIO_V2_LINE_CHANGED_CONFIG events to any
+userspace chardev lineinfo watchers.
+
+Tracking whether the enable lines are already asserted in
+struct gpio_wdt_priv (and clearing it in gpio_wdt_stop()) would avoid
+redundant reconfiguration while still retrying if an earlier call
+failed.
+
+>  static int gpio_wdt_start(struct watchdog_device *wdd)
+>  {
+>  	struct gpio_wdt_priv *priv =3D watchdog_get_drvdata(wdd);
+> =20
+> +	guard(mutex)(&priv->lock);
+> +
+>  	priv->state =3D 0;
+>  	gpiod_direction_output(priv->gpiod, priv->state);
+> +	gpio_wdt_feed(priv);
+> +	priv->running =3D true;
+> =20
+>  	set_bit(WDOG_HW_RUNNING, &wdd->status);
+> =20
+> -	return gpio_wdt_ping(wdd);
+> +	return 0;
+>  }
+
+[Severity: High]
+Does leaving enable-gpios deasserted in gpio_wdt_start() leave the
+watchdog disarmed when started from userspace?
+
+Opening /dev/watchdog or issuing WDIOS_ENABLECARD calls ops->start()
+without ops->ping().  When timeout * 1000 <=3D max_hw_heartbeat_ms,
+watchdog_need_worker() schedules no kernel ping, so enable-gpios stay
+deasserted if userspace hangs before sending a keepalive.
+
+Even when the worker is scheduled, enable-gpios remain deasserted until
+the first ping and any GPIO error is lost to the caller.  Likewise, an
+always-running watchdog with watchdog.handle_boot_enabled=3D0 skips the
+initial ping in watchdog_cdev_register() and stays disarmed across boot.
+
+Separating probe-time setup from wdd->ops->start so ops->start asserts
+enable-gpios and propagates errors would keep the watchdog armed.
+
+[ ... ]
+
+> @@ -157,6 +206,13 @@ static int gpio_wdt_probe(struct platform_device *pd=
+ev)
+>  	if (IS_ERR(priv->gpiod))
+>  		return PTR_ERR(priv->gpiod);
+> =20
+> +	/* A watchdog taken over from the bootloader keeps its enable state */
+> +	priv->enable =3D devm_gpiod_get_array_optional(dev, "enable",
+> +						     adopt ? GPIOD_ASIS : GPIOD_OUT_LOW);
+> +	if (IS_ERR(priv->enable))
+> +		return dev_err_probe(dev, PTR_ERR(priv->enable),
+> +				     "failed to get enable-gpios\n");
+
+[Severity: Medium]
+Does passing adopt ? GPIOD_ASIS : GPIOD_OUT_LOW disarm a
+bootloader-enabled always-running watchdog?
+
+adopt is only set for toggle watchdogs with hw-min-interval-ms.  For
+other always-running watchdogs, devm_gpiod_get_array_optional() drives
+enable-gpios low during probe, leaving the board unprotected across
+deferred probe or deferred registration.
+
+Using priv->always_running ? GPIOD_ASIS : GPIOD_OUT_LOW would preserve
+the bootloader's enable state for all always-running watchdogs.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-gpio-wdt-e=
+nable-gpios-v3-0-bed05f98a94c@wizle.tech?part=3D2
