@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262620;
-	b=VqLfV/np4gMPpXHhRrwQsBNo0HfJaPsHdz6m0BEM166c5tZs/AT/rVgUMOrUe3VrjVd4
-	 bk4gMeQT9IR5ZDOHtTQRgL8ZLhlVdtB316EBW+eaJmJfj858pf6gH6FDHAmuxwkNOn3/4
-	 zJ1OSsFqVjQPuXf7+jCROtt/IFNCFDvdX1LLVIH0oNdhjzYtK3AbZ7GTvJFugdLdrgt6a
-	 dAYmEdjRT5F9UAkgA+ZMxiMlm9zvLhy2k0IwYjDMdFD3NRvX4R8dUTgpy6M2TmydxGDfG
-	 CXcvJObCQKl95+F7FJ7Joq8SHNKseydlB0DsxS4u7V4urLmJ8CqzbziNCLcVJw/AltQ==
+	t=1797264664;
+	b=dBwXaaN2m2GNFOeZNSFvAm9reW/TxcLZTTpUVuEO2HyFf1S3PtTfFecijAru7lUP+HeK
+	 JdJaneLr90x70u7cWNWCfahvtNB5WaQ/e/44tAwr0g/IPIFybFL9fuq9UIO1/rnc7jyUo
+	 g3jUmeCdWeHpLAAYX/eRkEVmemoJVdKjbnu85uUaXo0yevwTRjri0ad5XUzjkxoQ3l/dC
+	 2UlS7c6AOrzB4JO8IPaVa4SK+X5GtebaJ3OmZuxXGsb+DyMk5X97hf49UFQL3Y66V1GNx
+	 Fu6ZvUOZun+3xGNdoDjnGSKdzkGV0HnGZDhYP9vCw9X5zj0hkd/HQyO8P2M88+4RFEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264664;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,58 +15,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=D9G5GWHni4gxVGDEuAI/yIPx6Bg5yDdWvUW7eh7l5XY=;
-	b=qWFAUio1tSb6iQAkgudX3ViTsuGYHZE2UzFiYB+mVN8P99exgWFUm6OHTo44DmK21H3x
-	 15wOp228EdeNpKhc49gAtWosGN+VSm0tvaUEiLQegLHUUszcSirIzuM5rnEw429RN0668
-	 xUKXH/O0Hm9aBlZaYvDrAHVGiNX2XRgYvksIcmAIrSiPab3099efz4X/oreIBfb5hkzyT
-	 wb2pq86/Inaby1vrhkZ4idyDUHjmNHwF3TS0WC9N+JaQbzyUIUMnMbGBQzv9dJiRWP5xt
-	 anJfBRfnFVL6iDVRPITYqiKulWmtKvVPQBTfygZ8lPzAoEzZ4bn8lQnmT1Ppb5GQMmg==
+	bh=1pE0kixJRwE44hPnIKwN8aox1dUsnsOzzlAYcxPLYN8=;
+	b=wVoHMBqg7LF0sX5hsmpVsgjazXjitF20yEq+VTRbO+SmXoazKTXeYTURcZY7pntE6r3U
+	 EJX3YeBDGTmIr76r6UIfA/faaRns7pBiecLXBnV4JdpeDcyOqZUlBVaw6niCDltlvyJew
+	 4qd9EeaqybuPUKTY0mRP0llv+qALCIkGZMfCcFlXt0UqNN4ZyouuknXxtQ1nN7xtJCNMP
+	 +n3k8egWU/RwoEPmkcH6ETNmVGY4zykEXzmfldIB/9sK/tgRcsNTaMi74Y8aJc5MuJK7h
+	 nwBk9/17rOGX7KIqeL5QdCr6u1R/ehtO7jvCwJ0TrinIK4wrGH4Veij5932yRgXWb4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=p2K2flKT;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=aghQQNZD;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BAF9606A31D
-	for <linux-watchdog@vger.kernel.org>; Mon, 14 Dec 2026 15:37:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BAF9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD7D8606A329
+	for <linux-watchdog@vger.kernel.org>; Mon, 14 Dec 2026 16:11:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD7D8606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=p2K2flKT
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=aghQQNZD
+Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
 	by cmsmtp with ESMTPS
-	id d7NCxvJEFyb4Yd86mxg4wF; Mon, 14 Dec 2026 15:37:00 +0000
+	id cxELx1ZPHAR1id8dixOM89; Mon, 14 Dec 2026 16:11:02 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id d86lxAevudTimd86lxnkS2; Mon, 14 Dec 2026 15:36:59 +0000
-X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b200d1b
+	id d8dhx7u6FZHbud8dixOnvq; Mon, 14 Dec 2026 16:11:02 +0000
+X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b201516
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=EgahoUkMAAAA:8 a=mfdqiT_n8YJsQkGT5ugA:9 a=QEXdDO2ut3YA:10
- a=D2SkTF70-_n5gOfERQdM:22 a=KPbNTLLc3YvdawN95zVk:22
+ a=8AirrxEcAAAA:8 a=u0zq3j8nFBVBfGzLtFIA:9 a=QEXdDO2ut3YA:10
+ a=ST-jHhOKWsTCqRlWije3:22 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=D9G5GWHni4gxVGDEuAI/yIPx6Bg5yDdWvUW7eh7l5XY=; b=p2K2flKT2gq3
-	f2c92L7dEKqku3u8SnElbRJM1xX4XR1exsAhwtStr4+GoXOKchu1u+MgjMrZRs8pxGzgzqhsR9MWP
-	5z9KNzl0Q/ZamKgQho0sjPys85XbCCqoq5dI5AoeY2AwoSh00wllYOpwuMXvE0/Ql4GxPVHbtxdgo
-	QsMTUk/p4Q+32jqp6wy6ZA2zQ1o2daJ/qzkL7+dQu2GZIv/FX8AXOOx1GtGo673u0xcTPMBJp70sR
-	ObnVU1xcXHPFByZY6RVM4kq8alh0/+QVJUtEWoy5Rxr9m7NRFlFEepLCkpwKH6noakFHKyX2reZn9
-	DJEyU1kBFMTxMfznoubX/A==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:38952)
+	List-Archive; bh=1pE0kixJRwE44hPnIKwN8aox1dUsnsOzzlAYcxPLYN8=; b=aghQQNZDFYrx
+	76mloFmrlW40EOZwIS52X8wLspWvOSLg7NBNVd0asyU3riHco/Hn+vBdaZMHNYfzeDovSbqfos66c
+	9O9i6bvcPwXdvlLHr5cHybvOzpm2qvEWhGDvNgURemCfD6e5lAtpd1r1f0z833s0StUlmi2IpVmi8
+	XyY4BwSj7NWDlJvr6ll+hLBKUxs8z7pe8zhKd9XWHBfq+1OFgpnrkD46ItZZgT50eFGNj+w9cjJhi
+	MWzG14pzNQ6HIa5qILVAetjPEzeulczQHabai0M8uPI13vXO2eSPeUamquaEAFPCTrc0xiuvnBhoa
+	rtPumIDoi4cMOQkdri64GA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34652)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xd86l-00000001uy4-0cLC;
-	Mon, 14 Dec 2026 21:06:59 +0530
-Message-ID: <44901d30-1fdb-43a8-aede-c505e18ce67b@roeck-us.net>
-Date: Mon, 14 Dec 2026 07:36:58 -0800
+	id 1xd8dh-00000002BzT-2tJG;
+	Mon, 14 Dec 2026 21:41:01 +0530
+Message-ID: <44d353df-6378-41ff-a504-3534dea570a4@roeck-us.net>
+Date: Mon, 14 Dec 2026 08:11:00 -0800
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -77,15 +77,11 @@ List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] watchdog: aspeed: bound the pretimeout before scaling
- it
-To: Guanglei Zhu <zhugl3@xiaopeng.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>
-Cc: linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org,
- Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
- Liu Chao <liuc63@xiaopeng.com>
-References: <20261211101656.1859897-1-zhugl3@xiaopeng.com>
- <20261214084556.59287-1-zhugl3@xiaopeng.com>
+Subject: Re: [PATCH] watchdog: imx2_wdt: Allow deferred probe
+To: sashiko-reviews@lists.linux.dev, Stefan Ghetu <stefan.ghetu@nxp.com>
+Cc: linux-watchdog@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
+References: <20261214092625.1991339-1-stefan.ghetu@nxp.com>
+ <sashiko-outbox-268193@kernel.org>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -131,7 +127,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261214084556.59287-1-zhugl3@xiaopeng.com>
+In-Reply-To: <sashiko-outbox-268193@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -142,53 +138,100 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xd86l-00000001uy4-0cLC
+X-Exim-ID: 1xd8dh-00000002BzT-2tJG
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:38952
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:34652
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 6
+X-Email-Count: 19
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfGbwaiJ7KvF7wyLk2v9NS6qnwrW1TdXDsw822LLtdtb3NBNdYwMg+XKEjHBVorKziZ+o9BMMM9VUePVQkEBQNo94npekzhGhU5Cib/EjglJG2aVVKjuc
- //ZHVr3YB5ncdYhbvJHF+zBzenjwNCDZyb5zO6ctzVZLlqpaT7g5mpsBQL5q0lmcnfH+4iTGY+cR6Z/QRV+N3dbXWqAxhb3v3xCZxv0ZY7X8RfDVPKH4caLv
+X-CMAE-Envelope: MS4xfF8FVK3mzUhIKCGqXNOM6KQPPgtcH3J3AIZ9CSuD+mtrsSTDp7b23g2i75xFmBJVMEXuEu0vPIZV9ya1SmS88uADXHNm7rzzoj4+fcnLDYMQbnW9ko0P
+ Fq5U0A6UocRUHqanpfnefmRnlGhQZGmKJOdZCb6jPDR1EM2f8sk94TK7ZEyJsYvyQ23BKbEWit5P/NKbKZbTloncSV8IiRm6DjFfxg64Ld1+uFsdDf5zmSlx
 
-On 12/14/26 00:45, Guanglei Zhu wrote:
-> The driver stores the pretimeout of the watchdog in the interrupt field
-> of the control register as a number of 1MHz ticks:
+On 12/14/26 01:37, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] watchdog: imx2_wdt Fixes tag cites wrapper commit 1cb9204cc6e2
+> - [Low] watchdog: imx2_wdt_probe() logs spurious dev_err() on
+>    -EPROBE_DEFER
+> --
 > 
->      u32 actual = pretimeout * WDT_RATE_1MHZ;
->      ...
->      wdt->ctrl |= ((actual << s) & m) | WDT_CTRL_WDT_INTR;
+> commit b87b92e9e8f4d6fad1c0490c285ef40029374c9e
+> Author: Alice Guo <alice.guo@nxp.com>
 > 
-> The field is narrower than the register: 20 bits on the AST2500 and 22
-> bits on the AST2600 and the AST2700.  The pretimeout comes from user
-> space, and the core only checks that it stays below the timeout of the
-> watchdog.  The timeout itself may be as large as UINT_MAX / 1000 seconds,
-> because the driver advertises max_hw_heartbeat_ms.
+>> watchdog: imx2_wdt: Allow deferred probe
+>>
+>> The driver is registered with module_platform_driver_probe(), which
+>> tries to probe the device only once at registration time and discards
+>> the probe function afterwards. If a resource such as the watchdog
+>> clock is not yet available, devm_clk_get() returns -EPROBE_DEFER and
+>> the device is never probed again.
+>>
+>> This is seen on i.MX8MQ when the CCM clock driver is probed after the
+>> watchdog driver, leaving the system without a watchdog.
+>>
+>> Switch to module_platform_driver() and drop the __init annotation from
+>> the probe function so that deferred probing works.
+>>
+>> Fixes: 1cb9204cc6e2 ("watchdog: convert drivers/watchdog/* to use module_platform_driver_probe")
+>> Signed-off-by: Alice Guo <alice.guo@nxp.com>
+>> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
 > 
-> A pretimeout that does not fit the field is truncated by the shift and
-> the mask.  On the AST2500 any value of 2 seconds or more programs a
-> threshold below 1.05 seconds, while wdd->pretimeout still reports the
-> value that was asked for, so the interrupt fires much earlier than the
-> user asked for.
+> [Severity: Low]
+> Should the Fixes tag point to bb2fd8a844d3 ("watchdog: Driver for the
+> watchdog timer on Freescale IMX2 (and later) processors.") instead?
 > 
-> Reject a pretimeout that the field cannot hold, as the watchdog API
-> expects, instead of programming a truncated threshold.
+> Commit 1cb9204cc6e2 ("watchdog: convert drivers/watchdog/* to use
+> module_platform_driver_probe") only replaced manual module_init() and
+> module_exit() wrappers around platform_driver_probe().  The __init
+> annotation and platform_driver_probe() registration that prevent deferred
+> probing were already present from the original driver commit.
 > 
-> Fixes: 9ec0b7e06835 ("watchdog: aspeed: Enable pre-timeout interrupt")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
-> ---
->   drivers/watchdog/aspeed_wdt.c | 14 +++++++++++++-
+>> diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
+>> index f3655f2a391cc..17444a632df9e 100644
+>> --- a/drivers/watchdog/imx2_wdt.c
+>> +++ b/drivers/watchdog/imx2_wdt.c
 > 
-> Changes since v1, which was applied with a Fixes tag:
+> [ ... ]
 > 
-
-It was applied, and is in the upstream kernel. Please send a new patch
-on top of the latest upstream kernel.
+>> @@ -475,6 +475,7 @@ static const struct of_device_id imx2_wdt_dt_ids[] = {
+>>   MODULE_DEVICE_TABLE(of, imx2_wdt_dt_ids);
+>>   
+>>   static struct platform_driver imx2_wdt_driver = {
+>> +	.probe		= imx2_wdt_probe,
+>>   	.shutdown	= imx2_wdt_shutdown,
+>>   	.driver		= {
+>>   		.name	= DRIVER_NAME,
+>> @@ -483,7 +484,7 @@ static struct platform_driver imx2_wdt_driver = {
+>>   	},
+>>   };
+>>   
+>> -module_platform_driver_probe(imx2_wdt_driver, imx2_wdt_probe);
+>> +module_platform_driver(imx2_wdt_driver);
+> 
+> [Severity: Low]
+> With deferred probing enabled, will imx2_wdt_probe() now log a spurious
+> error whenever devm_clk_get() returns -EPROBE_DEFER?
+> 
+> drivers/watchdog/imx2_wdt.c:imx2_wdt_probe() {
+> 	...
+> 	wdev->clk = devm_clk_get(dev, NULL);
+> 	if (IS_ERR(wdev->clk)) {
+> 		dev_err(dev, "can't get Watchdog clock\n");
+> 		return PTR_ERR(wdev->clk);
+> 	}
+> 	...
+> }
+> 
+> Each deferred probe attempt during a normal boot will print a misleading
+> error message and leave the deferral reason out of
+> /sys/kernel/debug/devices_deferred.  Using dev_err_probe() here would
+> suppress the log on -EPROBE_DEFER and record the deferral reason.
+> 
+I agree with Sashiko. Please fix.
 
 Thanks,
 Guenter
