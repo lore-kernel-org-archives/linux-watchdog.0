@@ -1,71 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273234;
-	b=kHcOBJRF8Xq8QsiHb5L40Blo/33zGeH42zua4uVHQwwpDYrJ9FIRVAsUWbw8P1EADGMy
-	 fzqSxApfG4Z/58An5NGeX+L2+mk3+KTP2iqkIC06ZoaUDlatBUnUoZ+2fEJbJl0AUAH7J
-	 1dtg292id+6FqdsLPwQY9c3fUKJlYC0wH1Nbu+5tV1QS//7iFN6zr3qXYUocHAYN0VMn0
-	 RtRz6tuDeeagN8irc291VsvJlaiDbCKeeQwkCONokjwMNvjVeqcL9wiwmrOhqQ7fv+Ze/
-	 nvWEejere5OgcClQRC2ebcZCX/QafcsWrO1jYvHs2TlYq+8lDU5ESOWrb51J6c68ysw==
+	t=1797274792;
+	b=OU0mOC8KSg8fkXAWU8yeHnrKhmY5e87jLcJJ8GzRgXz2ItbzRjSLBlKI/PFvmJIL0GF1
+	 mnqMhv5309lRxpiEj7vEkjzzlSIT1fA3hqMqnN/OTORwLIaEqtsSJAdOaTGPK+we9gh7D
+	 UL3LIPDjCKliEhdQvu6ByMRwBGFARaCkNiU7wj5FfPelm1Sf2LCgn1jOeJC3A59dJsb13
+	 5/Zdjl/hsBySKz6m70se0Dx4pGolU1ZMwSC/RWgpGZ2NrXP2AhmIf43cIoLbxFU7ZzUai
+	 b+XV0B0Xd3aQzxHJndyWeegY42aWGBslakfDlFJ1ABkYTko/1aehyPBCprYQvet7b5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274792;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=Sk01f3X45Wt+Gq4vhbtftQ/OxXEq8Onx/l/yENPcO7s=;
-	b=rf6agC6NHQqarsHKWfMNsqtP0IHJNJu1sIrmWa/Etv29K4qXQROC65RBSw0ovX9X07+l
-	 EGO9bDfrR08S8x+4Riw4/nKN/LwmC/hz2m2HZt8Ld84E93wtzYo3PJWIzQGCa1FWs+rui
-	 1ECN776dMENKD65Aj3kW2P3dcJCVPlI4ClEZcAoH9HrWiWnv9vgoWeRl1kHkFykr0HyXa
-	 DvA3OHqTlYqdY+rKESlc79U9N+HlYxVGdwP+Wg/7b6Kd0TdbGoLxKqXFfXwCot80yFt1a
-	 3Bb+33Opvn9/kMPNm+CjThcprn2MXHJcHzQvmHm+xke0pcwjoxhChwvxOvD+NBU4A5w==
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=uQFw8uFf/jsrWXhyZmsdCv3ILSkgmtJgbBjYNJF6vuc=;
+	b=PCOWnGkoxtJJ+/bK29vtZq7nsX/jTRER7IuvEdw32ALzqBz3D8II7jbLNJfrNL219XWl
+	 5VOIKR04/F41SOyj4kg/KtQVND4c3k/gNsBSdptKodDcSejRgIs/SxW3r1AncTR6CBnd4
+	 I5DPtN7EQEDg1fXdTbDc9nxUeuR+CzsZ1irNULR3wnUFoI4kyGJvQtPEPiRfa0559oIGC
+	 rv74lx1m8WnJSqubUcttQWT/2lw1XDqqNeGafOxMaCXnJH6PMB448AsjsIo9RXKRdqukV
+	 OamywUud/Bis4IZuwa5pC3gVuT74Cod7V1W/FqcEml0nPCocRpawi53asHfKGyNSdqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vhnl336s;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=2kXTPElL;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA451606A32C
-	for <linux-watchdog@vger.kernel.org>; Mon, 14 Dec 2026 18:33:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA451606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0823606A31F
+	for <linux-watchdog@vger.kernel.org>; Mon, 14 Dec 2026 18:59:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0823606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vhnl336s
-Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=2kXTPElL
+Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
 	by cmsmtp with ESMTPS
-	id d8T5xInGdOOJndArqxwnig; Mon, 14 Dec 2026 18:33:47 +0000
+	id d8XQxlwTiV16IdBH4xguvR; Mon, 14 Dec 2026 18:59:50 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id dArqxt1ZKI1BWdArqxMYfZ; Mon, 14 Dec 2026 18:33:46 +0000
-X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b20368a
+	id dBH4xDRdKZHbudBH4xSk1r; Mon, 14 Dec 2026 18:59:50 +0000
+X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b203ca6
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=zp5_6hBBy9gfZSpMn64A:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=xhYYFxbCAAAA:8
+ a=09brT-drh8anoSg3FrgA:9 a=CjuIK1q_8ugA:10 a=Rg6463XBLwNuYgV4He63:22
+ a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=Sk01f3X45Wt+Gq4vhbtftQ/OxXEq8Onx/l/yENPcO7s=; b=vhnl336sNknO
-	0m7NVm1BG2L0B2rRWK2wTLEFa0aoUDlMKBYk3I23MAZ7sah+UGonKT/4Dx+htA4/jl5bFgtxNut7a
-	mH1iV3FWsAwA+WXpD8YorrbNcUvgY1PBLS/v1R3rsqUmTlpZqjW5eUlBkR/OHcsMBEDTTan6bUYfH
-	ApyxQ7BsXdvwxxhDvP2COl9LgN3J6qeDQhRKd14JtBTFvcAFwx1eDrh0yyEbZGzI6xp809zbzBrkV
-	OkJOJmjv0vXSYQwbDpjpmu+MrAY3PGwH7SDKTYJ9UEiCTgqO+43rioBQG8EhzcQEOxwyzNgqC1vtp
-	gkzmjzZzr53y6FTi2q5m8g==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:37050)
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=uQFw8uFf/jsrWXhyZmsdCv3ILSkgmtJgbBjYNJF6vuc=; b=2kXTPElLa1S/s3Gc4WPG/2fDSw
+	faHFAxGozPG8DYOgIydsBJ4qGsYGgjM1mpJ9QY+g7t1Njj68USMccmTXPaIFbA13/GpjlF8PTEzFG
+	v1cPloVuCRjAEAgISFlEVQ1CYOa7f8uEWOSVWuy0CVEvS49eCkz2nkrz3yypTQ0yn4/ex4xA5E+J9
+	VR7SQMFoHo1/Xi0+ZCIkrbfvrQ0v6tjTUBTYL8K/WTTnUs/fDAS7mjgLSAU88cmflV17ZhMadViNm
+	vQW7ISnCFfsiy1Nl4Obs6SUTtEOYXL5kLa44GMpZ905Jy+TsYMk93cNxL35iyTaQ6n6c5kzi9NT/V
+	bIX4iBkw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:48286 helo=server.roeck-us.net)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xdArp-00000003HY5-480Y;
-	Tue, 15 Dec 2026 00:03:46 +0530
-Message-ID: <67048da5-16e1-4133-a7e2-c07a79f1769f@roeck-us.net>
-Date: Mon, 14 Dec 2026 10:33:44 -0800
+	id 1xdBH3-00000003W2Z-3yKL;
+	Tue, 15 Dec 2026 00:29:50 +0530
+Date: Mon, 14 Dec 2026 10:59:49 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Kazuki Shimizu <kazubu@jtime.net>
+Cc: Sander Vanheule <sander@svanheule.net>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] watchdog: realtek_otto: do not sleep in the restart
+ handler
+Message-ID: <e0875021-a03d-459a-8346-42ccac6bf317@roeck-us.net>
+References: <20261214153511.874938-1-kazubu@jtime.net>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -75,64 +84,9 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 5/5] watchdog: w83627hf_wdt: Add minute mode counting
-To: Paul Louvel <paul.louvel@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>
-Cc: Tzung-Bi Shih <tzungbi@kernel.org>, linux-watchdog@vger.kernel.org,
- linux-kernel@vger.kernel.org, Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-References: <20261020-w83627hf_wdt-improvements-v5-0-90b226684fc7@bootlin.com>
- <20261020-w83627hf_wdt-improvements-v5-5-90b226684fc7@bootlin.com>
- <865349b3-77a5-406e-96e6-f8187ae112ad@roeck-us.net>
- <DNKIOMKAAJIK.1TPD4UJV37E4K@bootlin.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <DNKIOMKAAJIK.1TPD4UJV37E4K@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214153511.874938-1-kazubu@jtime.net>
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - vger.kernel.org
@@ -141,66 +95,43 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xdArp-00000003HY5-480Y
+X-Exim-ID: 1xdBH3-00000003W2Z-3yKL
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:37050
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:48286
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 38
+X-Email-Count: 44
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfLBKABVrb5TTJuJvS8JtIyyEP6DTv9C7dvmzqgldcQ4NdXdsMIomoVIBbq7CLT5/T69XpcPxN4DjpS9ffQ0DpmXE/NvJ1FPSc4IrSu08qfRPKwjfLc/W
- rFnQ5HgPzpTDMkkpnACO8kaSQ/kRX7JW/Mc/3SdzyDLOjNnXATiTTiygK2/xc0djs97nsH0NpItSkTjBcMhwww2MUSc4T6SHFHsyjzL5PJJbcHAd8ABOI3Aw
+X-CMAE-Envelope: MS4xfAGst42G5en009W1cFgkZq7RGACGdn7Gp40O6OmoKNOtbIHa+hL9F6iO2mu064QV+ZqCHLOV3qA5HSP6DMnVOLWvUg1z8CFT5dlxnNdMMm98caTcEjcT
+ WoprCKRH4l1fPLbpPtv1W+enJzHKmKzqjxyaB+joUXbrN7tb/Au//jWAhn5WK8MaGqKq7YperYGC0BBXaZOAeUaTf5E2F06tYPyOf/aeNN214QEuk8/1P8Hc
 
-On 12/14/26 06:15, Paul Louvel wrote:
-> Hi Guenter,
+On Tue, Dec 15, 2026 at 12:35:11AM +0900, Kazuki Shimizu wrote:
+> The restart handler runs after the other CPUs were stopped, with
+> preemption off. It calls disable_irq(), which may sleep.
 > 
-> I am coming back on this series after a while.
+> Since commit fcc1d0dabdb6 ("genirq: Add interrupt redirection
+> infrastructure"), synchronize_irq() calls irq_work_sync(). On an
+> architecture with no interrupt for irq_work, such as MIPS, that
+> function always calls synchronize_rcu(). The grace period cannot end
+> when the RCU kthread last ran on a CPU that is now stopped. The task
+> that restarts the system then sleeps for good, the watchdog is never
+> set to reset the SoC, and the system stays up with one idle CPU:
 > 
-> On Tue Oct 27, 2026 at 8:35 PM CET, Guenter Roeck wrote:
->> On 10/20/26 01:11, Paul Louvel wrote:
->>> @@ -526,10 +545,27 @@ static int wdt_probe(struct platform_device *pdev)
->>>    	watchdog_set_nowayout(wdd, nowayout);
->>>    	watchdog_stop_on_reboot(wdd);
->>>    
->>> +	wdt_set_timeout(wdd, wdd->timeout);
->>> +
->>>    	ret = w83627hf_init(wdd, chip);
->>>    	if (ret)
->>>    		return dev_err_probe(dev, ret, "failed to initialize watchdog\n");
->>>    
->>> +	if (data->early_timer_val) {
->>> +		if (early_disable) {
->>
->> The purpose of this flag is specifically to disable the watchdog
->> "at module load time or kernel boot time". Moving it into the probe
->> function would delay that and is therefore undesirable.
+>   reboot: Restarting system
+>   rcu: INFO: rcu_sched detected stalls on CPUs/tasks:
+>   rcu: rcu_sched kthread starved for 6002 jiffies!
+>   rcu: RCU GP kthread last ran on offline CPU 1.
 > 
-> Does it really matters here ? Because the probe function would be called
-> synchronously and immediately after calling platform_device_register_data(), so
-> the delay would be minimal.
+> Use disable_irq_nosync(). No other CPU can run the handler at this
+> point, so there is nothing to wait for.
 > 
-> Still, I agree that the meaning of the flag is still violated because now it is
-> taken into account during probe.
-> 
-> So to fix this issue, w83627hf_init() would need to be called in the module init
-> function? What bothers me is the wdog->timeout value that is used:
-> 
->   superio_outb(cr_wdt_timeout, wdog->timeout);
-> 
-> It is validated and optionally modified by the core with
-> watchdog_init_timeout(). If it is called from the module init function, there is
-> no watchdog device yet.
-> 
-A more radical possible solution: How about retiring the parameter instead ?
-Ignore it and issue a warning in the probe function if set, and still set
-WDOG_HW_RUNNING if the watchdog is running.
+> Fixes: 7d7267ae639d ("watchdog: Add Realtek Otto watchdog timer")
+> Signed-off-by: Kazuki Shimizu <kazubu@jtime.net>
 
-Ultimately the parameter was needed when WDOG_HW_RUNNING was not supported,
-so keeping it just for the sake of it doesn't really make much sense.
+Applied.
 
 Thanks,
 Guenter
-
