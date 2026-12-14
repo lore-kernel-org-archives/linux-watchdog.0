@@ -1,80 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274792;
-	b=OU0mOC8KSg8fkXAWU8yeHnrKhmY5e87jLcJJ8GzRgXz2ItbzRjSLBlKI/PFvmJIL0GF1
-	 mnqMhv5309lRxpiEj7vEkjzzlSIT1fA3hqMqnN/OTORwLIaEqtsSJAdOaTGPK+we9gh7D
-	 UL3LIPDjCKliEhdQvu6ByMRwBGFARaCkNiU7wj5FfPelm1Sf2LCgn1jOeJC3A59dJsb13
-	 5/Zdjl/hsBySKz6m70se0Dx4pGolU1ZMwSC/RWgpGZ2NrXP2AhmIf43cIoLbxFU7ZzUai
-	 b+XV0B0Xd3aQzxHJndyWeegY42aWGBslakfDlFJ1ABkYTko/1aehyPBCprYQvet7b5g==
+	t=1797278572;
+	b=KPnbg83bbD9h+/CN+nT/Fwr7reTZb9U5sVnB7YXqivdayrmHmW0OZZKIbxBVOBFSpGYT
+	 47nTyfgvHDQ2hUgxhHjmi7efVPfweWKjJXg/Gd9KFZ7AdnWIdhQqJ3lmGawKxI9k9NHoj
+	 DPbZQZuCIXDXQWsNOAXxC5R6QnUPZ3/StvAELWGXwhf1une5Ka8knzaRCzQpQy3L0yA2M
+	 x4ypKILuYV+YBa36GkeDWgt9qchKRefpZePb2rV4SY9NLv85Hg+VBMZwH6rGtgBFJrNKz
+	 qmvSTX+cjVuCbr7yaJhQOPmkvNIKFzv0grerF3ad4Ms+UfC/78sYSMseNPASArBjLHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274792;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=uQFw8uFf/jsrWXhyZmsdCv3ILSkgmtJgbBjYNJF6vuc=;
-	b=PCOWnGkoxtJJ+/bK29vtZq7nsX/jTRER7IuvEdw32ALzqBz3D8II7jbLNJfrNL219XWl
-	 5VOIKR04/F41SOyj4kg/KtQVND4c3k/gNsBSdptKodDcSejRgIs/SxW3r1AncTR6CBnd4
-	 I5DPtN7EQEDg1fXdTbDc9nxUeuR+CzsZ1irNULR3wnUFoI4kyGJvQtPEPiRfa0559oIGC
-	 rv74lx1m8WnJSqubUcttQWT/2lw1XDqqNeGafOxMaCXnJH6PMB448AsjsIo9RXKRdqukV
-	 OamywUud/Bis4IZuwa5pC3gVuT74Cod7V1W/FqcEml0nPCocRpawi53asHfKGyNSdqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278572;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=+pSx5D4PW7+tWRKEqsO42J9CqSyws7lac4LKHqxu7o4=;
+	b=R7wxa3mFHRQoGtSG/gH7Cv1YVtLH5c0mG78JOlZirJuq7/Knpx3flXP4i4e5jP9UrpNE
+	 Jlzfy1N6dqCw9EIuPdwNBNY9K6ZYGcQiv1p1eaThx1akhYt94MNwLlYfksjJ4duJu2zLL
+	 PP0ixb97pT8tE7pDDn5MDoRDx26GGfMVU5EwhhOtNlX1kWQuaJMqdSmFj4VBbqeQPjtLm
+	 ZmVRPSOBF6uFwDsqbK6TYqFOYi0PJvCd5dWs4aeBfMcEkzeS9rw3OBEvi0wcC6UQ99Wcy
+	 JFIZPZSywp+cZq5wst92l/xWUcttPBWSMCsYZk/rB9diAKSjP1Im6Fm2lXZjGgCBOkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=2kXTPElL;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=empyreal.works;
+	spf=pass smtp.mailfrom=empyreal.works;
+	dkim=pass header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=fWExFVA+;
+	arc=none smtp.remote-ip=185.70.43.20
+Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0823606A31F
-	for <linux-watchdog@vger.kernel.org>; Mon, 14 Dec 2026 18:59:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0823606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5BB3606A31D
+	for <linux-watchdog@vger.kernel.org>; Mon, 14 Dec 2026 20:02:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5BB3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=empyreal.works
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=empyreal.works
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=2kXTPElL
-Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
-	by cmsmtp with ESMTPS
-	id d8XQxlwTiV16IdBH4xguvR; Mon, 14 Dec 2026 18:59:50 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dBH4xDRdKZHbudBH4xSk1r; Mon, 14 Dec 2026 18:59:50 +0000
-X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b203ca6
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=xhYYFxbCAAAA:8
- a=09brT-drh8anoSg3FrgA:9 a=CjuIK1q_8ugA:10 a=Rg6463XBLwNuYgV4He63:22
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=uQFw8uFf/jsrWXhyZmsdCv3ILSkgmtJgbBjYNJF6vuc=; b=2kXTPElLa1S/s3Gc4WPG/2fDSw
-	faHFAxGozPG8DYOgIydsBJ4qGsYGgjM1mpJ9QY+g7t1Njj68USMccmTXPaIFbA13/GpjlF8PTEzFG
-	v1cPloVuCRjAEAgISFlEVQ1CYOa7f8uEWOSVWuy0CVEvS49eCkz2nkrz3yypTQ0yn4/ex4xA5E+J9
-	VR7SQMFoHo1/Xi0+ZCIkrbfvrQ0v6tjTUBTYL8K/WTTnUs/fDAS7mjgLSAU88cmflV17ZhMadViNm
-	vQW7ISnCFfsiy1Nl4Obs6SUTtEOYXL5kLa44GMpZ905Jy+TsYMk93cNxL35iyTaQ6n6c5kzi9NT/V
-	bIX4iBkw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:48286 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdBH3-00000003W2Z-3yKL;
-	Tue, 15 Dec 2026 00:29:50 +0530
-Date: Mon, 14 Dec 2026 10:59:49 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Kazuki Shimizu <kazubu@jtime.net>
-Cc: Sander Vanheule <sander@svanheule.net>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] watchdog: realtek_otto: do not sleep in the restart
- handler
-Message-ID: <e0875021-a03d-459a-8346-42ccac6bf317@roeck-us.net>
-References: <20261214153511.874938-1-kazubu@jtime.net>
+	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=fWExFVA+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=empyreal.works;
+	s=protonmail2; t=1797278568; x=1797537768;
+	bh=+pSx5D4PW7+tWRKEqsO42J9CqSyws7lac4LKHqxu7o4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=fWExFVA+rlWBW/B5BQHDDvaMPt72z+T8NRFq3nA99P2vejVr//umj0HsvN0e7BY5u
+	 Huk4UoGTkvknzxdUycLD64VMjZ4cqow5/3L1T9S8ndXt1PACsi3eU75yZlMVJZwChH
+	 5Dpph/GorsFHofyyILq+lk4JFNkq75zvW3byfFqUUvvPl2nKxDKiate5z/HiDWJ0rV
+	 EAAJdtaDee1NLWQkyzbwziwqM4jEtnj4aIwM5I5llPOJrqZRUzoMNtpexr2k0HV4xR
+	 xtIqZZpUscmxfRatXOTovfQztmhWObhNBc0RQQxfOvhMTAK68UBkhm/jQk+Lqz8Xnt
+	 R55IqTIW1CyLw==
+Date: Mon, 14 Dec 2026 20:02:41 +0000
+To: Guenter Roeck <linux@roeck-us.net>, Wim Van Sebroeck <wim@linux-watchdog.org>
+From: Andrei Rusu de Castro <arc@empyreal.works>
+Cc: linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] watchdog: sp5100_tco: stop active timer across system sleep
+Message-ID: <20261214-sp5100-tco-sleep-v2-8f1d4a70@empyreal.works>
+In-Reply-To: <226c0702-6239-4974-aeb0-24ad1bed460d@roeck-us.net>
+References: <20261214-sp5100-tco-sleep-4e81b2c9@empyreal.works> <sashiko-outbox-269223@kernel.org> <226c0702-6239-4974-aeb0-24ad1bed460d@roeck-us.net>
+Feedback-ID: 182420409:user:proton
+X-Pm-Message-ID: 6a105b163653a95f64be723bf9830b83306bdd37
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -84,54 +64,194 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214153511.874938-1-kazubu@jtime.net>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdBH3-00000003W2Z-3yKL
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:48286
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 44
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfAGst42G5en009W1cFgkZq7RGACGdn7Gp40O6OmoKNOtbIHa+hL9F6iO2mu064QV+ZqCHLOV3qA5HSP6DMnVOLWvUg1z8CFT5dlxnNdMMm98caTcEjcT
- WoprCKRH4l1fPLbpPtv1W+enJzHKmKzqjxyaB+joUXbrN7tb/Au//jWAhn5WK8MaGqKq7YperYGC0BBXaZOAeUaTf5E2F06tYPyOf/aeNN214QEuk8/1P8Hc
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 12:35:11AM +0900, Kazuki Shimizu wrote:
-> The restart handler runs after the other CPUs were stopped, with
-> preemption off. It calls disable_irq(), which may sleep.
-> 
-> Since commit fcc1d0dabdb6 ("genirq: Add interrupt redirection
-> infrastructure"), synchronize_irq() calls irq_work_sync(). On an
-> architecture with no interrupt for irq_work, such as MIPS, that
-> function always calls synchronize_rcu(). The grace period cannot end
-> when the RCU kthread last ran on a CPU that is now stopped. The task
-> that restarts the system then sleeps for good, the watchdog is never
-> set to reset the SoC, and the system stays up with one idle CPU:
-> 
->   reboot: Restarting system
->   rcu: INFO: rcu_sched detected stalls on CPUs/tasks:
->   rcu: rcu_sched kthread starved for 6002 jiffies!
->   rcu: RCU GP kthread last ran on offline CPU 1.
-> 
-> Use disable_irq_nosync(). No other CPU can run the handler at this
-> point, so there is nothing to wait for.
-> 
-> Fixes: 7d7267ae639d ("watchdog: Add Realtek Otto watchdog timer")
-> Signed-off-by: Kazuki Shimizu <kazubu@jtime.net>
+sp5100_tco defines no system-sleep callbacks, so an armed hardware
+watchdog keeps counting through suspend-to-idle with nothing to ping it
+and resets the system once the sleep outlasts the heartbeat timeout.
+Platform firmware can also clear the watchdog PM decode and resolution
+bits during system sleep, leaving the timer disabled or misconfigured
+after resume.
 
-Applied.
+Add suspend and resume callbacks that stop an active timer before sleep
+and, on resume, re-enable the watchdog PM registers across both EFCH
+MMIO and legacy I/O-port layouts (sp5100, sb800, and efch), verify that
+the hardware is enabled, restore the reset action bit and configured
+timeout, and restart the timer if the watchdog was active.
 
-Thanks,
-Guenter
+Signed-off-by: Andrei Rusu de Castro <arc@empyreal.works>
+---
+v2:
+  - Re-enable PM watchdog registers on resume for the sp5100, sb800, and
+    efch I/O-port layouts in addition to efch_mmio (Guenter Roeck / Sashiko=
+).
+  - Propagate region-reservation, ioremap(), EFCH_PM_DECODEEN_WDT_TMREN
+    readback, and SP5100_WDT_DISABLED errors from sp5100_tco_resume()
+    instead of ignoring them.
+ drivers/watchdog/sp5100_tco.c | 133 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 133 insertions(+)
+
+diff --git a/drivers/watchdog/sp5100_tco.c b/drivers/watchdog/sp5100_tco.c
+index 88f38a3e4021..abdbeba93c7a 100644
+--- a/drivers/watchdog/sp5100_tco.c
++++ b/drivers/watchdog/sp5100_tco.c
+@@ -619,6 +619,7 @@ static int sp5100_tco_probe(struct platform_device *pde=
+v)
+ =09watchdog_stop_on_reboot(wdd);
+ =09watchdog_stop_on_unregister(wdd);
+ =09watchdog_set_drvdata(wdd, tco);
++=09platform_set_drvdata(pdev, tco);
+=20
+ =09ret =3D sp5100_tco_setupdevice(dev, wdd);
+ =09if (ret)
+@@ -635,10 +636,142 @@ static int sp5100_tco_probe(struct platform_device *=
+pdev)
+ =09return 0;
+ }
+=20
++/*
++ * Nothing pings the watchdog while the system sleeps, so stop an active
++ * timer across sleep. Platform firmware can reset the watchdog PM decode =
+and
++ * resolution bits across sleep, leaving the timer disabled or at a differ=
+ent
++ * resolution on wake, so re-enable the layout's PM registers before resto=
+ring
++ * the action bit, timeout, and running state.
++ */
++static int sp5100_tco_suspend(struct device *dev)
++{
++=09struct sp5100_tco *tco =3D dev_get_drvdata(dev);
++
++=09if (watchdog_active(&tco->wdd))
++=09=09return tco_timer_stop(&tco->wdd);
++
++=09return 0;
++}
++
++static int sp5100_tco_reenable_mmio(struct device *dev)
++{
++=09void __iomem *addr;
++=09int ret =3D 0;
++=09u8 val;
++
++=09if (!request_mem_region_muxed(EFCH_PM_ACPI_MMIO_PM_ADDR,
++=09=09=09=09      EFCH_PM_ACPI_MMIO_PM_SIZE,
++=09=09=09=09      "sp5100_tco")) {
++=09=09dev_err(dev, "Memory region 0x%08x already in use\n",
++=09=09=09EFCH_PM_ACPI_MMIO_PM_ADDR);
++=09=09return -EBUSY;
++=09}
++
++=09addr =3D ioremap(EFCH_PM_ACPI_MMIO_PM_ADDR, EFCH_PM_ACPI_MMIO_PM_SIZE);
++=09if (!addr) {
++=09=09dev_err(dev, "Address mapping failed\n");
++=09=09ret =3D -ENOMEM;
++=09=09goto out;
++=09}
++
++=09val =3D efch_read_pm_reg8(addr, EFCH_PM_DECODEEN);
++=09if (!(val & EFCH_PM_DECODEEN_WDT_TMREN))
++=09=09efch_update_pm_reg8(addr, EFCH_PM_DECODEEN, 0xff,
++=09=09=09=09    EFCH_PM_DECODEEN_WDT_TMREN);
++
++=09val =3D efch_read_pm_reg8(addr, EFCH_PM_DECODEEN);
++=09if (!(val & EFCH_PM_DECODEEN_WDT_TMREN)) {
++=09=09dev_err(dev, "Failed to enable the timer\n");
++=09=09ret =3D -EFAULT;
++=09=09goto out;
++=09}
++
++=09tco_timer_enable_mmio(addr);
++
++out:
++=09if (addr)
++=09=09iounmap(addr);
++
++=09release_mem_region(EFCH_PM_ACPI_MMIO_PM_ADDR,
++=09=09=09   EFCH_PM_ACPI_MMIO_PM_SIZE);
++
++=09return ret;
++}
++
++static int sp5100_tco_reenable(struct device *dev, struct sp5100_tco *tco)
++{
++=09int ret =3D 0;
++=09u8 val;
++
++=09if (tco->tco_reg_layout =3D=3D efch_mmio)
++=09=09return sp5100_tco_reenable_mmio(dev);
++
++=09if (!request_muxed_region(SP5100_IO_PM_INDEX_REG,
++=09=09=09=09  SP5100_PM_IOPORTS_SIZE, "sp5100_tco")) {
++=09=09dev_err(dev, "I/O address 0x%04x already in use\n",
++=09=09=09SP5100_IO_PM_INDEX_REG);
++=09=09return -EBUSY;
++=09}
++
++=09if (tco->tco_reg_layout =3D=3D efch) {
++=09=09val =3D sp5100_tco_read_pm_reg8(EFCH_PM_DECODEEN);
++=09=09if (!(val & EFCH_PM_DECODEEN_WDT_TMREN))
++=09=09=09sp5100_tco_update_pm_reg8(EFCH_PM_DECODEEN, 0xff,
++=09=09=09=09=09=09  EFCH_PM_DECODEEN_WDT_TMREN);
++
++=09=09val =3D sp5100_tco_read_pm_reg8(EFCH_PM_DECODEEN);
++=09=09if (!(val & EFCH_PM_DECODEEN_WDT_TMREN)) {
++=09=09=09dev_err(dev, "Failed to enable the timer\n");
++=09=09=09ret =3D -EFAULT;
++=09=09=09goto out;
++=09=09}
++=09}
++
++=09tco_timer_enable(tco);
++
++out:
++=09release_region(SP5100_IO_PM_INDEX_REG, SP5100_PM_IOPORTS_SIZE);
++=09return ret;
++}
++
++static int sp5100_tco_resume(struct device *dev)
++{
++=09struct sp5100_tco *tco =3D dev_get_drvdata(dev);
++=09int ret;
++=09u32 val;
++
++=09ret =3D sp5100_tco_reenable(dev, tco);
++=09if (ret)
++=09=09return ret;
++
++=09val =3D readl(SP5100_WDT_CONTROL(tco->tcobase));
++=09if (val & SP5100_WDT_DISABLED) {
++=09=09dev_err(dev, "Watchdog hardware is disabled\n");
++=09=09return -ENODEV;
++=09}
++
++=09if (action)
++=09=09val |=3D SP5100_WDT_ACTION_RESET;
++=09else
++=09=09val &=3D ~SP5100_WDT_ACTION_RESET;
++=09writel(val, SP5100_WDT_CONTROL(tco->tcobase));
++
++=09tco_timer_set_timeout(&tco->wdd, tco->wdd.timeout);
++
++=09if (watchdog_active(&tco->wdd))
++=09=09return tco_timer_start(&tco->wdd);
++
++=09return tco_timer_stop(&tco->wdd);
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(sp5100_tco_pm_ops, sp5100_tco_suspend,
++=09=09=09=09sp5100_tco_resume);
++
+ static struct platform_driver sp5100_tco_driver =3D {
+ =09.probe=09=09=3D sp5100_tco_probe,
+ =09.driver=09=09=3D {
+ =09=09.name=09=3D TCO_DRIVER_NAME,
++=09=09.pm=09=3D pm_sleep_ptr(&sp5100_tco_pm_ops),
+ =09},
+ };
+=20
+--=20
+2.56.0
+
