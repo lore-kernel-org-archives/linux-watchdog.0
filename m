@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245535;
-	b=z3gwFW7svehFEh4/wQwawRpY92VItyoID8GiJ0L1XRBbiM3OFfXXKvuke0h5z+HropLP
-	 zypOcWdVZDm1nGzhvWDfDmUoWGWzkjM2w4PHwxwKPYrxU05zPidio8h/8v6Oeetgs3UAz
-	 C8UW06iYJqgEoNkNMAj0RT55O2fFi+Fogqnm5NPbsfuUy0OkwaMmKhOSaZH8ThR6v3i/2
-	 xGL7jznmPpu9oI6nWEwbVAxFlC2pmJ5q/Cgz7FThNiiUx6jfQU6hZfuNK2d21b3jhGW2a
-	 OxYuxPTEVoxK1Z2z5/xB+DKaN8twNDaRR6+56HiLvVlf03NFztMdSOJCwuHtXldINfQ==
+	t=1797245555;
+	b=hiTsOYqXDpm5+edoT+eIzI0+MjEcmR0CGocNnbKy/K+1M/3l+1O30t4MRVPN8FnaZFz5
+	 iDGWBVOOU6+0W0zJNXUhFP9l0SxZabxDKdjLwEHjxqbc53THjxaPzjLnXeZXCpkWBP3ju
+	 aPVF2UJcoQq6LaiarKYhLekmjI4oWLPG//6PFVyg2RuJvewjQ/trOOZNvGQ6AEc0JgRYU
+	 mvrutkbLRtdCJnE/MBMpvPCZM2QBosxe0GyiYvYV6gO672ZoPM61VF8VVQSXAZ4T5F1Um
+	 E5GW58obgzCV4wlWBVGeEoaw1EROIs/FcZalmGvuvb86C7K6j31wzMsi+7QgfPAYRTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245555;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PWsKqR+6jLgj5L9D/DOu0dNUPTrwtgA9tcH+s7BRsw0=;
-	b=LBYKys27zRudIWQMDNvPM4alB7NVUD39++/AIs4Lyw2dGkgFjBljYd8jgjsUGo3+M1OH
-	 adkbK4HdP2xnJU4Qy5Q3CkQYpqLDLbkJ9G1WS03v1FTk1DDwJm1UnPj5vwb3xOqVaRFuC
-	 LTp7ZJD74LAh7EgOwAE5SOgrKjrmenINTHRmTCNJB7oDloSblT93QZR8EG9jZATs+334S
-	 vcZuhNgSUqwRs2QS5yfzVrE8bkZUl7oFjHaPHh700nCS56VKAvqCrDXO/2cmWX2zsUCv6
-	 5pWGiohDWHMK93zj+3WBJa90GffoZ9fjAiiiaRpuHuCNJ0weiPMwpgU4wmaq1C4/VLA==
+	bh=rbOWTBL8OaqWmAdPitNCYFYAQRNDorwSKq01ezzjn1Q=;
+	b=tthf3YVJteWOQqcNc6Mj1ysrWaqvQiHCSRiR0xoiUp1vffFrs10dwiNOL+RVRuLIs2IR
+	 M6AFDEFSZVueLDbygQulxGLwIZUBAB6M/PLNcPceAUWd3FMANARjH0PMSBsXl18MSHFzs
+	 Ac+WdGlK01oxzo3n0Fytvy1MfmGW13NaWvENaJCWwBDTYfWyj3tPQaHiR8Y45/W05gxPB
+	 KpOS6Zr+bi9GmTG63ZgcZw5q03pEWmBd0UtuNQwGePxahabpiYBgIWe2i4+0jvfDj7VjK
+	 RaPCVof1HgCMwJlU7LRh4F8/MmgRzdrEk4MOQEZJAJVAJCo5jn0GjZA/DSGHyrxqE0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KlIC6/NL";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eyq0RRCA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6043606A31D;
-	Mon, 14 Dec 2026 10:52:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B53D606A31D;
+	Mon, 14 Dec 2026 10:52:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KlIC6/NL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 185731F00936;
-	Mon, 14 Dec 2026 10:52:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eyq0RRCA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E96FE1F00936;
+	Mon, 14 Dec 2026 10:52:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797245535;
-	bh=PWsKqR+6jLgj5L9D/DOu0dNUPTrwtgA9tcH+s7BRsw0=;
+	s=k20260515; t=1797245555;
+	bh=rbOWTBL8OaqWmAdPitNCYFYAQRNDorwSKq01ezzjn1Q=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KlIC6/NLqIjPS1nlT6KIPMsZoHS9JfdI8ikq5PNEooXRghrrBunnDD4BxUQzpVeXq
-	 gP+SXi9xWLTl0OqXuAYWNBcym5Fp65ESxZrly69S7HDasgtLjNsJ+0euZomYo//Mbl
-	 TCV67sja2ajc4HNpb5Y5r+RJWiTFj8WWeB40C7piviJi23J85jS3gG0F6OMs25s689
-	 JMAff51509UwQwQPYn1Hsj5s/J1ItfhbZYzumxH/85g+GIBML9F+xqCzzPplwqDoWR
-	 1YJ6CQjbz8tXxDnPeynlmek6VzZd3f4WFjMWp5ZZURBGc/Jy7c5SEAnO9jbvA8CwuQ
-	 Zw7XDlNTyA23w==
-Message-ID: <sashiko-outbox-268340@kernel.org>
+	b=eyq0RRCAfuUL2gxcYFk/3s6GbO2n+HTM+eWG0BU+YXW9PVgdvD12RMNfPI4+tzW1R
+	 PikoV4oq5ZgrauJvQ9+iqDVvQ8sAZt8MFISwyM9rijP9UBN1bcOrhBTEPk4ztdGyFK
+	 FecN5yKlpQdiuGaKSMZ+fW5nUENJh3madiHaIKvBbj99eh0I1Oq0IX1u6GZUPHFXEP
+	 ojfKFDfafvz0i3qSmj0sNouTG4YUzopNHUo8ecD1UTN+jw/rH1INss6BiKZCPl3P+5
+	 KZiduoey7H1AjCCcjiNvpmfxdvhNTwg4fwReTHBrW6UIxl5vTUoph2sfhzLCp8eAYp
+	 fahVtV1PiHEAg==
+Message-ID: <sashiko-outbox-268341@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 1/4] dt-bindings: rtc: Add NXP PCF8525 RTC
+Subject: Re: [PATCH v9 4/4] rtc: pcf8525: Add temperature sensor support via
+ hwmon
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Shiv Prakash Gupta" <shivprakash.gupta@nxp.com>, linux-rtc@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261214104116.8216-2-shivprakash.gupta@nxp.com>
+In-Reply-To: <20261214104116.8216-5-shivprakash.gupta@nxp.com>
 References: <20261214104116.8216-1-shivprakash.gupta@nxp.com>
- <20261214104116.8216-2-shivprakash.gupta@nxp.com>
+ <20261214104116.8216-5-shivprakash.gupta@nxp.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
@@ -60,121 +61,75 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:52:14 +0000
+Date: Mon, 14 Dec 2026 10:52:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Low] dt-bindings: rtc: pcf8525: redefine timeout-sec instead of
-  watchdog.yaml ref
-- [Low] dt-bindings: rtc: pcf8525: missing interrupts to interrupt-names
-  dependency
-- [Low] dt-bindings: rtc: pcf8525: interrupt-names accepts duplicate
-  intb entries
-- [Low] dt-bindings: rtc: pcf8525: vendor nxp,xtal-type listed before
-  timeout-sec
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] rtc: pcf8525: register hwmon device directly outside
+  drivers/hwmon/
 --
 
-commit 88482aa6699aab76f48e5c41c83e4d3ef50fffa8
+commit eb0bb22f3cac7e1a9ce17d1940f9161c734187ac
 Author: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
 
-dt-bindings: rtc: Add NXP PCF8525 RTC
+rtc: pcf8525: Add temperature sensor support via hwmon
 
-This commit adds a Devicetree binding schema for the NXP PCF8525 I2C
-RTC, describing its optional INTA and INTB interrupts, crystal model
-selection, and initial watchdog timeout.
+This commit adds optional hwmon support to the PCF8525 RTC driver,
+exposing the chip's temperature sensor and configurable measurement
+interval via temp1_input and update_interval.
 
-> diff --git a/Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml b/Doc=
-umentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
-> new file mode 100644
-> index 0000000000000..bb8b6862cb9a6
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
-> @@ -0,0 +1,80 @@
+> diff --git a/drivers/rtc/rtc-pcf8525.c b/drivers/rtc/rtc-pcf8525.c
+> index 4b975ea54ac08..9caadc2c78475 100644
+> --- a/drivers/rtc/rtc-pcf8525.c
+> +++ b/drivers/rtc/rtc-pcf8525.c
 
 [ ... ]
 
-> +  interrupts:
-> +    minItems: 1
-> +    maxItems: 2
-> +    description:
-> +      One interrupt may be INTA or INTB as identified by interrupt-names.
-> +      When both outputs are connected, INTA is followed by INTB.
+> @@ -259,6 +264,157 @@ static int pcf8525_rtc_set_offset(struct device *de=
+v, long offset)
+
+[ ... ]
+
+> +static void pcf8525_hwmon_register(struct device *dev, struct pcf8525 *p=
+cf8525)
+> +{
+> +	struct device *hwmon_dev;
+> +	int ret;
+> +
+> +	if (!IS_ENABLED(CONFIG_RTC_DRV_PCF8525_HWMON))
+> +		return;
+> +
+> +	/* A cleared TEMP_RD_EN enables the digital readout in register 0x2e. */
+> +	scoped_guard(mutex, &pcf8525->io_lock)
+> +		ret =3D regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CTRL5,
+> +					PCF8525_CTRL5_TEMP_RD_EN);
+> +	if (ret) {
+> +		dev_warn(dev, "failed to enable temperature readout: %d\n", ret);
+> +		return;
+> +	}
+> +
+> +	hwmon_dev =3D devm_hwmon_device_register_with_info(dev, "pcf8525", pcf8=
+525,
+> +							 &pcf8525_hwmon_chip_info,
+> +							 NULL);
+> +	if (IS_ERR(hwmon_dev))
+> +		dev_warn(dev, "failed to register hwmon device: %ld\n",
+> +			 PTR_ERR(hwmon_dev));
+> +}
 
 [Severity: Low]
-Should the schema require interrupt-names when interrupts or
-interrupts-extended is present?
+Should this hwmon registration and Kconfig option live in a separate
+auxiliary device driver under drivers/hwmon/ instead of drivers/rtc/?
 
-The description relies on interrupt-names to distinguish INTA from INTB
-for a single interrupt, with no unnamed default documented.  Without a
-dependentRequired rule, a single-interrupt node omitting interrupt-names
-passes validation while leaving the pin assignment ambiguous.
+Under hwmon subsystem policy, new drivers registering hwmon devices
+belong in drivers/hwmon/ to maintain subsystem layering and hwmon
+maintainer review.  For chips whose primary function is not hardware
+monitoring, the hwmon part should be an auxiliary driver there.
 
-Adding dependentRequired for interrupts and interrupts-extended, or
-documenting the unnamed default order, would resolve this.
-
-> +
-> +  interrupt-names:
-> +    minItems: 1
-> +    items:
-> +      - enum: [inta, intb]
-> +      - const: intb
-
-[Severity: Low]
-Does interrupt-names accept the invalid pair ["intb", "intb"]?
-
-dtschema does not enforce uniqueness on *-names properties by default,
-so two intb entries match both items and pass validation despite the
-binding requiring INTA followed by INTB.
-
-Using oneOf with a single-item branch (enum: [inta, intb]) and a
-two-item branch (const: inta, const: intb) would reject duplicate intb.
-
-> +
-> +  nxp,xtal-type:
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    description:
-> +      Crystal model used by the temperature compensation engine.
-> +      Value 1 selects -0.035 ppm/degC^2 and value 2 selects
-> +      -0.04 ppm/degC^2.
-> +    enum: [1, 2]
-> +    default: 1
-> +
-> +  timeout-sec:
-> +    description:
-> +      Initial watchdog timeout in seconds, rounded up to a multiple of 4.
-> +    minimum: 4
-> +    maximum: 1016
-> +    default: 60
-
-[Severity: Low]
-Should timeout-sec be listed before nxp,xtal-type?
-
-Per Documentation/devicetree/bindings/dts-coding-style.rst, standard
-properties without a vendor prefix belong ahead of vendor-specific
-properties.
-
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +
-> +allOf:
-> +  - $ref: rtc.yaml#
-
-[Severity: Low]
-Should this reference /schemas/watchdog/watchdog.yaml# under allOf
-instead of redefining timeout-sec locally?
-
-watchdog.yaml already defines the common timeout-sec property.  The
-established pattern for multi-function devices with watchdogs is to
-extend watchdog.yaml's $nodename pattern to allow rtc and keep only the
-PCF8525-specific minimum, maximum, and default constraints here.
-
-Also, "rounded up to a multiple of 4" in the timeout-sec description
-describes driver rounding policy rather than hardware; documenting the
-4-second hardware step resolution would keep OS policy out of the DT
-binding.
+Since drivers/rtc/rtc-pcf8525.c is a new driver introduced in commit
+"rtc: pcf8525: Add NXP PCF8525 RTC driver", the exemption for existing
+drivers outside drivers/hwmon/ does not apply.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214104116.8216=
--1-shivprakash.gupta@nxp.com?part=3D1
+-1-shivprakash.gupta@nxp.com?part=3D4
