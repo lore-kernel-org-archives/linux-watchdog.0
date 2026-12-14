@@ -1,51 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236944;
-	b=eq49sOK7BsRpTzgWsgGXAjGquB4m7REKs3P2YU4NGbBG1qaMUQSvabSO+UTVko8gqqTA
-	 hGQ7AiAwVRLKmp9jDLyg3zzCd9E/B49le5ZWjPhZZtQQEn/Uc+2quBR8/Qhz3QkQWLCVj
-	 KSdVLYzEqiBBJTSsXaU7bT4ZQawQtQt2HRt3KU+hX09/cp/GI+zoVPP37iYh+Ew00Rs9w
-	 iqYgjd9mR5ihocJ0EGbFxCN/a1d6a56a+9w4u8eQ1jlhAEyrsfOwCCeNuS5wTNlD11tBo
-	 AF2J0RkZgM4Vbk68+r48qQQYra35prYc30CQ6Hc//6zJpaqFScey0SbCd8TsWYRwIQQ==
+	t=1797237494;
+	b=dwWTCOGHszkPA+oGtG+cXi2L5Vc76oS7IDiFwuX2fSBVLQn5+BRe43B5mHACmeNP3q64
+	 7JdKkSKxQPdxc3N/M4HBvXqYDogN2cyOzBk0vBMvicVakTJjhZzn34yusCoyZ3ATBEZoJ
+	 d3dnKT7wokkCb6EheFs6yBrtoooVHuAN7leaKpnMWPCCmYuCjDUXikeGbJJDMW0ARiBY4
+	 LDMcgjtV1PMUTM53d06G0JCxu5rvBi5FcwAmm02xq6gBNuiDpze2nFuFWfNh+OE5npZB2
+	 dbOX5vwh+DpJLVxyn3qQrHgdUeDd8i6ILSt4weOO0fWP+EBucWnaEv1e/Pli+XypAjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236944;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=yvlqWb1hE1Iz1lweKrk6a353ANCrGZxrQonoyAfoqa0=;
-	b=DxvjD6IRaxvjj7E/D5tq8CHTz2qtCWFixrZTsfPNPE/x9HNXT2rNfqJDxbx6WIhiZY+Z
-	 JNR/ozwFqtt1lzPQhaqCfGb/Zk01onemXmn17CYhmTOEgosm2nGKU0prFI2l9v5Q8nUOI
-	 Cb/4OuHfxfD6oglHiSyg3eo945O6tAgPFgwhrN7NsyYguHtQKejScTyBHaeiLcCZALZMA
-	 1eh8TLxP9BVXYihucbSOotkrx+Ko+g8TIEShAV959n5W/qaWGx5aikfObDJ3jwywvrVat
-	 jGgXxZm/LPOgS9FkGpNzyHplwp1cGhPSSqg/DQzbRq5r05z4V0Ta0OErTI8Rc1dWmtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237494;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=DHVgMnbEjXSdD53MVNGnz1rKgo7BQAhNu3+BI7TkpCI=;
+	b=ir75FolC62saFA7Ni9BSkXeAGfpveuabZYNiDPJ31VqfyVJBrtUCbrpakYoI7mTMPhP9
+	 Lx74ECLQ3nSQiX6YULAUGJslMjuzi+CD19p1FnG2/zym9RtedKrPROQaNIBndoUo6Yra0
+	 5UweVTFJ+TY86LJaf9ZG03SQc3DUwQfGvMUnsybHM7izmeqr2qF4W2HinluOzc2hi8PTT
+	 RGN272I8gE4La0AxiYueA14bLP2hZ+72Xb10DMOr8AtoST0jJuZXDgfsPfaBTXHLpmlQs
+	 bP+I0F8+v5zxBM3fH0TAAPI0bHr7WfhQjKcELBtTlyJFvJuPTqwgtWqGotCTjpJhMCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=PlvkFVxy;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFo1R+aK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 426E9606A693;
-	Mon, 14 Dec 2026 08:29:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 426E9606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF762606A31D
+	for <linux-watchdog@vger.kernel.org>; Mon, 14 Dec 2026 08:38:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=PlvkFVxy
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70d3829f7;
-	Mon, 14 Dec 2026 16:29:00 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	linux-watchdog@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] watchdog: keembay: init wdd before requesting the IRQs
-Date: Mon, 14 Dec 2026 16:28:59 +0800
-Message-ID: <20261214082859.2496930-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFo1R+aK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E8B1F00936;
+	Mon, 14 Dec 2026 08:38:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797237494;
+	bh=DHVgMnbEjXSdD53MVNGnz1rKgo7BQAhNu3+BI7TkpCI=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=eFo1R+aKDfNGR20VgbClVCP6NuCKyMS6P5tRyyHmnNKlhsR5ubNdzpNP7Rj7422tK
+	 YpOjvx8tNYOfC81FbLSex5icFjqyVvTZ3isn9zZfXazlFEUeEAWDHvbxBbSOjvcDIq
+	 pBHGZjFuBxGtKpITnTlO9WxUq17xeHlgG2WLL/wsHtTUjCvRDp9Ojav+GEQA96RiiO
+	 jUbFDWKR8Z0X+X5WCqIbjzUwugHNTJKBZSe86GywAuQ23t4wEevdcaCpcShZMsmNTy
+	 pI+mdut9AT398AKjU6YhsVVMBzuMQmqdaeYn6c/Y/KBlpi5GoyJ6lujOXVB7BNXK2o
+	 PalJldd5KAdaA==
+Message-ID: <sashiko-outbox-268131@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] watchdog: keembay: init wdd before requesting the IRQs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, linux-watchdog@vger.kernel.org
+In-Reply-To: <20261214082859.2496930-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261214082859.2496930-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -55,81 +58,99 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273ab5db003a1kunm7f3998d0190205
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQh4YVkhMH0gfQk1CHhpLH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=PlvkFVxynLv6iwRESvlcusny8pxrjXfh3ygYbDzQKhjdMn5ivpwECs2qysKtk+6miOpDBnlvwGyTz1qPF3nWpQEakW96AZHW4Y/w2qWZ+S2y0n2mBnUuwgwUsvrkPWPMCtZ1tjqXvF2W76gI5F8dvS1jJVaa9cSZAwO4DZDR5c4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=yvlqWb1hE1Iz1lweKrk6a353ANCrGZxrQonoyAfoqa0=;
-	h=date:mime-version:subject:message-id:from;
+Date: Mon, 14 Dec 2026 08:38:14 +0000
 
-keembay_wdt_probe() installs keembay_wdt_th_isr() and
-keembay_wdt_to_isr() with devm_request_irq() before
-watchdog_set_drvdata() and the wdt->wdd field setup, so a threshold
-interrupt left pending by the bootloader reaches the handler with an
-all-zero watchdog_device.  The handler calls
-keembay_wdt_set_pretimeout(), which gets NULL from
-watchdog_get_drvdata() and dereferences wdt->base through
-keembay_wdt_writel().
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] watchdog: keembay: probe requests th_irq before
+  timeout/pretimeout setup
+--
 
-Move the wdd initialization and watchdog_set_drvdata() ahead of the
-IRQ requests.
+commit 6bcf654ec73b767a2b569025d4319e6f3aee7cf8
+Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-Fixes: fa0f8d51e90d ("watchdog: Add watchdog driver for Intel Keembay Soc")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
+watchdog: keembay: init wdd before requesting the IRQs
 
-Compile-tested with the AArch64 cross toolchain (gcc 13, defconfig +
-COMPILE_TEST with KEEMBAY_WATCHDOG=m) in default and W=1
-configurations; the patched object builds without warnings, and the
-patch applies cleanly to v7.4-rc6 (292ac9b693fa).  Runtime testing on
-Keem Bay hardware was not possible.  checkpatch --strict is clean.
+This commit moves the wdt->wdd field initialization and
+watchdog_set_drvdata() ahead of the devm_request_irq() calls in
+keembay_wdt_probe() so a pending threshold interrupt does not reach
+keembay_wdt_th_isr() with an uninitialized watchdog_device.
 
- drivers/watchdog/keembay_wdt.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+> diff --git a/drivers/watchdog/keembay_wdt.c b/drivers/watchdog/keembay_wd=
+t.c
+> index 9405ac8508aa1..df710ba51f8cc 100644
+> --- a/drivers/watchdog/keembay_wdt.c
+> +++ b/drivers/watchdog/keembay_wdt.c
+> @@ -208,6 +208,16 @@ static int keembay_wdt_probe(struct platform_device =
+*pdev)
+>  	if (!wdt->rate)
+>  		return dev_err_probe(dev, -EINVAL, "Failed to get clock rate\n");
+> =20
+> +	wdt->wdd.parent		=3D dev;
+> +	wdt->wdd.info		=3D &keembay_wdt_info;
+> +	wdt->wdd.ops		=3D &keembay_wdt_ops;
+> +	wdt->wdd.min_timeout	=3D WDT_LOAD_MIN;
+> +	wdt->wdd.max_timeout	=3D WDT_LOAD_MAX / wdt->rate;
+> +	wdt->wdd.timeout	=3D WDT_TIMEOUT;
+> +	wdt->wdd.pretimeout	=3D WDT_PRETIMEOUT;
+> +
+> +	watchdog_set_drvdata(&wdt->wdd, wdt);
+> +
+>  	wdt->th_irq =3D platform_get_irq_byname(pdev, "threshold");
+>  	if (wdt->th_irq < 0)
+>  		return dev_err_probe(dev, wdt->th_irq, "Failed to get IRQ for threshol=
+d\n");
+> @@ -226,15 +236,6 @@ static int keembay_wdt_probe(struct platform_device =
+*pdev)
+>  	if (ret)
+>  		return ret;
+> =20
+> -	wdt->wdd.parent		=3D dev;
+> -	wdt->wdd.info		=3D &keembay_wdt_info;
+> -	wdt->wdd.ops		=3D &keembay_wdt_ops;
+> -	wdt->wdd.min_timeout	=3D WDT_LOAD_MIN;
+> -	wdt->wdd.max_timeout	=3D WDT_LOAD_MAX / wdt->rate;
+> -	wdt->wdd.timeout	=3D WDT_TIMEOUT;
+> -	wdt->wdd.pretimeout	=3D WDT_PRETIMEOUT;
+> -
+> -	watchdog_set_drvdata(&wdt->wdd, wdt);
+>  	watchdog_set_nowayout(&wdt->wdd, nowayout);
+>  	watchdog_init_timeout(&wdt->wdd, timeout, dev);
+>  	keembay_wdt_set_timeout(&wdt->wdd, wdt->wdd.timeout);
 
-diff --git a/drivers/watchdog/keembay_wdt.c b/drivers/watchdog/keembay_wdt.c
-index 7c8e53921e40..5425a4d3fa40 100644
---- a/drivers/watchdog/keembay_wdt.c
-+++ b/drivers/watchdog/keembay_wdt.c
-@@ -207,6 +207,16 @@ static int keembay_wdt_probe(struct platform_device *pdev)
- 	if (!wdt->rate)
- 		return dev_err_probe(dev, -EINVAL, "Failed to get clock rate\n");
- 
-+	wdt->wdd.parent		= dev;
-+	wdt->wdd.info		= &keembay_wdt_info;
-+	wdt->wdd.ops		= &keembay_wdt_ops;
-+	wdt->wdd.min_timeout	= WDT_LOAD_MIN;
-+	wdt->wdd.max_timeout	= WDT_LOAD_MAX / wdt->rate;
-+	wdt->wdd.timeout	= WDT_TIMEOUT;
-+	wdt->wdd.pretimeout	= WDT_PRETIMEOUT;
-+
-+	watchdog_set_drvdata(&wdt->wdd, wdt);
-+
- 	wdt->th_irq = platform_get_irq_byname(pdev, "threshold");
- 	if (wdt->th_irq < 0)
- 		return dev_err_probe(dev, wdt->th_irq, "Failed to get IRQ for threshold\n");
-@@ -225,15 +235,6 @@ static int keembay_wdt_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
--	wdt->wdd.parent		= dev;
--	wdt->wdd.info		= &keembay_wdt_info;
--	wdt->wdd.ops		= &keembay_wdt_ops;
--	wdt->wdd.min_timeout	= WDT_LOAD_MIN;
--	wdt->wdd.max_timeout	= WDT_LOAD_MAX / wdt->rate;
--	wdt->wdd.timeout	= WDT_TIMEOUT;
--	wdt->wdd.pretimeout	= WDT_PRETIMEOUT;
--
--	watchdog_set_drvdata(&wdt->wdd, wdt);
- 	watchdog_set_nowayout(&wdt->wdd, nowayout);
- 	watchdog_init_timeout(&wdt->wdd, timeout, dev);
- 	keembay_wdt_set_timeout(&wdt->wdd, wdt->wdd.timeout);
--- 
-2.43.0
+[Severity: Medium]
+Should watchdog_set_nowayout(), watchdog_init_timeout(),
+keembay_wdt_set_timeout(), and keembay_wdt_set_pretimeout() also move
+before the devm_request_irq() calls?
 
+If a threshold interrupt is pending when devm_request_irq() unmasks
+wdt->th_irq, keembay_wdt_th_isr() calls keembay_wdt_set_pretimeout()
+with 0 and overwrites wdt->wdd.pretimeout.  Probe then reads back 0
+instead of WDT_PRETIMEOUT and silently leaves pretimeout disabled.
+
+Because TIM_WATCHDOG_INT_THRES has a non-zero reset default (see commit
+29353816300c ("watchdog: keembay: Update WDT pre-timeout during the
+initialization")), keembay_wdt_set_timeout() can also trigger
+keembay_wdt_th_isr() itself while probe is programming the registers:
+
+keembay_wdt_probe()
+  keembay_wdt_set_timeout()
+    keembay_wdt_set_timeout_reg()     <-- TIM_WATCHDOG < reset threshold
+    keembay_wdt_set_pretimeout_reg()
+      if (wdog->pretimeout)
+      <hardirq>
+        keembay_wdt_th_isr()
+          keembay_wdt_set_pretimeout(&wdt->wdd, 0x0)
+            wdog->pretimeout =3D 0
+            keembay_wdt_writel(..., TIM_WATCHDOG_INT_THRES, 0)
+      th_val =3D wdog->timeout - wdog->pretimeout  <-- full timeout
+      keembay_wdt_writel(..., TIM_WATCHDOG_INT_THRES, ...)
+
+The same nesting can interleave the TIM_SAFE unlock and register write
+in keembay_wdt_writel() and drop a write.  Moving the timeout and
+pretimeout setup before requesting the IRQs (and clearing any latched
+threshold interrupt first) would avoid both problems.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214082859.2496=
+930-1-yuanfuxie@stu.pku.edu.cn?part=3D1
