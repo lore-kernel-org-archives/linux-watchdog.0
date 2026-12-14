@@ -1,66 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257713;
-	b=ZbMeaIy548nQ7W/UnmG6TtEiquo5Gu/a5Js37BLaDHwVPIrWXshed+J/mryL23nP3Z17
-	 Td//ctvf1cLNUEl8+IPrQ/8WhDumFQlg2nlwtMcFdVH1wnPO6LlRG9s9eZzcyL2F1E4UK
-	 Z0rEPsDuwO/9pQQD5HBuRriYc1frNQnTF1PUDauHp78q1iC+FmOWvN6LG37/76g4h32+I
-	 HbVwSkF6j0Aj3CQXAo3LzIRsshk8JwZLuB9SXBjhb2jkEqWNLDySoZJCrgz9R01iZnSyR
-	 QQu6nD5XWoOjL0hHQtYJBeXcqeaz4LKFbQ4rnx5ZNU/3pWW/VgxW69J0knzWEWpWecw==
+	t=1797262551;
+	b=Cx/g0472tavkEwPDvhVZvqO7k58QNrf/VOZJx6XZIxNLanePodPy70IsUxHdMyzFEe6Q
+	 hfKePl37yMzxdQGvfo+l27Bz+XtwhbluF97BOavDvCYgitgAqR0WE+O0Ksw0vSGMJH4Vg
+	 amwAwG/F0yN7oKSPUy8s6sg9EihGmCef0G2BzDdYz8e3YMpTc4nyTNqi7xRAogZLXBA5i
+	 2mkeIKEWumtO2oSgQM+/Q4+2VT0gaPPWNRVNLs7OffzPRkCy8Y7w7gHJx39KwrtY533Qq
+	 7j1rrQpRzTgUinfe44IeLgzLDCPJgjaqj/X/ysFiG4pM8T1A67d8tPbvFpQku+/BdWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257713;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Content-Type:
-	 Date:Message-Id:Subject:From:To:Cc:Mime-Version:
-	 Content-Transfer-Encoding:X-Mailer:References:In-Reply-To:
-	 X-Last-TLS-Session-Version;
-	bh=ADOIuE+fPeSDz+rsxLgvJ9Xv7qEER4yPOpk0yXT5WzQ=;
-	b=IyuD7+zM6XSozepEklH+colRzgVIKhDcDdXLQlG0AyTeYq1S86uTgsm4zLgEKHgzDv0j
-	 Uy94LrqRUB2LTza0KWRLyuae/YO6LiSZ/8x8l2MD2CB0ceEl5y/hot3k9aNCCRwbiNYGK
-	 UOrKxeLXel9lbPkxWKhELe3pMEhM84VGCfEJBjLv5DQ5+FfgFBy9QK5rhyFDtpXd4sRqr
-	 gH22lLUESwuIVLvGqPdLpvNoVtP5+4BYQgvAEPMOnvgp3OtnoXxry2GT++3JFjhOupIxc
-	 YJCosvMoH2ZSty3blVYIReTfb3iaY3r2vQUFW8HuqRKrgbIM/yZVM2EMubwOd3YTdWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262551;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=j19DrW2ltUFJAADjP8J6+4qcXNory84m833jukvjMC0=;
+	b=X/85XmNHQzX4Vn4GMAsubGp0dAUkoYPWClcvuuYdC2J0ruLra3rMBC7o9Bf4lnJqMYs1
+	 DppeLtzGsgEfEWmnYwcZCy6XESzL7WiT3pWOI4u1IJTcDnnfkyYfYJL9qi1oY3+/awa/8
+	 pY89oc141Rnh8UDwE98nwh9ciM7uBt9IXOfolM/4ub3wrw6g85+B99edkIwbi9lXJRPrh
+	 lxY3kK4ttOQ9284+zqKugWECED7g8AhB/+zJIkDdcI3MmLP4dVNegUaVn8fV5DRlPi/Na
+	 W5/3sN/ZtOrVPR4kerWdKFTj9LrLJ5ji6bJKODHIpO1LrOKYIISZqKWMEEOl1man6lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wHMtbuqP;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=jtime.net;
+	spf=pass smtp.mailfrom=jtime.net;
+	dkim=pass header.d=jtime.net header.i=@jtime.net header.a=rsa-sha256 header.s=ga header.b=P3pHNOzV;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFBAC606A327
-	for <linux-watchdog@vger.kernel.org>; Mon, 14 Dec 2026 14:15:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFBAC606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D141606A329
+	for <linux-watchdog@vger.kernel.org>; Mon, 14 Dec 2026 15:35:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D141606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jtime.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jtime.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wHMtbuqP
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 3D41D4E419B0;
-	Mon, 14 Dec 2026 14:15:10 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id EC5FA60223;
-	Mon, 14 Dec 2026 14:15:09 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D9FB811ED2DED;
-	Mon, 14 Dec 2026 15:15:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797257705; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=ADOIuE+fPeSDz+rsxLgvJ9Xv7qEER4yPOpk0yXT5WzQ=;
-	b=wHMtbuqP3rq+dBZc+xu9iToxmwNN7hgMpSX8Rx+zL94zK7MAjuaPl2orZFRxxRgLWuPAtY
-	6zkLhOwFRJ8VtFY4boD8pPDKmL2QuozQVyHNZRQH12XvOjYnp8CJ9tImnbpUtQ15hrqodx
-	x+mIFJX6zd6y6Pa1apcshTlVDOjK7VaGpy9dpA1CezRWdKI6LDUGuzC+JVTcsQGQ+g6wQS
-	AY8neB+9Etkbu7SQZaRmc9ExWjzqNJHV+wBQ9gt6hEiSz/sJyhKZwCSFZUlO0W5aMViKyY
-	hwHqT9JGiHKOZNAl8GaQhntUBzev4QnmzHDxYMrFVa7LHRpDfEMO/xPMkIzS5Q==
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 14 Dec 2026 15:15:03 +0100
-Message-Id: <DNKIOMKAAJIK.1TPD4UJV37E4K@bootlin.com>
-Subject: Re: [PATCH v5 5/5] watchdog: w83627hf_wdt: Add minute mode counting
-From: "Paul Louvel" <paul.louvel@bootlin.com>
-To: "Guenter Roeck" <linux@roeck-us.net>, "Paul Louvel"
- <paul.louvel@bootlin.com>, "Wim Van Sebroeck" <wim@linux-watchdog.org>
-Cc: "Tzung-Bi Shih" <tzungbi@kernel.org>, <linux-watchdog@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, "Thomas Petazzoni"
- <thomas.petazzoni@bootlin.com>
+	dkim=pass (1024-bit key) header.d=jtime.net header.i=@jtime.net header.a=rsa-sha256 header.s=ga header.b=P3pHNOzV
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so4334760c88.1
+        for <linux-watchdog@vger.kernel.org>; Mon, 14 Dec 2026 07:35:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=jtime.net; s=ga; t=1797262548; x=1797867348; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=j19DrW2ltUFJAADjP8J6+4qcXNory84m833jukvjMC0=;
+        b=P3pHNOzVm3I+LNMb5C/Vtt+YOAzlBBDqx3Krb1MCOeoPCPUuDjmF5RdFlMP5tpUwaO
+         yzjiGf+NCGQSGqywUsE8w8dqS+p4zauv4rMALrydQjGNPocmwPbT/ADDqwzi5I7hEYQp
+         Nf5yHZRvEeO2gsat2L7ztiirASZGWOwExRsws=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797262548; x=1797867348;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=j19DrW2ltUFJAADjP8J6+4qcXNory84m833jukvjMC0=;
+        b=WeUxQtAwcX0Go3f6E/zp3K2j+TA9XemWxZUEE0Sh9Q0o74q7U9v+9QAhLxjcBcVzFn
+         kamgHacGxfmVenAOKSsSxWHmte4DRoqsqaYwOkSMFoUiXLiIvXDbXyBj59+uv+Sx0+ZP
+         n56iN3Oxd8ufJ203jtKWteW7TxzL1CZfgoqRyyabUP53LBs2VKxVz8fQMf8Kkc6oAELv
+         97UV53zesvUQmGLd8dEwpxp25YhXnpW22vH6MkLXia9O4WmbbpYIRyz1JG8fUV2MWyJp
+         9GAd8wZc5AArllDNsUDdguJoh1jvZaobaAGUnD1SHp3anqYna/2t9De5wecMvcolUkp5
+         kXfw==
+X-Gm-Message-State: APuU4Z/bwAr2cMLVBwhzuOqTCh7cpT+EZj2nOpXNCt88jejNFu4EkY9B
+	jwRh6awONZoaT5o2adM1yIuy8oTnbij97/IWUT0WBuZuSsAw5PNYrP4/8wnD3Kb3sQ==
+X-Gm-Gg: AZFdTZcZYY6A7RIeDZihdkFU4i+5vl4L38hmZaHjBW3NIIpc66f5Dw18VQElft6v47W
+	qkhqZWY4962wdV0an7udRTgiXi9LoQvFNdcrzrK9Xvf3Ieij831Rw1tVhrRVrosDyBA9r1Rmukr
+	Xvig6kq21c6vEgMT/iQDsGoqta1kHg7dNL6Qzo46MygXi7k9ZpiH5Nd5VzJut0JNF2U9cirvIzk
+	TioEM15DVhuhZHW/4FRnWEGAI7zeQZN0s04StApt/rU1augYh8jh4rNGpp0cN/uFN+7lUCVk1mI
+	/LJwbYDcZAKAnGdErW0u2+YIiSihKD3tjpBP9XzYGXWPLVxdjpcZ4txdqj7K69Bah8Poj1TZbXp
+	mkevFireLRqs/J+HZQH4THcdXU4gIYzpQ8zJ4z2kmYoa4avmfNHzhaXYiDQPqF9s4TczSPed2Bx
+	jCs+zVWqjC1kzYOTlANgj2r48OHndcW0KEx2xH3qaIRyAdv/LuJquYYPyA04sAug/ERJ3ByKWBZ
+	arCfeLKmz2pIdT6aLqr/gxGpyR0cEpawPhEH5X3hA6uzaFgqg7K4fZmXDZtL8rj+bHRN29Yfx8k
+	FwGmnf9AAdolg1knsu3zR76yKC7VGBjjs22OQyTPewNYF0NlbeEauVIcoYRC12ifUfDZ7cSmXiN
+	XU93s/BOPz7Xt9C0C/wpH5EE2/U0l5tXAbeeK2vkFfgRdYq0e/8g4h0Qhw/IGwA==
+X-Received: by 2002:a05:701b:458e:10b0:1b2:6eef:3f32 with SMTP id a92af1059eb24-1b6252ecdecmr4650888c88.37.1797262548219;
+        Mon, 14 Dec 2026 07:35:48 -0800 (PST)
+Received: from arran.guest.jtime.net (ai098026.d.east.v6connect.net. [138.64.98.26])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622146e01sm23033338c88.9.2026.12.14.07.35.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 07:35:47 -0800 (PST)
+From: Kazuki Shimizu <kazubu@jtime.net>
+To: Sander Vanheule <sander@svanheule.net>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: linux-watchdog@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Kazuki Shimizu <kazubu@jtime.net>
+Subject: [PATCH] watchdog: realtek_otto: do not sleep in the restart handler
+Date: Tue, 15 Dec 2026 00:35:11 +0900
+Message-ID: <20261214153511.874938-1-kazubu@jtime.net>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -69,59 +92,47 @@ List-Subscribe: <mailto:linux-watchdog+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261020-w83627hf_wdt-improvements-v5-0-90b226684fc7@bootlin.com> <20261020-w83627hf_wdt-improvements-v5-5-90b226684fc7@bootlin.com> <865349b3-77a5-406e-96e6-f8187ae112ad@roeck-us.net>
-In-Reply-To: <865349b3-77a5-406e-96e6-f8187ae112ad@roeck-us.net>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Guenter,
+The restart handler runs after the other CPUs were stopped, with
+preemption off. It calls disable_irq(), which may sleep.
 
-I am coming back on this series after a while.
+Since commit fcc1d0dabdb6 ("genirq: Add interrupt redirection
+infrastructure"), synchronize_irq() calls irq_work_sync(). On an
+architecture with no interrupt for irq_work, such as MIPS, that
+function always calls synchronize_rcu(). The grace period cannot end
+when the RCU kthread last ran on a CPU that is now stopped. The task
+that restarts the system then sleeps for good, the watchdog is never
+set to reset the SoC, and the system stays up with one idle CPU:
 
-On Tue Oct 27, 2026 at 8:35 PM CET, Guenter Roeck wrote:
-> On 10/20/26 01:11, Paul Louvel wrote:
->> @@ -526,10 +545,27 @@ static int wdt_probe(struct platform_device *pdev)
->>   	watchdog_set_nowayout(wdd, nowayout);
->>   	watchdog_stop_on_reboot(wdd);
->>  =20
->> +	wdt_set_timeout(wdd, wdd->timeout);
->> +
->>   	ret =3D w83627hf_init(wdd, chip);
->>   	if (ret)
->>   		return dev_err_probe(dev, ret, "failed to initialize watchdog\n");
->>  =20
->> +	if (data->early_timer_val) {
->> +		if (early_disable) {
->
-> The purpose of this flag is specifically to disable the watchdog
-> "at module load time or kernel boot time". Moving it into the probe
-> function would delay that and is therefore undesirable.
+  reboot: Restarting system
+  rcu: INFO: rcu_sched detected stalls on CPUs/tasks:
+  rcu: rcu_sched kthread starved for 6002 jiffies!
+  rcu: RCU GP kthread last ran on offline CPU 1.
 
-Does it really matters here ? Because the probe function would be called
-synchronously and immediately after calling platform_device_register_data()=
-, so
-the delay would be minimal.
+Use disable_irq_nosync(). No other CPU can run the handler at this
+point, so there is nothing to wait for.
 
-Still, I agree that the meaning of the flag is still violated because now i=
-t is
-taken into account during probe.
+Fixes: 7d7267ae639d ("watchdog: Add Realtek Otto watchdog timer")
+Signed-off-by: Kazuki Shimizu <kazubu@jtime.net>
+---
+ drivers/watchdog/realtek_otto_wdt.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-So to fix this issue, w83627hf_init() would need to be called in the module=
- init
-function? What bothers me is the wdog->timeout value that is used:
-
- superio_outb(cr_wdt_timeout, wdog->timeout);
-
-It is validated and optionally modified by the core with
-watchdog_init_timeout(). If it is called from the module init function, the=
-re is
-no watchdog device yet.
-
-Thanks,
---=20
-Paul Louvel, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+diff --git a/drivers/watchdog/realtek_otto_wdt.c b/drivers/watchdog/realtek_otto_wdt.c
+index 462e8d0..0de3ca2 100644
+--- a/drivers/watchdog/realtek_otto_wdt.c
++++ b/drivers/watchdog/realtek_otto_wdt.c
+@@ -166,7 +166,7 @@ static int otto_wdt_restart(struct watchdog_device *wdev, unsigned long reboot_m
+ 	u32 reset_mode;
+ 	u32 v;
+ 
+-	disable_irq(ctrl->irq_phase1);
++	disable_irq_nosync(ctrl->irq_phase1);
+ 
+ 	switch (reboot_mode) {
+ 	case REBOOT_SOFT:
+-- 
+2.53.0
 
