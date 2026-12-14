@@ -1,54 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237494;
-	b=dwWTCOGHszkPA+oGtG+cXi2L5Vc76oS7IDiFwuX2fSBVLQn5+BRe43B5mHACmeNP3q64
-	 7JdKkSKxQPdxc3N/M4HBvXqYDogN2cyOzBk0vBMvicVakTJjhZzn34yusCoyZ3ATBEZoJ
-	 d3dnKT7wokkCb6EheFs6yBrtoooVHuAN7leaKpnMWPCCmYuCjDUXikeGbJJDMW0ARiBY4
-	 LDMcgjtV1PMUTM53d06G0JCxu5rvBi5FcwAmm02xq6gBNuiDpze2nFuFWfNh+OE5npZB2
-	 dbOX5vwh+DpJLVxyn3qQrHgdUeDd8i6ILSt4weOO0fWP+EBucWnaEv1e/Pli+XypAjA==
+	t=1797237962;
+	b=KxP989SVUJm0vMOE3K6dJ5p0ca/rwS+GHcrZGZl8tJUCdclhYWHKmxrdtXtHY6c7nZ3+
+	 RIQ3H97CwznjV/F1KLh3Q+GFmU7lGw5FcC1S0Fvv89jh8OnHGox/ZNIIRBErV47Odb4D0
+	 u1bSM0xxrqiaixNlMIpRImAw2gx7jcHGKTaoHYDdWMCdWEr2ezH3GfAqmMHmiEUG+xLpl
+	 PsRCKI0uRVICGTsO6pZ4TYjhLUiPvYRjFj55mOvzYiOON3bSfLqgTZN9bJYyqkN9a9rxj
+	 HRqjvQcmz0bX6mLqgb6KpP4kbx44ZG6zpaGbLaKmefC0ZBXl49G5jwLhTC0e1OmRgdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237494;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DHVgMnbEjXSdD53MVNGnz1rKgo7BQAhNu3+BI7TkpCI=;
-	b=ir75FolC62saFA7Ni9BSkXeAGfpveuabZYNiDPJ31VqfyVJBrtUCbrpakYoI7mTMPhP9
-	 Lx74ECLQ3nSQiX6YULAUGJslMjuzi+CD19p1FnG2/zym9RtedKrPROQaNIBndoUo6Yra0
-	 5UweVTFJ+TY86LJaf9ZG03SQc3DUwQfGvMUnsybHM7izmeqr2qF4W2HinluOzc2hi8PTT
-	 RGN272I8gE4La0AxiYueA14bLP2hZ+72Xb10DMOr8AtoST0jJuZXDgfsPfaBTXHLpmlQs
-	 bP+I0F8+v5zxBM3fH0TAAPI0bHr7WfhQjKcELBtTlyJFvJuPTqwgtWqGotCTjpJhMCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237962;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ziYtUwqxBFxnVXhhjmTQiK/HxWfyTjCuJrNoFnyAk7Y=;
+	b=MjSo2xZpQPlhun/MGeTG3HqZU1YRXaqDuskd94XuF/jCMySMeff51yohB36eVmE7NfqV
+	 zQYyjaKAocCiSLvxClqZBSB+PZIu69BmBaZF/yyWUnbD18XiTY8grxu1e+f6ftIFL/nK1
+	 +s134WKPtPO163GVPNEmdQJdGhwicJR4/oNZ/NQWXWHS24wfxdbYRwzjGFNMh3VOyiFSY
+	 tuREAFpusM/PFCC+lmigZuEQLItST+iCF6wcbajEa5YiSylDu0HczzLycewvWzACXwqrF
+	 SaF+3s+0cKlmf0xQ9Z1ycGiUA02UBjFOJU0Py2c0AspLmFYDHkIotZ+sxXRArXWhNfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFo1R+aK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="V/hBlpeA";
+	arc=none smtp.remote-ip=115.124.28.76
+Received: from out28-76.mail.aliyun.com (out28-76.mail.aliyun.com [115.124.28.76])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF762606A31D
-	for <linux-watchdog@vger.kernel.org>; Mon, 14 Dec 2026 08:38:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8196E606A327;
+	Mon, 14 Dec 2026 08:45:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8196E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFo1R+aK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E8B1F00936;
-	Mon, 14 Dec 2026 08:38:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797237494;
-	bh=DHVgMnbEjXSdD53MVNGnz1rKgo7BQAhNu3+BI7TkpCI=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=eFo1R+aKDfNGR20VgbClVCP6NuCKyMS6P5tRyyHmnNKlhsR5ubNdzpNP7Rj7422tK
-	 YpOjvx8tNYOfC81FbLSex5icFjqyVvTZ3isn9zZfXazlFEUeEAWDHvbxBbSOjvcDIq
-	 pBHGZjFuBxGtKpITnTlO9WxUq17xeHlgG2WLL/wsHtTUjCvRDp9Ojav+GEQA96RiiO
-	 jUbFDWKR8Z0X+X5WCqIbjzUwugHNTJKBZSe86GywAuQ23t4wEevdcaCpcShZMsmNTy
-	 pI+mdut9AT398AKjU6YhsVVMBzuMQmqdaeYn6c/Y/KBlpi5GoyJ6lujOXVB7BNXK2o
-	 PalJldd5KAdaA==
-Message-ID: <sashiko-outbox-268131@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] watchdog: keembay: init wdd before requesting the IRQs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, linux-watchdog@vger.kernel.org
-In-Reply-To: <20261214082859.2496930-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261214082859.2496930-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=V/hBlpeA
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797237957; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=ziYtUwqxBFxnVXhhjmTQiK/HxWfyTjCuJrNoFnyAk7Y=;
+	b=V/hBlpeAiMDMSCe5ZQ0N7P+SakxztzuooGQ+R+x6oTB3aYfZy2SLotyX7Qu5nPaRgysmFNrV1VEIUFUazW4eOTme49TmPcxhT3u8tZC4+7iA7/bn6gMm3drCawWpOXjmCOGwLHBzpEjN/jijP7oIf2Tb6LIIkVVD1Hmzv1YTMhA=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07561092|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0160388-0.000654204-0.983307;FP=7449749244173512083|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024148021;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kNL.UvV_1797237956;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kNL.UvV_1797237956 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 14 Dec 2026 16:45:57 +0800
+From: Guanglei Zhu <zhugl3@xiaopeng.com>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: linux-watchdog@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Liu Chao <liuc63@xiaopeng.com>
+Subject: [PATCH v2] watchdog: aspeed: bound the pretimeout before scaling it
+Date: Mon, 14 Dec 2026 16:45:56 +0800
+Message-ID: <20261214084556.59287-1-zhugl3@xiaopeng.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211101656.1859897-1-zhugl3@xiaopeng.com>
+References: <20261211101656.1859897-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -58,99 +65,73 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 08:38:14 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] watchdog: keembay: probe requests th_irq before
-  timeout/pretimeout setup
---
+The driver stores the pretimeout of the watchdog in the interrupt field
+of the control register as a number of 1MHz ticks:
 
-commit 6bcf654ec73b767a2b569025d4319e6f3aee7cf8
-Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+    u32 actual = pretimeout * WDT_RATE_1MHZ;
+    ...
+    wdt->ctrl |= ((actual << s) & m) | WDT_CTRL_WDT_INTR;
 
-watchdog: keembay: init wdd before requesting the IRQs
+The field is narrower than the register: 20 bits on the AST2500 and 22
+bits on the AST2600 and the AST2700.  The pretimeout comes from user
+space, and the core only checks that it stays below the timeout of the
+watchdog.  The timeout itself may be as large as UINT_MAX / 1000 seconds,
+because the driver advertises max_hw_heartbeat_ms.
 
-This commit moves the wdt->wdd field initialization and
-watchdog_set_drvdata() ahead of the devm_request_irq() calls in
-keembay_wdt_probe() so a pending threshold interrupt does not reach
-keembay_wdt_th_isr() with an uninitialized watchdog_device.
+A pretimeout that does not fit the field is truncated by the shift and
+the mask.  On the AST2500 any value of 2 seconds or more programs a
+threshold below 1.05 seconds, while wdd->pretimeout still reports the
+value that was asked for, so the interrupt fires much earlier than the
+user asked for.
 
-> diff --git a/drivers/watchdog/keembay_wdt.c b/drivers/watchdog/keembay_wd=
-t.c
-> index 9405ac8508aa1..df710ba51f8cc 100644
-> --- a/drivers/watchdog/keembay_wdt.c
-> +++ b/drivers/watchdog/keembay_wdt.c
-> @@ -208,6 +208,16 @@ static int keembay_wdt_probe(struct platform_device =
-*pdev)
->  	if (!wdt->rate)
->  		return dev_err_probe(dev, -EINVAL, "Failed to get clock rate\n");
-> =20
-> +	wdt->wdd.parent		=3D dev;
-> +	wdt->wdd.info		=3D &keembay_wdt_info;
-> +	wdt->wdd.ops		=3D &keembay_wdt_ops;
-> +	wdt->wdd.min_timeout	=3D WDT_LOAD_MIN;
-> +	wdt->wdd.max_timeout	=3D WDT_LOAD_MAX / wdt->rate;
-> +	wdt->wdd.timeout	=3D WDT_TIMEOUT;
-> +	wdt->wdd.pretimeout	=3D WDT_PRETIMEOUT;
-> +
-> +	watchdog_set_drvdata(&wdt->wdd, wdt);
-> +
->  	wdt->th_irq =3D platform_get_irq_byname(pdev, "threshold");
->  	if (wdt->th_irq < 0)
->  		return dev_err_probe(dev, wdt->th_irq, "Failed to get IRQ for threshol=
-d\n");
-> @@ -226,15 +236,6 @@ static int keembay_wdt_probe(struct platform_device =
-*pdev)
->  	if (ret)
->  		return ret;
-> =20
-> -	wdt->wdd.parent		=3D dev;
-> -	wdt->wdd.info		=3D &keembay_wdt_info;
-> -	wdt->wdd.ops		=3D &keembay_wdt_ops;
-> -	wdt->wdd.min_timeout	=3D WDT_LOAD_MIN;
-> -	wdt->wdd.max_timeout	=3D WDT_LOAD_MAX / wdt->rate;
-> -	wdt->wdd.timeout	=3D WDT_TIMEOUT;
-> -	wdt->wdd.pretimeout	=3D WDT_PRETIMEOUT;
-> -
-> -	watchdog_set_drvdata(&wdt->wdd, wdt);
->  	watchdog_set_nowayout(&wdt->wdd, nowayout);
->  	watchdog_init_timeout(&wdt->wdd, timeout, dev);
->  	keembay_wdt_set_timeout(&wdt->wdd, wdt->wdd.timeout);
+Reject a pretimeout that the field cannot hold, as the watchdog API
+expects, instead of programming a truncated threshold.
 
-[Severity: Medium]
-Should watchdog_set_nowayout(), watchdog_init_timeout(),
-keembay_wdt_set_timeout(), and keembay_wdt_set_pretimeout() also move
-before the devm_request_irq() calls?
+Fixes: 9ec0b7e06835 ("watchdog: aspeed: Enable pre-timeout interrupt")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
+---
+ drivers/watchdog/aspeed_wdt.c | 14 +++++++++++++-
 
-If a threshold interrupt is pending when devm_request_irq() unmasks
-wdt->th_irq, keembay_wdt_th_isr() calls keembay_wdt_set_pretimeout()
-with 0 and overwrites wdt->wdd.pretimeout.  Probe then reads back 0
-instead of WDT_PRETIMEOUT and silently leaves pretimeout disabled.
+Changes since v1, which was applied with a Fixes tag:
 
-Because TIM_WATCHDOG_INT_THRES has a non-zero reset default (see commit
-29353816300c ("watchdog: keembay: Update WDT pre-timeout during the
-initialization")), keembay_wdt_set_timeout() can also trigger
-keembay_wdt_th_isr() itself while probe is programming the registers:
+ - Bound the pretimeout by what the interrupt field can hold instead of
+   by max_hw_heartbeat_ms, and return -EINVAL for a larger value instead
+   of clamping it.  On the AST2500 the clamped value was still truncated
+   to a threshold of 81 ms.
+ - State the widths of the field instead of calling it 32 bits wide.
+ - Correct the note below the diffstat: v1 claimed a compile test in an
+   x86-64 allmodconfig build, which does not include this driver.
 
-keembay_wdt_probe()
-  keembay_wdt_set_timeout()
-    keembay_wdt_set_timeout_reg()     <-- TIM_WATCHDOG < reset threshold
-    keembay_wdt_set_pretimeout_reg()
-      if (wdog->pretimeout)
-      <hardirq>
-        keembay_wdt_th_isr()
-          keembay_wdt_set_pretimeout(&wdt->wdd, 0x0)
-            wdog->pretimeout =3D 0
-            keembay_wdt_writel(..., TIM_WATCHDOG_INT_THRES, 0)
-      th_val =3D wdog->timeout - wdog->pretimeout  <-- full timeout
-      keembay_wdt_writel(..., TIM_WATCHDOG_INT_THRES, ...)
+Compiled in an arm64 allmodconfig build (zero warnings).  The thresholds
+written for a range of pretimeouts were replayed with the expressions of
+the function in a userspace program.  No AST2500 board was available and
+the change was not exercised at runtime.
 
-The same nesting can interleave the TIM_SAFE unlock and register write
-in keembay_wdt_writel() and drop a write.  Moving the timeout and
-pretimeout setup before requesting the IRQs (and clearing any latched
-threshold interrupt first) would avoid both problems.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214082859.2496=
-930-1-yuanfuxie@stu.pku.edu.cn?part=3D1
+diff --git a/drivers/watchdog/aspeed_wdt.c b/drivers/watchdog/aspeed_wdt.c
+@@ -229,10 +229,22 @@
+ 				     unsigned int pretimeout)
+ {
+ 	struct aspeed_wdt *wdt = to_aspeed_wdt(wdd);
+-	u32 actual = pretimeout * WDT_RATE_1MHZ;
++	u32 actual;
+ 	u32 s = wdt->cfg->irq_shift;
+ 	u32 m = wdt->cfg->irq_mask;
+ 
++	/*
++	 * The pretimeout is stored in the interrupt field of the control
++	 * register as a number of 1MHz ticks, and the field is narrower
++	 * than the register: 20 bits on the AST2500 and 22 bits on the
++	 * AST2600 and AST2700.  The shift and the mask below truncate
++	 * anything wider, and the interrupt then fires much earlier than
++	 * the user asked for.
++	 */
++	if (pretimeout > ((m >> s) / WDT_RATE_1MHZ))
++		return -EINVAL;
++
++	actual = pretimeout * WDT_RATE_1MHZ;
+ 	wdd->pretimeout = pretimeout;
+ 	wdt->ctrl &= ~m;
+ 	if (pretimeout)
