@@ -1,56 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245815;
-	b=aV+67yMPVwzZQvc3dYwzyX2yEKL9yCOVU9CKJS/4JMjz0Fbq4UybBODzaBs7BD/zc6nV
-	 rOM+GHnMxDoYSkmu5ZeEQUDV7/bmAjsiOrtOjp+NkcxTqV13uC88+3z2BrOfWbnEXfsA+
-	 80GkesaDERODvu43dwQoGV4+ZvWhvQWf0IZaJZTnOZif1Z9pam5llLc0GEkYHeV5e6kiC
-	 bZIif6FdzmqgKbXfhbRfxSadn0tswgfAdaUah7BU1Aw042ARO9CXAngwTD6Mnlk4yMkyq
-	 XyGRT9dl5eGdmFXvYFCgvHd6zxDt5gyxF5+CNb1epR+Sws6Qh0lVcCdM7MSb/aqGMNA==
+	t=1797257713;
+	b=ZbMeaIy548nQ7W/UnmG6TtEiquo5Gu/a5Js37BLaDHwVPIrWXshed+J/mryL23nP3Z17
+	 Td//ctvf1cLNUEl8+IPrQ/8WhDumFQlg2nlwtMcFdVH1wnPO6LlRG9s9eZzcyL2F1E4UK
+	 Z0rEPsDuwO/9pQQD5HBuRriYc1frNQnTF1PUDauHp78q1iC+FmOWvN6LG37/76g4h32+I
+	 HbVwSkF6j0Aj3CQXAo3LzIRsshk8JwZLuB9SXBjhb2jkEqWNLDySoZJCrgz9R01iZnSyR
+	 QQu6nD5XWoOjL0hHQtYJBeXcqeaz4LKFbQ4rnx5ZNU/3pWW/VgxW69J0knzWEWpWecw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245815;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xsX5/LGwwh/5yNgK6zycDdPwCQXNLAEhblUjseYo4y0=;
-	b=VludROGJXCGNkAh7EVUSkuzst8AqJths9XO4C+Hs7L2C3uiQJtg8nzg+skAzMUr+9JxX
-	 SgQ7Zovj+L86VCAJ9oobiVx5GaKBGUYsOar9Fs6ZuKz4PsP4TkTGhqEUyV7l4op5zA0TO
-	 K1Kcn9V+6GL9y/KOkvuT4ZvygpKMYi9kLlIbr7kJCVmgTLNEqCVSwtv1ZwtwVVt+iUE8j
-	 nEwhyJCECWVD+HtBjwOeIoT/N+l1C6Zy1aPF+Lo2fE/0eqG1HSU3bUnEnnC53N5SU68f0
-	 9u8GS58/7GKOO81yGDu/QhR05PpkdIdoepwr9LOebPcZX0W41ZFQ3lQSFoWVX1u9uvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257713;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Content-Type:
+	 Date:Message-Id:Subject:From:To:Cc:Mime-Version:
+	 Content-Transfer-Encoding:X-Mailer:References:In-Reply-To:
+	 X-Last-TLS-Session-Version;
+	bh=ADOIuE+fPeSDz+rsxLgvJ9Xv7qEER4yPOpk0yXT5WzQ=;
+	b=IyuD7+zM6XSozepEklH+colRzgVIKhDcDdXLQlG0AyTeYq1S86uTgsm4zLgEKHgzDv0j
+	 Uy94LrqRUB2LTza0KWRLyuae/YO6LiSZ/8x8l2MD2CB0ceEl5y/hot3k9aNCCRwbiNYGK
+	 UOrKxeLXel9lbPkxWKhELe3pMEhM84VGCfEJBjLv5DQ5+FfgFBy9QK5rhyFDtpXd4sRqr
+	 gH22lLUESwuIVLvGqPdLpvNoVtP5+4BYQgvAEPMOnvgp3OtnoXxry2GT++3JFjhOupIxc
+	 YJCosvMoH2ZSty3blVYIReTfb3iaY3r2vQUFW8HuqRKrgbIM/yZVM2EMubwOd3YTdWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i2zY4n/N";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wHMtbuqP;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBDA560A2603;
-	Mon, 14 Dec 2026 10:56:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFBAC606A327
+	for <linux-watchdog@vger.kernel.org>; Mon, 14 Dec 2026 14:15:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFBAC606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2zY4n/N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30AB51F01563;
-	Mon, 14 Dec 2026 10:56:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797245815;
-	bh=xsX5/LGwwh/5yNgK6zycDdPwCQXNLAEhblUjseYo4y0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i2zY4n/NydQDA/JtyiPVpvPXA94YVa2/HNcXx/lj0BqbSOvFr1HxCVu6eIb2RB5qx
-	 ZrsmSXHI9PfGjfYn6Xj5iQSRLfyz5gNbkz6PfC8E8zLKq2NIFkfXRUlBg1DZd5c1Ux
-	 zPNk6pyvh9RdZOnImppfqkD5LNTwkMdxUSIwttKDHc/8tLB99NvZJ4nrbrmWXCnlIi
-	 k3+flWR9URSgQ50knCovi+TRmVkUIYOwZTAHwchL2nh2Mk1eYnxs8n/I6WFyZ7ZMY+
-	 NG0kIUov/wjYG93xUqRstpKgYLkAFjYHs+w17nn/XBPdBqDnkCilreGC4M266YqnH7
-	 Xz4fBIpXktftA==
-Message-ID: <sashiko-outbox-268353@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 2/4] rtc: pcf8525: Add NXP PCF8525 RTC driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shiv Prakash Gupta" <shivprakash.gupta@nxp.com>, linux-rtc@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261214104116.8216-3-shivprakash.gupta@nxp.com>
-References: <20261214104116.8216-1-shivprakash.gupta@nxp.com>
- <20261214104116.8216-3-shivprakash.gupta@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wHMtbuqP
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 3D41D4E419B0;
+	Mon, 14 Dec 2026 14:15:10 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EC5FA60223;
+	Mon, 14 Dec 2026 14:15:09 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D9FB811ED2DED;
+	Mon, 14 Dec 2026 15:15:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797257705; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=ADOIuE+fPeSDz+rsxLgvJ9Xv7qEER4yPOpk0yXT5WzQ=;
+	b=wHMtbuqP3rq+dBZc+xu9iToxmwNN7hgMpSX8Rx+zL94zK7MAjuaPl2orZFRxxRgLWuPAtY
+	6zkLhOwFRJ8VtFY4boD8pPDKmL2QuozQVyHNZRQH12XvOjYnp8CJ9tImnbpUtQ15hrqodx
+	x+mIFJX6zd6y6Pa1apcshTlVDOjK7VaGpy9dpA1CezRWdKI6LDUGuzC+JVTcsQGQ+g6wQS
+	AY8neB+9Etkbu7SQZaRmc9ExWjzqNJHV+wBQ9gt6hEiSz/sJyhKZwCSFZUlO0W5aMViKyY
+	hwHqT9JGiHKOZNAl8GaQhntUBzev4QnmzHDxYMrFVa7LHRpDfEMO/xPMkIzS5Q==
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 14 Dec 2026 15:15:03 +0100
+Message-Id: <DNKIOMKAAJIK.1TPD4UJV37E4K@bootlin.com>
+Subject: Re: [PATCH v5 5/5] watchdog: w83627hf_wdt: Add minute mode counting
+From: "Paul Louvel" <paul.louvel@bootlin.com>
+To: "Guenter Roeck" <linux@roeck-us.net>, "Paul Louvel"
+ <paul.louvel@bootlin.com>, "Wim Van Sebroeck" <wim@linux-watchdog.org>
+Cc: "Tzung-Bi Shih" <tzungbi@kernel.org>, <linux-watchdog@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, "Thomas Petazzoni"
+ <thomas.petazzoni@bootlin.com>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -59,145 +69,59 @@ List-Subscribe: <mailto:linux-watchdog+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:56:54 +0000
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261020-w83627hf_wdt-improvements-v5-0-90b226684fc7@bootlin.com> <20261020-w83627hf_wdt-improvements-v5-5-90b226684fc7@bootlin.com> <865349b3-77a5-406e-96e6-f8187ae112ad@roeck-us.net>
+In-Reply-To: <865349b3-77a5-406e-96e6-f8187ae112ad@roeck-us.net>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] rtc: pcf8525_set_time() discards return value of CTRL1_STOP
-  clear retry
-- [Low] rtc: pcf8525_ts_apply_offset() duplicates rtc_add_offset() via
-  private fields
-- [Low] rtc: pcf8525_rtc_ioctl() reads 2 calendar bytes instead of full
-  7-byte transfer
---
+Hi Guenter,
 
-commit e28ababfbfbabd66459555c060340237caefed69
-Author: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+I am coming back on this series after a while.
 
-rtc: pcf8525: Add NXP PCF8525 RTC driver
+On Tue Oct 27, 2026 at 8:35 PM CET, Guenter Roeck wrote:
+> On 10/20/26 01:11, Paul Louvel wrote:
+>> @@ -526,10 +545,27 @@ static int wdt_probe(struct platform_device *pdev)
+>>   	watchdog_set_nowayout(wdd, nowayout);
+>>   	watchdog_stop_on_reboot(wdd);
+>>  =20
+>> +	wdt_set_timeout(wdd, wdd->timeout);
+>> +
+>>   	ret =3D w83627hf_init(wdd, chip);
+>>   	if (ret)
+>>   		return dev_err_probe(dev, ret, "failed to initialize watchdog\n");
+>>  =20
+>> +	if (data->early_timer_val) {
+>> +		if (early_disable) {
+>
+> The purpose of this flag is specifically to disable the watchdog
+> "at module load time or kernel boot time". Moving it into the probe
+> function would delay that and is therefore undesirable.
 
-This commit adds an I2C RTC driver for the NXP PCF8525 with alarm, aging
-offset, backup power switchover, and sysfs attributes for external
-timestamp capture and the last calendar write.
+Does it really matters here ? Because the probe function would be called
+synchronously and immediately after calling platform_device_register_data()=
+, so
+the delay would be minimal.
 
-> diff --git a/drivers/rtc/rtc-pcf8525.c b/drivers/rtc/rtc-pcf8525.c
-> new file mode 100644
-> index 0000000000000..2075f44d6820c
-> --- /dev/null
-> +++ b/drivers/rtc/rtc-pcf8525.c
-> @@ -0,0 +1,1115 @@
+Still, I agree that the meaning of the flag is still violated because now i=
+t is
+taken into account during probe.
 
-[ ... ]
+So to fix this issue, w83627hf_init() would need to be called in the module=
+ init
+function? What bothers me is the wdog->timeout value that is used:
 
-> +static int pcf8525_set_time(struct device *dev, struct rtc_time *tm)
-> +{
+ superio_outb(cr_wdt_timeout, wdog->timeout);
 
-[ ... ]
+It is validated and optionally modified by the core with
+watchdog_init_timeout(). If it is called from the module init function, the=
+re is
+no watchdog device yet.
 
-> +	ret2 =3D regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CTRL1,
-> +				 PCF8525_CTRL1_STOP);
-> +	/* Retry once to avoid leaving the clock stopped on a transient error. =
-*/
-> +	if (ret2)
-> +		regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CTRL1,
-> +				  PCF8525_CTRL1_STOP);
-> +
-> +	/* The write cleared OSF, so refresh the OTP even if STOP failed. */
-> +	if (!ret && pcf8525->otp_pending) {
-> +		int otp_ret =3D pcf8525_otp_refresh(pcf8525);
-> +
-> +		if (!otp_ret)
-> +			pcf8525->otp_pending =3D false;
-> +		if (!ret2)
-> +			ret2 =3D otp_ret;
-> +	}
-> +
-> +	if (ret)
-> +		return ret;
-> +
-> +	return ret2;
-> +}
-
-[Severity: Medium]
-Should the retry of regmap_clear_bits() update ret2?
-
-If the first attempt fails with a transient I2C error and the retry
-succeeds, ret2 still holds the stale error.  pcf8525_set_time() then
-returns failure despite restarting the clock, and when otp_pending is
-set, the !ret2 check masks any error from pcf8525_otp_refresh().
-
-> +
-> +static int pcf8525_rtc_ioctl(struct device *dev, unsigned int cmd,
-> +			     unsigned long arg)
-> +{
-> +	struct pcf8525 *pcf8525 =3D dev_get_drvdata(dev);
-> +	unsigned int flags =3D 0;
-> +	unsigned int val;
-> +	u8 status[2];
-> +	int ret;
-> +
-> +	switch (cmd) {
-> +	case RTC_VL_READ:
-> +		scoped_guard(mutex, &pcf8525->io_lock) {
-> +			ret =3D regmap_read(pcf8525->regmap, PCF8525_REG_CTRL3, &val);
-> +			if (ret)
-> +				return ret;
-> +
-> +			if (val & PCF8525_CTRL3_BF)
-> +				flags |=3D RTC_VL_BACKUP_SWITCH;
-> +
-> +			ret =3D regmap_bulk_read(pcf8525->regmap, PCF8525_REG_SECONDS,
-> +					       status, sizeof(status));
-> +			if (ret)
-> +				return ret;
-> +
-> +			if (status[0] & PCF8525_SC_OSF)
-> +				flags |=3D RTC_VL_DATA_INVALID;
-> +			if (status[1] & PCF8525_MN_VLF)
-> +				flags |=3D RTC_VL_ACCURACY_LOW;
-> +		}
-
-[Severity: Low]
-Is a 2-byte read from PCF8525_REG_SECONDS safe here?
-
-pcf8525_probe() checks single-transfer support for PCF8525_CAL_READ_LEN
-(7 bytes) for calendar access, and pcf8525_set_time() reads all 7 bytes
-even though it only inspects PCF8525_SC_OSF.  If the hardware requires a
-full calendar read, RTC_VL_READ should read PCF8525_CAL_READ_LEN bytes.
-
-[ ... ]
-
-> +/* Apply the start-year offset as the RTC core does for the calendar. */
-> +static time64_t pcf8525_ts_apply_offset(struct pcf8525 *pcf8525, time64_=
-t ts)
-> +{
-> +	struct rtc_device *rtc =3D pcf8525->rtc;
-> +	time64_t range_max =3D rtc->range_max;
-> +
-> +	if (!rtc->offset_secs)
-> +		return ts;
-> +
-> +	if ((rtc->start_secs > rtc->range_min && ts >=3D rtc->start_secs) ||
-> +	    (rtc->start_secs < rtc->range_min &&
-> +	     ts <=3D rtc->start_secs + (range_max - rtc->range_min)))
-> +		return ts;
-> +
-> +	return ts + rtc->offset_secs;
-> +}
-
-[Severity: Low]
-Can this use a shared RTC core helper instead of reading internal
-struct rtc_device fields directly?
-
-No other RTC driver reads rtc->offset_secs or rtc->start_secs; both are
-private to drivers/rtc/class.c and rtc_add_offset() in
-drivers/rtc/interface.c.  Casting range_max to time64_t only here also
-diverges from calendar reads if the expanded range ends before 1970.
-
-Fixing the arithmetic in rtc_add_offset() and exporting a shared helper
-would avoid duplicating the logic and keep both paths consistent.
-
+Thanks,
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214104116.8216=
--1-shivprakash.gupta@nxp.com?part=3D2
+Paul Louvel, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
