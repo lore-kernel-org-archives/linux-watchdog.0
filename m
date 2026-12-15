@@ -1,71 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354567;
-	b=s0fwDcCg969lTpkVque7sY674TEdZQBzWYtyfzGSoi8s9TP8AHHh0V46HONSpeikg6tz
-	 GnXwEk5BfFeBAGM324oT+mhFwO3MIwgzHkmoSq4WdBmcENoF/lAxjUFPFRfI1v0uHY9Nh
-	 KCxNclIYnDPjNXKYstY9STBhjvGOVKA6pvXhLwGJzMdercM9+NhmcNAsg4BHgjjJZErpO
-	 ne2HZU+3/wzLN5ZqM/E4ZFZms4K6NbJgmw3y7cGiGy8HiaVgk+ndrADvw0OLD1tyw2y7X
-	 joHxw8HM8rTVORtx4Q4fakrx9C6dq/+7Q58sDIgHcvMlWnokRyqVkYLvROKRYQdLoWQ==
+	t=1797354793;
+	b=zRTTyJLqmnmfpHggE7IYoGbN1zkfxGMZwaBJV9zWohTsgv6NTaOmV1qOva9wygrvctzf
+	 DTuTkuUk34MfGzekSgpdjvHFG5Tn9L66Gp2CmjmkYuUjfTs8kvdVqckCNOAiUCeG40jYF
+	 jgvSeguPeQqK0RofHNKv4fJlZRMKH9aCRU4jXpOVGsGz9Hc4XwGDTaIaHYzUYs/quFUSw
+	 Z9S//2qcLch7o1DDyjo+7j7i3HGjUtvxPuc4wpaAQE0rT7sklrS6zx0TWGmqcwCi+8fDZ
+	 QCG56Hiit5u2RzIieDFpE4QPkVOCiabCKbdr/G6RI32tYLZspusiJdK7cOsdZ798l+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354793;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:
+	 References:Content-Language:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=yry3/KvD1mWxQXoS0YVPb846vsLFUe6JSdTlT9tk9OE=;
-	b=rQXs5XX5e93gNSv08op491TzONYTm+YA2DCXUBHSPtk6A++dEqTq238lb+J95oQlDkCP
-	 ROHlVn5B2ABeM42OUnOmxcQh2qgn+XkOgYSxQPYyn636vGPTz10HailIW+YjpckT4bqDu
-	 5MoMJDtt1vZQVBf4XOSYUkeCsw5l7IAafnJY6QqIE9q/0Wc3Rv+tV9LtJjznA4ALB9f+D
-	 UeaHSA/nLOnqHJIGq/dFwR4K36OEx1iPjzgrGtzv6qB0EmbrqT+McskPTATmHoiogmHCr
-	 Vu/ExWBJJeuee86kt/igmY33jQ/uqa2c3E1gpsCKRvCz9ZSDXr+qUYg3i1Qv1D51Krg==
+	bh=fMiZ7Gr0wgXa9kAq080X4JDQygY2SfJQmThNVRciNps=;
+	b=2xRANpm0VO1oGjTxTREHON06cOIc4zfoBz251w8BKXqFTXsVTZDYLkkoRxgVFAWWkNxs
+	 dijYgr/km/LoxfxEYqHNCOPEojg8XjNK1wMNxTKGviw8yg0Xe54Z77DhPgpG+WbMwa9DC
+	 S73/QG4P1THVRw5hX4eXJ2WzawnJ8qVpump006a3OSWo2DJx4eAIhWyw6ydEneIqp3pwL
+	 HqqSUrKG4XtzbWe3+Q7BygEJbcE5Y6cihBqPfVUNY43t3IREyVEcPo1NmW53BEjjzVyTj
+	 K2T084C3oKYCRFbU78zGXGXOpsDda8RRyNvGPakd0cNWeaeHLj3IVzpbLZh8iV3bBEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=MnPhRYMW;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=DDYF+Q7W;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 383E9606A337
-	for <linux-watchdog@vger.kernel.org>; Tue, 15 Dec 2026 17:09:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 383E9606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D54606A31D
+	for <linux-watchdog@vger.kernel.org>; Tue, 15 Dec 2026 17:13:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8D54606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=MnPhRYMW
-Received: from eig-obgw-6007b.ext.cloudfilter.net ([10.0.30.166])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=DDYF+Q7W
+Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
 	by cmsmtp with ESMTPS
-	id dT5wx7vBOAR1idW1hxYeSY; Tue, 15 Dec 2026 17:09:21 +0000
+	id dQGJxNhN9OOJndW5Px5g4r; Tue, 15 Dec 2026 17:13:11 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id dW1fxySjcxnYNdW1fxk73D; Tue, 15 Dec 2026 17:09:20 +0000
-X-Authority-Analysis: v=2.4 cv=UuVjN/wB c=1 sm=1 tr=0 ts=6b217440
+	id dW5OxjvV7dTimdW5OxJLf4; Tue, 15 Dec 2026 17:13:11 +0000
+X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b217527
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=owH0C2jtlIO8wVsunm8A:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=P-IC7800AAAA:8 a=2j8RyKrM-my2R47OHogA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=d3PnA9EDa4IxuAV0gXij:22 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	In-Reply-To:References:Cc:To:From:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=yry3/KvD1mWxQXoS0YVPb846vsLFUe6JSdTlT9tk9OE=; b=MnPhRYMWkP85
-	1zoK5SX7e3NxF3VfafLzHH4M7KiUQbUEZQ1YWnOTK2Ppq2IjbC8inYvlDvWsg0TLxvIvXThDEo6di
-	pFjXwCe5hktCj4LrIUqZiEIyPESD4MGe22NEVq0JLyzJcHCff8IE/F+fdn9yy7++RK4J+zXpy4jXx
-	P502IwbRQO87DtYXJpD+uKLWoMUWVQEvatyB7ujM2tTLMZWzZJPYEH609XgezkizBcvuNi8gRuviG
-	q2fieVVgPqJbE4ZYdHctqgHJR0gVYM7sbKIs+IPbsHZA/zJDHuFnJ3e4kQmwx//523/ixkD5HlX9H
-	hCEafFr+l4HrfJlVr3hc7Q==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:36860)
+	List-Archive; bh=fMiZ7Gr0wgXa9kAq080X4JDQygY2SfJQmThNVRciNps=; b=DDYF+Q7Wg+ve
+	kdaqQl8EHRZn46KEsPIciAsZFC+5vJLeCtZ0I88Lflvftb8qyV7tSsFiSEsgof7FP2PvqEANYvmpK
+	DUW87GFDIKyDgHvBcX2gJg/GCh0VYb1fzurkD7+AbZ+7Qa5bzVfmExU5RQU8bpfJqkHjIhqwHNxx/
+	Xaawl9JGS6ikmuWSFXRqWJwsSfvTW9r48ZGbBXCzg31eYVlDtPN1GWpsDHjo4VozvWJVqhIlqHNqX
+	IX99GR2Fs+J655XdauU75wvCeFfF1dA3iPLTubG3594EkA9ApZ1k1zn/FRCm09GiLe3/wvQ0Hij6K
+	vYS35mp9nWV8W2vtxqfnMw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:37918)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xdW1e-00000001CAT-31J7;
-	Tue, 15 Dec 2026 22:39:18 +0530
-Message-ID: <ba294eb7-8abd-420c-9586-5cde2b74cca2@roeck-us.net>
-Date: Tue, 15 Dec 2026 09:09:17 -0800
+	id 1xdW5N-00000001Dh4-2jKG;
+	Tue, 15 Dec 2026 22:43:09 +0530
+Message-ID: <9a3d6c83-171a-40b8-ab2d-a4631941f766@roeck-us.net>
+Date: Tue, 15 Dec 2026 09:13:07 -0800
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -76,14 +77,16 @@ List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 6/6] watchdog: w83627hf_wdt: Add minute mode counting
+Subject: Re: [PATCH v6 5/6] watchdog: w83627hf_wdt: Remove manual watchdog
+ refresh
+From: Guenter Roeck <linux@roeck-us.net>
 To: sashiko-reviews@lists.linux.dev, Paul Louvel <paul.louvel@bootlin.com>
 Cc: linux-watchdog@vger.kernel.org
 References: <20261215-w83627hf_wdt-improvements-v6-0-5c8f4498d1aa@bootlin.com>
- <20261215-w83627hf_wdt-improvements-v6-6-5c8f4498d1aa@bootlin.com>
- <sashiko-outbox-271086@kernel.org>
+ <20261215-w83627hf_wdt-improvements-v6-5-5c8f4498d1aa@bootlin.com>
+ <sashiko-outbox-271079@kernel.org>
+ <ae11c167-bc3f-485f-8ceb-dcf943b9b285@roeck-us.net>
 Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
  xsFNBE6H1WcBEACu6jIcw5kZ5dGeJ7E7B2uweQR/4FGxH10/H1O1+ApmcQ9i87XdZQiB9cpN
  RYHA7RCEK2dh6dDccykQk3bC90xXMPg+O3R+C/SkwcnUak1UZaeK/SwQbq/t0tkMzYDRxfJ7
@@ -127,9 +130,9 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-271086@kernel.org>
+In-Reply-To: <ae11c167-bc3f-485f-8ceb-dcf943b9b285@roeck-us.net>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - vger.kernel.org
@@ -138,36 +141,87 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xdW1e-00000001CAT-31J7
+X-Exim-ID: 1xdW5N-00000001Dh4-2jKG
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:36860
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:37918
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 9
+X-Email-Count: 13
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfAv6t9qdREwCNEeIzx0XvbhH2YAo51bbWc75qnSqxPLeFyMIMismGKHmxhehJzgAJodSfeOmVnk22n74aoVG2Eef27q/G0zViwf/VZBPdHdvnlqyl7U+
- Nyw4sFlpN9GbqPI5vx6xlusPic074YDaZlCrmkYH8xtpmhqWYgA6PozRxvApkTj+YsEiAYqDW7CrBALBmzHKSURKSuIN2HiWMAVzX25/hYecedENQp8umE29
+X-CMAE-Envelope: MS4xfNttvZrJPc5AcanhjmLMuw4D61dlACu9wUNpRsB0tc8RmTOVkZDbV5TCUYNKsuEeaWTa84Dd6T31kux65J1p1P7+W3mhk/dyi0qOemupSKGlzKdOihII
+ bxnQOtT+QQN+/KLn7O+F2O9Z66zx34M/GKlpm4mnyG1tia+lJDfjSm3TBX1sVu4rqFUxR4FNGNsVqusOM2rpoLai5EEeIR1+OPg7jS/fiz8b9PBC/x5tYtOP
 
-On 12/15/26 08:38, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [Medium] watchdog: w83627hf_wdt: wdt_get_time() uses cached
->    minute_mode flag
-> - [Medium] watchdog: wdt_set_time() updates control mode before timeout
->    register
-> - [Low] watchdog: data race on minute_mode in wdt_stop() via reboot
->    notifier
-> - [Low] watchdog: __stringify(WATCHDOG_MAX_TIMEOUT) emits literal (255 *
->    60)
-> - [Low] watchdog: outdated w83627hf_wdt max timeout in
->    watchdog-parameters.rst
-> --
+On 12/15/26 09:05, Guenter Roeck wrote:
+> Paul,
+> 
+> On 12/15/26 08:36, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 2 potential
+>> issues to consider:
+>> - [High] watchdog: w83627hf_wdt: removing early_disable breaks ABI and
+>>    boot stop
+>> - [Medium] watchdog: w83627hf_init() clears minute mode without
+>>    refreshing timeout
+>> -- 
+>>
+>> commit b2ab0ec9c88bfa71cbdd27f561b66c8749bbff64
+>> Author: Paul Louvel <paul.louvel@bootlin.com>
+>>
+>> watchdog: w83627hf_wdt: Remove manual watchdog refresh
+>>
+>> This commit removes the early_disable module parameter and the manual
+>> timeout refresh from w83627hf_init(), relying on WDOG_HW_RUNNING and the
+>> watchdog core keepalive ping instead.
+>>
+>>> diff --git a/drivers/watchdog/w83627hf_wdt.c b/drivers/watchdog/w83627hf_wdt.c
+>>> index 58b2e14cd534d..5fc8d48e4fb35 100644
+>>> --- a/drivers/watchdog/w83627hf_wdt.c
+>>> +++ b/drivers/watchdog/w83627hf_wdt.c
+>>> @@ -59,10 +59,6 @@ MODULE_PARM_DESC(nowayout,
+>>>           "Watchdog cannot be stopped once started (default="
+>>>                   __stringify(WATCHDOG_NOWAYOUT) ")");
+>>> -static int early_disable;
+>>> -module_param(early_disable, int, 0);
+>>> -MODULE_PARM_DESC(early_disable, "Disable watchdog at boot time (default=0)");
+>>> -
+>>>   /*
+>>>    *    Kernel methods.
+>>>    */
+>>
+>> [Severity: High]
+>> Does removing early_disable break userspace ABI and boot-time watchdog
+>> stopping?
+>>
+>> early_disable has been a module parameter since commit be281588d0bb
+>> ("watchdog: w83627hf_wdt: Add early_disable module parameter").  Dropping
+>> it makes modprobe fail with -ENOENT whenever /etc/modprobe.d passes
+>> early_disable, preventing the driver from loading.
+>>
+>> Setting WDOG_HW_RUNNING also does not replace early_disable=1, which
+>> stopped a BIOS-enabled watchdog until userspace opened /dev/watchdog.
+>> With WDOG_HW_RUNNING set, watchdog_cdev_register() keeps the hardware
+>> armed and pins the module with __module_get().
+>>
+>> If handle_boot_enabled is false or open_timeout expires in
+>> watchdog_worker_should_ping(), the machine will now reset where
+>> early_disable=1 previously kept the watchdog stopped.
+>>
+> 
+> Sorry, I guess I wasn't clear enough with my suggestion.
+> 
+> The idea was to keep the module parameter but not use it and
+> instead display a warning if it is set (possibly only if
+> HANDLE_BOOT_ENABLED is disabled).
+> 
 
-I agree. Please fix.
+Maybe just something like
 
-Thanks,
-Guenter
+	if (early_disable && !IS_ENABLED(CONFIG_WATCHDOG_HANDLE_BOOT_ENABLED)) {
+		pr_warn("The early_disable module parameter is obsolete and no longer supported.\n");
+		pr_warn("Please enable CONFIG_WATCHDOG_HANDLE_BOOT_ENABLED in your configuration.\n");
+	}
+
+in the init function.
 
