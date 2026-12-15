@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351966;
-	b=lkR2AWjFlB0xhqcKFIynDqzPFCJXetUbJyjUYDYpEtd+/hTbqc7xJtLkwBmxM9/YMBNL
-	 RqCo5xSyrmNr/G/Oxg4r+NeDcimZt7q1zd4jWQZWEg9utfcJz8FTdIBBkNlP9B7zvm0NF
-	 Zkz/1UpdzcNFGy7GXyI1LD2krKR+kVCFyGKeEp8NtP/MEErxmXpsQjbJUBUpqs+AdUck/
-	 odTnfNxCSVVeZbvET2hY+GjNKyaEMh1TSjBfT1fkju4omz/VF13tAinQT2Yk9TFMiWarJ
-	 TIoT+85qYOtEXSWg8A+b/tw6mMg/WQc0wsgGCePAjlE7qtWJCsDA3YV8Ak8XOmnlwBg==
+	t=1797351970;
+	b=JYgou/1gTFiHe1yOv+d5cf95oQuRN63fHvBjQfFcU7teCw7E43HxmbzZQwUgLnPLLIl+
+	 PaRJE33ZZKSOhA2daMNmYMNhi8//jo764u0erwVkHyUfs+d6GoC0hK8AgdB013fXZZU+b
+	 bdAohx9v2WybovYzPNJMO7rBvHQQRGp5X+XJYROAG4GLdtCaZ8W98iudDuF0Jr74RGf4Q
+	 hChegS6oovlrAXbFEIdGSL+9T5fJBodLqijNd9t8I3JWjuG85pEddCTQd0103TBG/4XN0
+	 R3EYU8i0TdsNFHHK9GCblhaYN4QRo20Gx7oBvgVJC5uBVika1ouy+k/Xx4w61WGvOHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351970;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=Id8CWNJhFR0fEacLKyIWth3q1PFVORklEQQ6ZcmUjJA=;
-	b=h7zckWqT8/CrkYZIj/TorW6wb6a6qqi6yujYujLeuwJvjNWsTAzZCJ2oPtCN8eEk0QQP
-	 HK2Hdsn8G1cx3dzqGYMoYx5kPOvDsRNzG7blxyliuvap8siCJavsKaQvtYPzW0JJULUZf
-	 rL48gElSSlFRVB49DRLIDYjp1fKEC7tIzyj/+Vah8VBhTeNHQtzDGRetNqud98GnsVokb
-	 LwoUhtufEQLFrWehrWEy2TSQgQPIBpoV6SmnsRdyppwrJ8sGXFqRIgVscZAdJFLhCTyHu
-	 lWnsEaIQQcmLMIxRjufZ7lVHO3YD2JXzWVsSruYjG1OKy931oEbYFo618JVEO3ySpVw==
+	bh=Qb4Znvq+rSh26dOrexV5cqJ7Kc6ZYhXXUdaXCVODv7U=;
+	b=yJ+39BQSKwmKFCz3UBy7QKiSgJP+NdPlA1+9n7Yxvzp2ip3ywsG27d20w/fPbcbSVRzJ
+	 zjduaSZo+SMnzZyiduwWBQwsCrrVpI5RUTNNVq3KfXQHsu2vfPsYKuOmYLlHhZ36fi+ke
+	 ImligUz41i0aHO0KtLeNWX7CWp0aE5fzto/wNOz0lmj1C62HDm2OVgWW+6va/W1TpzH9c
+	 V7Mi71fiXLpQlAdRsMbaRh/xyhyyjnMmS2X5G7rojyR9dIKbeOOz13caKYleTxQ6Eo4IF
+	 HqcLtnB/uG8pJn/LQ8dgRm6Ecpjm2OmBizfsGP1WpX1+8zGsORfHfZ7N6aVeq8d8DDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="TQ3I/01i";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dmpr0MJJ;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07BAF606A32C;
-	Tue, 15 Dec 2026 16:26:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07BAF606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B23606A31F
+	for <linux-watchdog@vger.kernel.org>; Tue, 15 Dec 2026 16:26:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17B23606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TQ3I/01i
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dmpr0MJJ
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id F2B2B1A1AD0;
-	Tue, 15 Dec 2026 16:25:58 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 6FD0DC07281;
+	Tue, 15 Dec 2026 16:26:25 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C2AAA60080;
-	Tue, 15 Dec 2026 16:25:58 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 66511103C1D2C;
-	Tue, 15 Dec 2026 17:25:53 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AF2A660080;
+	Tue, 15 Dec 2026 16:26:08 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 72502103C1D32;
+	Tue, 15 Dec 2026 17:26:03 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797351954; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797351964; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=Id8CWNJhFR0fEacLKyIWth3q1PFVORklEQQ6ZcmUjJA=;
-	b=TQ3I/01i2ieBeQsD3Vycr3hrlOloIZ0gpjMfT91Xr65S9UCmitIXTxkf4kupdtzrNELsWI
-	WRNYCCTk50/e/XkmcDCXSbOfNsHqmvA6gr77wZSp9aYle1x+gwrT2RmN9xaZZ/BYqnLt/M
-	iu2hOmpWSQNEYE837hyyJPTzfTJjwlqWp6qTx5GOj6tXsPj3bq8YwVBHevz0kpEPvsFmTo
-	z+iHzBsShEqdIQI9r0tk5eU41/kDiNxkhg/wA/i5mRUOzDezohBl4ejY4EVcurtuK82t5h
-	QuzLLmoyZFBHy+CBNUFfH59k/jVTq2mLU0OZbogHffXXaMQd7qtYrSpNIWoJgg==
+	bh=Qb4Znvq+rSh26dOrexV5cqJ7Kc6ZYhXXUdaXCVODv7U=;
+	b=dmpr0MJJnoOhsa5WjZnf3TjqTG4kO6h1pmS71Wgg9513gtvM5VJaihBl0FvQyAtKOhhbOo
+	wyinwgjSOPwJ8u029y/6j9Y8U5DQbYAD5VxQWbUUumoPLnUUHv9r0R+tKJnLzdZTuQ+XF6
+	lB+HUCn9asR3jtykeDtM7qd9fk4VbGAPq6AM22UpWb81s/ceHvmtLqaknAscyDPrs67ALc
+	rN+uLWAkd9fY3DDtCDKA+CBOk1dj1LSEhdbULs0edHxWrZhPMzgR/CK3EIfYQcFQuUmKEJ
+	3Ubux7X81mmDee94fmFVagN3jO2VcoCTEu4b7djbSfvGJp8yyBJdr6GiwJkU5A==
 From: Paul Louvel <paul.louvel@bootlin.com>
-Date: Tue, 15 Dec 2026 17:25:40 +0100
-Subject: [PATCH v6 1/6] watchdog: w83627hf_wdt: Replace magic numbers with
- descriptive macros
+Date: Tue, 15 Dec 2026 17:25:42 +0100
+Subject: [PATCH v6 3/6] watchdog: w83627hf_wdt: Move register offsets into
+ driver data
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-w83627hf_wdt-improvements-v6-1-5c8f4498d1aa@bootlin.com>
+Message-Id: <20261215-w83627hf_wdt-improvements-v6-3-5c8f4498d1aa@bootlin.com>
 References: <20261215-w83627hf_wdt-improvements-v6-0-5c8f4498d1aa@bootlin.com>
 In-Reply-To: <20261215-w83627hf_wdt-improvements-v6-0-5c8f4498d1aa@bootlin.com>
 To: Wim Van Sebroeck <wim@linux-watchdog.org>, 
@@ -76,144 +76,269 @@ Cc: Tzung-Bi Shih <tzungbi@kernel.org>, linux-watchdog@vger.kernel.org,
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  Paul Louvel <paul.louvel@bootlin.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797351947; l=4210;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797351947; l=7671;
  i=paul.louvel@bootlin.com; s=20260313; h=from:subject:message-id;
- bh=jb0i/KQ2o99Nz5DFBNHZhZsBzSBD6co+EOUxGBR6YXw=;
- b=ykBNrJ1g3gZm+mVzvrg6CAHL5H+EkhgyzwKNjiuoPxb5w2Qh0damb6FMisS7uYxX34hODas1w
- Y83ayQiLsT8AxFUScekJV0qZqr0qQoSkpWk7WG1Bt7aMqjBa/ZglVWJ
+ bh=e2HAenA35Ffe25k5sj5A5CP7ot6qK1y6V10M47jfzV4=;
+ b=lsJpg0na6lUPYgHlCpjdMX0vEbWpB2Y2+wKT1lALHuriH1iLsuqF7oYurj8dbXzCAiCY6+cfN
+ cGh3jBHpZmlCR4nlvwmvPB6I24WT+aCimuKyg5aTOpdRD78NfnGiK4F
 X-Developer-Key: i=paul.louvel@bootlin.com; a=ed25519;
  pk=eLW50NT18UAvUT5cAcYf88zNbBCZDLFXuptpyLVhVIU=
 X-Last-TLS-Session-Version: TLSv1.3
 
-Raw hex values for Super I/O register addresses are difficult to
-understand without constantly consulting the datasheet. Use named macros
-instead.
-Also, replace macros value that contains bit position with the BIT()
-macro.
-Remove comments that doesn't help understanding the code.
+Register offsets for the watchdog timer, control, and status registers
+differ across Super I/O chip variants. Store them in the driver data
+instead of global variables.
 
 Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
 Signed-off-by: Paul Louvel <paul.louvel@bootlin.com>
 ---
- drivers/watchdog/w83627hf_wdt.c | 41 +++++++++++++++++++++++++----------------
- 1 file changed, 25 insertions(+), 16 deletions(-)
+ drivers/watchdog/w83627hf_wdt.c | 93 ++++++++++++++++++++++++++---------------
+ 1 file changed, 59 insertions(+), 34 deletions(-)
 
 diff --git a/drivers/watchdog/w83627hf_wdt.c b/drivers/watchdog/w83627hf_wdt.c
-index 5aa4d9c0fc00..1099a2e5f7e3 100644
+index db35b5a92fc4..961c13816132 100644
 --- a/drivers/watchdog/w83627hf_wdt.c
 +++ b/drivers/watchdog/w83627hf_wdt.c
-@@ -27,6 +27,7 @@
+@@ -43,9 +43,6 @@
+ #define WATCHDOG_TIMEOUT 60		/* 60 sec default timeout */
  
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ static int wdt_io;
+-static int cr_wdt_timeout;	/* WDT timeout register */
+-static int cr_wdt_control;	/* WDT control register */
+-static int cr_wdt_csr;		/* WDT control & status register */
+ static int wdt_cfg_enter = 0x87;/* key to unlock configuration space */
+ static int wdt_cfg_leave = 0xAA;/* key to lock configuration space */
  
-+#include <linux/bits.h>
- #include <linux/module.h>
- #include <linux/moduleparam.h>
- #include <linux/types.h>
-@@ -72,6 +73,12 @@ MODULE_PARM_DESC(early_disable, "Disable watchdog at boot time (default=0)");
-  *	Kernel methods.
-  */
+@@ -131,9 +128,16 @@ MODULE_PARM_DESC(early_disable, "Disable watchdog at boot time (default=0)");
+ #define WDT_CTRL_RISING_EDGE_KBD_RESET	BIT(2)
+ #define WDT_CTRL_MINUTE_MODE		BIT(3)
  
-+#define SIO_REG_LDSEL		0x07	/* Logical device select */
-+#define SIO_REG_DEVID		0x20	/* Device ID (1 or 2 bytes) */
-+#define SIO_REG_ENABLE		0x30	/* Logical device enable */
-+#define SIO_CONF_PORT0		0x2E
-+#define SIO_CONF_PORT1		0x4E
++struct w83627hf_reg {
++	int timeout;
++	int control;
++	int csr;
++};
 +
- #define WDT_EFER (wdt_io+0)   /* Extended Function Enable Registers */
- #define WDT_EFIR (wdt_io+0)   /* Extended Function Index Register
- 							(same as EFER) */
-@@ -116,9 +123,12 @@ MODULE_PARM_DESC(early_disable, "Disable watchdog at boot time (default=0)");
- #define W836X7HF_WDT_CSR	0xf7
- #define NCT6102D_WDT_CSR	0xf2
- 
--#define WDT_CSR_STATUS		0x10
--#define WDT_CSR_KBD		0x40
--#define WDT_CSR_MOUSE		0x80
-+#define WDT_CSR_STATUS		BIT(4)
-+#define WDT_CSR_KBD_INT_RESET	BIT(6)
-+#define WDT_CSR_MOUSE_INT_RESET	BIT(7)
-+
-+#define WDT_CTRL_RISING_EDGE_KBD_RESET	BIT(2)
-+#define WDT_CTRL_MINUTE_MODE		BIT(3)
+ struct w83627hf_data {
+ 	struct watchdog_device wdd;
+ 	struct watchdog_info info;
++	const struct w83627hf_reg *reg;
+ };
  
  static void superio_outb(int reg, int val)
+@@ -172,6 +176,7 @@ static void superio_exit(void)
+ 
+ static int w83627hf_init(struct watchdog_device *wdog, enum chips chip)
  {
-@@ -145,7 +155,7 @@ static int superio_enter(void)
++	struct w83627hf_data *data = watchdog_get_drvdata(wdog);
+ 	int ret;
+ 	unsigned char t;
  
- static void superio_select(int ld)
- {
--	superio_outb(0x07, ld);
-+	superio_outb(SIO_REG_LDSEL, ld);
- }
+@@ -211,10 +216,10 @@ static int w83627hf_init(struct watchdog_device *wdog, enum chips chip)
+ 	case w83627dhg_p:
+ 		t = superio_inb(0x2D) & ~0x01; /* PIN77 -> WDT0# */
+ 		superio_outb(0x2D, t); /* set GPIO5 to WDT0 */
+-		t = superio_inb(cr_wdt_control);
++		t = superio_inb(data->reg->control);
+ 		t |= 0x02;	/* enable the WDTO# output low pulse
+ 				 * to the KBRST# pin */
+-		superio_outb(cr_wdt_control, t);
++		superio_outb(data->reg->control, t);
+ 		break;
+ 	case w83637hf:
+ 		break;
+@@ -243,46 +248,47 @@ static int w83627hf_init(struct watchdog_device *wdog, enum chips chip)
+ 		 * Don't touch its configuration, and hope the BIOS
+ 		 * does the right thing.
+ 		 */
+-		t = superio_inb(cr_wdt_control);
++		t = superio_inb(data->reg->control);
+ 		t |= 0x02;	/* enable the WDTO# output low pulse
+ 				 * to the KBRST# pin */
+-		superio_outb(cr_wdt_control, t);
++		superio_outb(data->reg->control, t);
+ 		break;
+ 	default:
+ 		break;
+ 	}
  
- static void superio_exit(void)
-@@ -166,9 +176,9 @@ static int w83627hf_init(struct watchdog_device *wdog, enum chips chip)
- 	superio_select(W83627HF_LD_WDT);
- 
- 	/* set CR30 bit 0 to activate GPIO2 */
--	t = superio_inb(0x30);
-+	t = superio_inb(SIO_REG_ENABLE);
- 	if (!(t & 0x01))
--		superio_outb(0x30, t | 0x01);
-+		superio_outb(SIO_REG_ENABLE, t | 0x01);
- 
- 	switch (chip) {
- 	case w83627hf:
-@@ -249,16 +259,15 @@ static int w83627hf_init(struct watchdog_device *wdog, enum chips chip)
+-	t = superio_inb(cr_wdt_timeout);
++	t = superio_inb(data->reg->timeout);
+ 	if (t != 0) {
+ 		if (early_disable) {
+ 			pr_warn("Stopping previously enabled watchdog until userland kicks in\n");
+-			superio_outb(cr_wdt_timeout, 0);
++			superio_outb(data->reg->timeout, 0);
+ 		} else {
+ 			pr_info("Watchdog already running. Resetting timeout to %d sec\n",
+ 				wdog->timeout);
+-			superio_outb(cr_wdt_timeout, wdog->timeout);
++			superio_outb(data->reg->timeout, wdog->timeout);
+ 			set_bit(WDOG_HW_RUNNING, &wdog->status);
  		}
  	}
  
--	/* set second mode & disable keyboard turning off watchdog */
--	t = superio_inb(cr_wdt_control) & ~0x0C;
-+	t = superio_inb(cr_wdt_control) &
-+	    ~(WDT_CTRL_MINUTE_MODE | WDT_CTRL_RISING_EDGE_KBD_RESET);
- 	superio_outb(cr_wdt_control, t);
+-	t = superio_inb(cr_wdt_control) &
++	t = superio_inb(data->reg->control) &
+ 	    ~(WDT_CTRL_MINUTE_MODE | WDT_CTRL_RISING_EDGE_KBD_RESET);
+-	superio_outb(cr_wdt_control, t);
++	superio_outb(data->reg->control, t);
  
- 	t = superio_inb(cr_wdt_csr);
+-	t = superio_inb(cr_wdt_csr);
++	t = superio_inb(data->reg->csr);
  	if (t & WDT_CSR_STATUS)
  		wdog->bootstatus |= WDIOF_CARDRESET;
  
--	/* reset status, disable keyboard & mouse turning off watchdog */
--	t &= ~(WDT_CSR_STATUS | WDT_CSR_KBD | WDT_CSR_MOUSE);
-+	t &= ~(WDT_CSR_STATUS | WDT_CSR_KBD_INT_RESET | WDT_CSR_MOUSE_INT_RESET);
- 	superio_outb(cr_wdt_csr, t);
+ 	t &= ~(WDT_CSR_STATUS | WDT_CSR_KBD_INT_RESET | WDT_CSR_MOUSE_INT_RESET);
+-	superio_outb(cr_wdt_csr, t);
++	superio_outb(data->reg->csr, t);
  
  	superio_exit();
-@@ -356,7 +365,7 @@ static int wdt_find(int addr)
+ 
+ 	return 0;
+ }
+ 
+-static int wdt_set_time(unsigned int timeout)
++static int wdt_set_time(struct watchdog_device *wdog, unsigned int timeout)
+ {
++	struct w83627hf_data *data = watchdog_get_drvdata(wdog);
+ 	int ret;
+ 
+ 	ret = superio_enter();
+@@ -290,7 +296,7 @@ static int wdt_set_time(unsigned int timeout)
+ 		return ret;
+ 
+ 	superio_select(W83627HF_LD_WDT);
+-	superio_outb(cr_wdt_timeout, timeout);
++	superio_outb(data->reg->timeout, timeout);
+ 	superio_exit();
+ 
+ 	return 0;
+@@ -298,12 +304,12 @@ static int wdt_set_time(unsigned int timeout)
+ 
+ static int wdt_start(struct watchdog_device *wdog)
+ {
+-	return wdt_set_time(wdog->timeout);
++	return wdt_set_time(wdog, wdog->timeout);
+ }
+ 
+ static int wdt_stop(struct watchdog_device *wdog)
+ {
+-	return wdt_set_time(0);
++	return wdt_set_time(wdog, 0);
+ }
+ 
+ static int wdt_set_timeout(struct watchdog_device *wdog, unsigned int timeout)
+@@ -315,6 +321,7 @@ static int wdt_set_timeout(struct watchdog_device *wdog, unsigned int timeout)
+ 
+ static unsigned int wdt_get_time(struct watchdog_device *wdog)
+ {
++	struct w83627hf_data *data = watchdog_get_drvdata(wdog);
+ 	unsigned int timeleft;
+ 	int ret;
+ 
+@@ -323,7 +330,7 @@ static unsigned int wdt_get_time(struct watchdog_device *wdog)
+ 		return 0;
+ 
+ 	superio_select(W83627HF_LD_WDT);
+-	timeleft = superio_inb(cr_wdt_timeout);
++	timeleft = superio_inb(data->reg->timeout);
+ 	superio_exit();
+ 
+ 	return timeleft;
+@@ -351,10 +358,6 @@ static int wdt_find(int addr)
+ 	u8 val;
+ 	int ret;
+ 
+-	cr_wdt_timeout = W83627HF_WDT_TIMEOUT;
+-	cr_wdt_control = W83627HF_WDT_CONTROL;
+-	cr_wdt_csr = W836X7HF_WDT_CSR;
+-
+ 	ret = superio_enter();
  	if (ret)
  		return ret;
- 	superio_select(W83627HF_LD_WDT);
--	val = superio_inb(0x20);
-+	val = superio_inb(SIO_REG_DEVID);
- 	switch (val) {
- 	case W83627HF_ID:
- 		ret = w83627hf;
-@@ -432,7 +441,7 @@ static int wdt_find(int addr)
- 		cr_wdt_csr = NCT6102D_WDT_CSR;
+@@ -369,13 +372,9 @@ static int wdt_find(int addr)
+ 		break;
+ 	case W83697HF_ID:
+ 		ret = w83697hf;
+-		cr_wdt_timeout = W83697HF_WDT_TIMEOUT;
+-		cr_wdt_control = W83697HF_WDT_CONTROL;
+ 		break;
+ 	case W83697UG_ID:
+ 		ret = w83697ug;
+-		cr_wdt_timeout = W83697HF_WDT_TIMEOUT;
+-		cr_wdt_control = W83697HF_WDT_CONTROL;
+ 		break;
+ 	case W83637HF_ID:
+ 		ret = w83637hf;
+@@ -430,9 +429,6 @@ static int wdt_find(int addr)
+ 		break;
+ 	case NCT6102_ID:
+ 		ret = nct6102;
+-		cr_wdt_timeout = NCT6102D_WDT_TIMEOUT;
+-		cr_wdt_control = NCT6102D_WDT_CONTROL;
+-		cr_wdt_csr = NCT6102D_WDT_CSR;
  		break;
  	case NCT6116_ID:
--		val = superio_inb(0x21);
-+		val = superio_inb(SIO_REG_DEVID + 1);
- 		if (val == NCT6126_VER_A_LOW_ID || val == NCT6126_VER_B_LOW_ID)
+ 		val = superio_inb(SIO_REG_DEVID + 1);
+@@ -440,10 +436,6 @@ static int wdt_find(int addr)
  			ret = nct6126;
  		else
-@@ -514,11 +523,11 @@ static int __init wdt_init(void)
- 	/* Apply system-specific quirks */
- 	dmi_check_system(wdt_dmi_table);
+ 			ret = nct6116;
+-
+-		cr_wdt_timeout = NCT6102D_WDT_TIMEOUT;
+-		cr_wdt_control = NCT6102D_WDT_CONTROL;
+-		cr_wdt_csr = NCT6102D_WDT_CSR;
+ 		break;
+ 	case 0xff:
+ 		ret = -ENODEV;
+@@ -457,6 +449,24 @@ static int wdt_find(int addr)
+ 	return ret;
+ }
  
--	wdt_io = 0x2e;
--	chip = wdt_find(0x2e);
-+	wdt_io = SIO_CONF_PORT0;
-+	chip = wdt_find(SIO_CONF_PORT0);
- 	if (chip < 0) {
--		wdt_io = 0x4e;
--		chip = wdt_find(0x4e);
-+		wdt_io = SIO_CONF_PORT1;
-+		chip = wdt_find(SIO_CONF_PORT1);
- 		if (chip < 0)
- 			return chip;
- 	}
++static const struct w83627hf_reg w83627hf_default_regs = {
++	.timeout = W83627HF_WDT_TIMEOUT,
++	.control = W83627HF_WDT_CONTROL,
++	.csr = W836X7HF_WDT_CSR
++};
++
++static const struct w83627hf_reg w83627hf_nct61xx_regs = {
++	.timeout = NCT6102D_WDT_TIMEOUT,
++	.control = NCT6102D_WDT_CONTROL,
++	.csr = NCT6102D_WDT_CSR
++};
++
++static const struct w83627hf_reg w83627hf_w83697xx_regs = {
++	.timeout = W83697HF_WDT_TIMEOUT,
++	.control = W83697HF_WDT_CONTROL,
++	.csr = W836X7HF_WDT_CSR
++};
++
+ static int wdt_probe(struct platform_device *pdev)
+ {
+ 	const struct platform_device_id *id = platform_get_device_id(pdev);
+@@ -490,6 +500,21 @@ static int wdt_probe(struct platform_device *pdev)
+ 	wdd->min_timeout = 1;
+ 	wdd->max_timeout = 255;
+ 
++	switch (chip) {
++	case nct6102:
++	case nct6116:
++	case nct6126:
++		data->reg = &w83627hf_nct61xx_regs;
++		break;
++	case w83697hf:
++	case w83697ug:
++		data->reg = &w83627hf_w83697xx_regs;
++		break;
++	default:
++		data->reg = &w83627hf_default_regs;
++		break;
++	}
++
+ 	watchdog_set_drvdata(wdd, data);
+ 	watchdog_init_timeout(wdd, timeout, NULL);
+ 	watchdog_set_nowayout(wdd, nowayout);
 
 -- 
 2.56.1
