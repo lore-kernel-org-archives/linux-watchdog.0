@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352580;
-	b=Et3fRSzivggccf21wJx2YJbKrL32f7pdxM06sdjjmSjVRel8zTwcoWJkEM6g5jxakykg
-	 yYcC6CK/JbDp7derqg2ANxVav+Y4FxrCUKR5/nljBBna1y5qxYddEz9DnbGeWxpzlhoyL
-	 2mLgyS2BDhwSVmyneQpENUzC6gyz7YHJGGWi0rpZsE5Hs3u9eVC2DCNMew40adxIT7+Ny
-	 x1lp8xU3gh34Rk/AUcQu+HXIiaT/yDynbcqM53QrZvqxGFtH2FDJqMrIzh9tkU3GSVaWs
-	 57h0/oNd6M66Aomep1kz5hXtxAZSZoaXQUYQ0na8X84FI5uomCB0jsDdLfdJeqNJytA==
+	t=1797352621;
+	b=fS+8LN1chcXu7H8YBfVP07cv/173KYvFpdtEE0p27UUJBeCk7/CflOtOtFkRy3e1IiRM
+	 V8SLp0S8Y/hNWwadXxyPPs1/x5JS09dTph4TKHUI+KfiIMwTSncFmsXey7oCmgPc4gXS5
+	 TfZgqPf+MtVTTPUDsBmSjxta8iaulPF4Lt64efC51de8GxFQdsX1Gg/1sYXxOQJpVJ5HN
+	 lef1GA34xi7BOfH1L2csjbahaUHcIHidph5EWfeziaBtlyJo2FemtMbKnrxbhoiGKGBPQ
+	 K/VARCPrZK57T/eoErLBqT0uPWbYZ49XYzlDg/jMnscR2GpJkfYIRp1T3Xe/60f9kuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352621;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WDcPB+CuukMe3oj8PMBEKBNEVTSY4/VA58HdBnx51GU=;
-	b=Y3sVC2J2JRqGQuPxqPxULvrt4CYBtQxvoIXK+fiJNRD9HiJzjac/DsAwH52DV/AlF/+x
-	 +o1q+6yrRhZsBNOMEIbLGp4zp4aPoIw+FMIpF/DH2VZeiqf4a4FENAzzBmZknODTMAU+X
-	 wktPblRwu56UyJMuqw1MDE88XMHMU49SyCf9xAFmueXSIkGhlzf4xpOaX9X5LLQm6fXik
-	 pFlzIXRkp7uhEw93PWWB/01b/EK/cz6q06H4VxTYPwZbXmVefNuL0KSiJYgixlar3DHkm
-	 HRPBeUCfQS7LyF8vWVD6wU/1PRNw8vKXA1GYS/32ajkIisDlxoyF4Y0qTmUaU962mCA==
+	bh=5pr6NVX8hmhQUWy8C4rw2NO2/ZvN9zlX07VZEYaGTg8=;
+	b=LtawgeTAvI2Jf0ylr4YCk5o4JZbpJvdfEPejFl/sULbkdPtAHYtpt5oz2Oc3OpfF2SKs
+	 MuOkbwgTW77ouMvco8xUdAFVdfiJLbL70ocQUyy4SmqfvbwBSiiejL3XI02CvNgVoHWGk
+	 CMIPUtGRQGJYStKRSgXHG6RBXq+aXPm+Bt16Jt2i31/E3hl2xBsIKJegd90MTZWejMsAa
+	 TA/lk7cyNVhix6tO0ZmrIDXRxdBSNXixAq59Vq7OX2A2Upqchro8ccerfnKbaItLgIc6y
+	 5OnF0x2QwV1NhEnuh3JZNryU42wWKV0IdTU+ws1n+9ntqlnTvdWPoOnzHurOIe/i82Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRJG5aQr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HI6IfLPt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50C0606A327
-	for <linux-watchdog@vger.kernel.org>; Tue, 15 Dec 2026 16:36:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB3E606A31F
+	for <linux-watchdog@vger.kernel.org>; Tue, 15 Dec 2026 16:37:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRJG5aQr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C4B41F01564;
-	Tue, 15 Dec 2026 16:36:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HI6IfLPt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 109221F00936;
+	Tue, 15 Dec 2026 16:37:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797352580;
-	bh=WDcPB+CuukMe3oj8PMBEKBNEVTSY4/VA58HdBnx51GU=;
+	s=k20260515; t=1797352621;
+	bh=5pr6NVX8hmhQUWy8C4rw2NO2/ZvN9zlX07VZEYaGTg8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oRJG5aQr/OnhWTi20+LIFQCS/QEt/iFplObRsH0RYcBdf7Yn4BN1dPXmtEBuy8H8q
-	 YMyLtPUhoN4Ahg9uQxXGLvBURYw/nHgc1MHcWnAIPfrabepbvhNhty6OQqvKIhCM+5
-	 d36YPOeXUPpW/SZmXCmSJvfZIphEgPecb38FutXBLLELWd8iUQNe2PlaC7JSGW77FR
-	 pJzFD0ARCsSolIdYj3KYvaKF+Oro6wzVH1eOTtF7rgU8TI5nNZHGe6ZFLO4tfLgLCO
-	 dJ9+Up51UpXlnR4BEJd6evMyvtq63ZQwxSJk9Fwri270k4+fG9wQ393YPRUTmSOi+0
-	 oi6GEuDdybPpg==
-Message-ID: <sashiko-outbox-271079@kernel.org>
+	b=HI6IfLPt6dB1RyscKnNQej+7ltqeGm8rWaZxrruLyUQJK/AO/qJVgd+TvKF8Vo28H
+	 QnQmYHXPbxSKGz4oyI+CjCwMhCUmuyU8pPX9dTiZNhcYZDl00MMh3WVUmDe+OyLlkM
+	 k8GhAjNTpgQEdt2FBIrCk2YsBWbkCCCuy78NDk9w9mbWZlY9KvZWhKWLlQPXY2uI6I
+	 UxN9sKTs+STRTBiGD6NDohMQQ4VOC+2Qw2bLrI4NFpaqQQGpmW+VtuVlSqcg9i14cg
+	 Ds+ISvHVjfgCveIk2slGP6BQFXpP6CETZivjhgi0ETNVFWisY+I9t9t22IO/gNJ9K+
+	 WXUNVzGQ1ZIGw==
+Message-ID: <sashiko-outbox-271082@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 5/6] watchdog: w83627hf_wdt: Remove manual watchdog
- refresh
+Subject: Re: [PATCH v6 2/6] watchdog: w83627hf_wdt: Convert to platform
+ driver model
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Paul Louvel" <paul.louvel@bootlin.com>
 Cc: linux-watchdog@vger.kernel.org
-In-Reply-To: <20261215-w83627hf_wdt-improvements-v6-5-5c8f4498d1aa@bootlin.com>
+In-Reply-To: <20261215-w83627hf_wdt-improvements-v6-2-5c8f4498d1aa@bootlin.com>
 References: <20261215-w83627hf_wdt-improvements-v6-0-5c8f4498d1aa@bootlin.com>
- <20261215-w83627hf_wdt-improvements-v6-5-5c8f4498d1aa@bootlin.com>
+ <20261215-w83627hf_wdt-improvements-v6-2-5c8f4498d1aa@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
@@ -61,102 +61,83 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 16:36:19 +0000
+Date: Tue, 15 Dec 2026 16:37:00 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] watchdog: w83627hf_wdt: removing early_disable breaks ABI and
-  boot stop
-- [Medium] watchdog: w83627hf_init() clears minute mode without
-  refreshing timeout
+- [Low] watchdog: w83627hf_wdt: GCC W=3D1 -Wformat-truncation warning in
+  wdt_probe()
+- [Low] watchdog: w83627hf_wdt: redundant initialising dev_info() in
+  wdt_probe()
 --
 
-commit b2ab0ec9c88bfa71cbdd27f561b66c8749bbff64
+commit 48fe97c638ad74f30e10a0bcb7a2301679af893b
 Author: Paul Louvel <paul.louvel@bootlin.com>
 
-watchdog: w83627hf_wdt: Remove manual watchdog refresh
+watchdog: w83627hf_wdt: Convert to platform driver model
 
-This commit removes the early_disable module parameter and the manual
-timeout refresh from w83627hf_init(), relying on WDOG_HW_RUNNING and the
-watchdog core keepalive ping instead.
+This commit converts the w83627hf_wdt watchdog driver to the platform driver
+model, moving device initialization into wdt_probe() with devm helpers and
+dev_err_probe() error reporting.
 
 > diff --git a/drivers/watchdog/w83627hf_wdt.c b/drivers/watchdog/w83627hf_=
 wdt.c
-> index 58b2e14cd534d..5fc8d48e4fb35 100644
+> index 1099a2e5f7e36..db35b5a92fc44 100644
 > --- a/drivers/watchdog/w83627hf_wdt.c
 > +++ b/drivers/watchdog/w83627hf_wdt.c
-> @@ -59,10 +59,6 @@ MODULE_PARM_DESC(nowayout,
->  		"Watchdog cannot be stopped once started (default=3D"
->  				__stringify(WATCHDOG_NOWAYOUT) ")");
+
+[ ... ]
+
+> @@ -463,6 +457,58 @@ static int wdt_find(int addr)
+>  	return ret;
+>  }
 > =20
-> -static int early_disable;
-> -module_param(early_disable, int, 0);
-> -MODULE_PARM_DESC(early_disable, "Disable watchdog at boot time (default=
-=3D0)");
-> -
->  /*
->   *	Kernel methods.
->   */
+> +static int wdt_probe(struct platform_device *pdev)
+> +{
+> +	const struct platform_device_id *id =3D platform_get_device_id(pdev);
+> +	struct device *dev =3D &pdev->dev;
+> +	struct watchdog_device *wdd;
+> +	struct w83627hf_data *data;
+> +	enum chips chip;
+> +	int ret;
+> +
+> +	dev_info(dev, "WDT driver initialising\n");
 
-[Severity: High]
-Does removing early_disable break userspace ABI and boot-time watchdog
-stopping?
+[Severity: Low]
+As reported by Guenter Roeck on v1 [1], should this initialising log line
+be dropped as noise?  wdt_probe() already logs a dev_info() message when
+initialization succeeds.
 
-early_disable has been a module parameter since commit be281588d0bb
-("watchdog: w83627hf_wdt: Add early_disable module parameter").  Dropping
-it makes modprobe fail with -ENOENT whenever /etc/modprobe.d passes
-early_disable, preventing the driver from loading.
+> +
+> +	if (!id)
+> +		return dev_err_probe(dev, -EINVAL, "failed to get chip id\n");
+> +
+> +	chip =3D id->driver_data;
+> +
+> +	data =3D devm_kzalloc(dev, sizeof(*data), GFP_KERNEL);
+> +	if (!data)
+> +		return -ENOMEM;
+> +
+> +	data->info.options =3D WDIOF_SETTIMEOUT | WDIOF_KEEPALIVEPING | WDIOF_M=
+AGICCLOSE;
+> +	snprintf(data->info.identity, sizeof(data->info.identity), "%s Watchdog=
+",
+> +		 id->name);
 
-Setting WDOG_HW_RUNNING also does not replace early_disable=3D1, which
-stopped a BIOS-enabled watchdog until userspace opened /dev/watchdog.
-With WDOG_HW_RUNNING set, watchdog_cdev_register() keeps the hardware
-armed and pins the module with __module_get().
+[Severity: Low]
+As reported by kernel test robot on v3 [2], does this snprintf() trigger a
+GCC -Wformat-truncation warning under W=3D1 builds (and fail the build with
+CONFIG_WERROR=3Dy)?
 
-If handle_boot_enabled is false or open_timeout expires in
-watchdog_worker_should_ping(), the machine will now reset where
-early_disable=3D1 previously kept the watchdog stopped.
+id->name is char[24] (PLATFORM_NAME_SIZE), so GCC computes up to 33 bytes
+for "%s Watchdog" plus the NUL terminator into the 32-byte
+data->info.identity buffer.  Using scnprintf() or bounding the format
+precision (for example "%.22s Watchdog") avoids the warning.
 
-> @@ -260,17 +256,8 @@ static int w83627hf_init(struct watchdog_device *wdo=
-g, enum chips chip)
->  	}
-> =20
->  	t =3D superio_inb(data->sio->addr, data->reg->timeout);
-> -	if (t !=3D 0) {
-> -		if (early_disable) {
-> -			pr_warn("Stopping previously enabled watchdog until userland kicks in=
-\n");
-> -			superio_outb(data->sio->addr, data->reg->timeout, 0);
-> -		} else {
-> -			pr_info("Watchdog already running. Resetting timeout to %d sec\n",
-> -				wdog->timeout);
-> -			superio_outb(data->sio->addr, data->reg->timeout, wdog->timeout);
-> -			set_bit(WDOG_HW_RUNNING, &wdog->status);
-> -		}
-> -	}
-> +	if (t !=3D 0)
-> +		set_bit(WDOG_HW_RUNNING, &wdog->status);
-> =20
->  	t =3D superio_inb(data->sio->addr, data->reg->control) &
->  	    ~(WDT_CTRL_MINUTE_MODE | WDT_CTRL_RISING_EDGE_KBD_RESET);
-
-[Severity: Medium]
-Can clearing WDT_CTRL_MINUTE_MODE without reloading data->reg->timeout
-cause a premature reset during boot?
-
-If the BIOS armed the watchdog in minute mode with a small counter value,
-clearing WDT_CTRL_MINUTE_MODE without rewriting data->reg->timeout shrinks
-the remaining time by 60x.
-
-watchdog_cdev_register() only arms the keepalive timer when
-handle_boot_enabled is true, and runs it asynchronously via hrtimer and
-kworker.  When handle_boot_enabled is false, wdt_start() never refreshes
-data->reg->timeout, leaving the 60x-shortened countdown active.
-
-The later commit "watchdog: w83627hf_wdt: Add minute mode counting" in
-this series stops clearing WDT_CTRL_MINUTE_MODE in w83627hf_init(), but
-this commit breaks bisectability unless the timeout is still refreshed or
-WDT_CTRL_MINUTE_MODE is left untouched here.
+[1] https://lore.kernel.org/r/e063aa8e-abb2-4142-b70c-1c3c1dba6ff1@roeck-us=
+.net
+[2] https://lore.kernel.org/r/202610080027.3OsJDwfo-lkp@intel.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-w83627hf_w=
-dt-improvements-v6-0-5c8f4498d1aa@bootlin.com?part=3D5
+dt-improvements-v6-0-5c8f4498d1aa@bootlin.com?part=3D2
