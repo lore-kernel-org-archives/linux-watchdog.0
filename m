@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797367184;
-	b=Z7g1BvhN9m9CUjXmWbwQVNiCt64oRja1Oh4QReH1pevvgX+ag9qBRvzv2blG3vBEL7kB
-	 66bWfJ7jq4fLgyIGCM3Gz5gyodPaAchNvUo0Jll+M/hYjTKeUQ9SC5DExHzLC9F+bbDE4
-	 vVtbv82TSYcA1UvIiEK8+y0VD+pRiQ4nIHdVe7aZjLuWUYVVqA4OrUx/G9X02teny1n4O
-	 mi/N2ul1iwopvEl8NesO+WAhihBHG9k2cTtXBYNMDAF4Z3R8JmGljkv/ffkw8Q5y4p71I
-	 2L2w67hixREOpAr7/7MqN+/jHBCi05WlbuCL2ca4TMZL1B1sor6DwoUAz51EKSFJT6A==
+	t=1797375481;
+	b=fRP73+mMVcUModeRylDFU+RnziGt1SMtoGDzr/5crIodODGwwtFfJ/YcD77zki9WDo9J
+	 M49GMTCIyBOt9kycnxOC349VdU6W1iUT1yQDf58EGwg2+KA5sgbFau/6ECPYGD1OI+B+7
+	 GJTwJ+uZQzIpPUIrN3a6JPESXOdricv1oRhPrVAsBhsGRVhJ6IBfvsb2OeLPv5bSnrJ9y
+	 Xa4xWWFMSsdp0znoc1YR9vKt2HMksv1cHaV47Jr2UUGSHqBho1vRE5UV3zUnGSawGbSiS
+	 JObjoEyOiaVFUstdFlloHWSJKzT1AmLToU93jkTz8ACqwuei6m/cDx9S+TJQauMLI3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797367184;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vfI31OhxERbXGSh30ZxK0LOWohKWOGImh4v6U8CAndw=;
-	b=LRcHSKxUtzXWbW02ZxUzQfJcgigVrSmKxcXIHJC+zwY53b6biqi3R1G5aQtMHGlS7am1
-	 C8Kw/mtg7yy6V7g8sIN/ApDJSSKNtWVnV2+eFK5azrOLmPh/6XQzZA2IOLebS0z2JpE0D
-	 lRKDSTBhismq9dTv85PYFuSDF25CKzXgNPN4x9tMCFzvCCZmuZCcBs0PUwVFgX8rvTfWU
-	 dti6CdfMWSCXtmhRaJ0c1a3V/QtVxPNa3rPCC5BU2uBLqEMBCMnaKZUK3VNW/c8wuU+zC
-	 l5FHxoCHRSzA7+GpPJq2VhwvbpUXXV+1wLYTk+B/MvpEf+79qGGc9Oi11PY6GkEPIGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797375481;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=vNOtch7uwydcV9RTzP5VbY/Af5UtrnMvZIUp3SMTKVQ=;
+	b=KnBJQB7BGFFXAH7V0mRzRS7zNK/oSonLxsNtA7l+E8mvdAYj+qwpurBucqum3rAhEk17
+	 xPPYIhv7sH1W9w6+JXo+kbZWhINXGetzVX5+WouK52BwuPoMHshwmqg5c0D6VEhW3+yOG
+	 asYbA2q+aDng/0Z+2O15N5NHW3rzTzUn4m8mSUTvAv0NulO/ej0xKlPAm15IL3R6Hwz/k
+	 O0svFuYhx3bIPxRdh1cgWFttMa1tFFXFC6JuJHE43z4dTJRUUz+FwQOHlb+fDw6YMjvxE
+	 5RJiyUS2dTfjvZPoAY0a9z5KWq7mHS2F911zxQuE7YNYfVlZJ+j3s/rMV0pSiGEmIcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/tR/X/4";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="evHfSvM/";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF571606A32C;
-	Tue, 15 Dec 2026 20:39:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A443F606A31D
+	for <linux-watchdog@vger.kernel.org>; Tue, 15 Dec 2026 22:57:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A443F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/tR/X/4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18C511F00936;
-	Tue, 15 Dec 2026 20:39:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797367184;
-	bh=vfI31OhxERbXGSh30ZxK0LOWohKWOGImh4v6U8CAndw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=i/tR/X/4YhbIDtd3yP58Un2Nd2Z42CrB0M0W49IRxZtejbXIQP/XEbzuwJowc9XR3
-	 AazUhm4sEeGKUI/4F5bKOu5D5/xZu8I6kXoQfIRXtW0KqkfkyKY1VQ+21vpkQnm4Bl
-	 TSBb6Co1udN8O50lBgo2QTEiRgej2MxDYwVnf2bJ/8Yn+zC49YLT7Dt73ZQeuwfWhv
-	 dvFp2cR9BYWLBR+IovXLfgKJgwwawa5MyhekFPb0W91Gd4SZtXH3jfrar0w0LBdf9R
-	 dp1G+DPFgZw5DYvpKZ4eabsB+IjTBZgqpFCu76ZSPF7mmSgPeRgaJfvkZkEgWZ1D3M
-	 0bNjgPucP9oLw==
-Date: Tue, 15 Dec 2026 14:39:42 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Henry Qin <henry.qin@starfivetech.com>
-Cc: Guenter Roeck <linux@roeck-us.net>, Ziv Xu <ziv.xu@starfivetech.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-watchdog@vger.kernel.org,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	devicetree@vger.kernel.org, Xingyu Wu <xingyu.wu@starfivetech.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/3] dt-bindings: watchdog: starfive,jh7100-wdt: Add
- jhb100 support
-Message-ID: <179736718235.1310486.10905751853977572052.robh@kernel.org>
-References: <20261204135336.632-1-henry.qin@starfivetech.com>
- <20261204135336.632-3-henry.qin@starfivetech.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=evHfSvM/
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id AA1154E419C8;
+	Tue, 15 Dec 2026 22:57:57 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 67E3C60498;
+	Tue, 15 Dec 2026 22:57:57 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0D54D103C1D99;
+	Tue, 15 Dec 2026 23:57:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797375472; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=vNOtch7uwydcV9RTzP5VbY/Af5UtrnMvZIUp3SMTKVQ=;
+	b=evHfSvM/KfZJkZCOvNTFsfXyuhFphzq6pEJocApGxnPNDaOZKMt/GpAzTEOCVqCK4SzPTD
+	zpg1Rmmpdqag9p5Ajj77YY0MXbfBjFres3C3qjD3iYyS+xXq0mTx8Dc8n6GRNdx3Ovoeta
+	KIrXAuSoeTVIcx5DTIKLju6IEKVfukftSvJcKIcRGQAOe37Oh9nagA46XwtvchoVuoYkMM
+	nswDfoyOPwqhk3ouOOpZK9y/ag/l76Vy4Wf8eJBk15xVnzUZf3dTwCGRTFc92yiHNjHGvL
+	hKVvPg3eqJpaFovMYC5z5MN3eOiJaEll1y9aA3qoIs3on0m5Bh+aNFtYUPvYHw==
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -61,25 +58,36 @@ List-Subscribe: <mailto:linux-watchdog+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204135336.632-3-henry.qin@starfivetech.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 23:57:50 +0100
+Message-Id: <DNLOFG7G2KTB.UPO5VYSML6FO@bootlin.com>
+Cc: <linux-watchdog@vger.kernel.org>
+Subject: Re: [PATCH v6 5/6] watchdog: w83627hf_wdt: Remove manual watchdog
+ refresh
+From: "Paul Louvel" <paul.louvel@bootlin.com>
+To: "Guenter Roeck" <linux@roeck-us.net>, <sashiko-reviews@lists.linux.dev>,
+ "Paul Louvel" <paul.louvel@bootlin.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261215-w83627hf_wdt-improvements-v6-0-5c8f4498d1aa@bootlin.com> <20261215-w83627hf_wdt-improvements-v6-5-5c8f4498d1aa@bootlin.com> <sashiko-outbox-271079@kernel.org> <ae11c167-bc3f-485f-8ceb-dcf943b9b285@roeck-us.net>
+In-Reply-To: <ae11c167-bc3f-485f-8ceb-dcf943b9b285@roeck-us.net>
+X-Last-TLS-Session-Version: TLSv1.3
 
+On Tue Dec 15, 2026 at 6:05 PM CET, Guenter Roeck wrote:
+> Sorry, I guess I wasn't clear enough with my suggestion.
+>
+> The idea was to keep the module parameter but not use it and
+> instead display a warning if it is set (possibly only if
+> HANDLE_BOOT_ENABLED is disabled).
+>
 
-On Fri, 04 Dec 2026 13:53:35 +0000, Henry Qin wrote:
-> Add the compatible for the watchdog in the StarFive JHB100 SoC. It has
-> an APB and a core clock like the other variants, but only a single core
-> reset.
-> 
-> The register layout differs from JH7110, so it does not use
-> starfive,jh7110-wdt as fallback.
-> 
-> Signed-off-by: Henry Qin <henry.qin@starfivetech.com>
-> ---
->  .../watchdog/starfive,jh7100-wdt.yaml         | 25 ++++++++++++++++---
->  1 file changed, 21 insertions(+), 4 deletions(-)
-> 
+After re-reading your reply, your suggestion was clear. I skimmed it too
+quickly.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Thanks,
+--=20
+Paul Louvel, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
