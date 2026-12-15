@@ -1,59 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351978;
-	b=X5aJQzBlYCn8MKMI64pRQFpJlRbpg/nPO5eaSQ/ONSEInO0uxdfogI/QTf0d37MmpCIB
-	 wJP0EkxFD8C2uLm92PAwfA9eQzMGWIqOzFLMHcMjX/osMpizPLoKcRCKglMy1WZVeg+7K
-	 Pi9k88ESpnTbLPKYNETMtywOoZwktDgc4GeM1wDCwPJWMZctze24Hku1XVYxeW9fBexXQ
-	 ILQBqu8D4AsRHwxxeJSf1VXqooV8U21KYdqP3UtOCFCZCZyj7gg1t3885F6aphprvi1Y0
-	 uhwE4feTELksgX2Fzml8mE9uKuDyNqYZ+QM4U91k7qK+AH8NvxZWOmhZqFa0fUBwo+Q==
+	t=1797352390;
+	b=3W6aIm1AhLDHfN3Ay/+VsYICdAUfc+Krz3zAUF2UE5puACFCm9UHzY8DS1lS7aa8TFsb
+	 0AmBuvwJpMAecUcyokYHxRzKqSTkxmjsjZuA7uGlutNkzdRMnY8arnwQIURaTuUmNyd//
+	 us/Z3E3e5+CUDH0Nxf44XC6PkuAb0j6aafDNUb+wNaFex6h6eouUJkA0fy+pa68iFZp6R
+	 dOMFzrUvP1CQWm5XBBsEtA0yt5Pwr/8pUWDgeYArFqopHm/4BNw/fo9zkG/NTs1EPmJ2X
+	 H5nfPbtZIDptZVy77TZYTxMHvKq0RpqTsnwj/xZRZ86x7Yo8yGLvdmAg6pUJpA1nnNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351978;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=RprTxWuXAwVWKdfAQuYIvWW6af225nCMqUcZtlmVuYA=;
-	b=PuQF3e7zaZXZ02VjVwri9YSFM6Z0bIZ+eDzDFawb9twkwBTMZfpYl3bUEhukxUiqgNMr
-	 aHH9uotCgRBkl/VMgvc9TyGJyIL3XS3Z+km+rZCaNEPOcYixxUmg0UItbfBoOzP+bp4rJ
-	 5jbLtJ3q/4kZMifxpqYBMi8T8bMpuWd6P6eioTHi0y3Mm4tDHH+SsQnW0qa2KK7ki9iTb
-	 y5V7SeyfAdp/G1feBc+yimJBO8LouIfRcWARwtsgpxzGJTLulYkGCdgTJxa2sRmWUaFbx
-	 glcu1zWOlCNdaGajmKF2VnNAu+5OprgpF5WUMMsMgIY6wVAYJxZYma5XuZdLU7LkI9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352390;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=UnK+MY39RIL+7lHyk0gQlYri0i1CH27O25rlER/feYI=;
+	b=hJIQPOsnMcPJuHapvKqwwQa44r3s59eFiti8XBc61jCSt19lVzyGLXs4hz83C4I00kLd
+	 c5998RB43oeMKEE4tuoiunpOgjaL98pxPL7za5LHCjs2YDl3Jse2lwzAPw0O7uGT9/Bra
+	 rwHgXgd1VbrzDQEIRdan1ScXQsbH0ZMZ1X/s8C8ULavz1TfE851IJpUx83htunBFQb07d
+	 ++Y/lEzn6Y0CAGvJiWU79H1ib7ZADyPd3UUeNw6Oqem25lbYjpIVzlbApiQDF+2DWtWJt
+	 PQL5CAljnimMNfHMaCrqgzx4WuA760rE5sxjvqw8BDCyoZHlJqu61YH4071+r1OgKqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zeCdbgjE;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="JvoUWF/l";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GTZHEF3o;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5872606A68F
-	for <linux-watchdog@vger.kernel.org>; Tue, 15 Dec 2026 16:26:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5872606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF36606A31D
+	for <linux-watchdog@vger.kernel.org>; Tue, 15 Dec 2026 16:33:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BF36606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zeCdbgjE
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 4EB654E419D7;
-	Tue, 15 Dec 2026 16:26:16 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 24BAC60080;
-	Tue, 15 Dec 2026 16:26:16 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C801E103C1470;
-	Tue, 15 Dec 2026 17:26:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797351975; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=RprTxWuXAwVWKdfAQuYIvWW6af225nCMqUcZtlmVuYA=;
-	b=zeCdbgjEY3WnAdkQZqG/2ZXnxWmtx9rdzCFTMY0GN9HEZpBURyJdz2l4zhXNbtiTJm62S9
-	LyxSSFHr8mvQBhxNq6tf/hn+x+au2eAYOqLtsLNvbOfBxFUDWMrChL1SpsqnBYXp+vtMlW
-	kWg3vA7oaYBbjhZC5/WvQU/6Y8SDteEdq5ehaCJ5Csgd8Q8uy6dmyCGjTj3+/sk2WokKiY
-	1P4rTQsAvYHo0ek0Ojm+OpyfCnAGBcfdmzqh8xLosxWqEpH8btXjYtIt9T8dAEEUVwutZF
-	+hEqwKZII4fd9PfXuWPEbNKS0JLQabG0nxsEKdoWl+21cwgmjBIQTnXjbTa2tw==
-From: Paul Louvel <paul.louvel@bootlin.com>
-Date: Tue, 15 Dec 2026 17:25:45 +0100
-Subject: [PATCH v6 6/6] watchdog: w83627hf_wdt: Add minute mode counting
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JvoUWF/l;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GTZHEF3o
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFFt3MH744034
+	for <linux-watchdog@vger.kernel.org>; Tue, 15 Dec 2026 16:33:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	UnK+MY39RIL+7lHyk0gQlYri0i1CH27O25rlER/feYI=; b=JvoUWF/levg1Lw8V
+	8M3XkIyINg1e+w99QQ86MWuUSSOK476h4lENqzlh2F8slkGUhNzU+xWjUZCuCViT
+	xIySKkFLCIO0f+HLIdWSndaM9F4xpgxdHDU7vZ8z7JcrCPIj2HP/Uui7ogpuqR4s
+	dsTVCtETYE1voY11c8gdLv1FdvrH+5sacj6W3AUlXs+zjZKANX/MhQ7DD4Zpj/9v
+	OGzoKZaeEuKcwnoKkORM1Na3u2lgbTLBRU1fOf7erk5ypCSCD2ZGeuyaC9Keze9e
+	Te8L4MYujVFNALHoaZBxIbJOj9/zew0D3Iuqo5IQD0PH50fiX+q7Y+labVT0fdwG
+	PpI1Kw==
+Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk8m485fs-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-watchdog@vger.kernel.org>; Tue, 15 Dec 2026 16:33:09 +0000 (GMT)
+Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-9833e1390beso21526241.0
+        for <linux-watchdog@vger.kernel.org>; Tue, 15 Dec 2026 08:33:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797352388; x=1797957188; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UnK+MY39RIL+7lHyk0gQlYri0i1CH27O25rlER/feYI=;
+        b=GTZHEF3oGPsP5dr25NkKlWwJe3KYc2qdMKnAVTLFfvozpjgwLHHG57D34pz5vl561x
+         RNCZ+k2OlLaibNMLoSHaWkS2sZ9cmd7bkbswApWJ7MSS+3Pz+iRX/4YOLbUuH+nmNLqF
+         ffj9L4z9zwWLbruVTXX/+mTWAyWTfh4eiqLC3BU5PuWd1/6oJ0lr4ob5udfzCtv97xXU
+         q1wWWyZWkTdwTGWbkLEH1qP3WD9N1/0wtMrWl7eQM0KgMnj1FV35SWPSxKc/cngOL50M
+         3sXUAUGzqRqIsWs4pJObPCMQFT8qsqy3JgkC+ZTBjTtgyT+XCbWow2jYXUyfCCyuyi6U
+         tirw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797352388; x=1797957188;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UnK+MY39RIL+7lHyk0gQlYri0i1CH27O25rlER/feYI=;
+        b=PYSYL1oTVzg8ucjsfmG5KNpQ07I2CQMB3U3ZEUv9wkE98rbBE+RVersx7wZM77/u4b
+         6NXyOjGRHBqfvyKpk3+ejXdWeRfnQ2tfmuGnNZD4j9pclCIssL0Uq2nZisO/n/Zxabnf
+         kdNEViSd3lProcSCM4oa5RWOPK+/0/SdtKntGy00ePOiiv8OT/8zum21K/lBDcrhcRwX
+         jyr5+cFoVFRUcO9f2J89SgSPyUoxEaDdROofZvU+80vIwe8B84fGOdEdcR2zES1J4A+g
+         OiGASo/0MEIjmzyfdtXG/YBqQVa/ooVRYZue/M6YsbqwlH6w0d2zbSiUr3YLMr7XsBtg
+         B3kQ==
+X-Forwarded-Encrypted: i=1; AL+hErExF0xx9eD+SrlGTLDf+U9AebHEWf5MUfQTV/FKcP0yUlgrGFHP2mCL5JRs6DXVe70yDADoPQOlInzqYADtrQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFC8I/OEqPa4zLes83R/DzzUSfEPYNPPyYiTuLfeMiN9OMrxbga
+	fWJQ3M5+sx1RZAkhl8mKpK5AMQIJk5vdp/oEdNbsFVi6F5JjXkkv/pRuuMUoSmN4LpMbXKgp+93
+	7CK2TXDg2R787lgRS3ckUFyxKrhisUaJD5OjBxoZdTaeukiU+mTMMsubAVv8LM6ojMbZ+2A==
+X-Gm-Gg: AZFdTZd8cB1YM/QNT88cAWgBZ5vaPAdai2yAE70kbjXdppGCDNPAOy951WiKpd3zX0o
+	t4QTfBrDc/GOniEDBBCbYOZ5XaH2oKhDm3YaagdAXocEuZoGimGYvyNuej6CJj+L1q2tWAGn8QZ
+	V9OB7C9Uv/N86+wvc7XUoFOB58BkEBr4yj+/vIHyaTZ6IcZ0TkZx7QCkZqhOae/eMrCSRe07UUA
+	l7Vjlc/lxRjSnwcdUpkrZ4QImlzqea8nM7dnrthRpHZF4t6HGkKkTuFtn944grkZIfRTj35YhLO
+	bQHhYu2c9D4Nzh80WrU6EaRSP0FRw3pGVFha9LmZsIsj9s17QkTr7/ZDUvxcVdhf1uHhsyYf5RB
+	DuMmCTEioUWXmG4jE6oCw50D9jr/c0dw2v4RpTmkGa4KDYi1db+h5HqWZL8sAqULGbd5xHOs=
+X-Received: by 2002:a05:6122:4a0d:10b0:5f0:1ad4:7fea with SMTP id 71dfb90a1353d-5f1ab3e1a3cmr195176e0c.1.1797352388276;
+        Tue, 15 Dec 2026 08:33:08 -0800 (PST)
+X-Received: by 2002:a05:6122:4a0d:10b0:5f0:1ad4:7fea with SMTP id 71dfb90a1353d-5f1ab3e1a3cmr195107e0c.1.1797352387714;
+        Tue, 15 Dec 2026 08:33:07 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783fbc0sm77549766b.46.2026.12.15.08.33.05
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 08:33:07 -0800 (PST)
+Message-ID: <9710a119-e5d1-45f5-b856-de1e29cfd7ae@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 17:33:05 +0100
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -63,156 +115,69 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] watchdog: qcom: do not modify the platform resource in
+ probe
+To: Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>,
+        Wim Van Sebroeck <wim@linux-watchdog.org>,
+        Guenter Roeck <linux@roeck-us.net>
+Cc: linux-arm-msm@vger.kernel.org, linux-watchdog@vger.kernel.org
+References: <20261215-b4-wdt_cpu_offset-v1-1-8708f71dad29@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261215-b4-wdt_cpu_offset-v1-1-8708f71dad29@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-w83627hf_wdt-improvements-v6-6-5c8f4498d1aa@bootlin.com>
-References: <20261215-w83627hf_wdt-improvements-v6-0-5c8f4498d1aa@bootlin.com>
-In-Reply-To: <20261215-w83627hf_wdt-improvements-v6-0-5c8f4498d1aa@bootlin.com>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>, 
- Guenter Roeck <linux@roeck-us.net>
-Cc: Tzung-Bi Shih <tzungbi@kernel.org>, linux-watchdog@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Paul Louvel <paul.louvel@bootlin.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797351947; l=4599;
- i=paul.louvel@bootlin.com; s=20260313; h=from:subject:message-id;
- bh=haWLMYfFdGN2f7SfDX3PMuNJK1wHCtomJKEzIc/N1pQ=;
- b=AyS2KFc7MnfLciH/L1KSWKFswi/w44TmEekFpmWOZj6xihe844Mk3L7dqoGMAQiqdetqVMSwC
- 6intyM/r82nAzF4iozp9MdYH34n55gWH5xGN2ogAHpsJTLJv5Z/KvaH
-X-Developer-Key: i=paul.louvel@bootlin.com; a=ed25519;
- pk=eLW50NT18UAvUT5cAcYf88zNbBCZDLFXuptpyLVhVIU=
-X-Last-TLS-Session-Version: TLSv1.3
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2NSBTYWx0ZWRfX3SOK2tQRd0+L
+ 7HO/n/A6VYYz0g4k8+9P6K1BTODFeYVMbqDL7lRUqJZ8PLRhtdbBUO0fgiIkiE2+tPTlDv7hnqT
+ rMjI2/lePMtnCIFi9z7KDFUN8Y4uWQY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2NSBTYWx0ZWRfX1zI3LpExRyQA
+ 3NeoEGvUNP07pRSpRVctW/rRIrn9Wzjsd1Ierzx0t4ifh2BEI55Aojm8FvuJSzPra2HnbBzTv1t
+ v8SUlQ486uf8NYcjHtaBxF1EICLPUsClnZBxgRup23f/xa9lr6Cee1QYxa1c+UJIvn0D6pcGHuP
+ 7yXdmYpD7GHFAGOgB9MI6VOAplrgiXWFeb/HfCJvz9F6Pm2VeYx2WfjxRNL8/aGlHwfe6IQ/B7t
+ uUXz3rDs0UCccwh3kRzHl3tM6sHkh7ubiAcMAgASYffUoeN45Bnt4uYC3BBIALwzirDTcU7pGX1
+ 4XD0wNM6befwPGU2Xc3ceEEWOXHpw/2yLKOafry/76JUo+zRNuKfVpvyCKyYmtEfJPCzCLjVphz
+ bO+KJP1EKAPW5ZZLF5xNj+GYBmYxmgzPLASrNliueOI96tsL8me6kqJVrqEzQ3gc13+VOLd8xQh
+ akRcWWsyT5OQQEWMj7A==
+X-Proofpoint-ORIG-GUID: LMyuYFOykNbB7vAnIEcyCj9Vk_YLScpB
+X-Authority-Analysis: v=2.4 cv=Cukq4X4D c=1 sm=1 tr=0 ts=6b216bc5 cx=c_pps
+ a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=pz7N0a1z8-a1ACR5OcQA:9 a=QEXdDO2ut3YA:10
+ a=1WsBpfsz9X-RYQiigVTh:22
+X-Proofpoint-GUID: LMyuYFOykNbB7vAnIEcyCj9Vk_YLScpB
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 suspectscore=0 impostorscore=0 bulkscore=0
+ spamscore=0 phishscore=0 malwarescore=0 adultscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150065
 
-All of the chips supported by the driver can be set to minute mode,
-allowing timeout value up to 255 minutes.
-Add it to the driver.
+On 12/15/26 5:07 PM, Anup Vishwakarma wrote:
+> qcom_wdt_probe() adds the "cpu-offset" property to the start and end of
+> the platform device's memory resource in place. That resource belongs to
+> the platform device and outlives any one probe call, so a second probe
+> starts from the already shifted range and adds the offset again: the nth
+> probe maps the registers at base + n * cpu-offset, and the driver then
+> accesses the wrong address.
+> 
+> A device is probed again after an unbind and rebind through sysfs, after
+> the module is unloaded and loaded again, or if probe fails after the
+> resource was changed and the device is bound again. The driver is
+> tristate and does not suppress bind attributes. The SoCs whose device
+> tree sets cpu-offset and provides the clock the driver needs are
+> apq8064, ipq8064 and msm8960.
+> 
+> Map a local copy of the resource instead, and leave the platform
+> resource unchanged. The first probe maps the same range as before.
+> 
+> Fixes: 0dfd582e026a ("watchdog: qcom: use timer devicetree binding")
+> Signed-off-by: Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>
+> ---
 
-Signed-off-by: Paul Louvel <paul.louvel@bootlin.com>
----
- drivers/watchdog/w83627hf_wdt.c | 38 ++++++++++++++++++++++++++++++++++----
- 1 file changed, 34 insertions(+), 4 deletions(-)
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-diff --git a/drivers/watchdog/w83627hf_wdt.c b/drivers/watchdog/w83627hf_wdt.c
-index 5fc8d48e4fb3..4cf97fdafce2 100644
---- a/drivers/watchdog/w83627hf_wdt.c
-+++ b/drivers/watchdog/w83627hf_wdt.c
-@@ -41,6 +41,7 @@
- 
- #define WATCHDOG_NAME "w83627hf/thf/hg/dhg WDT"
- #define WATCHDOG_TIMEOUT 60		/* 60 sec default timeout */
-+#define WATCHDOG_MAX_TIMEOUT (255 * 60)
- 
- enum chips { w83627hf, w83627s, w83697hf, w83697ug, w83637hf, w83627thf,
- 	     w83687thf, w83627ehf, w83627dhg, w83627uhg, w83667hg, w83627dhg_p,
-@@ -50,7 +51,8 @@ enum chips { w83627hf, w83627s, w83697hf, w83697ug, w83637hf, w83627thf,
- static int timeout;			/* in seconds */
- module_param(timeout, int, 0);
- MODULE_PARM_DESC(timeout,
--		"Watchdog timeout in seconds. 1 <= timeout <= 255, default="
-+		"Watchdog timeout in seconds. 1 <= timeout <= "
-+				__stringify(WATCHDOG_MAX_TIMEOUT) ", default="
- 				__stringify(WATCHDOG_TIMEOUT) ".");
- 
- static bool nowayout = WATCHDOG_NOWAYOUT;
-@@ -136,6 +138,8 @@ struct w83627hf_data {
- 	struct watchdog_info info;
- 	const struct w83627hf_reg *reg;
- 	const struct w83627hf_sio_pdata *sio;
-+	bool minute_mode;
-+	u8 timer_val;
- };
- 
- static void superio_outb(int base, int reg, int val)
-@@ -260,7 +264,7 @@ static int w83627hf_init(struct watchdog_device *wdog, enum chips chip)
- 		set_bit(WDOG_HW_RUNNING, &wdog->status);
- 
- 	t = superio_inb(data->sio->addr, data->reg->control) &
--	    ~(WDT_CTRL_MINUTE_MODE | WDT_CTRL_RISING_EDGE_KBD_RESET);
-+	    ~WDT_CTRL_RISING_EDGE_KBD_RESET;
- 	superio_outb(data->sio->addr, data->reg->control, t);
- 
- 	t = superio_inb(data->sio->addr, data->reg->csr);
-@@ -278,6 +282,7 @@ static int w83627hf_init(struct watchdog_device *wdog, enum chips chip)
- static int wdt_set_time(struct watchdog_device *wdog, unsigned int timeout)
- {
- 	struct w83627hf_data *data = watchdog_get_drvdata(wdog);
-+	u8 ctrl;
- 	int ret;
- 
- 	ret = superio_enter(data->sio->addr, data->sio->cfg_enter);
-@@ -285,6 +290,14 @@ static int wdt_set_time(struct watchdog_device *wdog, unsigned int timeout)
- 		return ret;
- 
- 	superio_select(data->sio->addr, W83627HF_LD_WDT);
-+
-+	ctrl = superio_inb(data->sio->addr, data->reg->control);
-+	if (data->minute_mode)
-+		ctrl |= WDT_CTRL_MINUTE_MODE;
-+	else
-+		ctrl &= ~WDT_CTRL_MINUTE_MODE;
-+
-+	superio_outb(data->sio->addr, data->reg->control, ctrl);
- 	superio_outb(data->sio->addr, data->reg->timeout, timeout);
- 	superio_exit(data->sio->addr, data->sio->cfg_leave);
- 
-@@ -293,7 +306,9 @@ static int wdt_set_time(struct watchdog_device *wdog, unsigned int timeout)
- 
- static int wdt_start(struct watchdog_device *wdog)
- {
--	return wdt_set_time(wdog, wdog->timeout);
-+	struct w83627hf_data *data = watchdog_get_drvdata(wdog);
-+
-+	return wdt_set_time(wdog, data->timer_val);
- }
- 
- static int wdt_stop(struct watchdog_device *wdog)
-@@ -303,6 +318,17 @@ static int wdt_stop(struct watchdog_device *wdog)
- 
- static int wdt_set_timeout(struct watchdog_device *wdog, unsigned int timeout)
- {
-+	struct w83627hf_data *data = watchdog_get_drvdata(wdog);
-+
-+	if (timeout > 255) {
-+		data->minute_mode = true;
-+		data->timer_val = DIV_ROUND_UP(timeout, 60);
-+		timeout = data->timer_val * 60;
-+	} else {
-+		data->minute_mode = false;
-+		data->timer_val = timeout;
-+	}
-+
- 	wdog->timeout = timeout;
- 
- 	return 0;
-@@ -320,6 +346,8 @@ static unsigned int wdt_get_time(struct watchdog_device *wdog)
- 
- 	superio_select(data->sio->addr, W83627HF_LD_WDT);
- 	timeleft = superio_inb(data->sio->addr, data->reg->timeout);
-+	if (data->minute_mode)
-+		timeleft *= 60;
- 	superio_exit(data->sio->addr, data->sio->cfg_leave);
- 
- 	return timeleft;
-@@ -492,7 +520,7 @@ static int wdt_probe(struct platform_device *pdev)
- 	wdd->ops = &wdt_ops;
- 	wdd->timeout = WATCHDOG_TIMEOUT;
- 	wdd->min_timeout = 1;
--	wdd->max_timeout = 255;
-+	wdd->max_timeout = WATCHDOG_MAX_TIMEOUT;
- 
- 	switch (chip) {
- 	case nct6102:
-@@ -514,6 +542,8 @@ static int wdt_probe(struct platform_device *pdev)
- 	watchdog_set_nowayout(wdd, nowayout);
- 	watchdog_stop_on_reboot(wdd);
- 
-+	wdt_set_timeout(wdd, wdd->timeout);
-+
- 	ret = w83627hf_init(wdd, chip);
- 	if (ret)
- 		return dev_err_probe(dev, ret, "failed to initialize watchdog\n");
-
--- 
-2.56.1
-
+Konrad
