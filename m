@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797367172;
-	b=icnQZj45iraFVjAna6xx2FCcIq+lYRD95Gjjo9QCcRrdM3i5sSt7IrOaPznBhXTAVLpJ
-	 3Ub6WEgbr+8j3J5Pja4J+hS0llTbIc1HydMzzrIOfKI6HBCe9OeCDe+FWY3bBHm/4tDBK
-	 qiDxu5Afm1GUmJycbDllICUalww6VMuHDQ7wGFvUgDjLcm0PLRluAoAxhDSJ4Q5G1esm0
-	 e3GUtsntr1hpAMViD+qs1KgpyE+gG0D1zidH+QnPCLGT/tSY6TptPCaz3Dnah5hHsuqF9
-	 U8CUtCxfP/Te/4/OaJAKyxleeZct3niMcalICJHLPnUe4tLsx3kVT+7fVbCBEofNHeA==
+	t=1797367184;
+	b=Z7g1BvhN9m9CUjXmWbwQVNiCt64oRja1Oh4QReH1pevvgX+ag9qBRvzv2blG3vBEL7kB
+	 66bWfJ7jq4fLgyIGCM3Gz5gyodPaAchNvUo0Jll+M/hYjTKeUQ9SC5DExHzLC9F+bbDE4
+	 vVtbv82TSYcA1UvIiEK8+y0VD+pRiQ4nIHdVe7aZjLuWUYVVqA4OrUx/G9X02teny1n4O
+	 mi/N2ul1iwopvEl8NesO+WAhihBHG9k2cTtXBYNMDAF4Z3R8JmGljkv/ffkw8Q5y4p71I
+	 2L2w67hixREOpAr7/7MqN+/jHBCi05WlbuCL2ca4TMZL1B1sor6DwoUAz51EKSFJT6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797367172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797367184;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=F9Fu3jxLQFX04OZ6cPMI7et0vgFzeopoznRHzIleAfc=;
-	b=q3PT7hNfpE8spU3mI1rOkN0GKjEPBZQneDMbIXnknEcabnptSfdf3qrjns8Z0pVpnxtb
-	 crJpYEREdSP0+Wrc+Mv0MhYUD7m0Fgour5N8dxf24ainZZRg32U7LGjVcprsZvffoRqoz
-	 rx3bxTJ+XOhWqiYLT59xh44cT0cYlWCOaXZ3A/XtDm+aBlszA1H72dgjdZPFCdf7350nZ
-	 Dx0HhEVNdxGdrHRHUd50fptYSqvKhdHaHXvn1L58T2jusrXERut+7Pw9lqXBNxKJWbn4k
-	 17YFjdZuEddvmvCfg7teHcIXyVx2yckqxNXbmyksFSGq7LLjtKFTFhBsN2b/ikz+PqQ==
+	bh=vfI31OhxERbXGSh30ZxK0LOWohKWOGImh4v6U8CAndw=;
+	b=LRcHSKxUtzXWbW02ZxUzQfJcgigVrSmKxcXIHJC+zwY53b6biqi3R1G5aQtMHGlS7am1
+	 C8Kw/mtg7yy6V7g8sIN/ApDJSSKNtWVnV2+eFK5azrOLmPh/6XQzZA2IOLebS0z2JpE0D
+	 lRKDSTBhismq9dTv85PYFuSDF25CKzXgNPN4x9tMCFzvCCZmuZCcBs0PUwVFgX8rvTfWU
+	 dti6CdfMWSCXtmhRaJ0c1a3V/QtVxPNa3rPCC5BU2uBLqEMBCMnaKZUK3VNW/c8wuU+zC
+	 l5FHxoCHRSzA7+GpPJq2VhwvbpUXXV+1wLYTk+B/MvpEf+79qGGc9Oi11PY6GkEPIGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FpyA9fCL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/tR/X/4";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F240606A31F;
-	Tue, 15 Dec 2026 20:39:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF571606A32C;
+	Tue, 15 Dec 2026 20:39:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FpyA9fCL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8510C1F01564;
-	Tue, 15 Dec 2026 20:39:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/tR/X/4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18C511F00936;
+	Tue, 15 Dec 2026 20:39:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797367171;
-	bh=F9Fu3jxLQFX04OZ6cPMI7et0vgFzeopoznRHzIleAfc=;
+	s=k20260515; t=1797367184;
+	bh=vfI31OhxERbXGSh30ZxK0LOWohKWOGImh4v6U8CAndw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FpyA9fCLTVrWgWDWMYTz4NtN2noHtQ9ClafaCo6/vmPaLe8QyRwIaYQSswhWL6cWI
-	 /PvD89dzEgLQl4Jvh8Ch6CJtF3VxYS5DjrgSVX96fsw63ffpnU4Mc/KbzoDMQZMCk1
-	 xhNpO/3JyeBfL50H8trTxPLwX24/YdDLcjn/E18FAPXW6sY6G7rNWW3V99e36HyAqP
-	 EjSy7t5JSkCXU3Tbu++BbYHUueL7L7GNPUhJBWch//SY9qfOS2X/wFJoSZfOvr/WUu
-	 YthjEM4BcSKEkK1rVpvBcVcsn4yvrpIx3x1HRdGQky2uld4HYOIgkkZ8Kt/XWKpJKJ
-	 +DbeWiMwIulRA==
-Date: Tue, 15 Dec 2026 14:39:29 -0600
+	b=i/tR/X/4YhbIDtd3yP58Un2Nd2Z42CrB0M0W49IRxZtejbXIQP/XEbzuwJowc9XR3
+	 AazUhm4sEeGKUI/4F5bKOu5D5/xZu8I6kXoQfIRXtW0KqkfkyKY1VQ+21vpkQnm4Bl
+	 TSBb6Co1udN8O50lBgo2QTEiRgej2MxDYwVnf2bJ/8Yn+zC49YLT7Dt73ZQeuwfWhv
+	 dvFp2cR9BYWLBR+IovXLfgKJgwwawa5MyhekFPb0W91Gd4SZtXH3jfrar0w0LBdf9R
+	 dp1G+DPFgZw5DYvpKZ4eabsB+IjTBZgqpFCu76ZSPF7mmSgPeRgaJfvkZkEgWZ1D3M
+	 0bNjgPucP9oLw==
+Date: Tue, 15 Dec 2026 14:39:42 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
 To: Henry Qin <henry.qin@starfivetech.com>
-Cc: linux-kernel@vger.kernel.org, Guenter Roeck <linux@roeck-us.net>,
-	Ziv Xu <ziv.xu@starfivetech.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+Cc: Guenter Roeck <linux@roeck-us.net>, Ziv Xu <ziv.xu@starfivetech.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org,
-	Xingyu Wu <xingyu.wu@starfivetech.com>
-Subject: Re: [PATCH 1/3] dt-bindings: watchdog: starfive,jh7100-wdt: Remove
- jh8100
-Message-ID: <179736716852.1261646.4037660739770095305.robh@kernel.org>
+	Conor Dooley <conor+dt@kernel.org>, linux-watchdog@vger.kernel.org,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	devicetree@vger.kernel.org, Xingyu Wu <xingyu.wu@starfivetech.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] dt-bindings: watchdog: starfive,jh7100-wdt: Add
+ jhb100 support
+Message-ID: <179736718235.1310486.10905751853977572052.robh@kernel.org>
 References: <20261204135336.632-1-henry.qin@starfivetech.com>
- <20261204135336.632-2-henry.qin@starfivetech.com>
+ <20261204135336.632-3-henry.qin@starfivetech.com>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -65,20 +64,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204135336.632-2-henry.qin@starfivetech.com>
+In-Reply-To: <20261204135336.632-3-henry.qin@starfivetech.com>
 
 
-On Fri, 04 Dec 2026 13:53:34 +0000, Henry Qin wrote:
-> There is no JH8100 hardware available, no device tree uses
-> "starfive,jh8100-wdt" and the driver has no match entry for it.
-> Remove the compatible together with the single reset variant that was
-> only added for it.
+On Fri, 04 Dec 2026 13:53:35 +0000, Henry Qin wrote:
+> Add the compatible for the watchdog in the StarFive JHB100 SoC. It has
+> an APB and a core clock like the other variants, but only a single core
+> reset.
+> 
+> The register layout differs from JH7110, so it does not use
+> starfive,jh7110-wdt as fallback.
 > 
 > Signed-off-by: Henry Qin <henry.qin@starfivetech.com>
 > ---
->  .../watchdog/starfive,jh7100-wdt.yaml         | 34 ++++---------------
->  1 file changed, 6 insertions(+), 28 deletions(-)
+>  .../watchdog/starfive,jh7100-wdt.yaml         | 25 ++++++++++++++++---
+>  1 file changed, 21 insertions(+), 4 deletions(-)
 > 
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
