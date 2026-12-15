@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351976;
-	b=lhh2p81vWpn2D4bWhM4iHpkhgl8rgaBWHEeu2lTC1BRFlFgfeJu545Y0qjTvFXE6XhpH
-	 1IUXFOwj2B7ppFrvb3oVn3Qn+y8cSYoX+o8tBnBuYHcqs3NvE/CVyVqNc0ECWtx+Q02xO
-	 Mqq430cUYY3cqtzDGe4IJ6xv7HgItKaG585MkpWBpBoHHo2XA/utruQ94PNDiJC1n7IWV
-	 H4tOShUwmroHreyJqDghTonEdo6Wb1i/KMxJRo298L2Msno2JTz8KjKLdPaoVz4ZWYMkJ
-	 I25mTnjuI1g+Z0lyToIJJVvuddX42XEYU8CzHHH7Sisa+QAQkL+C+KtXcRIW4CHXLOA==
+	t=1797351978;
+	b=X5aJQzBlYCn8MKMI64pRQFpJlRbpg/nPO5eaSQ/ONSEInO0uxdfogI/QTf0d37MmpCIB
+	 wJP0EkxFD8C2uLm92PAwfA9eQzMGWIqOzFLMHcMjX/osMpizPLoKcRCKglMy1WZVeg+7K
+	 Pi9k88ESpnTbLPKYNETMtywOoZwktDgc4GeM1wDCwPJWMZctze24Hku1XVYxeW9fBexXQ
+	 ILQBqu8D4AsRHwxxeJSf1VXqooV8U21KYdqP3UtOCFCZCZyj7gg1t3885F6aphprvi1Y0
+	 uhwE4feTELksgX2Fzml8mE9uKuDyNqYZ+QM4U91k7qK+AH8NvxZWOmhZqFa0fUBwo+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351978;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=3EAIVZUXDn84EzoHNDHV55uAUgCjZ7bOIT1qwRFPgxw=;
-	b=EuTVDODnp/B2w6gTFl9lznMbOFw3WnhPyfTO+tMxamH9C6kA2TeQlCtB2Jb5H+YbDvwa
-	 i2k78Q8Q5qqJMKtYum+8Jgu7fykcO5ba9iOJKLhXAJHXQkDEgy1JlFvTkBxBXJ7adbUri
-	 jPpDXnicSfOsHyW/89QzE5MfdNRJeUoTXE7Z5VIJtuHiF1i/gzN4LRZxJciS5pVhL/RsS
-	 ggANZ8a5IAaMJmBQOfKFEAnrqOW6wplNh6nvnrsb2tI/lF47fD6moI6N3jOAXTR9s+18l
-	 yXXWPKvH+n0Gp1Q/gkgAbHZ8XhkZ1BD4fBKXgNIj4H1qg1lu35Vv61b86tT14HHmUlQ==
+	bh=RprTxWuXAwVWKdfAQuYIvWW6af225nCMqUcZtlmVuYA=;
+	b=PuQF3e7zaZXZ02VjVwri9YSFM6Z0bIZ+eDzDFawb9twkwBTMZfpYl3bUEhukxUiqgNMr
+	 aHH9uotCgRBkl/VMgvc9TyGJyIL3XS3Z+km+rZCaNEPOcYixxUmg0UItbfBoOzP+bp4rJ
+	 5jbLtJ3q/4kZMifxpqYBMi8T8bMpuWd6P6eioTHi0y3Mm4tDHH+SsQnW0qa2KK7ki9iTb
+	 y5V7SeyfAdp/G1feBc+yimJBO8LouIfRcWARwtsgpxzGJTLulYkGCdgTJxa2sRmWUaFbx
+	 glcu1zWOlCNdaGajmKF2VnNAu+5OprgpF5WUMMsMgIY6wVAYJxZYma5XuZdLU7LkI9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HqKUQevg;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zeCdbgjE;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F040606A334
-	for <linux-watchdog@vger.kernel.org>; Tue, 15 Dec 2026 16:26:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F040606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5872606A68F
+	for <linux-watchdog@vger.kernel.org>; Tue, 15 Dec 2026 16:26:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5872606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HqKUQevg
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zeCdbgjE
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id DDE45C07284
-	for <linux-watchdog@vger.kernel.org>; Tue, 15 Dec 2026 16:26:31 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 4EB654E419D7;
+	Tue, 15 Dec 2026 16:26:16 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2863160080;
-	Tue, 15 Dec 2026 16:26:15 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A1211103C10B3;
-	Tue, 15 Dec 2026 17:26:13 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 24BAC60080;
+	Tue, 15 Dec 2026 16:26:16 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C801E103C1470;
+	Tue, 15 Dec 2026 17:26:14 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797351974; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797351975; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=3EAIVZUXDn84EzoHNDHV55uAUgCjZ7bOIT1qwRFPgxw=;
-	b=HqKUQevg7fAo+Mb7eJAjAOWcPU6rJ9VvXL7pv+kuzUp1m32WbHMmNJhMuCWspMVI9CjB0k
-	4vbUV70IVCo4nD8rMCqGZE5cWhL1IZYlCccXsTwGOJEcz78EizIoBx1CWtB2lDpPfd0VLR
-	kufqO7tKOMTCYiv9JM4CtZqxNs4rdFTuqdWV8loIIHnFh6lYmq4aZbPY2NfhGzJTIe5u/g
-	1pV99693+B+/nh3LKsKTRpnrJVxncOM/25Ngy5D1Z2H/jzIQQp1gZh69Y0/8d4FdfcMwQ8
-	kipRlHqU0X1PAEUnVxWLdz+epBeM+JgcvvEcHwnQT5KYLsHJ8O2HhBbGSYUj3A==
+	bh=RprTxWuXAwVWKdfAQuYIvWW6af225nCMqUcZtlmVuYA=;
+	b=zeCdbgjEY3WnAdkQZqG/2ZXnxWmtx9rdzCFTMY0GN9HEZpBURyJdz2l4zhXNbtiTJm62S9
+	LyxSSFHr8mvQBhxNq6tf/hn+x+au2eAYOqLtsLNvbOfBxFUDWMrChL1SpsqnBYXp+vtMlW
+	kWg3vA7oaYBbjhZC5/WvQU/6Y8SDteEdq5ehaCJ5Csgd8Q8uy6dmyCGjTj3+/sk2WokKiY
+	1P4rTQsAvYHo0ek0Ojm+OpyfCnAGBcfdmzqh8xLosxWqEpH8btXjYtIt9T8dAEEUVwutZF
+	+hEqwKZII4fd9PfXuWPEbNKS0JLQabG0nxsEKdoWl+21cwgmjBIQTnXjbTa2tw==
 From: Paul Louvel <paul.louvel@bootlin.com>
-Date: Tue, 15 Dec 2026 17:25:44 +0100
-Subject: [PATCH v6 5/6] watchdog: w83627hf_wdt: Remove manual watchdog
- refresh
+Date: Tue, 15 Dec 2026 17:25:45 +0100
+Subject: [PATCH v6 6/6] watchdog: w83627hf_wdt: Add minute mode counting
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -66,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-w83627hf_wdt-improvements-v6-5-5c8f4498d1aa@bootlin.com>
+Message-Id: <20261215-w83627hf_wdt-improvements-v6-6-5c8f4498d1aa@bootlin.com>
 References: <20261215-w83627hf_wdt-improvements-v6-0-5c8f4498d1aa@bootlin.com>
 In-Reply-To: <20261215-w83627hf_wdt-improvements-v6-0-5c8f4498d1aa@bootlin.com>
 To: Wim Van Sebroeck <wim@linux-watchdog.org>, 
@@ -76,64 +75,143 @@ Cc: Tzung-Bi Shih <tzungbi@kernel.org>, linux-watchdog@vger.kernel.org,
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  Paul Louvel <paul.louvel@bootlin.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797351947; l=1852;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797351947; l=4599;
  i=paul.louvel@bootlin.com; s=20260313; h=from:subject:message-id;
- bh=pfqgBC4F2RNtEzLIHst6XDIhMz3cfs26Qahj4beN0Tc=;
- b=M14i4/TUQ4qZW11SSr28fS+3UDVR4fFlTw+ThLnl2i8U26pMaz6Dt/2XSN+VvfNPFYar75fyZ
- WPp1BG7IQowDsiZBlA0EXbxyer54BmV7fQbOSPfWNFcT6z4X21k1okg
+ bh=haWLMYfFdGN2f7SfDX3PMuNJK1wHCtomJKEzIc/N1pQ=;
+ b=AyS2KFc7MnfLciH/L1KSWKFswi/w44TmEekFpmWOZj6xihe844Mk3L7dqoGMAQiqdetqVMSwC
+ 6intyM/r82nAzF4iozp9MdYH34n55gWH5xGN2ogAHpsJTLJv5Z/KvaH
 X-Developer-Key: i=paul.louvel@bootlin.com; a=ed25519;
  pk=eLW50NT18UAvUT5cAcYf88zNbBCZDLFXuptpyLVhVIU=
 X-Last-TLS-Session-Version: TLSv1.3
 
-Since commit c9aab8bba225 ("watchdog: w83627hf_wdt: Use WDOG_HW_RUNNING
-for running chip on boot"), the WDOG_HW_RUNNING bit is set if the
-BIOS enabled the watchdog.
-At watchdog registration, the core will arm a zero-delay timer that will
-immediately trigger a keepalive ping.
-
-Therefore, the 'early_disable' module parameter is not needed anymore
-and can be removed.
+All of the chips supported by the driver can be set to minute mode,
+allowing timeout value up to 255 minutes.
+Add it to the driver.
 
 Signed-off-by: Paul Louvel <paul.louvel@bootlin.com>
 ---
- drivers/watchdog/w83627hf_wdt.c | 17 ++---------------
- 1 file changed, 2 insertions(+), 15 deletions(-)
+ drivers/watchdog/w83627hf_wdt.c | 38 ++++++++++++++++++++++++++++++++++----
+ 1 file changed, 34 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/watchdog/w83627hf_wdt.c b/drivers/watchdog/w83627hf_wdt.c
-index 58b2e14cd534..5fc8d48e4fb3 100644
+index 5fc8d48e4fb3..4cf97fdafce2 100644
 --- a/drivers/watchdog/w83627hf_wdt.c
 +++ b/drivers/watchdog/w83627hf_wdt.c
-@@ -59,10 +59,6 @@ MODULE_PARM_DESC(nowayout,
- 		"Watchdog cannot be stopped once started (default="
- 				__stringify(WATCHDOG_NOWAYOUT) ")");
+@@ -41,6 +41,7 @@
  
--static int early_disable;
--module_param(early_disable, int, 0);
--MODULE_PARM_DESC(early_disable, "Disable watchdog at boot time (default=0)");
--
- /*
-  *	Kernel methods.
-  */
-@@ -260,17 +256,8 @@ static int w83627hf_init(struct watchdog_device *wdog, enum chips chip)
- 	}
+ #define WATCHDOG_NAME "w83627hf/thf/hg/dhg WDT"
+ #define WATCHDOG_TIMEOUT 60		/* 60 sec default timeout */
++#define WATCHDOG_MAX_TIMEOUT (255 * 60)
  
- 	t = superio_inb(data->sio->addr, data->reg->timeout);
--	if (t != 0) {
--		if (early_disable) {
--			pr_warn("Stopping previously enabled watchdog until userland kicks in\n");
--			superio_outb(data->sio->addr, data->reg->timeout, 0);
--		} else {
--			pr_info("Watchdog already running. Resetting timeout to %d sec\n",
--				wdog->timeout);
--			superio_outb(data->sio->addr, data->reg->timeout, wdog->timeout);
--			set_bit(WDOG_HW_RUNNING, &wdog->status);
--		}
--	}
-+	if (t != 0)
-+		set_bit(WDOG_HW_RUNNING, &wdog->status);
+ enum chips { w83627hf, w83627s, w83697hf, w83697ug, w83637hf, w83627thf,
+ 	     w83687thf, w83627ehf, w83627dhg, w83627uhg, w83667hg, w83627dhg_p,
+@@ -50,7 +51,8 @@ enum chips { w83627hf, w83627s, w83697hf, w83697ug, w83637hf, w83627thf,
+ static int timeout;			/* in seconds */
+ module_param(timeout, int, 0);
+ MODULE_PARM_DESC(timeout,
+-		"Watchdog timeout in seconds. 1 <= timeout <= 255, default="
++		"Watchdog timeout in seconds. 1 <= timeout <= "
++				__stringify(WATCHDOG_MAX_TIMEOUT) ", default="
+ 				__stringify(WATCHDOG_TIMEOUT) ".");
+ 
+ static bool nowayout = WATCHDOG_NOWAYOUT;
+@@ -136,6 +138,8 @@ struct w83627hf_data {
+ 	struct watchdog_info info;
+ 	const struct w83627hf_reg *reg;
+ 	const struct w83627hf_sio_pdata *sio;
++	bool minute_mode;
++	u8 timer_val;
+ };
+ 
+ static void superio_outb(int base, int reg, int val)
+@@ -260,7 +264,7 @@ static int w83627hf_init(struct watchdog_device *wdog, enum chips chip)
+ 		set_bit(WDOG_HW_RUNNING, &wdog->status);
  
  	t = superio_inb(data->sio->addr, data->reg->control) &
- 	    ~(WDT_CTRL_MINUTE_MODE | WDT_CTRL_RISING_EDGE_KBD_RESET);
+-	    ~(WDT_CTRL_MINUTE_MODE | WDT_CTRL_RISING_EDGE_KBD_RESET);
++	    ~WDT_CTRL_RISING_EDGE_KBD_RESET;
+ 	superio_outb(data->sio->addr, data->reg->control, t);
+ 
+ 	t = superio_inb(data->sio->addr, data->reg->csr);
+@@ -278,6 +282,7 @@ static int w83627hf_init(struct watchdog_device *wdog, enum chips chip)
+ static int wdt_set_time(struct watchdog_device *wdog, unsigned int timeout)
+ {
+ 	struct w83627hf_data *data = watchdog_get_drvdata(wdog);
++	u8 ctrl;
+ 	int ret;
+ 
+ 	ret = superio_enter(data->sio->addr, data->sio->cfg_enter);
+@@ -285,6 +290,14 @@ static int wdt_set_time(struct watchdog_device *wdog, unsigned int timeout)
+ 		return ret;
+ 
+ 	superio_select(data->sio->addr, W83627HF_LD_WDT);
++
++	ctrl = superio_inb(data->sio->addr, data->reg->control);
++	if (data->minute_mode)
++		ctrl |= WDT_CTRL_MINUTE_MODE;
++	else
++		ctrl &= ~WDT_CTRL_MINUTE_MODE;
++
++	superio_outb(data->sio->addr, data->reg->control, ctrl);
+ 	superio_outb(data->sio->addr, data->reg->timeout, timeout);
+ 	superio_exit(data->sio->addr, data->sio->cfg_leave);
+ 
+@@ -293,7 +306,9 @@ static int wdt_set_time(struct watchdog_device *wdog, unsigned int timeout)
+ 
+ static int wdt_start(struct watchdog_device *wdog)
+ {
+-	return wdt_set_time(wdog, wdog->timeout);
++	struct w83627hf_data *data = watchdog_get_drvdata(wdog);
++
++	return wdt_set_time(wdog, data->timer_val);
+ }
+ 
+ static int wdt_stop(struct watchdog_device *wdog)
+@@ -303,6 +318,17 @@ static int wdt_stop(struct watchdog_device *wdog)
+ 
+ static int wdt_set_timeout(struct watchdog_device *wdog, unsigned int timeout)
+ {
++	struct w83627hf_data *data = watchdog_get_drvdata(wdog);
++
++	if (timeout > 255) {
++		data->minute_mode = true;
++		data->timer_val = DIV_ROUND_UP(timeout, 60);
++		timeout = data->timer_val * 60;
++	} else {
++		data->minute_mode = false;
++		data->timer_val = timeout;
++	}
++
+ 	wdog->timeout = timeout;
+ 
+ 	return 0;
+@@ -320,6 +346,8 @@ static unsigned int wdt_get_time(struct watchdog_device *wdog)
+ 
+ 	superio_select(data->sio->addr, W83627HF_LD_WDT);
+ 	timeleft = superio_inb(data->sio->addr, data->reg->timeout);
++	if (data->minute_mode)
++		timeleft *= 60;
+ 	superio_exit(data->sio->addr, data->sio->cfg_leave);
+ 
+ 	return timeleft;
+@@ -492,7 +520,7 @@ static int wdt_probe(struct platform_device *pdev)
+ 	wdd->ops = &wdt_ops;
+ 	wdd->timeout = WATCHDOG_TIMEOUT;
+ 	wdd->min_timeout = 1;
+-	wdd->max_timeout = 255;
++	wdd->max_timeout = WATCHDOG_MAX_TIMEOUT;
+ 
+ 	switch (chip) {
+ 	case nct6102:
+@@ -514,6 +542,8 @@ static int wdt_probe(struct platform_device *pdev)
+ 	watchdog_set_nowayout(wdd, nowayout);
+ 	watchdog_stop_on_reboot(wdd);
+ 
++	wdt_set_timeout(wdd, wdd->timeout);
++
+ 	ret = w83627hf_init(wdd, chip);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "failed to initialize watchdog\n");
 
 -- 
 2.56.1
