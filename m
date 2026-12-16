@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439116;
-	b=iVmlOtaIJWFo6g8BtCIvFlFY8PsnoeVUdjtrtXHr6UM8CwRdH+6lCk5MDiB5PUUoGkGV
-	 u82pFLRQPcS6iDc7MeW1klvfkFDlNUxgxJ5Gwu3MDUU7cHaOEC9DZ7Lmw9t+kHqAK7yQy
-	 SQ6bISRRw8ACzzbYMFzNnv6aTJvQ3Lx388g/dLLZR1jNpfRwi894PyHBAsGWkRSv9wmVO
-	 nbxC0G0EKFeyiEhUOw3CUBczBjFSsESfgeGZGmylBwQ0aiDS4ViYclVjvIVVchuxzWgW6
-	 zjcW91aZBEVgjrFtfTd+bjn944xZisCUwt7xlCQatfHEDXxxYUDxHx9ipb88v015/pQ==
+	t=1797439564;
+	b=CvLJm4IdggmJih410biS1e5ZzvrZrA4IQvPQaHqmVpSZsXLdhbnVOViwT0XDqnBPc9Ol
+	 G1KynRHusJPrluBUevQHc/yGjH8HFXCGEyUnZ8bKOQbHyppcsq4GqiEkyrLSmsfW/1W4F
+	 RJoEmBlBHVxmmldSNDh3EyE5fT6YvSshwEeAfwL+fMzWC63eNVmmF4Ator8PFh8Gfsnub
+	 MEREDnhA5ZjDZSmn1yxm48kAEXPSuWkZ4p7FwCNamCbxyUY4y7JLfpTJyTStt5t/WNi+K
+	 02KH+6kgwsWh/jgMTZrb2aSLESCWYcJfFtC7a5Guw+Nwsc9WbFvj15eS6EUQX+7Dddw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439116;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=vMUC+dQ7wq6b+x+PeeyofnCnqC4j64pW+HXMl0EhfoQ=;
-	b=uX4/oPnV1Q9XBmQ2gpykmYY16jQSgdErMGE/iL4UsrwxNpRJhIJFc8OpNK6927UsVKA2
-	 BiQBcNej8RsAUedUFJFRufpQ1yaFsg8wPmKFEoS4UP+c71uYOckxCPL4scUuRr/y8EecT
-	 W1a7NIov4IigGP1FYyXcdI2m9IA7vbolppiOXV2ZNBlhNS1mAEVqhScUee2ykmE0iclup
-	 q5Z8nSKMS9N+a6HvGZO8XDi0Fy+L+tdhkuLSJfsaSK6jPxBhW4bY3xahwlknJidxc8SO1
-	 x2Hyscr7wrf22uNmLIsmnH2NDmpHTElmwf4+qKxtxKn/wPAauQs4mvm8LrTaJNKDL8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439564;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=iROqRzXKdL+QXeNb0l3kskmU0C2bYXmqiUczZMvjMVI=;
+	b=wcIR/96Jat5wVtosf8o9Wp71PSzK6s1bhdf7T4MTs6gv2TEJP34Jf8BYXQA734WkiGzo
+	 0K+EwGV3+A/QKldpSsPq1n6qg/0/lZbmxmeIOUo638tqfu5+IlXsPpKgAqSGFV3Dn5yJZ
+	 wCml7TeFpE/lkyGqot6BnVO5gK8C7zxxK4xl3xEwWX6pNrIyCJRk9YWpLIXmD8BoHNE9t
+	 MVyq8kxZ5c2ffYsMkIGZCROCQuVftfv/Ecpm4UMS9wVjXKbmd9GAajaBdovq0EQG3Sgl/
+	 9r1qRCJvsQ8LtpwYaQlFZdOnhNi0ZJ34XGq0ycat1f5z4kS/LdsNvJ4GqnJKJbooXsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=IP9Z9BRb;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k3z/Iy6g";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD8F606A327
-	for <linux-watchdog@vger.kernel.org>; Wed, 16 Dec 2026 16:38:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AD8F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD74606A31D
+	for <linux-watchdog@vger.kernel.org>; Wed, 16 Dec 2026 16:46:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=IP9Z9BRb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=from:to:cc:subject:date:message-id
-	:in-reply-to:references:mime-version:content-transfer-encoding;
-	 s=k1; bh=vMUC+dQ7wq6b+x+PeeyofnCnqC4j64pW+HXMl0EhfoQ=; b=IP9Z9B
-	Rb81aS7TjWSxZforr1RiW+xbjeNvLUlH3SoI2Yx0Wj6LGnwWGGXQpNEeUwIvC1uq
-	8UxLcdQxpESESg+cTBvp8m9hSew+1nho4xe8Cc9SNDXe3yeB8c93jKDwdPf4yUqc
-	QIRW1L9QpfXm76RruV5Fhi1aBCcUcWUvFk27HpwaUYXPj9wMj6dEqc0kNAlB0M6s
-	JYKAPTwd9XNT0jXE4QlTYrkNNS9GLN/q3tHdVOHFY3UOQCmDv5H38qJ/1dfJIjCL
-	yi1AH03SfVuLjQL1zO1zv5PlMkeWc7mhkaFADSuJq2be+zw4xrQ8BppxLjj8CsN1
-	cJC86dWVYIqjXfDA==
-Received: (qmail 1113835 invoked from network); 16 Dec 2026 17:38:31 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 16 Dec 2026 17:38:31 +0100
-X-UD-Smtp-Session: l3s3148p1@cAu258JiKqgujnvj
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: linux-renesas-soc@vger.kernel.org
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH v2 1/2] dt-bindings: watchdog: rcar-gen3-wwdt: Add R-Car X5H support
-Date: Wed, 16 Dec 2026 17:38:21 +0100
-Message-ID: <20261216163820.25441-5-wsa+renesas@sang-engineering.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216163820.25441-4-wsa+renesas@sang-engineering.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3z/Iy6g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA69D1F01562;
+	Wed, 16 Dec 2026 16:46:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797439564;
+	bh=iROqRzXKdL+QXeNb0l3kskmU0C2bYXmqiUczZMvjMVI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=k3z/Iy6gYmPtshY/Uf2g3v8LptbKSlGNcl76KWkfgTSPiMqNGjx2E3KBOUbU7cwZ+
+	 1c11FzzrkGklgAOvNFxyhavLNhfPqJds/3xI/gPNm2F9ddctYSdzpxMJ5xMp0FKKji
+	 R4dJtInJ08TRcZdJWxrB2opWmkCZ8tn8FS6JZjTTT49fvAZO6QACqkn4votCo20OxQ
+	 vhPql17d0X8s/mzVKN8uI8ptU1KU2X83eSpP3BvuYy4OTB1wlrVQHdKEbPuAIdmzxe
+	 ZoPQOyqFVaTpVwmfN9pk1ilLpYauMGkde0+I36XRnCl6AqOgCwSkHK9r/VM0z3anuR
+	 4rRZ2Y7kFAHPw==
+Message-ID: <sashiko-outbox-273518@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] watchdog: renesas_wwdt: add support for R-Car
+ Gen5 SoCs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Wolfram Sang" <wsa+renesas@sang-engineering.com>
+Cc: linux-watchdog@vger.kernel.org
+In-Reply-To: <20261216163820.25441-6-wsa+renesas@sang-engineering.com>
 References: <20261216163820.25441-4-wsa+renesas@sang-engineering.com>
+ <20261216163820.25441-6-wsa+renesas@sang-engineering.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -73,101 +61,56 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 16:46:03 +0000
 
-And with it, the family compatible for the Gen5 family. This instance
-utilizes 2 resets, but only 1 interrupt and clock.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] watchdog: renesas_wwdt: unchecked NULL from
+  of_device_get_match_data()
+--
 
-Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
----
+commit 7ce32a798ffe1ef676576f767f5e2502d4ba7900
+Author: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-Change since v1:
-* add else-branch to enforce old settings for Gen3/4
+watchdog: renesas_wwdt: add support for R-Car Gen5 SoCs
 
- .../watchdog/renesas,rcar-gen3-wwdt.yaml      | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
+This commit adds R-Car Gen5 support to the Renesas WWDT driver by using
+OF match data to skip requesting the error interrupt on Gen5 SoCs.
 
-diff --git a/Documentation/devicetree/bindings/watchdog/renesas,rcar-gen3-wwdt.yaml b/Documentation/devicetree/bindings/watchdog/renesas,rcar-gen3-wwdt.yaml
-index ffafe9a6d3f5..fc235fba4171 100644
---- a/Documentation/devicetree/bindings/watchdog/renesas,rcar-gen3-wwdt.yaml
-+++ b/Documentation/devicetree/bindings/watchdog/renesas,rcar-gen3-wwdt.yaml
-@@ -26,25 +26,34 @@ properties:
-               - renesas,r8a779h0-wwdt  # R-Car V4M
-           - const: renesas,rcar-gen4-wwdt
- 
-+      - items:
-+          - enum:
-+              - renesas,r8a78000-wwdt  # R-Car X5H
-+          - const: renesas,rcar-gen5-wwdt
-+
-   reg:
-     maxItems: 1
- 
-   interrupts:
-+    minItems: 1
-     items:
-       - description: Pretimeout, 75% of overflow reached
-       - description: Error occurred
- 
-   interrupt-names:
-+    minItems: 1
-     items:
-       - const: pretimeout
-       - const: error
- 
-   clocks:
-+    minItems: 1
-     items:
-       - description: Counting clock
-       - description: Bus clock
- 
-   clock-names:
-+    minItems: 1
-     items:
-       - const: cnt
-       - const: bus
-@@ -83,6 +92,7 @@ allOf:
-             enum:
-               - renesas,r8a779a0-wwdt
-               - renesas,r8a779f0-wwdt
-+              - renesas,rcar-gen5-wwdt
-     then:
-       properties:
-         resets:
-@@ -90,6 +100,33 @@ allOf:
-         reset-names:
-           minItems: 2
- 
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - renesas,rcar-gen5-wwdt
-+    then:
-+      properties:
-+        interrupts:
-+          maxItems: 1
-+        interrupt-names:
-+          maxItems: 1
-+        clocks:
-+          maxItems: 1
-+        clock-names:
-+          maxItems: 1
-+    else:
-+      properties:
-+        interrupts:
-+          minItems: 2
-+        interrupt-names:
-+          minItems: 2
-+        clocks:
-+          minItems: 2
-+        clock-names:
-+          minItems: 2
-+
- additionalProperties: false
- 
- examples:
--- 
-2.53.0
+> diff --git a/drivers/watchdog/renesas_wwdt.c b/drivers/watchdog/renesas_w=
+wdt.c
+> index b250913c349ac..a2d82f5de178a 100644
+> --- a/drivers/watchdog/renesas_wwdt.c
+> +++ b/drivers/watchdog/renesas_wwdt.c
 
+[ ... ]
+
+> @@ -97,6 +102,7 @@ static int wwdt_probe(struct platform_device *pdev)
+>  		return -EINVAL;
+> =20
+>  	wdev =3D &priv->wdev;
+> +	of_data =3D of_device_get_match_data(dev);
+> =20
+>  	val =3D readb(priv->base + WDTA0WDTE);
+>  	if (val & WDTA0RUN)
+> @@ -115,7 +121,7 @@ static int wwdt_probe(struct platform_device *pdev)
+>  	wdev->timeout =3D DIV_ROUND_UP(wdev->max_hw_heartbeat_ms, 1000);
+>  	watchdog_set_nowayout(wdev, true);
+> =20
+> -	if (!(val & WDTA0ERM)) {
+> +	if (of_data->has_real_err_irq && !(val & WDTA0ERM)) {
+>  		ret =3D platform_get_irq_byname(pdev, "error");
+>  		if (ret < 0)
+>  			return ret;
+
+[Severity: Medium]
+Can of_data be NULL here?
+
+of_device_get_match_data() returns NULL if the device is bound without
+matching of_match_table (for example via sysfs driver_override), causing
+a NULL pointer dereference on of_data->has_real_err_irq.  Checking
+!of_data and returning -ENODEV avoids this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216163820.2544=
+1-4-wsa+renesas@sang-engineering.com?part=3D2
