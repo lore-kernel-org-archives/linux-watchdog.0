@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445426;
-	b=cfOF2QU7Z7X2JGNOd/roDDu19irWexh0QTADjXcHev/uT8Dr8YGvSJU52KwhDLpH7HN9
-	 BdeXK62+YfkM1G293gjWE69osh6RH2tR0yu1MmDWdIFLIDEIAV9LEwRaRCn7QRwg71pBP
-	 uN4gmg4qaUZsIFl7kW1AiNP6yFaT1vxZdlwJ0dJrfYEuO4Drw2j+oBiphDqoS+BYutXNk
-	 rVKRDG7Oz+IoxwHz6zmwHE6/Xk2AG19Ky6GVdoW5MYpFgnn5aH/UZAUEJGDbScN8gr2sp
-	 A7YjH11mdeIUq1NJjEQheBxVDiU4Ku6OKlI8eVYGu7mc8ou8cu8zXsKD38ErEjt1oRg==
+	t=1797446233;
+	b=eMRjH6Xwmg4O5asKeFVNFvoV3os5jiN4tZRmWUMe9lROeq51GNxnTF9PA79qWcZFBid/
+	 RYKE12OP6d80Xyn/+d/sVE52CJnLRYFROXI3wW+EhyON0AiQ8jp7M8tlkx/MAts68KOxk
+	 U+B/nHYJbLZEm5u29Mdj1YFMqI/+LAzjFk0ai2aozpU20hSJChdxiXP7qJ2pYAHxF2Wzh
+	 LT2zQ4DW9meN7u0XWRBo/DWTRRRgMsu9DIiaUMj+RL63r/4NNIhLeHL2zB4au5IIxu780
+	 GMCL+xzLHK6urucJKrCNkPrOMt5A1pYCZ5I8UBzL1vKQW/hYjLW2Jv87b86BYZNP3gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445426;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=STawnH6pvzcwOaUR9SFKUiVgOV25ef/xCrSPzL45pDs=;
-	b=ZE/fnQxiRzW3y842jZkLyONJ284PCqg/UgHm4ZjHsaeGa0GWrsUZNKB2xR/ZfmXpShF3
-	 Fh5iguW/1RRKjxPQKpFdIoUvuZt4E/xf48tWaojtlKAbxDcoA3cqyOCufUPQ+ycMEJLf+
-	 WIHtPRElt0coDgg/WbJXiq2KuftwU4nnrF9+cqBXga/FzACzDQqQT/ArhUnOdQ1+ht0U0
-	 DiV/EkMRTlkpWODryjfuIM+r12LF7WV59c+dWudmaRteKv9LHV+5HXQJQhYyAVHdDOTxY
-	 VkydQEH1iSxswI/QpAt6Pa5Vb0Io9MzyAbbEu+DFoqfbmT8LkbvgW4KEuPT/KAGQ24Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446233;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3r7KHQOba2U/bQHur9KKE+Zjl+vMkqvLnrG2A7STC6Q=;
+	b=26FH/iOQfek4/J0I34mQcy5fcHL4980fsKXxKce8a/PUy5/oLamPXG41mRxaLNEWmbDR
+	 ooPLfQZ5EssJFa4rRZG1iEGDp0a2jgfL0HZvFanzFnKfuktAza9fTZ0tHS7whc0ZHqjtS
+	 GhEIr9DL+vz5IB4TZgWh7XM0C/GoM3aGpPWvWEILLVFD1JM8IZUWf0MAtvpCh7+jXG4au
+	 dhceGjMUS4mvLV8a1gZJ0cZdvBju3ckengpI5t1jfBCO3gsp+KabBawBlVqcI1s5amihg
+	 D8kVWFhS5TOGNAB/ePHYaoVnzuyLbCTiddgtBxT3iVWpNDixOoG1Y3uVkl1X0M2i75g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--mrungta.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vl926S0m;
-	arc=none smtp.remote-ip=209.85.160.72
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4fljana;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6633C60A2601
-	for <linux-watchdog@vger.kernel.org>; Wed, 16 Dec 2026 18:23:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6633C60A2601
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--mrungta.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD901606A31D
+	for <linux-watchdog@vger.kernel.org>; Wed, 16 Dec 2026 18:37:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vl926S0m
-Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-4c89a0f0972so1175031fac.3
-        for <linux-watchdog@vger.kernel.org>; Wed, 16 Dec 2026 10:23:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797445424; x=1798050224; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=STawnH6pvzcwOaUR9SFKUiVgOV25ef/xCrSPzL45pDs=;
-        b=Vl926S0m4tFQQgImspBMW6EsftiKN4lUTqMPSep0xmjHdhxDRVwKyS32cvK8xDGJiB
-         92rK1XemdhBNOipFpWgiWIhMxsaCVaS9jIzEKCoOJ/wYEmFGUsFQA9yza6Ow52l6O7QV
-         zDjIJohqelUGtMN8cgqw1ejbiBGIGFU3eTGtn3YPUagJY18HKkZAC0LGec0VtOGXS/0R
-         8q6r9IGayGjoTn63or+VonzUo5ElE2aa/RwgExys96edKpftRbn0EeFyNpbw1fSUzF9c
-         +Tr+QshIPOF7/gBfHl950WlFoZZRC1QF+DEPYOHYfIZuf9VHiHvA9hdmUZ/JhCzxbmGo
-         e8BA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797445424; x=1798050224;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=STawnH6pvzcwOaUR9SFKUiVgOV25ef/xCrSPzL45pDs=;
-        b=G3zhHnW0nqT605U5KmGrpp0bKCWro6bfoPJ5Qd39eu/IsPtKchV/Q8bwX0I+gwTLak
-         fpTVTJu9pzl6nhn6qUDe0lpIzFw6t9AwyWNeiwvzaPxsRIS5NjSJVeoCGlBIz/g8Azvv
-         b7/w2p5cZbKpkJ/P7XLWmxgpb6JbQwk15XxPdqC2yYweHBUGt+nK0UsHD0b96/HJ78hU
-         rr96pME4y7v8IvEj5K5kukumbxz23nd+azGp6x0yV6z1r2cgGHYCW/T9DO2H2KiXl7rS
-         cPKLYw25tcEXd+oB3By5dzmtpxChynaZAonTyG9eh790Ltut2WHObSPmZzy4wq8Ti1gM
-         16vg==
-X-Forwarded-Encrypted: i=1; AL+hErF2CKQ8zlhYE0gPEFASqpufRejoHSc/G19Her2g7MTJAnhYOSklyTUOYeGS9N/U7FDupzBrKcnddhfOtmLiag==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEESjpWq7T+L7heNA7a7KBN6MSngRQ9G9GFxV/Wkuek3CQ4qxPD
-	seJnlYBeL8+ZqRI4NuU0CtoWx7JnmZvpqWFfpqqV78fp9seSEof/tm9g5xUndoxAl8V/c7NZbfe
-	uP51gboMbCg==
-X-Received: from oapb43.prod.google.com ([2002:a05:6870:392b:b0:50a:bd22:c752])
- (user=mrungta job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6870:be95:b0:4b3:fa1d:d8ec
- with SMTP id 586e51a60fabf-50926b493edmr2927905fac.24.1797445424146; Wed, 16
- Dec 2026 10:23:44 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:23:37 +0000
-In-Reply-To: <20261216182337.2106581-1-mrungta@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4fljana
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 850C81F00936;
+	Wed, 16 Dec 2026 18:37:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797446233;
+	bh=3r7KHQOba2U/bQHur9KKE+Zjl+vMkqvLnrG2A7STC6Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Z4fljanaRUwcH4v/6zBy9xQu4hXNbwj9jdi6X7sa+dKaJ97wj2YUh4+gHX/r3AwHL
+	 FYua+qgaLHdmX+54Bp7KZmUUB1xjS6d9TFh4VBd3izIIamJ7zs/V6iTEp3cOP9VX4B
+	 K4G86xQTq0bgfaK6qZtwNhF4b8MGncvjHBJa5z9DH3yBBcwbRyH5/Evra1eru9h1dL
+	 uKVLcxU/s0NV9eLptGZhy6a/5N6q82cMQJHKFBm0q7Bb4gF3JVjkLM1CXhIvxpawSX
+	 izVlOROORhhNmu4ODVKZyeTYonyQgIz9+3FaGCiGu+gh7rCZVRGdJ9oe89mGPxZKKv
+	 iVY+YfOgSqWjQ==
+Message-ID: <sashiko-outbox-273652@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 2/5] genirq: Allow global interrupts in request_nmi()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mayank Rungta" <mrungta@google.com>
+Cc: linux-watchdog@vger.kernel.org
+In-Reply-To: <20261216182337.2106581-3-mrungta@google.com>
+References: <20261216182337.2106581-1-mrungta@google.com>
+ <20261216182337.2106581-3-mrungta@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -78,128 +59,61 @@ List-Subscribe: <mailto:linux-watchdog+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261216182337.2106581-1-mrungta@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216182337.2106581-6-mrungta@google.com>
-Subject: [PATCH v5 5/5] watchdog: qcom: Register pretimeout interrupt as NMI
-From: Mayank Rungta <mrungta@google.com>
-To: Marc Zyngier <maz@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-watchdog@vger.kernel.org, 
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Douglas Anderson <dianders@chromium.org>, 
-	Mayank Rungta <mrungta@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Wed, 16 Dec 2026 18:37:13 +0000
 
-When a system is completely unresponsive due to an interrupt storm or
-deadlocked CPU cores with standard interrupts disabled, a standard
-watchdog pretimeout bark interrupt will fail to execute, preventing the
-pretimeout governor from capturing CPU backtraces before the hardware
-reset bite.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] genirq: __cleanup_nmi() clears IRQS_NMI without updating
+  desc->tot_count
+--
 
-Attempt to request and enable the Qualcomm watchdog pretimeout bark
-interrupt as an NMI (or pseudo-NMI). If NMI registration is not
-supported on the platform (e.g. pseudo-NMIs are disabled), gracefully
-fall back to a standard interrupt.
+commit bad3fa9a4d00f2ed4c91f358b05f7c3c2d1e75ab
+Author: Mayank Rungta <mrungta@google.com>
 
-There is currently no safe way to synchronously disable an NMI, so
-there is no safe way to remove the watchdog device or unload the loaded
-module once the NMI is enabled. Make the driver non-removable (via
-builtin_platform_driver() and suppress_bind_attrs) while keeping it
-buildable as a loadable module. Although this also makes the driver
-non-removable when falling back to a standard IRQ, this is acceptable
-in practice because qcom-wdt drives a fixed (non-hotpluggable) SoC
-watchdog expected to remain bound for the lifetime of the system, with
-no production use case for unloading it.
+genirq: Allow global interrupts in request_nmi()
 
-Register the interrupt at the end of probe after
-devm_watchdog_register_device() so there is no failure path after
-request_nmi(), and use plain request_irq() in the fallback path for
-symmetry. Set watchdog_stop_on_unregister() and stop the hardware
-counter if it was already running at boot so a probe failure in the
-fallback request_irq() does not leave an unmonitored watchdog running.
+This commit drops the mandatory IRQF_PERCPU requirement and forced
+IRQF_NOBALANCING flag in request_nmi(), and updates irq_seq_show() to check
+irq_is_nmi() so /proc/interrupts still emits per-CPU counts for global NMIs.
 
-Signed-off-by: Mayank Rungta <mrungta@google.com>
----
- drivers/watchdog/qcom-wdt.c | 36 +++++++++++++++++++++++++++++-------
- 1 file changed, 29 insertions(+), 7 deletions(-)
+> diff --git a/kernel/irq/proc.c b/kernel/irq/proc.c
+> index 0c0df16de5816..19b344db1ea0f 100644
+> --- a/kernel/irq/proc.c
+> +++ b/kernel/irq/proc.c
+> @@ -559,10 +559,12 @@ static int irq_seq_show(struct seq_file *p, void *v)
+>  	seq_putc(p, ':');
+> =20
+>  	/*
+> -	 * Always output per CPU interrupts. Output device interrupts only when
+> -	 * desc::tot_count is not zero.
+> +	 * Always output per CPU and NMI interrupts, as NMI handlers only
+> +	 * update per-CPU kstat counters and leave desc::tot_count zero.
+> +	 * Output other device interrupts only when desc::tot_count is not zero.
+>  	 */
+>  	if (irq_settings_is_per_cpu(desc) || irq_settings_is_per_cpu_devid(desc=
+) ||
+> +	    data_race(irq_is_nmi(desc)) ||
+>  	    data_race(desc->tot_count))
+>  		irq_proc_emit_counts(p, &desc->kstat_irqs->cnt);
+>  	else
 
-diff --git a/drivers/watchdog/qcom-wdt.c b/drivers/watchdog/qcom-wdt.c
-index 41a22046b02..32a6a743444 100644
---- a/drivers/watchdog/qcom-wdt.c
-+++ b/drivers/watchdog/qcom-wdt.c
-@@ -259,7 +259,7 @@ static int qcom_wdt_probe(struct platform_device *pdev)
- 	struct device_node *np = dev->of_node;
- 	const struct qcom_wdt_match_data *data;
- 	u32 percpu_offset;
--	int irq, ret;
-+	int irq = 0, ret;
- 	struct clk *clk;
- 
- 	data = of_device_get_match_data(dev);
-@@ -316,11 +316,6 @@ static int qcom_wdt_probe(struct platform_device *pdev)
- 		if (irq < 0 && irq != -ENXIO)
- 			return irq;
- 		if (irq > 0) {
--			ret = devm_request_irq(dev, irq, qcom_wdt_isr, 0,
--					       "wdt_bark", &wdt->wdd);
--			if (ret)
--				return ret;
--
- 			wdt->wdd.info = &qcom_wdt_pt_info;
- 			wdt->wdd.pretimeout = 1;
- 		}
-@@ -355,11 +350,37 @@ static int qcom_wdt_probe(struct platform_device *pdev)
- 		set_bit(WDOG_HW_RUNNING, &wdt->wdd.status);
- 	}
- 
-+	watchdog_stop_on_unregister(&wdt->wdd);
-+
- 	ret = devm_watchdog_register_device(dev, &wdt->wdd);
- 	if (ret)
- 		return ret;
- 
- 	platform_set_drvdata(pdev, wdt);
-+
-+	/*
-+	 * Register the bark interrupt at the end of probe after the last
-+	 * failable step: request_nmi() has no devm variant or safe synchronous
-+	 * teardown once enabled. Use plain request_irq() in the fallback path
-+	 * for symmetry since the driver is non-removable.
-+	 */
-+	if (irq > 0) {
-+		ret = request_nmi(irq, qcom_wdt_isr, IRQF_NO_AUTOEN,
-+				  "wdt_bark", &wdt->wdd);
-+		if (ret) {
-+			/* Fallback to normal interrupt if NMI not supported */
-+			ret = request_irq(irq, qcom_wdt_isr, 0,
-+					  "wdt_bark", &wdt->wdd);
-+			if (ret) {
-+				if (watchdog_hw_running(&wdt->wdd))
-+					qcom_wdt_stop(&wdt->wdd);
-+				return ret;
-+			}
-+		} else {
-+			enable_nmi(irq);
-+		}
-+	}
-+
- 	return 0;
- }
- 
-@@ -404,9 +425,10 @@ static struct platform_driver qcom_watchdog_driver = {
- 		.name		= KBUILD_MODNAME,
- 		.of_match_table	= qcom_wdt_of_table,
- 		.pm		= &qcom_wdt_pm_ops,
-+		.suppress_bind_attrs = true,
- 	},
- };
--module_platform_driver(qcom_watchdog_driver);
-+builtin_platform_driver(qcom_watchdog_driver);
- 
- MODULE_DESCRIPTION("QCOM KPSS Watchdog Driver");
- MODULE_LICENSE("GPL v2");
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+[Severity: Low]
+Does free_nmi() on a non-IRQF_PERCPU NMI leave desc->tot_count at zero after
+__cleanup_nmi() clears IRQS_NMI?
 
+Before this patch, request_nmi() required IRQF_PERCPU, so _IRQ_PER_CPU stay=
+ed
+set on the descriptor after free_nmi().  Without IRQF_PERCPU, once
+__cleanup_nmi() clears IRQS_NMI, kstat_irqs_desc() falls back to
+desc->tot_count, dropping the /proc/stat per-IRQ count back to zero.
+
+If the IRQ line is later reused via request_irq(), /proc/interrupts hides t=
+he
+prior NMI count until the first regular interrupt arrives, while /proc/stat
+permanently undercounts.  Should __cleanup_nmi() fold the per-CPU
+desc->kstat_irqs->cnt total into desc->tot_count before clearing IRQS_NMI?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216182337.2106=
+581-1-mrungta@google.com?part=3D2
