@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445422;
-	b=XFGlDTJQoIwX+F8AkmWSYrZkDELiSgsoHWzY833pErluDI+b+MgrPtCQX/cdtGDjpHBZ
-	 CtsruLWktCiOHTI3FxnSXhaAEn1S1g2YuyUmktlXYaNEjZD+xNThhKOBX1Wb5jw2/QWa0
-	 798JfHajTFELCB3PPFNg/xE7uXcqgQa3ZN+kEK0dRUoDvye4MsE450EcjSKgVKC8SkdMR
-	 0IjVWstUeqt/ZBjEGarxfFrk3LaLSAIZllWBSPHYa0DalCY7RtlZBVcHy/v27/Y9ptTuj
-	 UZZOGWjwD+as5LJGAn2QnTU1RE18KnIBomRtPvVjdFB3qtgWCqEWcuANMKj+4CdaV6A==
+	t=1797445423;
+	b=Hr1GsUHN2k2UyMOUv7HHD1iUA+ER+5QdLD6rwvcmP1+DwechJt9zMhFkdTE7kRQWmWNN
+	 xPmKIgZqGmbv0K/Iyx7EfQHcQuQCV8Q8ACbYdRat9bk4MBjfFIuerFkFNj9PcbkNY89m4
+	 UzBVGzYRVdl5WeNsU9i37piifnI34nH5yBbzdJuwKMqmuilgE3fZuw6/vRq3HKlRfaNOX
+	 Jhu9xWdBuZk4IGi/E0FIqs+xRH/EaQ3TAxjPlB9x7WjYH4DJjtRcDO4rj1hYnCXx3vChP
+	 AM5DXFS40njDf9G+zMKFx5/JNh12nVF3UUFIkkO+R8UYYFzegtMm0cenuSZ9yozGOdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445423;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=iptBMjtV0bqO63ACrUaVv8pw/j8GgrVmh2opoeHYqx0=;
-	b=UC9G9p+CgaUcHQUwEBgl4/WCLzOMeVi7lbXHABmBXcplYOvKuyBXDIU7hAheAiOzlZty
-	 T/eVHl73Blh1iPQPAO/oC3hdug6vzzPYMU0WcD8Y3qURomhgE76Ll8hbfQGoa4pZ0wK97
-	 riUvfSCDWFrelVDrjogHO6pRSg0p6DoCKsxywCNyMjDCtv91AEuEmInN32AZ6GiBEofyH
-	 U9w7MHqNUf8OcF7kfau7JaO4zs8tjmPiTFQlKThmzmxCyfnWezfuNpj8ruYe1tHUA9p7u
-	 /9oq13SxuirwAtCaBOV4HyofEKKMWqh/oYUW3v5m5jvjYc8UT82lOzezSwE7EigBvDw==
+	bh=fAwYowmp5rKIlhov534J0DILWsCxgpEFyuZ1q4WMVYo=;
+	b=TOxX4B/lARc5Ncp1s4KhA2/WeVTdRHe9ACmEmta7okFnlO+9IFX0MpjTrUWiCkHQGb/7
+	 aOc1YJUJEGAMcI2EydbhPP9r7E+NB7UZvEN+Fkk3naXMpSuWrVRbKJlx0NURNlseKTKhh
+	 FYGMlFK5ZatYnAghR9xkTjT5PgBM0LncnksrHKu3k8gEYK5mH9ubKnxxxzEZKK0TKR9za
+	 9U0BAQv+0sdcCjUpz6taYo0m59dnnBYiXPsWVI1fqUFa0Ip0xMw7CzbTkA6gr95uwq7Re
+	 6zY27M6PEo9l14RRc+dYHpwyQHPkcvV2XSiAMWMZZ5zL/smRDlOG1wCMjVi25EpWz8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--mrungta.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F6r44vqd;
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="UnM4sL/5";
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D640606A334
-	for <linux-watchdog@vger.kernel.org>; Wed, 16 Dec 2026 18:23:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D640606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3CD5606A68D
+	for <linux-watchdog@vger.kernel.org>; Wed, 16 Dec 2026 18:23:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3CD5606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--mrungta.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F6r44vqd
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b620482f57so1828136c88.1
-        for <linux-watchdog@vger.kernel.org>; Wed, 16 Dec 2026 10:23:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UnM4sL/5
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3869865a304so1955314eec.0
+        for <linux-watchdog@vger.kernel.org>; Wed, 16 Dec 2026 10:23:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797445421; x=1798050221; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797445422; x=1798050222; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iptBMjtV0bqO63ACrUaVv8pw/j8GgrVmh2opoeHYqx0=;
-        b=F6r44vqdAHdbieM3nlj+CU1LAz5LhgwjF3tdjgu/6NNNqZPQA7EgtqaRHiw0xuPP3d
-         VwQ/5c6iULzHIvjOxpqDbJ0ZyopT/BLywrNC8ko5NzE4FmcMbNQhaTf4kvBOY3gWMr1c
-         t0Ev7zP/R0kvnsms2L9WjaCwmxonmkFepu9BJP95sH5ZSF1wsqsXB2bV/xRlsEmIW2O3
-         43B2oytWluqKUI1+M73RL1cxfcGDew04LoHRc31tpJZdsIhEZJK7GRUVdjBqsazXqAgi
-         TDIQMUnbxOEABpzv4hgz4A3FhyMgPmarkkIRQ/WVZ3cmqeBWckoCGTnCEbPQiXK2nS2K
-         zOpQ==
+        bh=fAwYowmp5rKIlhov534J0DILWsCxgpEFyuZ1q4WMVYo=;
+        b=UnM4sL/5zB0BJtZ1opz0rE0PoCPO3CafOWLxx3akE1y9thVBWXlG7Xepr7GI/s72Iz
+         yvSOBtTm76ruGBojwR7niI6CQQ2zjuABzBvhN7XbN/2z5oZezpqka2UZ41tMZHDpjuj2
+         Rd6w7j/fCXoukupKSbxrU0OHfFNQUKwlc8D7u8bT9biNaJS7UIi3MfVuEL2VV7BBO2iA
+         Sep7la505e3tkLpvV2Xz58XY1bHWHPdiGu6Id4WK4jdGOFqWhCBvX+n2rMKC5COalfQb
+         3ZXx3dH92rh3A4HjTToY54ASMGKG5yiFkEPdgmErgK+uWPXWfbFrbbTrC+YRf5dmDrJL
+         cYXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797445421; x=1798050221;
+        d=1e100.net; s=20260707; t=1797445422; x=1798050222;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iptBMjtV0bqO63ACrUaVv8pw/j8GgrVmh2opoeHYqx0=;
-        b=FFf4Mr6Fr9SU4lGI2ngfmQQSbytYMQSZz+DUaCH+A+JC0HLh2l4ChgAJuVaUfzMsHp
-         UnEVWec9MZBNULEGn+rR5r0HlIcbQz3l/jFUlZqOGumf294vMwSxxtekDTWYGA9zZh28
-         slw4yreRKqo2/ULq2GT8yP01R0xjn8IdaC5iEusfNycNYI3GKMd7J4zZZnPtvAICwFaS
-         ZS2QO8M8jNUiXB1XaAdPsoMA9l/IquR9kywnUkfCeAqoHIsxsQzBL34IDOENoTgsM4Mr
-         qge8CVbnD7DbHWwFgvBba9OuKv3wepHo1DufM2YQaXgdDBRyf45RuIma08AOblAgCcj3
-         8aTQ==
-X-Forwarded-Encrypted: i=1; AL+hErG/fpqvA5gRUZ8ybCDi7HMezJsUpZCTwYuSHseeBF5Lgx9dNehAQvhufFMyLWtJMhJVvx7obwEa42afWKfYBQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGagEiNxxkqW+fdIFsHwqYYfhb44glDnKirpC7qMHjmqnjaJ8I1
-	miIta4EcapKUf4qBKDGLiquf1K8FhOJj3m6QKC/KBH0pjH3nPguDT0ksXGv8h6ogo/AkRImLS0n
-	CoWe5BGCIYw==
-X-Received: from dlbqd24.prod.google.com ([2002:a05:7023:b18:b0:1b0:4179:ee84])
- (user=mrungta job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:281:10b0:1b5:8f84:57c1
- with SMTP id a92af1059eb24-1b8ed824bb8mr2741242c88.21.1797445420358; Wed, 16
- Dec 2026 10:23:40 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:23:34 +0000
+        bh=fAwYowmp5rKIlhov534J0DILWsCxgpEFyuZ1q4WMVYo=;
+        b=Dv8BtKjK9n+0OrRcFMHzHI+eBJEILS+mPPG5yhm+QIIAGqsRc0vku3la/ih7XWe3VN
+         k/rd+Iosho2lcZwygKmt8paVqfIwtDOrtmKeIrHbNRRhjnOALl04Z/8mWaBF5uQ25sKr
+         ZQLfq9H90ikbWiEaWpqcaY512labmcso3nYnMllZaQoCkytElp2TO44m/XWOd8IH3Qev
+         uM4f7tJLNz+8PKp8Q6yR7QDr+W2YpUzYkJRNAYL3ekwtUlaBEFiXnRrPbWkZHHoE/Qii
+         TAG7ebqr8m9WOOWKOitMUUINSr3BBasqPxAralVjXcMumeqaaIKKfvTazuqGZtJQB61U
+         FUgg==
+X-Forwarded-Encrypted: i=1; AL+hErGN8gK5YU9vapjW7zq9msdeJApRYqvnNYQq0+lQ5rDLMRqSHsgS7qVPxqhcekXDxwziQYgscxrVc0nETZtctw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF91seU06lX00V0duNKHSNmaVRlcpQeiHJimsxxtg+zMy4eDiE7
+	kK+M8w+6KXva0TqoykbdW+9Z+mOHQnZ/qZHARjslhtZhSbIkN4/d6yjOU3C/NRzpa+MmHcV3UEl
+	a6jjzcPTLuA==
+X-Received: from dycaq7.prod.google.com ([2002:a05:7301:7e07:b0:389:c27a:e557])
+ (user=mrungta job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:6c20:b0:376:6530:248f
+ with SMTP id 5a478bee46e88-38a60d2c14bmr2027781eec.24.1797445421453; Wed, 16
+ Dec 2026 10:23:41 -0800 (PST)
+Date: Wed, 16 Dec 2026 18:23:35 +0000
 In-Reply-To: <20261216182337.2106581-1-mrungta@google.com>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216182337.2106581-1-mrungta@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216182337.2106581-3-mrungta@google.com>
-Subject: [PATCH v5 2/5] genirq: Allow global interrupts in request_nmi()
+Message-ID: <20261216182337.2106581-4-mrungta@google.com>
+Subject: [PATCH v5 3/5] genirq: Export NMI APIs for qcom-wdt
 From: Mayank Rungta <mrungta@google.com>
 To: Marc Zyngier <maz@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
 	Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
@@ -92,77 +92,40 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
 	Mayank Rungta <mrungta@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-request_nmi() currently requires IRQF_PERCPU and forces
-IRQF_NOBALANCING. For global system-wide interrupts (such as watchdog
-pretimeout SPIs), forcing IRQF_PERCPU prevents CPU hotplug teardown from
-migrating the interrupt off an offline CPU.
+Currently, request_nmi() and enable_nmi() are restricted to built-in
+kernel code because they are not exported.
 
-Drop the mandatory IRQF_PERCPU check and stop forcing IRQF_NOBALANCING
-in request_nmi() (existing per-CPU callers already pass both flags
-explicitly). Because NMI handlers leave desc->tot_count zero, check
-data_race(irq_is_nmi(desc)) in irq_seq_show() so /proc/interrupts
-continues to emit per-CPU counts for non-IRQF_PERCPU NMIs.
+Export request_nmi() with EXPORT_SYMBOL_FOR_MODULES() restricted to the
+qcom-wdt module so only explicitly allowlisted modules can promote an
+interrupt to an NMI. Export enable_nmi() with EXPORT_SYMBOL_GPL(), as it
+is a thin wrapper around the already-exported enable_irq() and cannot be
+used to enable an NMI without request_nmi().
 
-Reviewed-by: Douglas Anderson <dianders@chromium.org>
 Signed-off-by: Mayank Rungta <mrungta@google.com>
 ---
- kernel/irq/manage.c | 9 +++------
- kernel/irq/proc.c   | 6 ++++--
- 2 files changed, 7 insertions(+), 8 deletions(-)
+ kernel/irq/manage.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
-index ec3ecb0e48c..365cf3bd257 100644
+index 365cf3bd257..9e7a6b40802 100644
 --- a/kernel/irq/manage.c
 +++ b/kernel/irq/manage.c
-@@ -2280,8 +2280,8 @@ EXPORT_SYMBOL_GPL(request_any_context_irq);
-  * An interrupt line delivering NMIs cannot be shared and IRQ handling
-  * cannot be threaded.
-  *
-- * Interrupt lines requested for NMI delivering must produce per cpu
-- * interrupts and have auto enabling setting disabled.
-+ * Interrupt lines requested for NMI delivering must have auto enabling
-+ * setting disabled.
-  *
-  * @dev_id must be globally unique. Normally the address of the device data
-  * structure is used as the cookie. Since the handler receives this value
-@@ -2304,9 +2304,6 @@ int request_nmi(unsigned int irq, irq_handler_t handler,
- 	if (irqflags & (IRQF_SHARED | IRQF_COND_SUSPEND | IRQF_IRQPOLL))
- 		return -EINVAL;
+@@ -834,6 +834,7 @@ void enable_nmi(unsigned int irq)
+ {
+ 	enable_irq(irq);
+ }
++EXPORT_SYMBOL_GPL(enable_nmi);
  
--	if (!(irqflags & IRQF_PERCPU))
--		return -EINVAL;
--
- 	if (!handler)
- 		return -EINVAL;
+ static int set_irq_wake_real(unsigned int irq, unsigned int on)
+ {
+@@ -2352,6 +2353,7 @@ int request_nmi(unsigned int irq, irq_handler_t handler,
  
-@@ -2324,7 +2321,7 @@ int request_nmi(unsigned int irq, irq_handler_t handler,
- 		return -ENOMEM;
+ 	return retval;
+ }
++EXPORT_SYMBOL_FOR_MODULES(request_nmi, "qcom-wdt");
  
- 	action->handler = handler;
--	action->flags = irqflags | IRQF_NO_THREAD | IRQF_NOBALANCING;
-+	action->flags = irqflags | IRQF_NO_THREAD;
- 	action->name = name;
- 	action->dev_id = dev_id;
- 
-diff --git a/kernel/irq/proc.c b/kernel/irq/proc.c
-index 0c0df16de58..19b344db1ea 100644
---- a/kernel/irq/proc.c
-+++ b/kernel/irq/proc.c
-@@ -559,10 +559,12 @@ static int irq_seq_show(struct seq_file *p, void *v)
- 	seq_putc(p, ':');
- 
- 	/*
--	 * Always output per CPU interrupts. Output device interrupts only when
--	 * desc::tot_count is not zero.
-+	 * Always output per CPU and NMI interrupts, as NMI handlers only
-+	 * update per-CPU kstat counters and leave desc::tot_count zero.
-+	 * Output other device interrupts only when desc::tot_count is not zero.
- 	 */
- 	if (irq_settings_is_per_cpu(desc) || irq_settings_is_per_cpu_devid(desc) ||
-+	    data_race(irq_is_nmi(desc)) ||
- 	    data_race(desc->tot_count))
- 		irq_proc_emit_counts(p, &desc->kstat_irqs->cnt);
- 	else
+ void enable_percpu_irq(unsigned int irq, unsigned int type)
+ {
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
