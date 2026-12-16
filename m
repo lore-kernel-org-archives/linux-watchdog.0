@@ -1,87 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427415;
-	b=A96KCbrv5T6TafyRqd2ZHbtR5viAeAanI+UHuKl6AqZGLsM5mASnddnbHXN/fbYOPw0x
-	 xVdWC84P6zduU+Kkt09ecOk0rM3cYcp7TdqtbnYqg6IH7BPToFNrr9li3xC2JFknAvWU6
-	 eN6n5I0kqcdBCS7/uMYwVEwZ2Kk7XibmS80t7XOMSxs9IUXfSXLl+uh23pjFSkUuINMTT
-	 SaIL9DZT7UpFn4xfRvIMu4PhRjO2GnynbsUY18eZyqD542fvYDpVUMLknuNX7n2H6BykC
-	 BvaKBGMYKvavEtnfZG6Dg/5vNjmyHK8+LSG2K1GWB5bNmVhl4M3LvDFU7Ro2lP+u4HQ==
+	t=1797427583;
+	b=Uy1OJ61YHUqCTYtOOAQ0HG8Ce2A1M2kqwutsx7IPkpP8tyHjNcpHje2YMN5cv/ByMiV+
+	 mfpJZJjPhW+RZ80swPKfV8onWPgH/7Nm0iSx1nkWeKXeDcMAlqz8Uah1ZabAcUEGjsvgA
+	 uqBI1cUA5sQBg3WCusb8pnNbzFurSl6OPdDU+6PeOlZLuuARTvhh8OaV62UudFAsqiQVa
+	 CUqRubNu9Y4lpH+20vh3FwU6H1+r2uAX83TAsD+/xGAhfmWtxdV/O3vb3B/HwLCvi853e
+	 PYNZWQV+8Zd4JeKc1hPRhkpPiWhh+nvDhzsI0Q4SEqXSrxxT2ozD2LKV03vbkSXLL4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427415;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KOe3zBzsq+FTm9ft1tIt2EBU4MdtYsPGvCKAG89Pm48=;
-	b=Hvwx1lpo9hiKZLm9OJmge4rSddY8d5gXtqsuPXsrLbhm6Mulj5FxXaheT+vcEp2GaYgK
-	 o97fX/pWSjgC7XUYhwXvphWrYE1G/6H+sGRnNODFN05bj9UxiW1KM8sQRUCBrbT7fPFJl
-	 dvQ2aYWqJDWQqR59Qy3dXQICOJRlSdU8qn9F15qNE0Xc3vsPgKbtdFHvQT6/naxmoxa1v
-	 ptZ0VI5pkYKXxdeNPFRaAbvNIZ2J2iBI3bzJJc87fG3MM72WS/Ca1LYEcjQOiuhO22Dqb
-	 iHne0UOGFxrrcZiUkfE1nU1Fyh6l71j66YDb4BpoxUdL+9n5yr0LJnEstlYv0GxpNjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427583;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=akzfnVLwDIgIFb5QWA0GABp71X2/7TUqkvpuxdEz0wk=;
+	b=eCvxLN6S8qM3de/SONzcS8f2BmlQhpb2MXoWYoQb8TgZNqXVG3qMHFsKZGA04edegEp9
+	 XBXNzsegCiKTdbEZR0by5cJgfaxb8K5pSiRwMJz9a78U/te15y33sPtlhIxaZihhj2CAp
+	 it/e1SoUsvaq3emknMpktqj+BvH/56pvXMKN2Kkv4ezd7oI3bwyQIUzzJg/WV7yDiL+8N
+	 KuFkJ4S5FinxyfTyvIpMbnuRMiPk4oCBV3lmSd9bhTWbVuVGvvLyuyOdzMNlBEriIkv7o
+	 fRbcO+33VSL4enXEMlRd1kCjR77carLs72WX172ddY9c+J78mO3II6nJUs6hSAyp64Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGDbjPYD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=dPoGRXlE;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=NzX8xmF9;
+	arc=none smtp.remote-ip=103.168.172.143
+Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E527606A324;
-	Wed, 16 Dec 2026 13:23:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE70D606A324
+	for <linux-watchdog@vger.kernel.org>; Wed, 16 Dec 2026 13:26:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE70D606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGDbjPYD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 654E41F01562;
-	Wed, 16 Dec 2026 13:23:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797427414;
-	bh=KOe3zBzsq+FTm9ft1tIt2EBU4MdtYsPGvCKAG89Pm48=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hGDbjPYDOkX/kK1wQWCc9XUWKCj25DD2fD9rDYpsiOSFO3vLWOymgVVdvUUL0oKpK
-	 hvYHMkGMr0Htexg0+rLS0joKqsCsPfsmOzs1C3IhBJKRjoWMqCnwYEboQmDep4pcLH
-	 rOVZ0GLq7releOVDsF25ScnXjN/y8Q/+SCUaWs8pzjlu2fABKLsGS3JD7pd6jy8X8C
-	 fyP3a2RdnIdxBSskRHPDNz0yrQ9j6PKV3QUNSun3l8kPNSD+j4lL1kIDCJg+Ysiwc9
-	 Gn/Zd0KsxE1ksoxr4NFWyZgaZE+31JcD5TUIugZ+YxmQFwMfbPdCzmkcnr/tgycjlU
-	 K7HfR2a2wzCtQ==
-Date: Wed, 16 Dec 2026 13:23:23 +0000
-From: Lee Jones <lee@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
-	Ihor Odainyi <pv4k@odayny.com>,
-	Antoine Sidem <sidemantoine@gmail.com>,
-	Aditya Garg <aditya.garg@linux.dev>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org,
-	linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org,
-	linux-leds@vger.kernel.org, mfd@lists.linux.dev,
-	linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 14/14] mfd/macsmc: add ioctl to access smc keys
-Message-ID: <20261216132323.GP87716@kernel.org>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-15-atharvatiwarilinuxdev@gmail.com>
- <sashiko-outbox-250013@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=dPoGRXlE;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=NzX8xmF9
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id D0EC0138032B
+	for <linux-watchdog@vger.kernel.org>; Wed, 16 Dec 2026 08:26:21 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 08:26:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797427577;
+	 x=1797431177; bh=akzfnVLwDIgIFb5QWA0GABp71X2/7TUqkvpuxdEz0wk=; b=
+	dPoGRXlEzR3Ug+7bX0+DadGbcb9HY5ZaWoCFCe2YOXoM0U4AbRB7SZyY4fQ+iWDF
+	mIOTyDxQPRS3F8M4WhhHfSGcOkspD8d7AzhqUxDyB4C8Vg2n+X8QKnGurUP7c2fs
+	zDg2ZXKFa8C149kM4Lv3UJIHq8hHAAHlWyM8tSW7NbDFsou2r2PDVGvRX/o0Y9eE
+	e+Oy5vgSjBonw0J0ZwJkmkruM47FSHrzS2tWNoEGoOYKrYKA0ERZKQEZvh+QDpjq
+	2LqUgB7R1+bf7pBlVnGPIKbINRFF47Vu16QBR4v1AN09RL0p+142ROt63Dhvkufj
+	Aiy2824GYGQeCnt2L9VjRQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797427577; x=
+	1797431177; bh=akzfnVLwDIgIFb5QWA0GABp71X2/7TUqkvpuxdEz0wk=; b=N
+	zX8xmF933o05PDkownjqDYw0XY4MdKSUMcMD3hdBHwEOt9Bj6vgCUxvlLVCKNTs9
+	Ojv3fTtsEe/+PLJPUx0sk0+nJVQylPKhcdywKYU4xbQ6HFSy98ySksIwwvuPkFyC
+	YxO7U3U7NDCuP4kpuFrvvMNLw43WAEP9VSFZXywIRqzkt3KKsXT8IzTW4JPlU4Y/
+	BcTSjtp8GFGdPDpJRRGHfVRddIsGheBFCIBq90WcZzlwaQWoGZyL12DMlqGiIrG+
+	cNgsod+1xqtXQYbRTRzRRdU0cnS4aIHd4iDjUlnjtM8y9dmLyl+7gZ58GqVbQbmZ
+	Em8QpSaE/Od+pnWlwxNtQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797427577; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LXdhdGNoZG9nQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:C3zBlxE6ugaJ8Jvxsy4ep6cjmEJWFFfygSwi8jFhQyz2sNP
+	u6NNh+MCxwX6tHAuwRJV5rQjq1JJIH/Jcr5+gAKPv/tAYczXUfeedJv5f6KvILa6
+	/1XyRCQ+sHhlIdSGXv8F4TpctYyjG0Bi49g5gI3wsjG0bwKjWxItaQNq5mGa4oqT
+	LApb2K2Zi+c2tC140oKBhGHLlvuVas1L+ElG2owgtQzq84TI5+8yR3e8vjt4Pb8N
+	EW8UXTxZwILWKY0wnHv59uspvCC1wmqX/1ZcPzJh8BWLnvu5xADf4Bm/3TjbYbOr
+	crkHcMf6s4bDNDJZ4t+fZEsRlWeeqrFoywkdOrg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:6dPqUhY9aozQ5fHih+43ufT94I2J0s52HSDQPFiKswI=:Qbn1pUrrHTMFSu3rEsSt1R9JJtQxbQtOcodQG+kngTw=;
+X-ME-Sender: <xms:dZEia4MwWRw4MLURGUtpB-4P2vvlXNZ2is_KKgr6-gV4t_az2CQ9Pg>
+    <xme:dZEia5wt4mG_vlJoZWRxhWI81emOf1A29nTKRNpiFakg4FDLVeXgWxisiyzTmQ51d
+    3kH_ySgdWY-GJq1oJU-dKZhR6VtX67-5RTnLply55dczaS5zAin8ps>
+X-ME-Proxy-Cause: dmFkZTE+tiipkZC01dTjzQjNTZqBsSyi4yXrlxQTAM4YPAivVU8wk03kNGQczpf01O2XEg
+    FeOOirPMlvcFyrG7HYCxVVbXK62CRPQHl2Janj+431b+gIROa0fSBsDv38ZK5U8cCCSOA2
+    lZK3jTUiEbY75NTHqbP0WJoWLxFYDJDFX5q+41GaqClI04AnZoo/on1zVJ5mOiUZz5K/51
+    cLx9Je/0U2Eqvjpkzt7U6o0Xtf/V0QUMWnpkQYa/OhHcZSUPGGyt4mvPCOg5j1m1KKIgXt
+    qIjocBerwUK7wsUL5cHXsCF6e4I9KhRyh9p29V5q3yyN4tIZjsUPGx3tE+HdnaNgGDBtqf
+    eupZR0C1r9SabG57Pa3HIlU5YWg2vj+e8pDbqNSbH7kjhmgrFrudopER5ojTTCB++IKDw1
+    PebvyTTItE4Bh2J0mOFmIisdW6/8YRgyC5zYTFq6vM9st1DcBzhSANpBezLfPVN9yTJzzO
+    t9yyaxcpyESGN/J37klDv9f4CQGqfUcwSk4spmTZgmk0d7d9+hDHinY4UQML3+9znQcxvY
+    e9VtzC0oXaEZgwr9CmfRsSex5zP8KTgn6tpLfU9IzvWIYyzBfPSYG/hmZcHCiIkr6SkQqW
+    4iGd++oNTxl9W6q9BFBEV4XgVW+izrmVT99nwDfLctbpCbUWkRBnFLG1/tbQ
+X-ME-Proxy: <xmx:d5Eia-wAlhWCZGs3dWyRfLlewXKNB_KsC56Tt4r5uphchodjc_Ccww>
+    <xmx:d5Eiayd9tDll-8yaXT7d1pNoceScaG2thrfzK0t91AnGE5K4kz0AAw>
+    <xmx:d5Eia74VuXWZIfUJ-wR6kNQS4SZC1Flp8SvYtDoGh52QP_Krn9GIVQ>
+    <xmx:d5Eia_J795oMyKL3sd0lkIsvNYZIPNjY3m8HHpTHKx2_g2VEfS6mKQ>
+    <xmx:eJEiawhh2mlY93Q6G8vq6sTtIxDKDtC9HEYtcqBPDp2O3X8lxNQCPoPc>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 7654BF8009C; Wed, 16 Dec 2026 08:26:13 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -91,48 +115,39 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-250013@kernel.org>
+X-ThreadId: ARNOxkjhgMCB
+Date: Wed, 16 Dec 2026 14:25:53 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Wolfram Sang" <wsa+renesas@sang-engineering.com>
+Cc: "Wim Van Sebroeck" <wim@linux-watchdog.org>,
+ "Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
+ linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org
+Message-Id: <0c83c4c9-0ca4-4ab3-8170-f095e9b49513@app.fastmail.com>
+In-Reply-To: <20261216113109.5510-5-wsa+renesas@sang-engineering.com>
+References: <20261216113109.5510-4-wsa+renesas@sang-engineering.com>
+ <20261216113109.5510-5-wsa+renesas@sang-engineering.com>
+Subject: Re: [PATCH 1/2] dt-bindings: watchdog: rcar-gen3-wwdt: Add R-Car X5H support
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
+On Wed, Dec 16, 2026, at 12:31, Wolfram Sang wrote:
+> And with it, the family compatible for the Gen5 family. This instance
+> utilizes 2 resets, but only 1 interrupt and clock.
+>
+> Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-> Thank you for your contribution! Sashiko AI review found 17 potential
-> issues to consider:
-> - [High] mfd: macsmc: use-after-free in apple_smc_fops_ioctl() after
->   device unbind
-> - [Medium] mfd: macsmc: IOCTL_SMC_WRITE ignores FMODE_WRITE on /dev/smc
->   fd
-> - [Medium] mfd: macsmc: missing APPLE_SMC_WRITABLE check and late
->   allowlist validation
-> - [Medium] mfd: macsmc: raw /dev/smc ioctl UAPI in MFD core with
->   undocumented allowlist
-> - [Medium] mfd: macsmc: commit message mischaracterizes 6-key write
->   allowlist
-> - [Medium] mfd: macsmc: Missing index bounds check in
->   IOCTL_SMC_GET_KEY_INDEX
-> - [Medium] mfd: macsmc: apple_smc_probe() omits OSWD and NATi for
->   macsmc-wdt
-> - [Medium] mfd: macsmc: kernel-only BIT() macro used in UAPI header
-> - [Medium] mfd: macsmc: UAPI ioctl structs have implicit padding and
->   32-byte key cap
-> - [Medium] mfd: macsmc: unconditional /dev/smc registration and
->   unfiltered key reads
-> - [Low] mfd: macsmc: return -ENOTTY for unknown cmd in
->   apple_smc_fops_ioctl()
-> - [Low] mfd: macsmc: implicit padding holes in new UAPI ioctl structs
-> - [Low] mfd: macsmc: commit subject violates MFD prefix and
->   capitalization rules
-> - [Low] mfd: macsmc: invalid SPDX license expression in UAPI header
-> - [Low] mfd: macsmc: apple_smc_fops_ioctl() returns -EINVAL for unknown
->   commands
-> - [Low] mfd: macsmc: ioctl magic 'S' conflicts and lacks
->   ioctl-number.rst entry
-> - [Low] mfd: macsmc: commit message misdescribes IOCTL_SMC_WRITE key
->   allowlist
-> --
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+ 
+Gr{oetje,eeting}s,
 
-Plenty for you to work through here.
+                                                Geert
 
--- 
-Lee Jones
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
