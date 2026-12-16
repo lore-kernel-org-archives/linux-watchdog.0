@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446233;
-	b=eMRjH6Xwmg4O5asKeFVNFvoV3os5jiN4tZRmWUMe9lROeq51GNxnTF9PA79qWcZFBid/
-	 RYKE12OP6d80Xyn/+d/sVE52CJnLRYFROXI3wW+EhyON0AiQ8jp7M8tlkx/MAts68KOxk
-	 U+B/nHYJbLZEm5u29Mdj1YFMqI/+LAzjFk0ai2aozpU20hSJChdxiXP7qJ2pYAHxF2Wzh
-	 LT2zQ4DW9meN7u0XWRBo/DWTRRRgMsu9DIiaUMj+RL63r/4NNIhLeHL2zB4au5IIxu780
-	 GMCL+xzLHK6urucJKrCNkPrOMt5A1pYCZ5I8UBzL1vKQW/hYjLW2Jv87b86BYZNP3gw==
+	t=1797446332;
+	b=J1/aj1PMr8IXtvvhzX6CZkgFLac9O79vINHZQGfByyI1ShZjB0NmXxWsh6CTtpkIwgti
+	 P4V8EeIRayAx6LHegjMyxykcsQeq+lVk59KFfW+lOaAtTsXTzIn8/xI52JHxyswPd62zY
+	 CIBOs/LoWjUjTAAW7bQMD2WLn5J15m6wMXiyqEOp7karOfsb+joOvWuf5bT0Mp6KFEk3s
+	 bm9PwnQy2hvnVX+ardUNVX8B3+bXu2n60gihXCfrR6CLTwcBRBvDRYL+dgi/sJ/Vne2g0
+	 /uQ/Azuqzf2sIARpBMGZG6E7Y/e3d9Rfo/z0wEDXhyeyP8deRJpAg2GQ84cvZkXDtrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446233;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446332;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=3r7KHQOba2U/bQHur9KKE+Zjl+vMkqvLnrG2A7STC6Q=;
-	b=26FH/iOQfek4/J0I34mQcy5fcHL4980fsKXxKce8a/PUy5/oLamPXG41mRxaLNEWmbDR
-	 ooPLfQZ5EssJFa4rRZG1iEGDp0a2jgfL0HZvFanzFnKfuktAza9fTZ0tHS7whc0ZHqjtS
-	 GhEIr9DL+vz5IB4TZgWh7XM0C/GoM3aGpPWvWEILLVFD1JM8IZUWf0MAtvpCh7+jXG4au
-	 dhceGjMUS4mvLV8a1gZJ0cZdvBju3ckengpI5t1jfBCO3gsp+KabBawBlVqcI1s5amihg
-	 D8kVWFhS5TOGNAB/ePHYaoVnzuyLbCTiddgtBxT3iVWpNDixOoG1Y3uVkl1X0M2i75g==
+	bh=gG+qdc0plThRjNCTVgpUjkbLExbLEY1dU4KXdNpe0bg=;
+	b=kRgnSVpKK3n4jkN2PajSkOyD8jiHIzVteZ+bLuLOPmi5VYBO2qLTiZtoACQhbZEHxXxU
+	 dRvPaDQ9XncTw1FC1giwLcSs6eu8+5SeRfBKINgzS9B+sbT2rZDdlfncgRdWu/kidVbLo
+	 BDdHWqSw9xcyHuOjXvaXlP0ETr/XF2S8RJzFfa0aK2BFj1f0cEPaeNzINW6ZDvuVnw91o
+	 6Ety/ozRiNg9TtlH9Gwvzfeh16EPwGE/TETacjGreGjOu7sbS8sUqnVAzYdaQLxcsONdW
+	 TCGq5MWaDyyrIvPXhMq87cErkOKw1B8I2wCONAQSveRRVl0A2oUhOCAlU0btopr+6hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4fljana;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCLRcRA8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD901606A31D
-	for <linux-watchdog@vger.kernel.org>; Wed, 16 Dec 2026 18:37:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED291606A320
+	for <linux-watchdog@vger.kernel.org>; Wed, 16 Dec 2026 18:38:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4fljana
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 850C81F00936;
-	Wed, 16 Dec 2026 18:37:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCLRcRA8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67DBA1F00936;
+	Wed, 16 Dec 2026 18:38:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797446233;
-	bh=3r7KHQOba2U/bQHur9KKE+Zjl+vMkqvLnrG2A7STC6Q=;
+	s=k20260515; t=1797446331;
+	bh=gG+qdc0plThRjNCTVgpUjkbLExbLEY1dU4KXdNpe0bg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z4fljanaRUwcH4v/6zBy9xQu4hXNbwj9jdi6X7sa+dKaJ97wj2YUh4+gHX/r3AwHL
-	 FYua+qgaLHdmX+54Bp7KZmUUB1xjS6d9TFh4VBd3izIIamJ7zs/V6iTEp3cOP9VX4B
-	 K4G86xQTq0bgfaK6qZtwNhF4b8MGncvjHBJa5z9DH3yBBcwbRyH5/Evra1eru9h1dL
-	 uKVLcxU/s0NV9eLptGZhy6a/5N6q82cMQJHKFBm0q7Bb4gF3JVjkLM1CXhIvxpawSX
-	 izVlOROORhhNmu4ODVKZyeTYonyQgIz9+3FaGCiGu+gh7rCZVRGdJ9oe89mGPxZKKv
-	 iVY+YfOgSqWjQ==
-Message-ID: <sashiko-outbox-273652@kernel.org>
+	b=CCLRcRA8TwTMlnvDF9Iv9EUW9kL7mLBnPDfagqQS0iISFED5eWWdJlh75JFuesMvQ
+	 gtE4GtMFoLruJKSbJ6M+OJWJTsPmhlKQEmSSKIQmWXk4nKGreCEVogCwfkkMsDHAo1
+	 Bywr7IMY9yeCm/AAOk8m/zsCpRNJXVAhK/epmmRAaQmgWl/wlMoaiG72YKaGh0hzw4
+	 umInrNdiDm3XA2P2EWSb21zL3JIufu5z3mHhS+LBi4TwJLg5+b2BilU1t1NusANYEU
+	 YNMAbHd2jOQb6myPqbryE2tVwTqeOM02n/4V7U1qKfJ9lcy4wiey+LOBh70PZaiK4y
+	 c9VYzJpAnaQQQ==
+Message-ID: <sashiko-outbox-273655@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/5] genirq: Allow global interrupts in request_nmi()
+Subject: Re: [PATCH v5 5/5] watchdog: qcom: Register pretimeout interrupt as
+ NMI
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mayank Rungta" <mrungta@google.com>
 Cc: linux-watchdog@vger.kernel.org
-In-Reply-To: <20261216182337.2106581-3-mrungta@google.com>
+In-Reply-To: <20261216182337.2106581-6-mrungta@google.com>
 References: <20261216182337.2106581-1-mrungta@google.com>
- <20261216182337.2106581-3-mrungta@google.com>
+ <20261216182337.2106581-6-mrungta@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
@@ -60,60 +61,191 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 18:37:13 +0000
+Date: Wed, 16 Dec 2026 18:38:51 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] genirq: __cleanup_nmi() clears IRQS_NMI without updating
-  desc->tot_count
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] watchdog: qcom: NMI qcom_wdt_isr() acquires non-NMI
+  pretimeout_lock
+- [High] watchdog: qcom: NMI pretimeout_panic() calls panic() instead of
+  nmi_panic()
+- [Medium] watchdog: qcom: unmanaged NMI/IRQ leaves dangling wdt->wdd on
+  unbind
+- [Medium] watchdog: qcom: live /dev/watchdog races probe IRQ setup and
+  stop
+- [Medium] watchdog: qcom: level-triggered bark SPI registered as NMI
+  causes NMI storm
 --
 
-commit bad3fa9a4d00f2ed4c91f358b05f7c3c2d1e75ab
+commit 62ed6375206d5b037c0bc3a67af2e41e489b7178
 Author: Mayank Rungta <mrungta@google.com>
 
-genirq: Allow global interrupts in request_nmi()
+watchdog: qcom: Register pretimeout interrupt as NMI
 
-This commit drops the mandatory IRQF_PERCPU requirement and forced
-IRQF_NOBALANCING flag in request_nmi(), and updates irq_seq_show() to check
-irq_is_nmi() so /proc/interrupts still emits per-CPU counts for global NMIs.
+This commit moves bark interrupt registration to the end of qcom_wdt_probe(=
+),
+requests it as an NMI with a fallback to request_irq(), and makes the driver
+non-removable via suppress_bind_attrs and builtin_platform_driver().
 
-> diff --git a/kernel/irq/proc.c b/kernel/irq/proc.c
-> index 0c0df16de5816..19b344db1ea0f 100644
-> --- a/kernel/irq/proc.c
-> +++ b/kernel/irq/proc.c
-> @@ -559,10 +559,12 @@ static int irq_seq_show(struct seq_file *p, void *v)
->  	seq_putc(p, ':');
+> diff --git a/drivers/watchdog/qcom-wdt.c b/drivers/watchdog/qcom-wdt.c
+> index 41a22046b02ba..32a6a74344490 100644
+> --- a/drivers/watchdog/qcom-wdt.c
+> +++ b/drivers/watchdog/qcom-wdt.c
+
+[ ... ]
+
+> @@ -355,11 +350,37 @@ static int qcom_wdt_probe(struct platform_device *p=
+dev)
+>  		set_bit(WDOG_HW_RUNNING, &wdt->wdd.status);
+>  	}
 > =20
->  	/*
-> -	 * Always output per CPU interrupts. Output device interrupts only when
-> -	 * desc::tot_count is not zero.
-> +	 * Always output per CPU and NMI interrupts, as NMI handlers only
-> +	 * update per-CPU kstat counters and leave desc::tot_count zero.
-> +	 * Output other device interrupts only when desc::tot_count is not zero.
->  	 */
->  	if (irq_settings_is_per_cpu(desc) || irq_settings_is_per_cpu_devid(desc=
-) ||
-> +	    data_race(irq_is_nmi(desc)) ||
->  	    data_race(desc->tot_count))
->  		irq_proc_emit_counts(p, &desc->kstat_irqs->cnt);
->  	else
+> +	watchdog_stop_on_unregister(&wdt->wdd);
+> +
+>  	ret =3D devm_watchdog_register_device(dev, &wdt->wdd);
+>  	if (ret)
+>  		return ret;
+> =20
+>  	platform_set_drvdata(pdev, wdt);
+> +
+> +	/*
+> +	 * Register the bark interrupt at the end of probe after the last
+> +	 * failable step: request_nmi() has no devm variant or safe synchronous
+> +	 * teardown once enabled. Use plain request_irq() in the fallback path
+> +	 * for symmetry since the driver is non-removable.
+> +	 */
+> +	if (irq > 0) {
+> +		ret =3D request_nmi(irq, qcom_wdt_isr, IRQF_NO_AUTOEN,
+> +				  "wdt_bark", &wdt->wdd);
 
-[Severity: Low]
-Does free_nmi() on a non-IRQF_PERCPU NMI leave desc->tot_count at zero after
-__cleanup_nmi() clears IRQS_NMI?
+[Severity: High]
+Can running qcom_wdt_isr() in NMI context deadlock on pretimeout_lock?
 
-Before this patch, request_nmi() required IRQF_PERCPU, so _IRQ_PER_CPU stay=
-ed
-set on the descriptor after free_nmi().  Without IRQF_PERCPU, once
-__cleanup_nmi() clears IRQS_NMI, kstat_irqs_desc() falls back to
-desc->tot_count, dropping the /proc/stat per-IRQ count back to zero.
+qcom_wdt_isr() calls watchdog_notify_pretimeout(), which acquires the
+standard spinlock_t pretimeout_lock with spin_lock_irqsave().  Process
+context callers such as watchdog_pretimeout_governor_get() (exposed via
+/sys/class/watchdog/watchdogN/pretimeout_governor) hold pretimeout_lock
+with spin_lock_irq(), which does not mask NMIs:
 
-If the IRQ line is later reused via request_irq(), /proc/interrupts hides t=
-he
-prior NMI count until the first regular interrupt arrives, while /proc/stat
-permanently undercounts.  Should __cleanup_nmi() fold the per-CPU
-desc->kstat_irqs->cnt total into desc->tot_count before clearing IRQS_NMI?
+watchdog_pretimeout_governor_get()
+  spin_lock_irq(&pretimeout_lock)
+  <nmi>
+    qcom_wdt_isr()
+      watchdog_notify_pretimeout()
+        spin_lock_irqsave(&pretimeout_lock, ...)  <-- spins forever
+
+When the bark NMI preempts a holder on the same CPU, it hangs until the
+hardware bite resets the SoC.  This also triggers a lockdep usage bug
+under CONFIG_PROVE_LOCKING on the first bark NMI and an illegal sleeping
+lock acquisition in NMI context on CONFIG_PREEMPT_RT.
+
+[Severity: High]
+Is pretimeout_panic() safe to call from NMI context?
+
+With the default panic governor, qcom_wdt_isr() calls
+watchdog_notify_pretimeout() -> pretimeout_panic() -> panic() directly
+rather than nmi_panic().  vpanic() only disables normal IRQs via
+local_irq_disable() and assumes panic_cpu =3D=3D this_cpu only occurs when
+entered through nmi_panic():
+
+vpanic()
+  local_irq_disable()
+  panic_try_start()
+  ...
+  <nmi>
+    qcom_wdt_isr()
+      watchdog_notify_pretimeout()
+        pretimeout_panic()
+          panic() -> vpanic()  <-- recursive panic re-entry
+
+If the bark NMI fires while the panicking CPU is already inside vpanic()
+(for instance during console flushing or kmsg_dump), vpanic() falls
+through and recursively re-enters itself, corrupting the panic buffer and
+re-running crash paths instead of returning cleanly.  When another CPU is
+panicking, calling panic() directly also bypasses nmi_panic_self_stop().
+
+> +		if (ret) {
+> +			/* Fallback to normal interrupt if NMI not supported */
+> +			ret =3D request_irq(irq, qcom_wdt_isr, 0,
+> +					  "wdt_bark", &wdt->wdd);
+> +			if (ret) {
+> +				if (watchdog_hw_running(&wdt->wdd))
+> +					qcom_wdt_stop(&wdt->wdd);
+> +				return ret;
+> +			}
+
+[Severity: Medium]
+Can registering the watchdog before requesting the bark interrupt race
+with userspace and watchdog_ping_work()?
+
+Once devm_watchdog_register_device() succeeds, /dev/watchdog is live
+advertising WDIOF_PRETIMEOUT with no bark handler installed, and
+watchdog_ping_work() starts immediately if WDOG_HW_RUNNING was set.  If
+the fallback request_irq() then fails, calling qcom_wdt_stop() here
+writes WDT_EN without holding wd_data->lock or clearing WDOG_HW_RUNNING,
+racing with watchdog_ping_work() and concurrent opens or ioctls:
+
+CPU0                              CPU1
+qcom_wdt_probe()
+  devm_watchdog_register_device()
+                                  watchdog_open() / watchdog_ping_work()
+                                    mutex_lock(&wd_data->lock)
+  request_irq() fails
+  qcom_wdt_stop()  <-- unlocked     qcom_wdt_start() / qcom_wdt_ping()
+
+If userspace also sets nowayout via sysfs and opens /dev/watchdog before
+teardown, watchdog_cdev_unregister() refuses to stop the counter with
+-EBUSY, leaving the hardware watchdog running after devres disables the
+clock and frees wdt.  Requesting the NMI or IRQ disabled (IRQF_NO_AUTOEN)
+before devm_watchdog_register_device() and enabling it afterward would
+avoid both issues, since free_nmi() can safely clean up a never-enabled
+NMI on probe failure.
+
+> +		} else {
+> +			enable_nmi(irq);
+> +		}
+> +	}
+
+[Severity: Medium]
+Should NMI registration be skipped for level-triggered bark interrupts?
+
+In-tree GICv3 device trees such as arch/arm64/boot/dts/qcom/talos.dtsi
+and shikra.dtsi configure the bark SPI as IRQ_TYPE_LEVEL_HIGH.  Because
+qcom_wdt_isr() returns IRQ_HANDLED without clearing the hardware bark
+condition or masking the NMI, any returning pretimeout governor (such as
+pretimeout_dump()) lets handle_fasteoi_nmi() send EOI while the line is
+still high, trapping the CPU in an uninterruptible NMI storm until the
+hardware bite resets the SoC.  Checking irq_get_trigger_type(irq) against
+IRQ_TYPE_LEVEL_MASK before calling request_nmi() would avoid this.
+
+[ ... ]
+
+> @@ -404,9 +425,10 @@ static struct platform_driver qcom_watchdog_driver =
+=3D {
+>  		.name		=3D KBUILD_MODNAME,
+>  		.of_match_table	=3D qcom_wdt_of_table,
+>  		.pm		=3D &qcom_wdt_pm_ops,
+> +		.suppress_bind_attrs =3D true,
+>  	},
+>  };
+> -module_platform_driver(qcom_watchdog_driver);
+> +builtin_platform_driver(qcom_watchdog_driver);
+
+[Severity: Medium]
+Do suppress_bind_attrs and builtin_platform_driver() prevent wdt from
+being freed while the bark NMI or IRQ is still registered?
+
+suppress_bind_attrs only hides sysfs bind/unbind files and
+builtin_platform_driver() only omits module_exit(); supplier unbind via
+device_links_unbind_consumers() or dynamic DT overlay removal via
+of_platform_notify() can still unbind the device and run
+devres_release_all().  That frees the devm-allocated wdt while the
+unmanaged bark NMI or fallback IRQ remains active with dev_id pointing to
+&wdt->wdd, leaking the IRQ and causing a use-after-free in qcom_wdt_isr()
+if a bark fires.
+
+Replacing devm_request_irq() with plain request_irq() in the fallback
+path is also a teardown regression when NMI is unavailable.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216182337.2106=
-581-1-mrungta@google.com?part=3D2
+581-1-mrungta@google.com?part=3D5
