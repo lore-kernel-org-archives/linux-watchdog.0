@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508801;
-	b=GBYHPpaOglVFCWTV/WnPyfyrfBIkz7ucVdl6KQDSeh/JPP2M0oISLud5m5SgMnlG93N4
-	 ysk21hxgx6yaKHhbYnCUK+8tFVhyGgMajdS///g1wnchWAnSefIefnu7VICD7lWIw643K
-	 JbcwB560k+nsSXvfW03jFdxEHUZAPl/n3XveG0OJGQ3iq+wOEGZhgLcabiAQSymmJ4izL
-	 xMhAKPpHsTnJh4HJdz9E5bFy1tlu/IYqAejmJnuscpnv4d8DCOWkmqxEEyTX8SHKWfgC4
-	 pfO1M6jzPQCp6G6c2gM6Feg0cKFDziJnsSiYOIY9OBn1tvj420wwqXXFNg+zfMn2r+A==
+	t=1797515962;
+	b=koKpjaF+gNUdbXzDf8fafT2BiVjSmqUjis9/Nzno+knE7/enJPCREoPAP4k+FTs2rtGR
+	 TKgLCEvi2QgKVfnV7W0Ub+kuqPYoppd4R7JVGsYt0nB2tYKlprhH0bwzGg6+WUYdgq4/c
+	 aveIr62UiKAMMUj8HNPnJacV07PoPHVOajemPzcGzZTq9Q1r/2Efc1m5xJrqXUXRPpabI
+	 +HHZeB7zQenNlrZToO/jzRzDWYoJLXmDTEICqKoAE8MclZhpyv0+K9cyADJZqzpu0Pqko
+	 wKmka45cp/13BpL6em1y/7K2403OY1jyt4S4Wq/92gAfUFdpR/QOFpcBCLUfy9ureqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508801;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=WGBvgp3YANV8zqZ3JQP94C1WDsj9193OTXDbKRe4URI=;
-	b=IR6hPb6+4xy9tNMLXe1RvpkF7Ob9SOIiRJoZnbCroPVCnR9SdJkOKTxK2SMkZBEGtijd
-	 ii564f97KcO/9uAb/ckZ/iwJ+lY8xMaKBGHVY8QINBlVv4a3yn3sTL3dWkSG9bHTZPgZ3
-	 LZoYP8CCoT9L3YhLoG/LdLz1MKG+8DKVc5e+2O56rqK39+zJglQ125btGbARWINtwLgv/
-	 ryaMvCaUXfLjsk8v1d24CMSpy7KKvJk84FVCsVCPK+HZNLE7Y4/pS0TZszUdWHhNbSoaQ
-	 k1TI8FIlXXnTws59xtzaChAgpcidr1Uz47rtCFbBkTdt2N+ZX0GIFNkzEkTVCxl+ubQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515962;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LKVO7ZI7mS/iwHIwxkGe6bK4/8gzDdtVdPXSYeqPvMI=;
+	b=0xPp8vVTfV1KGpvz1FP7XwTR7KO9FYBeYDQZ4OjxHncMapgPNEoreVobr3NOMbX4qhxu
+	 Gs6BqOWMNGyHFJM2sA2s2p/Jwg5MFnHiO6xXiVC1VbR+oh01CYuTwLuz8zn0uQXVYKbeN
+	 w2deBqL/AqDal8UboVRCgeCMX0XvDkeNeKAhJQSdM5DMTeajJ1m+wfwEWWdyBMva6CUiE
+	 oA2C/p5KCos6sikgQQPEr8k78YYyqa/6E2QKtVc3jeRPs395uIwplWBf+ImjIUwvM/hNi
+	 yq+TZIXU5wgVbPXvZPzcki7I/srX00bTQVrEI9QnwUvIA2/O5wfxIrDgX9+p0N+pv5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=NervqJD8;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wf2VRxmz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C0B606A31D
-	for <linux-watchdog@vger.kernel.org>; Thu, 17 Dec 2026 12:00:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00C0B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 742BC606A31D;
+	Thu, 17 Dec 2026 13:59:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=NervqJD8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=WGBv
-	gp3YANV8zqZ3JQP94C1WDsj9193OTXDbKRe4URI=; b=NervqJD8EjDmMFivxtRf
-	HO1xXpt5FP+NdUASWPUUoLrqaq36vnQOPx399nv3WQ6F7OiWCPIojP4PKL28fO/W
-	I84Nz+pqWp+0bvKAyYWnnm3gfRHj8arTFC30XiS9KOoDBzkW9AmJ7js/PmTxMtzK
-	x6bHetQy6ecG6a28ZvCVc/B7dv2IDrKXDZvv0PvUkzvT3DmwWLLFEBr2KPafbvCW
-	SaKkzLg4+/VMrnTF/u8yiA4fP7nVanOaDrbHuc2jpqr703gJb2PzCOLp7UySIm7K
-	Ek5wVtKnf4R7+YgGMP7oivN4+lWnh7uZ0+xBLJY6tdrpJeLKvgOSJlohTbVkkW+7
-	ZA==
-Received: (qmail 2001531 invoked from network); 17 Dec 2026 12:59:58 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 17 Dec 2026 12:59:58 +0100
-X-UD-Smtp-Session: l3s3148p1@4alrIdNihoYujnuN
-Date: Thu, 17 Dec 2026 12:59:58 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: linux-renesas-soc@vger.kernel.org
-Cc: Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-watchdog@vger.kernel.org, Magnus Damm <magnus.damm@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>
-Subject: Re: [PATCH v2 0/2] watchdog: renesas_wwdt: add support for R-Car X5H
- and Gen5 SoCs
-Message-ID: <ayPOvkI4tNA-9uyv@ninjato>
-References: <20261217114329.21153-4-wsa+renesas@sang-engineering.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wf2VRxmz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC5741F01565;
+	Thu, 17 Dec 2026 13:59:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797515962;
+	bh=LKVO7ZI7mS/iwHIwxkGe6bK4/8gzDdtVdPXSYeqPvMI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Wf2VRxmz0sFKH7WEMbkySLKvJRwCPJMD0HxbaszYjILVAZxj89C8tsu6jj9x5xnrT
+	 ssWRy7NzjHsHirbznrCrVL8xS+uDTmTuvdGsbg4XbVL64sP9fhLz/4FUQ3odz+9PgY
+	 b6D1K+u2dLsVivaHqS3D882w6hxtDcJTxISdt+KBe2YzvajhnQDph4pBWgc1f1a7bg
+	 AfLjHCSW5NK0unYEMwzYSdgDpmIGnOO60JnfoCYn2xg3nGbMGDl3d4B+jV/wjVYbjU
+	 3FOxVWfkwh8gHtQcD96R/5NJFSvLvSNpWPHo2IB1X8VqbbBgEhEWRcZtC9XeNc3X2x
+	 TKl9EXnWB9ZVQ==
+Date: Thu, 17 Dec 2026 07:59:20 -0600
+From: Rob Herring <robh@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>,
+	linux-rtc@vger.kernel.org, linux-hwmon@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
+	conor+dt@kernel.org,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>
+Subject: Re: [PATCH v9 1/4] dt-bindings: rtc: Add NXP PCF8525 RTC
+Message-ID: <20261217135920.GA3713723-robh@kernel.org>
+References: <20261214104116.8216-1-shivprakash.gupta@nxp.com>
+ <20261214104116.8216-2-shivprakash.gupta@nxp.com>
+ <sashiko-outbox-268340@kernel.org>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -71,13 +63,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217114329.21153-4-wsa+renesas@sang-engineering.com>
+In-Reply-To: <sashiko-outbox-268340@kernel.org>
 
-On Thu, Dec 17, 2026 at 12:43:29PM +0100, Wolfram Sang wrote:
-> Changes since v1:
-> * patch 1: added tag (Thanks Krzysztof)
-> * patch 2: handled get_match_data() returning NULL
+On Mon, Dec 14, 2026 at 10:52:14AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Low] dt-bindings: rtc: pcf8525: redefine timeout-sec instead of
+>   watchdog.yaml ref
 
-Off-by-one :( This series is v3 and above are the changes since v2. I
-am sorry for the inconvenience. Shall I resend?
+Not necessary.
 
+> - [Low] dt-bindings: rtc: pcf8525: missing interrupts to interrupt-names
+>   dependency
+
+Yes.
+
+> - [Low] dt-bindings: rtc: pcf8525: interrupt-names accepts duplicate
+>   intb entries
+
+No, interrupt-names entries must be unique already.
+
+> - [Low] dt-bindings: rtc: pcf8525: vendor nxp,xtal-type listed before
+>   timeout-sec
+
+Yes.
+
+Rob
