@@ -1,72 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521560;
-	b=X/0rw1I3NObyUt3C2UYKLnUYIzbT3MVIEEsgthTJJnwhJ03Ge2nzzJu8AMkj/93u/+nU
-	 hobw2EeHlMt3eTMl0QBSCCQNWIifLTUBV6x+eZZ7Gh+Aqyq/gyiawL2vTdB6A935GYbmd
-	 4rPtp52/FQ5hfckLRje5lyMSM8Q5tKl/1LMn/CzTRjh/S2j8cuJSmBWOQvRp3M8QcyFav
-	 f1X8dIFdtjPfc8zi7ITHSBwPuYoTfquuj9I1jgh0r2AHA2PJAUhqEGrzl9BQKV3t52HcV
-	 JVUrlckUBVHT1HFsuSW/JB4TT4weNw2JvPZp9ERo5v0I22RyrD5UjKXT8fjwVUmuSSg==
+	t=1797521970;
+	b=12M9Zak2o68W3PnrlvCBTJJ43nYzd5H96Ij3TpOt6OZMiEibDrY+7/vvllQGtB4D3evn
+	 YYG9MZ09tiXRY5SSigy4XXH1eIk5w7M3pnFnIdZ2VyWXSX4p8VS3c0PFIWdr9feJu8U2e
+	 LSzkSw2zh6AY5lMcdMfqmgZzJBCNc6xHmBiBT8wDNJpH00VeBJIa1gxeiOnE/LrChPCik
+	 Tmpk4EFu1Mk2lWk/2HTk84tF1LzhMB/F1ZcQE/UR5hxlt38akx1mU5p1eCZzCzO/ONoF+
+	 ssrKBFoTRU3TMTYB75TFZOSERdvgAJdd7B2qsXPieM7gIH87o+MRNWsAmVnL+trTiAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521560;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=xDudMJuNrXAIwiW/Ke0uNx6IADDZh01I6XbH0Md3uJs=;
-	b=SGyBSp5S5LHLMAK1XEeEG0nBoiqn+GKLFLF02/TmYHK54TTLurvNVKXcy7DrzOFBIEeZ
-	 0cQFrgOMAX3ZmE2pbDxd+a4eVy9BHo8VnWerx+V91R0UP/mahOQTvhUSjQru+ZiDGcWFJ
-	 Ye3PZK4RCo/AuP94CZt7PYA1ku8MEtDkMml8VmAjaWwNsjA4B39z9Btod4fxlHj9Eb5zR
-	 avuu+cYutiqARczIRWOuxDYWS99KcBBvihE/SrJtLP/g613uoBFmhftfd6+YXRUDGT9lU
-	 JtYUOfTBhLcmDqQOkSmO08yT1fGoa4GD52faA1kIbatz/58Sqc10/+VSUPpjMrHsvUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521970;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dfVgAXHUktXVxSHZ52YJBIU0cK85/KzOT7M0TWUOdSE=;
+	b=Z0PHYei8TIh7587L/rlTe3LbOAoUnYS9En30U96KSaflgyip42c/JugV5I/jYmTlashY
+	 qlJw03UgBi5uEB8bmdZPfPREVHmMpm6mCeLXFnXNEaY/RYfc6ip1A4XWOJugjlt2SvoWK
+	 ykwWvVIjsSwQIzFi9QMkQipl5yEr/l12upD+OwWLYx5wWVbemG9dFT7TTbPNBKUJk8eYG
+	 8gZmuNa33oB00FT9skyUH6yhx6oBQV3/uKAceGR0kV//+EzPFKZSwBBdbReHh4NUo5hLT
+	 PHvqrqrC38KoS0VzEa7cWyIvqMxPUDZONB7BPkgjJjkfVtZjNW+PFmnY4ehi+OLrwlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=xxi368Sh;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIQpye6V;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C0F6606A31D
-	for <linux-watchdog@vger.kernel.org>; Thu, 17 Dec 2026 15:32:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C0F6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF0C606A31D;
+	Thu, 17 Dec 2026 15:39:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=xxi368Sh
-Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
-	by cmsmtp with ESMTPS
-	id dxycxXnHDOOJneDTDxNdrb; Thu, 17 Dec 2026 15:32:39 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id eDTCxfcl3XduOeDTCx7AVq; Thu, 17 Dec 2026 15:32:38 +0000
-X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b240096
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=BvYqwTUNGEMGoEY2edkA:9 a=QEXdDO2ut3YA:10 a=QYH75iMubAgA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=xDudMJuNrXAIwiW/Ke0uNx6IADDZh01I6XbH0Md3uJs=; b=xxi368Sh7exN
-	3F04L/4eIZ/gWMkzq9sJK4aRo0mPMJwWYkIZXctRfjyaDHVNZa4dko88blY3IUuMC2lYJRcw4VZAG
-	a+/KfElq6QDlHtRShwwF3WAS+bBbDjWQ0KnpsnhUXnEfTAIAWRBPquH2OgP0IJrJ/coxrgImgX2pl
-	qCZPIZ338vv4CYXRi49hrbVMMKOHkuejBYuiy7P70mKQUqXiA0Rngfz54Zia8WunUoLGwp1cYY77x
-	Auga8QyrPGoD0W1R4PDKs+ojvpt/5tIKgVlJxOq6lcTAU7M+LOyC6r6tEkyL6xKAYZrBGldoWNvV5
-	+RQauzBYqfv/ii0VgHIN9g==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:36796)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xeDTB-000000024Ug-34W6;
-	Thu, 17 Dec 2026 21:02:37 +0530
-Message-ID: <957a0f23-aae3-475d-a2cc-508ae010730d@roeck-us.net>
-Date: Thu, 17 Dec 2026 07:32:36 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIQpye6V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AFA21F000DA;
+	Thu, 17 Dec 2026 15:39:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797521969;
+	bh=dfVgAXHUktXVxSHZ52YJBIU0cK85/KzOT7M0TWUOdSE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dIQpye6V7XaVD3/x/kR6QM+Ml3LkkYWVXsz53a/w5rkygnc0NRTrvbxmGKrSMpbNT
+	 PIAdj26hxDypnXRNM2hWZGntmoEpEIFbVLlidCvkiJdPBan7B+/I7ZVjRbn6m7lZjs
+	 41BluIK4ZDzE3UliTdhc/c8pZmuM088PaielV3k+B35rfdj2o3UJBWEEqIqCo7nMsn
+	 jxoggBCvdEwMNLZqoUfdw6hQlM82xK0o6Ml5/xl5ZTj+ldr7zZDG3jxC03D+Z2rhXx
+	 JSpzRPLW6gdb9i2DBE6D1EI/iwjmpxUwh30SyiTyQRaucZy6fXc67O9kaxLPt6l5i7
+	 FvwigbTnBQqWQ==
+Date: Thu, 17 Dec 2026 09:39:28 -0600
+From: Rob Herring <robh@kernel.org>
+To: Anatoliy Oleinikov <admin@wizle.tech>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Robert Marko <robert.marko@sartura.hr>,
+	Bartosz Golaszewski <brgl@bgdev.pl>, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org
+Subject: Re: [PATCH v4 1/2] dt-bindings: watchdog: gpio: Describe enable GPIOs
+Message-ID: <20261217153928.GA335147-robh@kernel.org>
+References: <20261215-gpio-wdt-enable-gpios-v4-0-864dc3536a14@wizle.tech>
+ <20261215-gpio-wdt-enable-gpios-v4-1-864dc3536a14@wizle.tech>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -76,97 +64,77 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] watchdog: renesas_wwdt: add support for R-Car X5H
- and Gen5 SoCs
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
- linux-renesas-soc@vger.kernel.org
-Cc: Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-watchdog@vger.kernel.org,
- Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>,
- Wim Van Sebroeck <wim@linux-watchdog.org>
-References: <20261217114329.21153-4-wsa+renesas@sang-engineering.com>
- <ayPOvkI4tNA-9uyv@ninjato>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- xsFNBE6H1WcBEACu6jIcw5kZ5dGeJ7E7B2uweQR/4FGxH10/H1O1+ApmcQ9i87XdZQiB9cpN
- RYHA7RCEK2dh6dDccykQk3bC90xXMPg+O3R+C/SkwcnUak1UZaeK/SwQbq/t0tkMzYDRxfJ7
- nyFiKxUehbNF3r9qlJgPqONwX5vJy4/GvDHdddSCxV41P/ejsZ8PykxyJs98UWhF54tGRWFl
- 7i1xvaDB9lN5WTLRKSO7wICuLiSz5WZHXMkyF4d+/O5ll7yz/o/JxK5vO/sduYDIlFTvBZDh
- gzaEtNf5tQjsjG4io8E0Yq0ViobLkS2RTNZT8ICq/Jmvl0SpbHRvYwa2DhNsK0YjHFQBB0FX
- IdhdUEzNefcNcYvqigJpdICoP2e4yJSyflHFO4dr0OrdnGLe1Zi/8Xo/2+M1dSSEt196rXaC
- kwu2KgIgmkRBb3cp2vIBBIIowU8W3qC1+w+RdMUrZxKGWJ3juwcgveJlzMpMZNyM1jobSXZ0
- VHGMNJ3MwXlrEFPXaYJgibcg6brM6wGfX/LBvc/haWw4yO24lT5eitm4UBdIy9pKkKmHHh7s
- jfZJkB5fWKVdoCv/omy6UyH6ykLOPFugl+hVL2Prf8xrXuZe1CMS7ID9Lc8FaL1ROIN/W8Vk
- BIsJMaWOhks//7d92Uf3EArDlDShwR2+D+AMon8NULuLBHiEUQARAQABzTJHdWVudGVyIFJv
- ZWNrIChMaW51eCBhY2NvdW50KSA8bGludXhAcm9lY2stdXMubmV0PsLBgQQTAQIAKwIbAwYL
- CQgHAwIGFQgCCQoLBBYCAwECHgECF4ACGQEFAmgrMyQFCSbODQkACgkQyx8mb86fmYGcWRAA
- oRwrk7V8fULqnGGpBIjp7pvR187Yzx+lhMGUHuM5H56TFEqeVwCMLWB2x1YRolYbY4MEFlQg
- VUFcfeW0OknSr1s6wtrtQm0gdkolM8OcCL9ptTHOg1mmXa4YpW8QJiL0AVtbpE9BroeWGl9v
- 2TGILPm9mVp+GmMQgkNeCS7Jonq5f5pDUGumAMguWzMFEg+Imt9wr2YA7aGen7KPSqJeQPpj
- onPKhu7O/KJKkuC50ylxizHzmGx+IUSmOZxN950pZUFvVZH9CwhAAl+NYUtcF5ry/uSYG2U7
- DCvpzqOryJRemKN63qt1bjF6cltsXwxjKOw6CvdjJYA3n6xCWLuJ6yk6CAy1Ukh545NhgBAs
- rGGVkl6TUBi0ixL3EF3RWLa9IMDcHN32r7OBhw6vbul8HqyTFZWY2ksTvlTl+qG3zV6AJuzT
- WdXmbcKN+TdhO5XlxVlbZoCm7ViBj1+PvIFQZCnLAhqSd/DJlhaq8fFXx1dCUPgQDcD+wo65
- qulV/NijfU8bzFfEPgYP/3LP+BSAyFs33y/mdP8kbMxSCjnLEhimQMrSSo/To1Gxp5C97fw5
- 3m1CaMILGKCmfI1B8iA8zd8ib7t1Rg0qCwcAnvsM36SkrID32GfFbv873bNskJCHAISK3Xkz
- qo7IYZmjk/IJGbsiGzxUhvicwkgKE9r7a1rOwU0ETofVZwEQALlLbQeBDTDbwQYrj0gbx3bq
- 7kpKABxN2MqeuqGr02DpS9883d/t7ontxasXoEz2GTioevvRmllJlPQERVxM8gQoNg22twF7
- pB/zsrIjxkE9heE4wYfN1AyzT+AxgYN6f8hVQ7Nrc9XgZZe+8IkuW/Nf64KzNJXnSH4u6nJM
- J2+Dt274YoFcXR1nG76Q259mKwzbCukKbd6piL+VsT/qBrLhZe9Ivbjq5WMdkQKnP7gYKCAi
- pNVJC4enWfivZsYupMd9qn7Uv/oCZDYoBTdMSBUblaLMwlcjnPpOYK5rfHvC4opxl+P/Vzyz
- 6WC2TLkPtKvYvXmdsI6rnEI4Uucg0Au/Ulg7aqqKhzGPIbVaL+U0Wk82nz6hz+WP2ggTrY1w
- ZlPlRt8WM9w6WfLf2j+PuGklj37m+KvaOEfLsF1v464dSpy1tQVHhhp8LFTxh/6RWkRIR2uF
- I4v3Xu/k5D0LhaZHpQ4C+xKsQxpTGuYh2tnRaRL14YMW1dlI3HfeB2gj7Yc8XdHh9vkpPyuT
- nY/ZsFbnvBtiw7GchKKri2gDhRb2QNNDyBnQn5mRFw7CyuFclAksOdV/sdpQnYlYcRQWOUGY
- HhQ5eqTRZjm9z+qQe/T0HQpmiPTqQcIaG/edgKVTUjITfA7AJMKLQHgp04Vylb+G6jocnQQX
- JqvvP09whbqrABEBAAHCwWUEGAECAA8CGwwFAmgrMyQFCSbODQkACgkQyx8mb86fmYHlgg/9
- H5JeDmB4jsreE9Bn621wZk7NMzxy9STxiVKSh8Mq4pb+IDu1RU2iLyetCY1TiJlcxnE362kj
- njrfAdqyPteHM+LU59NtEbGwrfcXdQoh4XdMuPA5ADetPLma3YiRa3VsVkLwpnR7ilgwQw6u
- dycEaOxQ7LUXCs0JaGVVP25Z2hMkHBwx6BlW6EZLNgzGI2rswSZ7SKcsBd1IRHVf0miwIFYy
- j/UEfAFNW+tbtKPNn3xZTLs3quQN7GdYLh+J0XxITpBZaFOpwEKV+VS36pSLnNl0T5wm0E/y
- scPJ0OVY7ly5Vm1nnoH4licaU5Y1nSkFR/j2douI5P7Cj687WuNMC6CcFd6j72kRfxklOqXw
- zvy+2NEcXyziiLXp84130yxAKXfluax9sZhhrhKT6VrD45S6N3HxJpXQ/RY/EX35neH2/F7B
- RgSloce2+zWfpELyS1qRkCUTt1tlGV2p+y2BPfXzrHn2vxvbhEn1QpQ6t+85FKN8YEhJEygJ
- F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
- FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <ayPOvkI4tNA-9uyv@ninjato>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xeDTB-000000024Ug-34W6
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:36796
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 4
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfC09IHolzzUebzCgIaOfkvq0m1XER8YlR8p1tAOphgP9wZsj20o7jDfOVAsd7OmKPI3o115thgyrjVwaZSKO6jqulD/wKWoj0vKzLbJtw7HDPeP1k+WT
- 4lp5oetyfW6Ar8lvHTjKQpb/ZEudWqzY8eo14iEYXl4sShuEI+UZnOztpk9J6yBIYhygxzhqIWNbHl2Gmz7F7/7y3Pzx7QgUD2LCpaOaDU4jlbHkSF8qg0r4
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215-gpio-wdt-enable-gpios-v4-1-864dc3536a14@wizle.tech>
 
-On 12/17/26 03:59, Wolfram Sang wrote:
-> On Thu, Dec 17, 2026 at 12:43:29PM +0100, Wolfram Sang wrote:
->> Changes since v1:
->> * patch 1: added tag (Thanks Krzysztof)
->> * patch 2: handled get_match_data() returning NULL
+On Tue, Dec 15, 2026 at 04:34:19AM +0000, Anatoliy Oleinikov wrote:
+> Some boards gate the reset output of a GPIO-fed watchdog with GPIOs: it
+> resets the system only while those lines are asserted. The TPV706 on
+> the TP-Link SG2218 switch needs two active-low lines.
 > 
-> Off-by-one :( This series is v3 and above are the changes since v2. I
-> am sorry for the inconvenience. Shall I resend?
+> Describe them as enable-gpios. They have to stay deasserted until the
+> watchdog is fed, so a gpio-hog cannot drive them.
+> 
+> The common GPIO consumer schema allows a single enable GPIO; allow two
+> for linux,wdt-gpio, as it allows more reset GPIOs for mmc-pwrseq-simple.
+> 
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
+> ---
+>  .../devicetree/bindings/gpio/gpio-consumer-common.yaml | 18 +++++++++++++++++-
+>  .../devicetree/bindings/watchdog/linux,wdt-gpio.yaml   |  8 ++++++++
+>  2 files changed, 25 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml b/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml
+> index fa0148758b4b..3be0412ed230 100644
+> --- a/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml
+> +++ b/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml
+> @@ -18,7 +18,6 @@ select: true
+>  
+>  properties:
+>    enable-gpios:
+> -    maxItems: 1
+>      description:
+>        GPIO connected to the enable control pin.
+>  
+> @@ -60,5 +59,22 @@ allOf:
+>        properties:
+>          reset-gpios:
+>            maxItems: 1
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            enum:
+> +              - linux,wdt-gpio
+> +      required:
+> +        - compatible
+> +    then:
+> +      properties:
+> +        enable-gpios:
+> +          minItems: 1
+> +          maxItems: 2
+> +    else:
+> +      properties:
+> +        enable-gpios:
+> +          maxItems: 1
+>  
+>  additionalProperties: true
+> diff --git a/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml b/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
+> index ae85f1b39206..c56f2f32d2be 100644
+> --- a/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
+> +++ b/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
+> @@ -18,6 +18,13 @@ properties:
+>      description: gpio connection to WDT reset pin
+>      maxItems: 1
+>  
+> +  enable-gpios:
+> +    description:
+> +      GPIOs that gate the reset output of the watchdog. It resets the system
+> +      only while all of them are asserted.
 
-Not for this, but thanks for the heads-up.
+Just rename this to something else. The semantics of this are different 
+than any other enable-gpios user.
 
-Guenter
-
+Rob
