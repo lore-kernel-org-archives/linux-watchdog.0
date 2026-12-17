@@ -1,60 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447061;
-	b=NbgUVkWG4zXXQRkyEUJj8gJUwNdXd9/NTUzrorEM8V97SObFfPCwhRLGgCxjsghbDVak
-	 l8mVdLbDaWauQ1GX4olM6k3CRomo4NhCfua2si5URcBesnv4i87pMefY/p0ctb0G+rh2p
-	 jmo88d1/NtGqsYey4BQvSxsw5j+fYkZQtxk0pTHcwDxVXZm0sincW2FEq2UsgjjflwVAD
-	 bSfFSgyWkZn0ZGgeaLBCKBd8i2KusRz4f5cuzgTZsev62LErOwoVqS3KOrr1vS1bz6p+Q
-	 ubRueD3dAN8o78kSDx2DApnhc2flTQnEMLL9KNS4j/UM53fbUGzTce4Z8me2m/+faRg==
+	t=1797475499;
+	b=oxnuR0+cukZPO0UHtp4yugZkgyYFiVZXp4oWRZoROv4GpBsgZ3uGE6494ssyCK+xHP0N
+	 W5YVdqoGoQltxI22TM2FpS/wrA9+hqW82GaARMaUSEPO7ja6dW0FAoObBFadyOGeXXwtt
+	 nn+/SuhsspC8v9LWVvqgCsMpA8nA7R0WdS6f6kqwdqpyiV3iSSJ1coVaQCkq35cc7QMV5
+	 8o1LxhTVZTlLonmZT9oWqeGNH/Lpi92aB3PK5MrsY8pi5WFSBcSa0Af89dt05fySxn9nJ
+	 sGkqqpKm35m7aGgZRAtm2EIUQBNOixF3v+qc4G2m4TjCR4q+zFlFd/GIX7HTy4DXhXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447061;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2/tW1QtKxwCsdiqK+bmKPBzAJRUGElP15RfzZIYCBRo=;
-	b=MhZ9a/y15mK92OFUpAQtRrUGs6A2eLijWUOA+CtuiGWckw7mM0we3EZxKj8xNnIr+SFm
-	 ka4s+fNEKqx5szlh28f2VHMhrLm1rVnhE1RnIAmtFrVTt6GdajnSvRRp3KiZG0G4cK+jm
-	 dBcilHhsG1kKkVxqIyrtJlhyc/avfShdj6SAY6dWJTqJn4A8S++4IRUHtdbUEvPutTbeL
-	 0jhnqoN92jPi27zGDuYr5Xeu+nDrzYjfEPvwsXr+s9iMYQbnP85NbAGqEMoTYI84PyDq7
-	 KmwL3NbG7qGM5rWh6KfaAiVDYu9B0xGr/s4qzBSROBj/2mqq0riAPHyEdz/q3t4kTdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797475499;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=u/Qa5GpHJGl32psSelKjdnB8DMYDUQIbzLRwYGdBH4s=;
+	b=UwbASEBYkeRkjF8FluU6UXJ4MnOSdrV0cvM6ghYhxJAGNMRDHt9uMOQ7Gk7NC+bjKSn0
+	 diHcmxj9n1bMBkVD37jo7L70hTpJNX47FhXzvHPi20j5zF6u+aKzw43KIE5eED1T/7TF3
+	 0b0NakfCeevQ5QpsoNBAQJgmQFyHDvhy0bHT98oi80YvG9X+0oulcqtbv4P4CguQu4u8V
+	 J3Qcs0YzDRAnt98iB/jK7IHdXQeVkf+6FqZlsejlAOrvN6JlQCDTk4oFAW5gwwt+MNfpt
+	 9nWUGPH3z482MRcyjEnCGZvJnDiox4WHVZDZQ8+LSv6vIBu7cMXe1sGmYUN58/72O/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qhjg7JcB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kH77UFqp;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30174606A31D;
-	Wed, 16 Dec 2026 18:51:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81337606A31D
+	for <linux-watchdog@vger.kernel.org>; Thu, 17 Dec 2026 02:44:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81337606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qhjg7JcB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF5461F00936;
-	Wed, 16 Dec 2026 18:50:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447061;
-	bh=2/tW1QtKxwCsdiqK+bmKPBzAJRUGElP15RfzZIYCBRo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Qhjg7JcButkmnZr/GPsUFLZB5Rvj8bXZzb7aaiexff/6fhGB71Q426YqHVeJXHS+E
-	 KZUdN9v3uyxT83OaFeWe87BNkIQk9dofRSR4PzNTMUaTt53FBLcY/0zzHNukjFQDT+
-	 9IFe13p3r9UV8pmLJcf5hNVNPS+hcZEmlnUnGckeTZ6QSHfUy6xkigxEi+slQUl619
-	 vP2ZE5n49RqPxkz9sJfq+oyt0FE27haTQry8Td5haAqAenCD+g4DsNjWMuJyo6MMUL
-	 8Su2Em2XzTQROiyPToqCqHt3H3iWx5QlPqWARPjgCuMfk3Ws9pguIx5IoY3cMBMzZS
-	 QNQOBZ4TbEhvw==
-Date: Wed, 16 Dec 2026 18:50:56 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Cc: linux-renesas-soc@vger.kernel.org,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: watchdog: renesas,wdt: Add R-Car X5H
- support
-Message-ID: <20261216-stable-armband-4ce0434a3c39@spud>
-References: <20261216111528.5204-4-wsa+renesas@sang-engineering.com>
- <20261216111528.5204-5-wsa+renesas@sang-engineering.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kH77UFqp
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so1397765e9.3
+        for <linux-watchdog@vger.kernel.org>; Wed, 16 Dec 2026 18:44:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797475498; x=1798080298; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=u/Qa5GpHJGl32psSelKjdnB8DMYDUQIbzLRwYGdBH4s=;
+        b=kH77UFqpHA+qyhG2TcT7XOnm7CfJB67kG5kV+yfl3VYcRsIvyteID87u2JejSLVdY+
+         Q3cUSP8XOpXclcuuuzEj7mQy/QkG9AVMaidTXhDZlOEdyzGxBom7epVAPQMWcMS4zg0A
+         3UBM5FZXh1kdurfrNF3wQ2O67ReH5EmsA2UT+4D4TA8j4dnuaNqQkTu6zuchX93rccMy
+         44ZpP/1MDV6FuLoLj30SGfDjgiDso9EPwJeEms5wmiv+0cGNGYpgDYgiWK9NQiG5G7hi
+         dgEODoEdI9W9yZowcZisj260mY/hA+R5v8/0fMYjtltU15ZekmOteKSfo8NGkT39ltz8
+         acgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797475498; x=1798080298;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=u/Qa5GpHJGl32psSelKjdnB8DMYDUQIbzLRwYGdBH4s=;
+        b=K+kFnOpBEg24FhhitobobdRYHwzkebMo+8gN0c6bGwvFgkTSOFLeaR1EdSoc8hfkSW
+         5Zf5hMAUUfILOQgxzWMYvybrhyIUjWSpaD3saRR5/vjQz4fR3uJkKbQK8WNlyrGGgCHQ
+         8aWly9TR3Lxc0LNvyn6vqJ6OlKq6NdNISAWJt1+02UARVtfJQ4omQkxgDy/Ij71NUzUQ
+         rVvNlNQ8JricUUelr+s7hULZr7DPd5oRN2WhyfV45Z4pAwdIdo8uvK7JMho73lK1LkuQ
+         VsZwCQRASPMUN4aCDz2oisZUmvPMvnBYP2DhENq0RffgQPgZmJx1wqbNYy1b3y2l09T8
+         FbMg==
+X-Forwarded-Encrypted: i=1; AL+hErFkn9DiKh32PxML94x+y2Qnx/uUdrdHCGrxsI/zxQirEIrRMHMSGxmcvt7o1EzmFMyqP9WF7QGFwmJK5Kqr+A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUcK8i8QchLq0gXSDn2b3tk2T7l7Pm5Xi2Z7bXaA3cTjgnwEVR
+	aWIAPd6zhBsxH2/cy7aoFct63byQMXK5LcKnbW3zFsw19qjTjzXN0882
+X-Gm-Gg: AZFdTZf9dmdFWTCVCtl1Oc34Yj+bknOqgs3QB17noVMdY61sjuxNuW8zCY7XbJRcqUH
+	NNImYYCGn85j19M3e+vV8tMUulkPDjFmUHHMgL7ChnffUUsH8azI6p2IKBNU63kfOKXv3JnNI1W
+	VHyCI+gDTPAKHyz4iHaE+Q6/VAB9XIrdJ8szNAu4z10h1N5Zl+AnspM+iXoWe6cousXaD1cTk52
+	f1DDtfHxXyp46Y2NV5BGA+t3OF+vFHp1JLzyefOKc4grKnABhwFzLTfsSh98X2TOxcEnFb2WMiF
+	pD5NZrq41g0+b2I8zULykxB9tqbB55JEkA4iciyLXDYMjo/9MadXhRnU7YTNRSjmUMmpGD2Q9VE
+	7Wq8FDQ19VG+kz5wfLFpTeTc+whECItzBMje0bTYkAc2QF/KG4IDZCkHS5DjRwV5EtJ8vZVD76I
+	tGntkAfffP1y0TawPwbofQbohzqw8KxDTOAAKSDS2rb8FKHgd6ufY0FzcZSTpSGQDzRmGOs6Nnv
+	T+9UhDVdzdFxOwmFdwxVgoL+/RueYEFGI5v3J0G48lZLLR03MQ7+qKb5K05r2ZBFN52LjBtjxiU
+	u5v7Jxu+9Vq9YmJWKA0O5eHczhcVx0fIHeWAWmuGZ7E7LVii7qRQWLtzQsP7TiPYF8v/G3gNyze
+	5p4YwHyBIVniVpAZg/17mX+UN79jtMAeGkwDgknFz4nFNDhIrptHwAkiEe6p1ve0ouiUJYt0=
+X-Received: by 2002:a05:600c:46cc:b0:4bc:3ac9:31f1 with SMTP id 5b1f17b1804b1-4bd9e139c9amr6810865e9.33.1797475497836;
+        Wed, 16 Dec 2026 18:44:57 -0800 (PST)
+Received: from [192.168.0.10] (catv-78-139-0-46.catv.fixed.one.hu. [78.139.0.46])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9281374esm46556505e9.0.2026.12.16.18.44.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 18:44:57 -0800 (PST)
+Message-ID: <3ba843337e865b11718f41720c48bf9010569c44.camel@gmail.com>
+Subject: Re: [PATCH v2 2/3] watchdog: s3c2410_wdt: Add Exynos7885 support
+From: David Virag <virag.david003@gmail.com>
+To: Paul Menzel <pmenzel@molgen.mpg.de>, Wim Van Sebroeck	
+ <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Krzysztof
+ Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim
+ Akhtar	 <alim.akhtar@samsung.com>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Umer
+ Uddin <umer.uddin@mentallysanemainliners.org>,
+ linux-watchdog@vger.kernel.org, 	devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, 	linux-samsung-soc@vger.kernel.org
+Date: Thu, 17 Dec 2026 03:44:56 +0100
+In-Reply-To: <20261214211201.1020786-6-pmenzel@molgen.mpg.de>
+References: <20261214211201.1020786-2-pmenzel@molgen.mpg.de>
+	 <20261214211201.1020786-6-pmenzel@molgen.mpg.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -64,108 +107,61 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="PEI00S+yBUTHgrm2"
-Content-Disposition: inline
-In-Reply-To: <20261216111528.5204-5-wsa+renesas@sang-engineering.com>
 
---PEI00S+yBUTHgrm2
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Wed, Dec 16, 2026 at 12:15:29PM +0100, Wolfram Sang wrote:
-> And with it, the family compatible for the Gen5 family. They use a
-> second reset, so add description for it. It might be that we find out
-> that older SoCs also have two resets actually, so those are not fixed to
-> one reset max yet.
+On Mon, 2026-12-14 at 22:11 +0100, Paul Menzel wrote:
+> The Exynos7885 has two watchdogs, WDT_CLUSTER0 at 0x10050000 and
+> WDT_CLUSTER1 at 0x10060000. Both are controlled through the same PMU
+> registers as on Exynos7 (DISABLE_WDT 0x408, MASK_WDT_RESET 0x40c,
+> RST_STAT 0x404), with bit 23 for cluster 0 and bit 24 for cluster 1.
+> Select the variant with samsung,cluster-index, as on Exynos850.
 >=20
-> Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-> ---
+> Samsung=E2=80=99s vendor kernel for the Galaxy Tab A 10.1 (2019) uses onl=
+y
+> the
+> cluster 1 watchdog, through its "samsung,exynos8-wdt" variant (mask
+> and
+> reset status bit 24), and that kernel=E2=80=99s log on the SM-T510 shows =
+it:
 >=20
-> Changes since v2:
-> * add a second reset for Gen5
-> * drop tags because of substantial change
+> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10060000.watchdog: DISABLE_WDT reg val:=C2=
+=A0 ffffffff,
+> MASK_WDT_RESET reg val: ffffffff
+> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10060000.watchdog: DISABLE_WDT reg val:=C2=
+=A0 feffffff,
+> MASK_WDT_RESET reg val: feffffff
+> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10060000.watchdog: Mask_wdt_reset set fals=
+e done,
+> mask =3D 0
 >=20
->  .../bindings/watchdog/renesas,wdt.yaml        | 29 ++++++++++++++++++-
->  1 file changed, 28 insertions(+), 1 deletion(-)
+> The cluster 0 watchdog runs from reset (WTCON 0x8021) with its reset
+> masked by bit 23; clearing that bit and letting it expire resets the
+> SoC with RST_STAT 0x00800000.
 >=20
-> diff --git a/Documentation/devicetree/bindings/watchdog/renesas,wdt.yaml =
-b/Documentation/devicetree/bindings/watchdog/renesas,wdt.yaml
-> index 7aebc5a5cf17..6051bf820a58 100644
-> --- a/Documentation/devicetree/bindings/watchdog/renesas,wdt.yaml
-> +++ b/Documentation/devicetree/bindings/watchdog/renesas,wdt.yaml
-> @@ -51,6 +51,11 @@ properties:
->                - renesas,r8a779h0-wdt     # R-Car V4M
->            - const: renesas,rcar-gen4-wdt # R-Car Gen4
-> =20
-> +      - items:
-> +          - enum:
-> +              - renesas,r8a78000-wdt     # R-Car X5H
-> +          - const: renesas,rcar-gen5-wdt # R-Car Gen5
-> +
->    reg:
->      maxItems: 1
-> =20
-> @@ -64,7 +69,14 @@ properties:
->      maxItems: 1
-> =20
->    resets:
-> -    maxItems: 1
-> +    minItems: 1
-> +    maxItems: 2
-> +
-> +  reset-names:
-> +    minItems: 1
-> +    items:
-> +      - const: cnt
-> +      - const: bus
-> =20
->    timeout-sec: true
-> =20
-> @@ -88,6 +100,21 @@ allOf:
->        required:
->          - resets
-> =20
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - renesas,rcar-gen5-wdt
-> +    then:
-> +      properties:
-> +        resets:
-> +          minItems: 2
-> +        reset-names:
-> +          minItems: 2
-> +      required:
-> +        - reset-names
-
-Same here, "else: properties: resets: maxItems: 1".
-
-pw-bot: changes-requested
-
-Thanks,
-Conor.
-
-> +
->  additionalProperties: false
-> =20
->  examples:
-> --=20
-> 2.53.0
+> Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510) with
+> both watchdogs enabled and `s3c2410_wdt.tmr_atboot=3D1
+> s3c2410_wdt.tmr_margin=3D60`: both probe,
 >=20
+> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10050000.watchdog: watchdog active, reset =
+enabled,
+> irq disabled
+> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10060000.watchdog: watchdog active, reset =
+enabled,
+> irq disabled
+>=20
+> and DISABLE_WDT and MASK_WDT_RESET then read 0xfe7fffff. Closing one
+> of them without the magic character, while the other is still petted,
+> resets the SoC 60 s later; in the next boot, RST_STAT reads
+> 0x00800000
+> for cluster 0 and 0x01000000 for cluster 1, against 0x20000000 after
+> a
+> software reset.
+>=20
+> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 
---PEI00S+yBUTHgrm2
-Content-Type: application/pgp-signature; name=signature.asc
+Tested-by: David Virag <virag.david003@gmail.com>
 
------BEGIN PGP SIGNATURE-----
+Tested on jackpotlte (Samsung Galaxy A8 (2018)/SM-A530F) with both
+watchdogs enabled in DTS, both with soft_noboot=3D0 and soft_noboot=3D1.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLdkAAKCRB4tDGHoIJi
-0uzIAP95z+fx9wiAjGSvn0yKX43X2p3YcvRH2591yaf80uzSAgEA9oP4HQkVEzBl
-3SqiY6M1jgi43y+/gjzgTKTB9zdVmQE=
-=UbpH
------END PGP SIGNATURE-----
-
---PEI00S+yBUTHgrm2--
+Best regards,
+David
