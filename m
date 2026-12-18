@@ -1,60 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582000;
-	b=blpeYTaGUGq8XGIvM2z00V1ZjmA3NAnXhZnSwO7cn7TScGl6k5A5H8cDN4jZk/tfWzZ0
-	 Kr+vWvqiaq1h/WU8rCMkby1y4xUsrtycKl9H1HHxiwyVoG65f7Pq5r1N2II+AojODRCDj
-	 QEsyhp08bXpk+KcuG/Al6hqe3dU3wFljYocNSrrFetDjwyKj99zMSfA/rXNbZwgXqBjSi
-	 +obrKmjripfSEcA5JbIcw6+VW1oP2fp0CXHyMlaexfqRm6lWzmy+rpl4LaOVy89ass/rG
-	 nAW8gFeM25SQaLHZdVNdCr4wxjZJR2JNnt7pDHhpT2klZe38IxMGfMZ1cX5cM9XW7Yw==
+	t=1797582023;
+	b=Pt2jDovl7c2Fa2T7GBJu2LPGmgeZSuJ7Wd+aEvmj7WEFMhJLtiSK/2zhcd8gMe+YCWL9
+	 zI1JESDMjIAVcCPVbcI6GSl4G19BYJknQsTSIyD4/z6NOYONckLEd8STdmhq5iNoeskG3
+	 fNsb1hRL/Cm+c7JVVpNRfj+PHgAXD8Htg6m5uYEBxQVgInUu12ghzgAOYSqWCRJpFUGbV
+	 Y+huMz0BPe1ELZHfG+NKV7hhf6A+ItF202Ie2QSS4DI0Cn8DAoKi3OXR/qZc07QK4ltic
+	 iqCHp1zB7W10wgRlW6+JRAIPFy8x9UP1Q7wiOjb0mQvOZwFdmE0QwEMx1bELUP1E+UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582000;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4avm5vT8/b9LqKluWdmkODjvQEeL53wrk/k/9cMCSPk=;
-	b=BNm2r3gxGKnx2mRl9kzRBmhg3AatSUr9cbd7rrY15s0NTkpp1zk+EBNpoXcXgOCsmvrZ
-	 O4Dv/ESiW/D4YzjlZMm6uLVKM0soNPy3ivzQpSu4mtLZkUxCVA+P3fX5rGYtzmE3UddP1
-	 tr9ck8Iiqvs02xDN5fV9PMZS5FQ03zaj8MfHIE1xCx2nZQzKPMPpzgdwn06z3+pdvQtt3
-	 0t8eZTWx+mfs5FDUGd0invpQPcs+4nP7bOWuaT9jcGVPIYjsCAjjCrX1TYXu3ew/CP23l
-	 QgYXZCib/1elqRDDEqaFGvCPZhew2eCPkfTnAP+39NY19ji8oKF9aZ6mGL3WZ/ut3bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582023;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=W9b+yzViOVmmqtVg14FWK4qYwASovZSoWPLipHdBtow=;
+	b=FpIbSWGY5269D5SdsLEwJyb2mRS1lE7axfAfXVVnTlHHgsTmw09xu/sMrRAfkuJl7O53
+	 l4hBwrtKhw8/o1A6guSF2a/U+AgD+hlKDkP+YnZ146X7PgaRsSV1Vi+UxLKm5Hpv7AfNl
+	 NayjFi2lh8YVbsP4524JmbwIZlj/+eChiKR1Pu2zLl6VsxC4SZMaAe4/oXXViRK3oskM3
+	 9CCBqJjNubHhur7qHmgQ+kPNuGt3nOj3BqxEB3PXuaollwkPdDmGnElw9oNhJ8wXzIQXa
+	 dALh0iP48znqo/K8LpYY+EL5YB0hSDq3yGIcHJsSXgdf1KcSeQy1qiX6n/KZWG5fQxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Q0dWH5Vu;
-	arc=none smtp.remote-ip=79.135.106.119
-Received: from mail-106119.protonmail.ch (mail-106119.protonmail.ch [79.135.106.119])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b="aW5/36qA";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=orC9uCNO;
+	arc=none smtp.remote-ip=202.12.124.142
+Received: from flow-b7-smtp.messagingengine.com (flow-b7-smtp.messagingengine.com [202.12.124.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E292D606A698;
-	Fri, 18 Dec 2026 08:19:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E292D606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB90606A333
+	for <linux-watchdog@vger.kernel.org>; Fri, 18 Dec 2026 08:20:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB90606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Q0dWH5Vu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797581997; x=1797841197;
-	bh=4avm5vT8/b9LqKluWdmkODjvQEeL53wrk/k/9cMCSPk=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Q0dWH5VuUDx1BqVFaMAzCKQ7LA+n4Jmh1pfxid0VG5rNbJMYeB1TnwwGKFVOu+2j3
-	 QekjlHbi6J7hf+uqn7/bKW8+P09XT0Y/nkXosbH9h24H6uZEayunZB93cyWPy//Q3Z
-	 hfRXnrLfxNaJQ+kdxkUJ9+nwqt2zdBb27AcFkLW2uf1Tqv5Lv5CXE9sOq3uq4LW5x1
-	 rHs4qIJBzoV2KLyPmuTA/T+yymPVN8b8N1CbfDT44F5+lRsnWl5VVWqxhNZb4Iw0FA
-	 n/GtR6cpOJQqdPOeKRH43PzZtmx53NWL1cQmSZCHMpNk4YW+PeBzTl/JQBpRdRwyV0
-	 3yAWxIGqd46mQ==
-Date: Fri, 18 Dec 2026 08:19:52 +0000
-To: jimmie.lin@gmail.com
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@mediatek.com>, Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 5/6] arm64: dts: mediatek: add MT6835 SoC
-Message-ID: <16euj0M1XzkXdYNR4t6ozjX0xtlSXQLDYELFZj3JOQKjkNddw2SOk_KIL6Fd8j_kv4X_obPuDderOLUXFsmsQJS5Cle03Raaq60CdSpr4j0=@protonmail.com>
-In-Reply-To: <20261218-b4-mt6835-minimal-v1-5-3020a777e8e6@gmail.com>
-References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com> <20261218-b4-mt6835-minimal-v1-5-3020a777e8e6@gmail.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: ff44c113c9b045b83529da5f3c0f8fe73bd28c54
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=aW5/36qA;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=orC9uCNO
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id 0D4EC1300898
+	for <linux-watchdog@vger.kernel.org>; Fri, 18 Dec 2026 03:20:21 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 03:20:22 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797582015;
+	 x=1797585615; bh=W9b+yzViOVmmqtVg14FWK4qYwASovZSoWPLipHdBtow=; b=
+	aW5/36qAINOw9FVdG1VBH2DT0SX5jtJoLCK4OUtad5wHm/GLQnwbSgfOru8gurzW
+	5cbPRGHdtfOyAsRal+mnJwy6TEztp1izawecH2CqFHhcw7O5rRONXtjj3NkYL/Ds
+	JP2aLxAZyegAD4NqOoVHyL3AQYCgRETR+huNeu4KQ0Z6wQPYN1L8nLfji4StTBF+
+	nB+jJf88W767FXhYh9VVsS7M4WgGiFL2U08/MDwzpLmVXxLiZjLRvgLOMJF2nB8U
+	LRPJsBIcy6cX42dlfY8/flV8aRX+UHlBhBfUNGgmS3YTH7MHHNjGy8eqHKzw5kCl
+	hZ9x8nXXWmWc7oEo8kQ6fQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797582015; x=
+	1797585615; bh=W9b+yzViOVmmqtVg14FWK4qYwASovZSoWPLipHdBtow=; b=o
+	rC9uCNOQ4NStPaGa46l4AOxuscSSr935QPkM6GQg2uLp3qBKQOlQTK96hWcUWHwr
+	Lki5ZZGW913u90HGa3h4RcKzP3b61Mp5H5gc6BzuGQUsZ04j6/cycC13HYyZMreg
+	F6pEq8qVAnGwLFAl5f6SZ6rw2cmOy+PAs91074D4UeqfmnU80ICM2hlQ+ARLs4Jo
+	iTNdX/p6X0t3k9TUIWC7nZ4ZYwxvIxatcJmxDjb0XkC+T3DwiJAgR7Zn27Qh8GI+
+	FEASxLxzUfrrfZH2jQqMSDdyknOUMlMSCesZPUIV0gggIlSigb6750ceVbIqQNk6
+	4PCJS36hetkrEj9IlhiRw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797582015; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LXdhdGNoZG9nQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:Ku7o0Ozo1BLP0Cfj/GFdzUBaD5m4H9Gs6AWr8jpv4KXDgOb
+	CJF0KCO9U+99xA2MjRzASTiyib72NVgam7+wUKHwi4viMZAChdiBIIill05XnhPB
+	z7JJEI74m3gdhqdkobzOf4DABVbJDX6ag1xQsLwp1Vf3nRR2JBa3V4Pk94S0LEOb
+	vsKmkSbdGrgRZdbOtN8jyJ7RZ2UaDFV+aU5WYSDZB2uH4w61eJo/uXzWejV3VZfE
+	F5tnVl90PJNf/818wRaZEs7FoomsxqO2yf7OedkL/AaSg/nXoU7qY3vgkiyrxfZ2
+	ZuBrFShwqVFakamqGO3AWmBs4bhAll9QnL0xEXw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:kkcWdLj7cPKJ9GhB2LNHr2jevD7PfnYVyqktK0ogHuc=:h5F1VNHztkCQc2PRGJKRLxOjpWLyLW4vKGaY9Z+GxtY=;
+X-ME-Sender: <xms:uuwka9eOwQEuPYiakVkFr6NRUxxUCGp0QRvOl3kbfhGAADqkjwo0AQ>
+    <xme:uuwka2DPgaG03b2TmLFftE6MVej0BS_tt0iSo7dSTuamlPLhEfL8Tk_F0QbEZzbqt
+    WLCVEx59KsnNeR4iutptL7wZ3zNkFhtX77kj94hXg9DHbInAC6XW8Qkqw>
+X-ME-Proxy-Cause: dmFkZTEzkUZFkELyL/Dk+fHP0yWiz1O0o9axyS+xEsyuHgbGwkHNW+OJnu7D/qlWB9MIxA
+    r+g0GP/qCeRgDpjp/9Ze4c5TGfvSh+E8NHbLp+xuIEgVHlW4BekzQY755ELjMabaLzZHHP
+    p3hCH/pO7691+mRvOz4+EDqaI+TcS1Ck9ewR0Qj1NT1GkpUojSGaZg+DaUSI4/MGfLPQNP
+    yKYMJHYb4pXswFmmRxjoqAqdlrh/OtK+ICo9TycUgFrjRTT02gPQb7x14IpP82SDkALnyG
+    bE5zpMrSFHiL+IX/fRLi08BtL/yo+fnP2EleBmGInssa+0v3x2UyGnWpTXucvdSRjUFojE
+    zKCax+F8/gkKFrX8+xaLY7bOwc2tIXLp5UGcuuQ21TWAZrUn929+5peKLUoK6yMKqhu0yd
+    ESJv+dcnM9IShKfqKTiWEvd1cjquR5491SIOrQQpFLKkouL0hIRSdKa1OpSy/vyCa2nL3M
+    nnN8o/G/wSv69kIREmno+jqkTvtk9dGkVz187vtgrJiKN9e9xKrP4L0t9FXvWmR1qknmw/
+    UdsbFznRFRD2zJZkpITwp3eVeO5zTg9Bo1+T9gsiQwL4DUq8ZxlyXiZig+Gv2aNIWzTaZ1
+    HgZ7wceVO+BDbAYlAzmSkl0uJUTg555VHheSHWLJT8oZV2kw5B1dx+KqWR7Q
+X-ME-Proxy: <xmx:vOwka7HoT2d8THd65DEOvp9P6hbAWOuGBURzDW-Es_s4DegBhDi0CA>
+    <xmx:vOwka92vyw9fqbl-y8OgLo6u2gbMvGiXIwsdpRolA755JnTOHoiCgQ>
+    <xmx:vOwka8NAdapLHbhDc2eYxHgEPIuh1cw5KFbgqSg1QOPPdwW8svWAQg>
+    <xmx:vOwka9bSeIPK8WqKD57FPJKY5k0xF-awQBmaUlmMsGgxCi83S7aFWQ>
+    <xmx:vuwkawBXP9GRt0b5NuKmE6GhX0t06S0tWVZjhgGsrnx9t_zAWpbYLye2>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 362FDF8009E; Fri, 18 Dec 2026 03:20:10 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -64,119 +115,52 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: AUv4ZwU1RV7o
+Date: Fri, 18 Dec 2026 09:19:49 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
+ linux-renesas-soc@vger.kernel.org
+Cc: "Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>,
+ "Wim Van Sebroeck" <wim@linux-watchdog.org>,
+ "Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
+ linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org
+Message-Id: <ea8122cb-f094-485d-a3fd-bc1f23baf626@app.fastmail.com>
+In-Reply-To: <20261217114329.21153-5-wsa+renesas@sang-engineering.com>
+References: <20261217114329.21153-4-wsa+renesas@sang-engineering.com>
+ <20261217114329.21153-5-wsa+renesas@sang-engineering.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: watchdog: rcar-gen3-wwdt: Add R-Car X5H
+ support
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Friday, December 18th, 2026 at 7:02 AM, Haipeng Lin via B4 Relay <devnul=
-l+jimmie.lin.gmail.com@kernel.org> wrote:
+Hi Wolfram,
 
-> From: Haipeng Lin <jimmie.lin@gmail.com>
->=20
-> Add the initial devicetree for the MediaTek MT6835 (Dimensity 6300, also
-> sold as MT8755), an octa-core SoC with six Cortex-A55 and two Cortex-A76
-> cores in a single DynamIQ cluster.
->=20
+On Thu, Dec 17, 2026, at 12:43, Wolfram Sang wrote:
+> And with it, the family compatible for the Gen5 family. This instance
+> utilizes 2 resets, but only 1 interrupt and clock.
+>
+> Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-...
+Thanks for the update!
 
-> diff --git a/arch/arm64/boot/dts/mediatek/mt6835.dtsi b/arch/arm64/boot/d=
-ts/mediatek/mt6835.dtsi
-> new file mode 100644
-> index 000000000000..a3e57f5e4df7
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/mediatek/mt6835.dtsi
-> @@ -0,0 +1,426 @@
-> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +/*
-> + * MediaTek MT6835 (Dimensity 6300, also sold as MT8755) SoC.
+> Changes since v1:
+> * added tag (Thanks Krzysztof)
 
-Including every rebranding would make this comment grow over time.
-Drop.
+Seems you lost mentioning:
+* add else-branch to enforce old settings for Gen3/4
 
-> + *
-> + * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
-> + */
-> +
-> +#include <dt-bindings/interrupt-controller/arm-gic.h>
-> +#include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +/ {
-> +=09compatible =3D "mediatek,mt6835";
-> +=09interrupt-parent =3D <&gic>;
-> +=09#address-cells =3D <2>;
-> +=09#size-cells =3D <2>;
-> +
-> +=09cpus {
-> +=09=09#address-cells =3D <1>;
-> +=09=09#size-cells =3D <0>;
-> +
-> +=09=09cpu0: cpu@0 {
-> +=09=09=09device_type =3D "cpu";
-> +=09=09=09compatible =3D "arm,cortex-a55";
-> +=09=09=09reg =3D <0x000>;
-> +=09=09=09enable-method =3D "psci";
-> +=09=09=09capacity-dmips-mhz =3D <383>;
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 
-No dynamic-power-coefficient?
+Gr{oetje,eeting}s,
 
-> +=09=09=09cpu-idle-states =3D <&cpu_off_l &cluster_off_l>;
-> +=09=09=09i-cache-size =3D <32768>;
-> +=09=09=09i-cache-line-size =3D <64>;
-> +=09=09=09i-cache-sets =3D <128>;
-> +=09=09=09d-cache-size =3D <32768>;
-> +=09=09=09d-cache-line-size =3D <64>;
-> +=09=09=09d-cache-sets =3D <128>;
-> +=09=09=09next-level-cache =3D <&l2_0>;
-> +=09=09=09performance-domains =3D <&performance 0>;
-> +=09=09=09#cooling-cells =3D <2>;
-> +
-> +=09=09=09l2_0: l2-cache {
-> +=09=09=09=09compatible =3D "cache";
-> +=09=09=09=09cache-level =3D <2>;
-> +=09=09=09=09cache-size =3D <131072>;
-> +=09=09=09=09cache-line-size =3D <64>;
-> +=09=09=09=09cache-sets =3D <512>;
-> +=09=09=09=09cache-unified;
-> +=09=09=09=09next-level-cache =3D <&l3_0>;
-> +=09=09=09};
-> +=09=09};
+                                                Geert
 
-...
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-> +=09soc {
-> +=09=09compatible =3D "simple-bus";
-> +=09=09#address-cells =3D <2>;
-> +=09=09#size-cells =3D <2>;
-> +=09=09ranges;
-> +
-> +=09=09/*
-> +=09=09 * CPU DVFS is managed by the MCUPM firmware started by the
-> +=09=09 * bootloader; its frequency tables live in this SRAM.
-> +=09=09 */
-
-Isn't this obvious?
-
-> +=09=09performance: performance-controller@11bc10 {
-> +=09=09=09compatible =3D "mediatek,cpufreq-hw";
-> +=09=09=09reg =3D <0 0x0011bc10 0 0x120>, <0 0x0011bd30 0 0x120>;
-> +=09=09=09#performance-domain-cells =3D <1>;
-> +=09=09};
-
-...
-
-> +=09=09/* Broadcast timer when CPUs enter idle states with local-timer-st=
-op. */
-
-Isn't this obvious?
-
-> +=09=09systimer: timer@1c011000 {
-> +=09=09=09compatible =3D "mediatek,mt6835-timer", "mediatek,mt6765-timer"=
-;
-> +=09=09=09reg =3D <0 0x1c011000 0 0x1000>;
-> +=09=09=09interrupts =3D <GIC_SPI 249 IRQ_TYPE_LEVEL_HIGH 0>;
-> +=09=09=09clocks =3D <&clk13m>;
-> +=09=09};
-> +=09};
-
-Best regards,
-Roman
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
