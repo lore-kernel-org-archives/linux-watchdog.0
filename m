@@ -1,111 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582023;
-	b=Pt2jDovl7c2Fa2T7GBJu2LPGmgeZSuJ7Wd+aEvmj7WEFMhJLtiSK/2zhcd8gMe+YCWL9
-	 zI1JESDMjIAVcCPVbcI6GSl4G19BYJknQsTSIyD4/z6NOYONckLEd8STdmhq5iNoeskG3
-	 fNsb1hRL/Cm+c7JVVpNRfj+PHgAXD8Htg6m5uYEBxQVgInUu12ghzgAOYSqWCRJpFUGbV
-	 Y+huMz0BPe1ELZHfG+NKV7hhf6A+ItF202Ie2QSS4DI0Cn8DAoKi3OXR/qZc07QK4ltic
-	 iqCHp1zB7W10wgRlW6+JRAIPFy8x9UP1Q7wiOjb0mQvOZwFdmE0QwEMx1bELUP1E+UA==
+	t=1797582127;
+	b=hg2R2hJXuiCRzqJZvP+eON900Q3r5t9fLIGxFuBPCUiwD7+LJWOncXBYt/a/aSP3NyXf
+	 HkzsAJAsWv1C/9Tijz7hhnGolmv5DvrwmMB5CM5mgOl6nMqaFY9iG7Xw+OGOcQxq/UHnZ
+	 7qCz6wfiQiQP21CbQYWUahXv96Hqfa9P7bww63HKgmWCKj5BoGcDrIGiNtUZygobqs/wR
+	 ySyiqaJQDMSNMIzOa5JsFR2j5AT2lINQBBh8k2EL+QnM0HgAkZ2pNW3Mzy3IJWm6xW2RQ
+	 WISkl8oNbbyzLk0euWfkQgGdF/pTosArKqV4oK+vtjNAJJGmAXi13DvwCidDkM9FPwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582023;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=W9b+yzViOVmmqtVg14FWK4qYwASovZSoWPLipHdBtow=;
-	b=FpIbSWGY5269D5SdsLEwJyb2mRS1lE7axfAfXVVnTlHHgsTmw09xu/sMrRAfkuJl7O53
-	 l4hBwrtKhw8/o1A6guSF2a/U+AgD+hlKDkP+YnZ146X7PgaRsSV1Vi+UxLKm5Hpv7AfNl
-	 NayjFi2lh8YVbsP4524JmbwIZlj/+eChiKR1Pu2zLl6VsxC4SZMaAe4/oXXViRK3oskM3
-	 9CCBqJjNubHhur7qHmgQ+kPNuGt3nOj3BqxEB3PXuaollwkPdDmGnElw9oNhJ8wXzIQXa
-	 dALh0iP48znqo/K8LpYY+EL5YB0hSDq3yGIcHJsSXgdf1KcSeQy1qiX6n/KZWG5fQxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582127;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CqTdETu9YaCElDLmXgHvXEtP1h0cGg+4GcNUkqhlPuE=;
+	b=dc6/AshkZRrzWugbNTvsuBofg9jwa4+Nh+3vFjXuNh5AkyNhq9xs2RuOR/SFMa9u7HRb
+	 YYrJ/AH1CZN9nh1UoMqh+yigHH52Yc5n/aKrMJSe0sShCKoburEIgRp4N5v5DHHuy06AF
+	 qoNMg/CZJXUYQjqDlhb1blIkde5sC3Kff15dg90BJyQKKYB3Wi/5DiNLnYXIsxMiK3fJ6
+	 IRZV1t2su53ig4isfiFfypXwNmiDLnyiwy/kj/O7ThBriMraICgqC13dwBJFnyqjqVJxI
+	 gVxyDkS4liP11Hel8IlYfCgxLxZXDnDfjUGw/aL8uuB74e9eEGUSbni6zKdmoVhn9Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b="aW5/36qA";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=orC9uCNO;
-	arc=none smtp.remote-ip=202.12.124.142
-Received: from flow-b7-smtp.messagingengine.com (flow-b7-smtp.messagingengine.com [202.12.124.142])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Eszca1cr;
+	arc=none smtp.remote-ip=109.224.244.16
+Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB90606A333
-	for <linux-watchdog@vger.kernel.org>; Fri, 18 Dec 2026 08:20:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB90606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38000606A331;
+	Fri, 18 Dec 2026 08:22:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38000606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=aW5/36qA;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=orC9uCNO
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 0D4EC1300898
-	for <linux-watchdog@vger.kernel.org>; Fri, 18 Dec 2026 03:20:21 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 03:20:22 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797582015;
-	 x=1797585615; bh=W9b+yzViOVmmqtVg14FWK4qYwASovZSoWPLipHdBtow=; b=
-	aW5/36qAINOw9FVdG1VBH2DT0SX5jtJoLCK4OUtad5wHm/GLQnwbSgfOru8gurzW
-	5cbPRGHdtfOyAsRal+mnJwy6TEztp1izawecH2CqFHhcw7O5rRONXtjj3NkYL/Ds
-	JP2aLxAZyegAD4NqOoVHyL3AQYCgRETR+huNeu4KQ0Z6wQPYN1L8nLfji4StTBF+
-	nB+jJf88W767FXhYh9VVsS7M4WgGiFL2U08/MDwzpLmVXxLiZjLRvgLOMJF2nB8U
-	LRPJsBIcy6cX42dlfY8/flV8aRX+UHlBhBfUNGgmS3YTH7MHHNjGy8eqHKzw5kCl
-	hZ9x8nXXWmWc7oEo8kQ6fQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797582015; x=
-	1797585615; bh=W9b+yzViOVmmqtVg14FWK4qYwASovZSoWPLipHdBtow=; b=o
-	rC9uCNOQ4NStPaGa46l4AOxuscSSr935QPkM6GQg2uLp3qBKQOlQTK96hWcUWHwr
-	Lki5ZZGW913u90HGa3h4RcKzP3b61Mp5H5gc6BzuGQUsZ04j6/cycC13HYyZMreg
-	F6pEq8qVAnGwLFAl5f6SZ6rw2cmOy+PAs91074D4UeqfmnU80ICM2hlQ+ARLs4Jo
-	iTNdX/p6X0t3k9TUIWC7nZ4ZYwxvIxatcJmxDjb0XkC+T3DwiJAgR7Zn27Qh8GI+
-	FEASxLxzUfrrfZH2jQqMSDdyknOUMlMSCesZPUIV0gggIlSigb6750ceVbIqQNk6
-	4PCJS36hetkrEj9IlhiRw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797582015; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LXdhdGNoZG9nQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:Ku7o0Ozo1BLP0Cfj/GFdzUBaD5m4H9Gs6AWr8jpv4KXDgOb
-	CJF0KCO9U+99xA2MjRzASTiyib72NVgam7+wUKHwi4viMZAChdiBIIill05XnhPB
-	z7JJEI74m3gdhqdkobzOf4DABVbJDX6ag1xQsLwp1Vf3nRR2JBa3V4Pk94S0LEOb
-	vsKmkSbdGrgRZdbOtN8jyJ7RZ2UaDFV+aU5WYSDZB2uH4w61eJo/uXzWejV3VZfE
-	F5tnVl90PJNf/818wRaZEs7FoomsxqO2yf7OedkL/AaSg/nXoU7qY3vgkiyrxfZ2
-	ZuBrFShwqVFakamqGO3AWmBs4bhAll9QnL0xEXw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:kkcWdLj7cPKJ9GhB2LNHr2jevD7PfnYVyqktK0ogHuc=:h5F1VNHztkCQc2PRGJKRLxOjpWLyLW4vKGaY9Z+GxtY=;
-X-ME-Sender: <xms:uuwka9eOwQEuPYiakVkFr6NRUxxUCGp0QRvOl3kbfhGAADqkjwo0AQ>
-    <xme:uuwka2DPgaG03b2TmLFftE6MVej0BS_tt0iSo7dSTuamlPLhEfL8Tk_F0QbEZzbqt
-    WLCVEx59KsnNeR4iutptL7wZ3zNkFhtX77kj94hXg9DHbInAC6XW8Qkqw>
-X-ME-Proxy-Cause: dmFkZTEzkUZFkELyL/Dk+fHP0yWiz1O0o9axyS+xEsyuHgbGwkHNW+OJnu7D/qlWB9MIxA
-    r+g0GP/qCeRgDpjp/9Ze4c5TGfvSh+E8NHbLp+xuIEgVHlW4BekzQY755ELjMabaLzZHHP
-    p3hCH/pO7691+mRvOz4+EDqaI+TcS1Ck9ewR0Qj1NT1GkpUojSGaZg+DaUSI4/MGfLPQNP
-    yKYMJHYb4pXswFmmRxjoqAqdlrh/OtK+ICo9TycUgFrjRTT02gPQb7x14IpP82SDkALnyG
-    bE5zpMrSFHiL+IX/fRLi08BtL/yo+fnP2EleBmGInssa+0v3x2UyGnWpTXucvdSRjUFojE
-    zKCax+F8/gkKFrX8+xaLY7bOwc2tIXLp5UGcuuQ21TWAZrUn929+5peKLUoK6yMKqhu0yd
-    ESJv+dcnM9IShKfqKTiWEvd1cjquR5491SIOrQQpFLKkouL0hIRSdKa1OpSy/vyCa2nL3M
-    nnN8o/G/wSv69kIREmno+jqkTvtk9dGkVz187vtgrJiKN9e9xKrP4L0t9FXvWmR1qknmw/
-    UdsbFznRFRD2zJZkpITwp3eVeO5zTg9Bo1+T9gsiQwL4DUq8ZxlyXiZig+Gv2aNIWzTaZ1
-    HgZ7wceVO+BDbAYlAzmSkl0uJUTg555VHheSHWLJT8oZV2kw5B1dx+KqWR7Q
-X-ME-Proxy: <xmx:vOwka7HoT2d8THd65DEOvp9P6hbAWOuGBURzDW-Es_s4DegBhDi0CA>
-    <xmx:vOwka92vyw9fqbl-y8OgLo6u2gbMvGiXIwsdpRolA755JnTOHoiCgQ>
-    <xmx:vOwka8NAdapLHbhDc2eYxHgEPIuh1cw5KFbgqSg1QOPPdwW8svWAQg>
-    <xmx:vOwka9bSeIPK8WqKD57FPJKY5k0xF-awQBmaUlmMsGgxCi83S7aFWQ>
-    <xmx:vuwkawBXP9GRt0b5NuKmE6GhX0t06S0tWVZjhgGsrnx9t_zAWpbYLye2>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 362FDF8009E; Fri, 18 Dec 2026 03:20:10 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Eszca1cr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797582124; x=1797841324;
+	bh=CqTdETu9YaCElDLmXgHvXEtP1h0cGg+4GcNUkqhlPuE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Eszca1cr4tbKh6X+7w5cAaZizVVoUhYh0chCMj8vCX7r2gO9VVJjkdJ8t6S5+56J0
+	 lA8YHx8jQdc70JuqQMmRGHiym0daF8dX3YUzltYnlYqcc9dKE0R8DEnbl9CbCwv4xZ
+	 jFUFdqDollJvAX6h3JPVlB+dCaEjA9plyfoQllTiSUZowF3SEapr7ZdEw/+0Bqw3dV
+	 c36CEgtYIxyHX3TynpIAQxKkVJRdN2ohCP1R98FQ0ti8Zv+96IMSpylHY3wfAjcu1m
+	 Y7T4X97sMPkaYrRz+omEyFrPqjG0gzTsX2D+tr7vFdre9bW/QNWPrsUUf3ISs6xd7v
+	 Do/VN+f9vYhUw==
+Date: Fri, 18 Dec 2026 08:21:57 +0000
+To: jimmie.lin@gmail.com
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@mediatek.com>, Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-watchdog@vger.kernel.org
+Subject: Re: [PATCH 6/6] arm64: dts: mediatek: add Motorola Moto Pad 2026 (sycamore)
+Message-ID: <CejFbWhpjH3QKWnF2a8xYnxwopFXoE77HV2Re8RigZxpfTd4CRxaNmNrHuZEJwwpmMjZyj6YxkI4t8wTrQBBgDRnKB13ng1kQ9477ICICj0=@protonmail.com>
+In-Reply-To: <20261218-b4-mt6835-minimal-v1-6-3020a777e8e6@gmail.com>
+References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com> <20261218-b4-mt6835-minimal-v1-6-3020a777e8e6@gmail.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: f885858750fe89dd3b2c869690c3c402b1790dc9
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -115,52 +64,61 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AUv4ZwU1RV7o
-Date: Fri, 18 Dec 2026 09:19:49 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
- linux-renesas-soc@vger.kernel.org
-Cc: "Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>,
- "Wim Van Sebroeck" <wim@linux-watchdog.org>,
- "Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
- linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org
-Message-Id: <ea8122cb-f094-485d-a3fd-bc1f23baf626@app.fastmail.com>
-In-Reply-To: <20261217114329.21153-5-wsa+renesas@sang-engineering.com>
-References: <20261217114329.21153-4-wsa+renesas@sang-engineering.com>
- <20261217114329.21153-5-wsa+renesas@sang-engineering.com>
-Subject: Re: [PATCH v2 1/2] dt-bindings: watchdog: rcar-gen3-wwdt: Add R-Car X5H
- support
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Wolfram,
+On Friday, December 18th, 2026 at 7:02 AM, Haipeng Lin via B4 Relay <devnul=
+l+jimmie.lin.gmail.com@kernel.org> wrote:
 
-On Thu, Dec 17, 2026, at 12:43, Wolfram Sang wrote:
-> And with it, the family compatible for the Gen5 family. This instance
-> utilizes 2 resets, but only 1 interrupt and clock.
->
-> Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> From: Haipeng Lin <jimmie.lin@gmail.com>
+>=20
+> Add the initial board devicetree for the Motorola Moto Pad 2026
+> (XT2575), an MT6835 tablet with 8 GiB of RAM manufactured by Lenovo
+> under the codename "sycamore".
+>=20
+> Describes the board and its memory node. The bootloader updates the
+> memory node at boot with the detected DRAM layout.
+>=20
+> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+> ---
 
-Thanks for the update!
+...
 
-> Changes since v1:
-> * added tag (Thanks Krzysztof)
+> diff --git a/arch/arm64/boot/dts/mediatek/mt6835-lenovo-sycamore.dts b/ar=
+ch/arm64/boot/dts/mediatek/mt6835-lenovo-sycamore.dts
+> new file mode 100644
+> index 000000000000..1856789602ef
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/mediatek/mt6835-lenovo-sycamore.dts
+> @@ -0,0 +1,22 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +/*
+> + * Motorola Moto Pad (2026) (XT2575, Lenovo codename "sycamore").
 
-Seems you lost mentioning:
-* add else-branch to enforce old settings for Gen3/4
+codename is already included in the filename.
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> + *
+> + * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
+> + */
+> +
+> +/dts-v1/;
+> +
+> +#include "mt6835.dtsi"
+> +
+> +/ {
+> +=09model =3D "Motorola Moto Pad (2026) (XT2575)";
+> +=09compatible =3D "lenovo,sycamore", "mediatek,mt6835";
+> +=09chassis-type =3D "tablet";
+> +
+> +=09/* 8 GiB. This node is updated by the bootloader at boot. */
 
-Gr{oetje,eeting}s,
+Does this device have only one variant with 8 GiB?
 
-                                                Geert
+> +=09memory@40000000 {
+> +=09=09device_type =3D "memory";
+> +=09=09reg =3D <0 0x40000000 2 0>;
+> +=09};
+> +};
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+Best regards,
+Roman
