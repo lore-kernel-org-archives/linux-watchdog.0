@@ -1,78 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797570145;
-	b=FWMEwZqtemMaZmEfLZaDPkNKq0bol06UoELRFjNmhns/P1g1tBWSjEmy7llwxB0CURAq
-	 0Nm9mBElevbSsqMTk6lMYLvGYOXY4hYYS9zV5I8SxvroP747HYT/gI+LRrG2xKkqscn4s
-	 KNc+YlIvBF/AFvR6aHyrRsSZb1c95Q2Dr31IVpIiZkVcYjhYRcEfozAp/FN8UpXD4oqku
-	 2o38VyRGWQ/567T7XrB+FiC8j5ESGuPvgO/oo46XxcQrymbPC7Mpl3o2Ahj3dkAuhXK8I
-	 cBcXmOl2fnTJNjHbB4Jj0e0gCL1brQU2fINtjFTaf8iRifmoT3lX7wtxPM6Vhkvpx3g==
+	t=1797570143;
+	b=occ4CXKQzCK9kZqg+iudUeU2DtyN9XOUrUE3kcjnQ5XeIwnSHiUBiRSdcS1392d64x2f
+	 cDSl8xhNDMzSNaVTzahQleyJ6+OGCiQiKW3xQ6FAHYU0EnsjmSRZ8R7/twFm8024Vpr4x
+	 Ft1VziwuaJvXoXrhULgrUTLB/jxyZU0y/L0fJBoMRHX0z0BVDep/MH+nwpP3snd0z3uYa
+	 5EIsK0J5TJSa4/W+M71NduVNkxY1ONC+2K10djQC9eQqWnuCb3+HOxQSehkRFZzpWhZgC
+	 rfj991dAcw0Iu9jrQ8L0p03Gh8qD1L/hYwS57T1DV4RxE9d/qlGk2tw5a87t3cFG0xA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797570145;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D60tHa95T9H5IdpIKGc4HTAgngzt/5Ggxrg1mWuNq+Y=;
-	b=XgvRSpzjyaLypy0BUEIo5WJOdkyrHBOYpM/x+rsl3rwhykcymk9kJnLXfHgHWBmQlQR3
-	 PDLLgcSNKNMsLRqn8vT1RKQvrStEUDQKmJ2lPO5Y2GMHJtmPi6dZeTShFZPCXmX7+SB5n
-	 PG9zoSHsZkoKpnSkvOjEyGIdIhUno+RJwevKbsdANxPlFEOW7Q2FtLZaj37wenx6J36EJ
-	 2hqlqWu3qDRFXR6xLjlsSBexEOzKoMawRSpNPXA7KNEQ+zTtFFssDFwD4z+cEGZ4RXHnf
-	 WVNDTVVqeB8LPRpaz+BUJDnHMmaOuSaXexA1xKVy62iJIY/aUD7izhEyVLLg4Fw5IrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797570143;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=g/AkG+GCkDdqfyIPmxAlftL72hO9xsemO5gXWGPB4mk=;
+	b=My15PJmRKqDJ6hgGTMV1WYQYAhckkhOXx5a9mdcjdgkIxfmER4Ihlp2cM1Os5Rsu3oLl
+	 Zw/S58EYbT9RDmXBXBL8f7ozpUT5ajT2M8+6alGCXyWJecGTlL5o+IhOCdjjd8d7LLhwr
+	 qO1Ha9hDcxob5v8NoWKbzQ/gI2qTuRHQVEd2Ew6s/ECR9TAxobdluxIJvYcF43mr+JhAr
+	 SXRdV34P3z5LzWEf2mLFQAqri7bdjfwnGimqaGSS+Wtj2+unliDZXtzoZ+8/LgbXuZze4
+	 T5ik7Tz1r7IgvRX7PEbusNtmSSK+bVsGX5O0T3oCVl5A7RS2QG+0FBv0YpWZOio5U4Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNG4tVrb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiWPb20S;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F36606A334;
-	Fri, 18 Dec 2026 05:02:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367A0606A32C;
+	Fri, 18 Dec 2026 05:02:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNG4tVrb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiWPb20S
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797570144;
-	b=zpu1NHzEfqp7Oo7CEIZmPZdQToYSkfCN8SK9smchJ7ONGfftba2hhAdeeyjpqPQJAjU6
-	 qgpIgjFBOYRqxiqEhFrE90vuVORyG60QrAZPK9RGXNEmMwjm9/R1Y+lNUTN81A4ZDoMFH
-	 UIUR+eYCiqjL3CO73aoroZf67k+AFnxv3Lk3ocxPvvqW5FG+YgEbUNOBi581GPVzRo+tW
-	 9VV4tOJYj3/R5UCPEBV3mW3Dq4IApZ1ahLS6TjY5cZi6EsA5zolMrgFAmnJE8IRNUzSxd
-	 102DSqPkbMjcNjakRIJwmBnhUr/RyIr7qY2+ynD2kkR2DuaZ0MhjCTRylNvOG574t0g==
+	t=1797570143;
+	b=mPtA+Te1TcV9qynqLCwzW1Dne/m+eqPDHgL+Zbu28JdgBxXQE9H9TI2Sj+SBOLDE03ZB
+	 f7QIM04DDSfWQKOm+nbSktR2a9kOYOEKSn3DU3pzhBxEaVltqdRKwtNIWU1bOHvousbyM
+	 QSjNfec7EhXHDkSM2svlSjrhfKluRzXCkwgt93hbWbJI8TooHUv7U/WdYNa4che0pGtif
+	 RxG0GW+/Wz8/G1nJVN+UkjeWhfifMF6g/nxtaZcdVP2S8XCXruNBBW6Ju00FNfUErFLex
+	 9HS7f7lg8Ie54m0t+MMMHzxSPalH2VR3akOAuJ2zJ/qe8g9VhPeb0TpqL2IMw7DVdag==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797570144;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D60tHa95T9H5IdpIKGc4HTAgngzt/5Ggxrg1mWuNq+Y=;
-	b=AgXB4GttQY9t+NMep08YsY67wWKI6cna4mV8TlPrvk8WbsQCC3Og5LkFwSu2uLowMqwX
-	 641Fe2yjKJSX+QDm0ah/JWGlmnwRgZ2vlX7P6Dan5EPeXlTz56RA33tWRkYTc+1h1LLNp
-	 VZdsm+AHTtYoOQVcbT07HsHbRCpEiSmI0dm6sRJqaOAlLGPiNSVv+8FzfgnU2d+Sho9ei
-	 A9A+tdREknD+PRP/MNCaA4KdV3pojnsseNW6+0VkJToNfp0SiDR2IH7z+IiGMstvOwd76
-	 EegQAVTj0NguhYCiiutcdC0jC/c90ScbqQl/0AryrvyeQAPj2E8Ma4vuWKhVZcuVoBQ==
+	c=relaxed/relaxed; t=1797570143;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=g/AkG+GCkDdqfyIPmxAlftL72hO9xsemO5gXWGPB4mk=;
+	b=i8wgviGjOJ2sEwnl9lldGSj3/jb0uxJxiWW8wWXUHUkGS0boAzTXEHW9vfTpFoTcnK7b
+	 /VLWG7Gt/ZoaZwFF4BbgX8l19uUHCzBOa7j2JmtS6Bn3PQG3AQyi7FyKD7zZOA2g6KifF
+	 VLeQK5NChke0LwA92z1y8ptwExR9oaZRkaSyNgchFnsNG5dXcB5Akpg9w5VwNwjY18e8a
+	 W1fO19UiLLTYLIwmx9LE5Gu0EyVv3UIiyp2klZ5PDRRv4cszWorpnhtA+OtNmMak4Dz+y
+	 YzXD3BvRr+v62TINU+WDTxRRU/v6Jalb1mrczIawVdPEfmRG3xyVkamKkMK9P4PKigg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 82B4C1F000D9;
-	Fri, 18 Dec 2026 05:02:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797570144;
-	bh=D60tHa95T9H5IdpIKGc4HTAgngzt/5Ggxrg1mWuNq+Y=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cNG4tVrbULI7cNX35GKWDHMltc8tXmXRDex8muNXRs3LVFssu4UhSJOYQOcia2vOS
-	 pFWrzf+na4xSQbO1iNo6rgiQHbTNBBm2qIgwZO3bATEsGIF0zDui4a4I+YBFT9lhDf
-	 p7L95fJ7aPmwLE0wJWg1OJ0F9Rlv9Vu5NUS42LpVhAXLnYsSUHnAEYhG91ZVTeuUFs
-	 745+1PZiIcYYkwOALcLwGMwxeLnneamTn9YlHofnkjaGEI3Sr55ZYnRfv29typDbMp
-	 qHQb+WyLZ1OaVBnMX//s501LHrum7/4nJh/Wqg6aH/KZJwZT8iq7GIdCSZqTQuHvfO
-	 3OZ691/dlHsaw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CC490495EF;
+	by smtp.kernel.org (Postfix) with ESMTPS id 501661F000D9;
 	Fri, 18 Dec 2026 05:02:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797570143;
+	bh=g/AkG+GCkDdqfyIPmxAlftL72hO9xsemO5gXWGPB4mk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=YiWPb20SeFkiex70IlkSovtUZY0W7v3cPoQvkRSBOX3lgdZbBv/73mbxSTF6JjjkU
+	 VLtpyv6lrujvpATdql40Y1FHLQG2eRksD3fm9ITPqsSvOH5U/kQLfD4RvZl6YzYIcb
+	 ci0tu6g1HlrY3P4hyoYIT0VDJE3UST1WkFYJjnJGbWKUcgqZPqp641wchr1+jW+ZTJ
+	 bLZbN5eseMfvMW6mJryu90fRPuRfw9hPudzCke3szgtU/52kLycHyvPGUszsPArdO4
+	 DVhao/N3DKTZlhSHiXpWkYM4B0UPxZB8qjiU1oH7qkqEz6mTBua0eFnxzD0mOMFmqB
+	 Cf5MRh8ffze1A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A32BE495DF;
+	Fri, 18 Dec 2026 05:02:21 +0000 (UTC)
 From: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 00:02:11 -0500
-Subject: [PATCH 5/6] arm64: dts: mediatek: add MT6835 SoC
+Subject: [PATCH 0/6] arm64: dts: mediatek: add MT6835 and Motorola Moto Pad
+ 2026 (sycamore)
+Date: Fri, 18 Dec 2026 00:02:06 -0500
+Message-Id: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -83,9 +85,11 @@ List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-b4-mt6835-minimal-v1-5-3020a777e8e6@gmail.com>
-References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
-In-Reply-To: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqAIBBA0avErBtQK4uuEi3MphpIC40IpLsnL
+ d/i/wSRAlOEvkgQ6ObIh8+QZQF2M34l5DkblFBaKqlxqtFduqsadOzZmR3NbJtKtLK2VkPuzkA
+ LP/9zGN/3A3dwN+xjAAAA
+X-Change-ID: 20261216-b4-mt6835-minimal-adc530714cc6
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
@@ -99,486 +103,121 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  linux-watchdog@vger.kernel.org, Haipeng Lin <jimmie.lin@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797570141; l=12343;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797570141; l=4829;
  i=jimmie.lin@gmail.com; s=20261011; h=from:subject:message-id;
- bh=33/tI2B3L8n5QaTaKz4i98OlQk8C4d/Nigru+blHeAA=;
- b=9kEAvXn2NDpmU0WwYqTBeFxbTe8myQC+sDbzgnV2s2aTosbH6F+4h4MIWplhX2eG6TnWWddW4
- TUGk4lXebEoD8uUVY/jnuvbznJ72evY9WO5lqub9X4K2gSDubdhmkyb
+ bh=Mjjy1UMoT4eLkgXdUx27NavyVO5ivBHl4/s3IQ4JMy4=;
+ b=CgzAE6WDDSOuj1bJfziUEef56vtjuUGE/7RBzooBObo+ZlboNIQSK6wgFq48qLUtMbWdBLPWN
+ 7dvMi4XQLm8CvZyMtQsb0L0ei8pUBuS+PhMcuojYuHgKg//O5WxU5mP
 X-Developer-Key: i=jimmie.lin@gmail.com; a=ed25519;
  pk=3KDRF1RQ/9A7ZUVTdRVEZnVrGltdmq1bRocsOYeXezI=
 X-Endpoint-Received: by B4 Relay for jimmie.lin@gmail.com/20261011 with
  auth_id=1164
 X-Original-From: Haipeng Lin <jimmie.lin@gmail.com>
 Reply-To: jimmie.lin@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Haipeng Lin <jimmie.lin@gmail.com>
+Hi,
 
-Add the initial devicetree for the MediaTek MT6835 (Dimensity 6300, also
-sold as MT8755), an octa-core SoC with six Cortex-A55 and two Cortex-A76
-cores in a single DynamIQ cluster.
+This series adds initial devicetree support for the MediaTek MT6835
+(Dimensity 6300, also sold as MT8755 for tablets) SoC and the Motorola
+Moto Pad (2026) (XT2575, "sycamore"), a rebranded Lenovo Idea Tab 11.
 
-This describes the blocks supported by existing mainline drivers:
-- CPUs, cache hierarchy, capacities, and cpufreq-hw performance domains
-  (MCUPM firmware populates the frequency tables in SRAM at the same
-  offsets as MT8192: 650 MHz - 2.0 GHz on A55, 700 MHz - 2.6 GHz on
-  A76). Cache geometry was read from CCSIDR_EL1 on every core (private
-  per-core L2, shared 1 MiB L3).
-- PSCI core-off (0x10000) and cluster-off (0x1010001) idle states and
-  the system timer used as the broadcast timer.
-- GICv3 with per-cluster PPI partitions for the A55 and A76 PMUs.
-- Architected timer (firmware sets CNTFRQ_EL0 to 13 MHz on all cores).
-- TOPRGU watchdog.
+The SoC dtsi is currently scoped to the blocks supported by existing
+mainline drivers:
+- 6x Cortex-A55, 2x Cortex-A76
+  Cache info is read from CCSIDR_EL1 (private per-core L2, shared L3)
+  Two cpufreq-hw performance domains.
+- PSCI core-off and cluster-off idle states.
+  Deeper states involve proprietary SPM and are not included.
+- gic-v3 with per-cluster ppi-partitions for the A55, A76 PMUs.
+- Fixed 26 MHz oscillator and derived 13 MHz clock.
+- Architected timer (firmware programs CNTFRQ_EL0 to 13 MHz), system
+  timer (broadcast timer), and MediaTek TOPRGU watchdog.
 
-Addresses, interrupts, CPU capacities, and idle latencies follow
-MediaTek's downstream mt6835.dts [1] and were verified on hardware.
+The board DTS adds the memory node, which the bootloader updates at boot
+with the detected DRAM layout.
 
-[1] https://github.com/MotorolaMobilityLLC/kernel-mtk/blob/MMI-W1WEOS36.48-22-3-3-4-9/arch/arm64/boot/dts/mediatek/mt6835.dts
+The watchdog uses a standalone compatible rather than falling back to
+mediatek,mt6589-wdt since the fallback implies MT6589's 12 TOPRGU reset
+lines and the MT6835 reset layout is not known. MT6833 and MT6895 in
+-next appear to have the same situation.
+
+Patch 3 matches mediatek,mt6835-wdt in mtk_wdt without reset data. The
+bootloader leaves this watchdog enabled with a 31 s timeout, so patch 5
+has a runtime dependency on patch 2 and 3 to stay up past 31 s.
+
+The pin controller series was sent separately [1] and has no dependency
+with this series. This is a minimal series to start mainline support of
+this SoC. Clocks, power domains, PMIC, UFS, USB, and display will 
+follow in later series and run on a downstream bring-up tree [2].
+
+Hardware addresses, interrupts, capacities, and idle latencies were
+checked against MediaTek's downstream mt6835.dts [3] from Motorola's
+GPL source release and verified on the tablet.
+
+Bootloader notes:
+Lenovo's build of MediaTek LK refuses to boot unless the DTB provides
+certain nodes it expects (SCP, VCP, empty emicen/emimpu/emiisu nodes,
+and /product_region). Because those do not describe mainline kernel
+hardware, they are kept out of this series and merged at test time with
+fdtoverlay [4], alongside a minimal placeholder dtbo overlay for LK's
+dtbo partition (details in [5]).
+
+Testing:
+This tablet has no accessible UART and the minimal series has no USB or
+display, so the series was tested headless with a small initramfs that
+checks at 50 s uptime that:
+- all 8 CPUs are online; 
+- systimer is the broadcast timer;
+- both clusters enter the PSCI idle states;
+- cpufreq exposes both cluster policies;
+- mtk-wdt is bound;
+- both PMUs are registered;
+- sysfs cache topology matches the DT.
+Then it reboots the (originally Android) tablet into fastboot at 70 s
+on pass, or later on failure. It was observed that the tablet rebooted
+into fastboot at 70 s confirming all checks passed (and mtk-wdt was
+correct or the watchdog set up by LK would have restarted the device at
+~31 s).
+
+Verified with dt_binding_check and `make CHECK_DTBS=y W=1` for
+mediatek/mt6835-lenovo-sycamore.dtb.
+
+LLM assisted with translating nodes and hardware characteristics from
+the vendor device tree and debugging the various ways LK rejects the
+DTB when booting mainline, and final on-device testing.
+
+Thanks,
+
+[1] https://lore.kernel.org/lkml/20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com
+[2] https://github.com/jimmielin/linux/tree/xt2575-mainline
+[3] https://github.com/MotorolaMobilityLLC/kernel-mtk/blob/MMI-W1WEOS36.48-22-3-3-4-9/arch/arm64/boot/dts/mediatek/mt6835.dts
+[4] https://github.com/jimmielin/xt2575-mainline-linux/blob/main/dtbo/sycamore-lk.dtso
+[5] https://github.com/jimmielin/xt2575-mainline-linux/blob/main/docs/booting.md
 
 Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
-
 ---
-The watchdog node depends on "watchdog: mediatek: add MT6835" (patch 3
-of this series) for mtk_wdt to probe, in order for the Motorola Moto
-Pad (2026) to stay booted for longer than 31 s (LK set watchdog)
+Haipeng Lin (6):
+      dt-bindings: arm: mediatek: add Motorola Moto Pad 2026 (sycamore)
+      dt-bindings: watchdog: mediatek,mtk-wdt: add MT6835
+      watchdog: mediatek: add MT6835
+      dt-bindings: timer: mediatek,timer: add MT6835 system timer
+      arm64: dts: mediatek: add MT6835 SoC
+      arm64: dts: mediatek: add Motorola Moto Pad 2026 (sycamore)
+
+ .../devicetree/bindings/arm/mediatek.yaml          |   4 +
+ .../devicetree/bindings/timer/mediatek,timer.yaml  |   1 +
+ .../bindings/watchdog/mediatek,mtk-wdt.yaml        |   1 +
+ arch/arm64/boot/dts/mediatek/Makefile              |   1 +
+ .../boot/dts/mediatek/mt6835-lenovo-sycamore.dts   |  22 ++
+ arch/arm64/boot/dts/mediatek/mt6835.dtsi           | 426 +++++++++++++++++++++
+ drivers/watchdog/mtk_wdt.c                         |   1 +
+ 7 files changed, 456 insertions(+)
 ---
- arch/arm64/boot/dts/mediatek/mt6835.dtsi | 426 +++++++++++++++++++++++++++++++
- 1 file changed, 426 insertions(+)
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261216-b4-mt6835-minimal-adc530714cc6
 
-diff --git a/arch/arm64/boot/dts/mediatek/mt6835.dtsi b/arch/arm64/boot/dts/mediatek/mt6835.dtsi
-new file mode 100644
-index 000000000000..a3e57f5e4df7
---- /dev/null
-+++ b/arch/arm64/boot/dts/mediatek/mt6835.dtsi
-@@ -0,0 +1,426 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+/*
-+ * MediaTek MT6835 (Dimensity 6300, also sold as MT8755) SoC.
-+ *
-+ * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
-+ */
-+
-+#include <dt-bindings/interrupt-controller/arm-gic.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+
-+/ {
-+	compatible = "mediatek,mt6835";
-+	interrupt-parent = <&gic>;
-+	#address-cells = <2>;
-+	#size-cells = <2>;
-+
-+	cpus {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		cpu0: cpu@0 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x000>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <383>;
-+			cpu-idle-states = <&cpu_off_l &cluster_off_l>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_0>;
-+			performance-domains = <&performance 0>;
-+			#cooling-cells = <2>;
-+
-+			l2_0: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <131072>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu1: cpu@100 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x100>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <383>;
-+			cpu-idle-states = <&cpu_off_l &cluster_off_l>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_1>;
-+			performance-domains = <&performance 0>;
-+			#cooling-cells = <2>;
-+
-+			l2_1: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <131072>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu2: cpu@200 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x200>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <383>;
-+			cpu-idle-states = <&cpu_off_l &cluster_off_l>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_2>;
-+			performance-domains = <&performance 0>;
-+			#cooling-cells = <2>;
-+
-+			l2_2: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <131072>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu3: cpu@300 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x300>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <383>;
-+			cpu-idle-states = <&cpu_off_l &cluster_off_l>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_3>;
-+			performance-domains = <&performance 0>;
-+			#cooling-cells = <2>;
-+
-+			l2_3: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <131072>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu4: cpu@400 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x400>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <383>;
-+			cpu-idle-states = <&cpu_off_l &cluster_off_l>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_4>;
-+			performance-domains = <&performance 0>;
-+			#cooling-cells = <2>;
-+
-+			l2_4: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <131072>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu5: cpu@500 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x500>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <383>;
-+			cpu-idle-states = <&cpu_off_l &cluster_off_l>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_5>;
-+			performance-domains = <&performance 0>;
-+			#cooling-cells = <2>;
-+
-+			l2_5: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <131072>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu6: cpu@600 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a76";
-+			reg = <0x600>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			cpu-idle-states = <&cpu_off_b &cluster_off_b>;
-+			i-cache-size = <65536>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <65536>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <256>;
-+			next-level-cache = <&l2_6>;
-+			performance-domains = <&performance 1>;
-+			#cooling-cells = <2>;
-+
-+			l2_6: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <262144>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu7: cpu@700 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a76";
-+			reg = <0x700>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			cpu-idle-states = <&cpu_off_b &cluster_off_b>;
-+			i-cache-size = <65536>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <65536>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <256>;
-+			next-level-cache = <&l2_7>;
-+			performance-domains = <&performance 1>;
-+			#cooling-cells = <2>;
-+
-+			l2_7: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <262144>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		l3_0: l3-cache {
-+			compatible = "cache";
-+			cache-level = <3>;
-+			cache-size = <1048576>;
-+			cache-line-size = <64>;
-+			cache-sets = <1024>;
-+			cache-unified;
-+		};
-+
-+		cpu-map {
-+			cluster0 {
-+				core0 {
-+					cpu = <&cpu0>;
-+				};
-+
-+				core1 {
-+					cpu = <&cpu1>;
-+				};
-+
-+				core2 {
-+					cpu = <&cpu2>;
-+				};
-+
-+				core3 {
-+					cpu = <&cpu3>;
-+				};
-+
-+				core4 {
-+					cpu = <&cpu4>;
-+				};
-+
-+				core5 {
-+					cpu = <&cpu5>;
-+				};
-+
-+				core6 {
-+					cpu = <&cpu6>;
-+				};
-+
-+				core7 {
-+					cpu = <&cpu7>;
-+				};
-+			};
-+		};
-+
-+		/*
-+		 * PSCI core-off and cluster-off idle states. Deeper MCUSYS and
-+		 * system states also involve the SPM and are omitted here.
-+		 */
-+		idle-states {
-+			entry-method = "psci";
-+
-+			cpu_off_l: cpu-off-l {
-+				compatible = "arm,idle-state";
-+				arm,psci-suspend-param = <0x00010000>;
-+				local-timer-stop;
-+				entry-latency-us = <50>;
-+				exit-latency-us = <100>;
-+				min-residency-us = <1600>;
-+			};
-+
-+			cpu_off_b: cpu-off-b {
-+				compatible = "arm,idle-state";
-+				arm,psci-suspend-param = <0x00010000>;
-+				local-timer-stop;
-+				entry-latency-us = <50>;
-+				exit-latency-us = <100>;
-+				min-residency-us = <1400>;
-+			};
-+
-+			cluster_off_l: cluster-off-l {
-+				compatible = "arm,idle-state";
-+				arm,psci-suspend-param = <0x01010001>;
-+				local-timer-stop;
-+				entry-latency-us = <100>;
-+				exit-latency-us = <250>;
-+				min-residency-us = <2100>;
-+			};
-+
-+			cluster_off_b: cluster-off-b {
-+				compatible = "arm,idle-state";
-+				arm,psci-suspend-param = <0x01010001>;
-+				local-timer-stop;
-+				entry-latency-us = <100>;
-+				exit-latency-us = <250>;
-+				min-residency-us = <1900>;
-+			};
-+		};
-+	};
-+
-+	clk13m: fixed-factor-clock-13m {
-+		compatible = "fixed-factor-clock";
-+		#clock-cells = <0>;
-+		clocks = <&clk26m>;
-+		clock-div = <2>;
-+		clock-mult = <1>;
-+		clock-output-names = "clk13m";
-+	};
-+
-+	clk26m: oscillator-26m {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		clock-frequency = <26000000>;
-+		clock-output-names = "clk26m";
-+	};
-+
-+	pmu-a55 {
-+		compatible = "arm,cortex-a55-pmu";
-+		interrupt-parent = <&gic>;
-+		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_cluster0>;
-+	};
-+
-+	pmu-a76 {
-+		compatible = "arm,cortex-a76-pmu";
-+		interrupt-parent = <&gic>;
-+		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_cluster1>;
-+	};
-+
-+	psci {
-+		compatible = "arm,psci-1.0";
-+		method = "smc";
-+	};
-+
-+	soc {
-+		compatible = "simple-bus";
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		/*
-+		 * CPU DVFS is managed by the MCUPM firmware started by the
-+		 * bootloader; its frequency tables live in this SRAM.
-+		 */
-+		performance: performance-controller@11bc10 {
-+			compatible = "mediatek,cpufreq-hw";
-+			reg = <0 0x0011bc10 0 0x120>, <0 0x0011bd30 0 0x120>;
-+			#performance-domain-cells = <1>;
-+		};
-+
-+		gic: interrupt-controller@c000000 {
-+			compatible = "arm,gic-v3";
-+			reg = <0 0x0c000000 0 0x40000>,
-+			      <0 0x0c040000 0 0x200000>;
-+			#interrupt-cells = <4>;
-+			#redistributor-regions = <1>;
-+			interrupt-parent = <&gic>;
-+			interrupt-controller;
-+			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH 0>;
-+
-+			ppi-partitions {
-+				ppi_cluster0: interrupt-partition-0 {
-+					affinity = <&cpu0 &cpu1 &cpu2 &cpu3 &cpu4 &cpu5>;
-+				};
-+
-+				ppi_cluster1: interrupt-partition-1 {
-+					affinity = <&cpu6 &cpu7>;
-+				};
-+			};
-+		};
-+
-+		watchdog: watchdog@1c007000 {
-+			compatible = "mediatek,mt6835-wdt";
-+			reg = <0 0x1c007000 0 0x100>;
-+		};
-+
-+		/* Broadcast timer when CPUs enter idle states with local-timer-stop. */
-+		systimer: timer@1c011000 {
-+			compatible = "mediatek,mt6835-timer", "mediatek,mt6765-timer";
-+			reg = <0 0x1c011000 0 0x1000>;
-+			interrupts = <GIC_SPI 249 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&clk13m>;
-+		};
-+	};
-+
-+	timer {
-+		compatible = "arm,armv8-timer";
-+		interrupts = <GIC_PPI 13 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 14 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 11 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 10 IRQ_TYPE_LEVEL_HIGH 0>;
-+	};
-+};
-
+Best regards,
 -- 
-2.56.1
+Haipeng Lin <jimmie.lin@gmail.com>
 
 
