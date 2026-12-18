@@ -1,67 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797541173;
-	b=qjhSiK/MFXwcXjWS6+bJmi05Oskewa/yQgCPjl9btqP+YvDah7aX45wsJqV2UkqyS8Jq
-	 dw2dEhHY4sHWsU9DCEbDorqec00iY9EtP8da95B6/BTY/ltNu2xLDoQyZ5a9U+mNyTjum
-	 fxBxb9XeOyzgbtExi7x0ewgfnt9ZZMjVOe6iKI9yQ2fVuP++X9e1/YQGEN/AnfAFyJn7S
-	 U5d5v1TYnm5SKhOYCnjvR2hxX1OUWe0fT+CHIXoAg5diBuCpLdWucf+eKjTbUqheNdJ4H
-	 vGS7Zsgne1c1Z4hYNuizcPYrbMe3t9jaLzNph55vx8eKXLEuSIUAQBfWANDTR8MSdbA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797541173;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Lf3wvqGVoibvAGUx8Z9mM+bGjQ1CXRmguJpnj0oEWp8=;
-	b=zNv4qWcLMZijzdqn+C9Z/n1Xp17DgevTmpi9B10VFxklTKSbeuJuRUVECMOJtiHtsecU
-	 m1ZGyn006Ugiw8vrF8wT2oik3DDJMJ9JqaeNZwb15hStX+59zRSYFNFUKqeIZO9YFG2+5
-	 ZFysJC7M74L+zdIHuP4lsG4aR/MsDvDUtrlHKnQp9ERylfk6NK87TbNFMTfwOenH0RqA6
-	 7mHdu3RngGqaT1y3HIhDOv1FP27YGg7y2hFmhA6d/Te3xdLIzFb0ABbs2Z7+SqszLsliI
-	 zurxmjVtzMQ3NawCjOHZ7T6RmBOh80i4QjkN6Mp5dRdjIgY7R4Ky8gxBZBXUdLIP58A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797570143;
+	b=yGpHqh7XE+Q6SJhcljOUfKzH/OR/Mbvo5CGpL+WdbMDbzFRIFqQOMWMRV9G28oUwqs84
+	 kj5yJ7i4o4ya6Wbqu3ShT7MfqZOFP7e8xjPRDDlZ1Z6ovVcSTI1fsMQEHnAeQN5zLL3ra
+	 34IssPTQVh7IJEWwbjw2j5JrrToMPmEX4fQEpoyOFP5DcCuhAx6Jdt45ccfsNILLfDBme
+	 kqqb4xytpiDMxlifgPdiWxCnqkDGUdtYYdSQV343dWjvnKa8Va+tDyDimaL6jfxGtR9Ck
+	 cdRH2q9NvIg8sJ2UcI70onyijnJ/Hj7e4OKJocB1yOPDk/RUolGEsJISs6AyG6z7IVw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797570143;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=94l2QBFHyQJN/dWMF1aQr3y4ARX7rDHp7cfNLyfVJH4=;
+	b=5D8hKAbXy9WXjFDIcn0g24Z5jcbsRTMmxe/KRw/BQ35sxGufsrhTPHxCbbmt3ZhQ5mYR
+	 lR7xIkYrCbltUbKCFFjOpzm21olkl3x/j2mSCJJNe3NWmcwIgf/TEUC3enAiTHXOjU+cx
+	 0I8Btdn7R4iUG7ySfZpeg67zDCdeiaTmrvRJGYVyAqGl3STwlgfqeTvVVck9f9Ge+xpOU
+	 +4PxBzVU8+uSfr3wR4ygaFyCqP2WsD6eM/oteYQA57I01zAQCH6eb0f/O8GClQ1kdqE5W
+	 QmRgYQBqmoHDz8SKQ5KOJGsI2Ig/1MiEBa18q0PMNVjbomfWXWV2NiR6zFhdbWuW/Wg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FakVH1pL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35085606A31D;
+	Fri, 18 Dec 2026 05:02:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FakVH1pL
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797570142;
+	b=pxGUvmyHs0EqmLF8RcbZ50OUoUWlp9g37N09pCmvQmw0hX6tRlShDYLWXQk0GEKCEF9k
+	 B6g2J3AseUz0z7vl3cldwGWxuefoRieP+fzWGlLR7TEeQNTC9CjBvEAT1SkRZvtgT2dH7
+	 TcvvJME1Cv6sTkn9FrtU/2E3lasZMfECK0Jc3fykzMEjpGSIFDSNt+V8KLLljMpduBaUS
+	 SGSWmjldVEyjsSczOLrnhc84Kb/XQUExATfUYUOGtqVYO3IJLY8ZJHczj89wdx566XNB0
+	 XPs86GDHjS2eVVmUVHijPuQIr3Ky4ahVdSCTF77ZmvSh7SlxpGuCxMTtY0qwTgsUR5w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797570142;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=94l2QBFHyQJN/dWMF1aQr3y4ARX7rDHp7cfNLyfVJH4=;
+	b=Qno6WkBYP9i3DRAruGX92DeFC25OcnmPyDaEXyzmjbi7uqmhOM7xgloInTizTH6mnpQn
+	 /LrBU1WEhLCGJaQjt/C979zgw41rDDHpckRY77yRe+Mu2MzxhZ1VJZugrfObJNmAaDPDz
+	 F25eoMRKeSAC10NJWTqG4jcbDpLUghRhL6lgtJpHjnivT0c+5VhdEJd3MsTT98+uOS02g
+	 N5rBqLS9jtj75KKMQNm1QB7M6URvXArD4YWN/ovRtQRkHLLgTks5BE3Szb5BxPRxSrs3C
+	 V1/q3OCEkglzGHN2wd+lykCF2Kd3VLLKQqOdZGdjAsCArVHnIwg+Un7dmK/1bBPPiBA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F68B606A329
-	for <linux-watchdog@vger.kernel.org>; Thu, 17 Dec 2026 20:59:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F68B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=Lf3w
-	vqGVoibvAGUx8Z9mM+bGjQ1CXRmguJpnj0oEWp8=; b=IbnQiR1UCRzSYsT7B8qG
-	dJ/eUF2osbTM+Beuk1KXzaCX0h8hmumLQ1BhAdAlvM+XZnq7gAf9kM8FjbQJhmaa
-	576ytjd94j+WdGuztZ4f5Qz2yB5PU9ed3iSQoWEmxztw+Y/m46+tEUTL9Utxeozw
-	YswjMQ7U+BsoJSRq81tNJaw62HRD+iFetJ6abY+5SQTEdx2434auVAHr8/MbN027
-	XJGCILSohAmtJ2pFlEYclY/eAyMBJ3qd+uSnnX8BUNcaqE1xVIvhpaJH29c5iPrw
-	PuM8/gkjHvtb0GsPWhkC7yQlMzr5yoYzNmbGyK4rMpT8MLdOUhX0t7pDQ+D5Sh8P
-	Xw==
-Received: (qmail 2225506 invoked from network); 17 Dec 2026 21:59:18 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 17 Dec 2026 21:59:18 +0100
-X-UD-Smtp-Session: l3s3148p1@oJItqtpi6psujnuN
-Date: Thu, 17 Dec 2026 21:59:17 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Conor Dooley <conor@kernel.org>
-Cc: linux-renesas-soc@vger.kernel.org,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: watchdog: renesas,wdt: Add R-Car X5H
- support
-Message-ID: <ayRNIejV8QXbcm_i@shikoro>
-References: <20261216111528.5204-4-wsa+renesas@sang-engineering.com>
- <20261216111528.5204-5-wsa+renesas@sang-engineering.com>
- <20261216-stable-armband-4ce0434a3c39@spud>
- <ayQLEmTslNv2t6iR@ninjato>
- <20261217-subpanel-removing-496d67cbf16f@spud>
+	by smtp.kernel.org (Postfix) with ESMTPS id 65B8D1F000DA;
+	Fri, 18 Dec 2026 05:02:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797570142;
+	bh=94l2QBFHyQJN/dWMF1aQr3y4ARX7rDHp7cfNLyfVJH4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=FakVH1pLvCThSiRkGVD1H2U9r7zH9VDcsOseV5vMlslM4MCJGRNaJKbi2iCch3U5l
+	 yX+8L6SC9NEdxzfWaCHgDsrQmdIiqZ4VnyRgMlx8wJ77/pIoMo3FV4/w3YSxguoSa+
+	 TJzsc1Wcofcm+nPYIfHK+dMbYc2PccLIDPBGnZGy/GAAEBfayDxOZDwH8o4wF7tSCI
+	 defffkFVoGsB595mNLC6zRE7TnuinGAYVSV0qRBsc/pZxhmGrPZPCkLzLAE96mYnRq
+	 sv9qC6Hkd28E7soUaaro9sEf5pXE2P+HEXfl6yWYUE5wFWTtVPM3xqKlwPIgyJ/eoN
+	 UlASe+7R2nFgQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E55B447460;
+	Fri, 18 Dec 2026 05:02:21 +0000 (UTC)
+From: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
+Date: Fri, 18 Dec 2026 00:02:07 -0500
+Subject: [PATCH 1/6] dt-bindings: arm: mediatek: add Motorola Moto Pad 2026
+ (sycamore)
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -71,64 +83,64 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Tc46MtP68xeSJcKZ"
-Content-Disposition: inline
-In-Reply-To: <20261217-subpanel-removing-496d67cbf16f@spud>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-b4-mt6835-minimal-v1-1-3020a777e8e6@gmail.com>
+References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
+In-Reply-To: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Sean Wang <sean.wang@mediatek.com>, 
+ Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-watchdog@vger.kernel.org, Haipeng Lin <jimmie.lin@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797570141; l=928;
+ i=jimmie.lin@gmail.com; s=20261011; h=from:subject:message-id;
+ bh=4bzjWdqHuE7vFx8S/1kza+vFL/5cilJirU2vIYvMDc4=;
+ b=0jZTQIAtX+knRkUC/jVrnQ90Z37jmk2W16oPctXcwwIwpu2dIV/ZDmt7spty/S64Rjyqbly+O
+ cAgWE1lGPSoAOlwrgjRCzlReIjgYHXr7cLMxni3U6kOKGiMSLnAY0Ge
+X-Developer-Key: i=jimmie.lin@gmail.com; a=ed25519;
+ pk=3KDRF1RQ/9A7ZUVTdRVEZnVrGltdmq1bRocsOYeXezI=
+X-Endpoint-Received: by B4 Relay for jimmie.lin@gmail.com/20261011 with
+ auth_id=1164
+X-Original-From: Haipeng Lin <jimmie.lin@gmail.com>
+Reply-To: jimmie.lin@gmail.com
+Content-Transfer-Encoding: 7bit
 
---Tc46MtP68xeSJcKZ
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+From: Haipeng Lin <jimmie.lin@gmail.com>
+
+Add devicetree binding for the Motorola Moto Pad 2026 (XT2575),
+a MediaTek MT6835 tablet manufactured by Lenovo under the codename
+"sycamore".
+
+Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+---
+ Documentation/devicetree/bindings/arm/mediatek.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/arm/mediatek.yaml b/Documentation/devicetree/bindings/arm/mediatek.yaml
+index 180e6e4948e7..dccdc610c935 100644
+--- a/Documentation/devicetree/bindings/arm/mediatek.yaml
++++ b/Documentation/devicetree/bindings/arm/mediatek.yaml
+@@ -72,6 +72,10 @@ properties:
+               - archermind,mt6797-x20-dev
+               - mediatek,mt6797-evb
+           - const: mediatek,mt6797
++      - items:
++          - enum:
++              - lenovo,sycamore
++          - const: mediatek,mt6835
+       - items:
+           - enum:
+               - bananapi,bpi-r64
+
+-- 
+2.56.1
 
 
-> > > > +  - if:
-> > > > +      properties:
-> > > > +        compatible:
-> > > > +          contains:
-> > > > +            enum:
-> > > > +              - renesas,rcar-gen5-wdt
-> > > > +    then:
-> > > > +      properties:
-> > > > +        resets:
-> > > > +          minItems: 2
-> > > > +        reset-names:
-> > > > +          minItems: 2
-> > > > +      required:
-> > > > +        - reset-names
-> > >=20
-> > > Same here, "else: properties: resets: maxItems: 1".
-> >=20
-> > "reset-names", too, I'd think?
->=20
-> Yeah.
-
-I forgot my own commit message of this patch:
-
-"It might be that we find out that older SoCs also have two resets
-actually, so those are not fixed to one reset max yet."
-
-Reasonable?
-
-
---Tc46MtP68xeSJcKZ
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmskTSEACgkQFA3kzBSg
-KbZ7xRAAr2NLrRuYRx5mvemiqPIN+LtorQsRHhU27+seEEwzjG6ak3CNWBhqrN+J
-DnWLvcBf0ldQ+SLbzIkU58nGzAucAsjkWd6RDPdGNs5GsUWwRLn/blnRnZi2+pyI
-mMcR4GgWwH3LMA0SrSx48RvWkCh1t0YT4Ch3l9v8+pvgzGkdO+jxrUrk1EGCWbmR
-J6vyjGQe/RhP2TmasY9CLAz/cXHAJfQg6kOH7Nol8vSMUTSJVSHje4B6aI4cKJJ6
-EYZiA4Wok7OUArmXsP8VjV5HnqEMZOLLXLnq9/M/W8Ggfx6BVUSABb3hKaXyQOoN
-0h4ZMxNaQgU7HGdwTh4Zp+Z+J0B3egWzTE2C/oxc7HqhLwEpfdrr0tsDrunKnRag
-gi7o5lkEIpG2CKNCe2wdsBIy9PtTK5B3Dta5RBoMn0VHG5MqHFwD058IehdzyWpb
-A8+r2Em+cAhFHUcFycxEDkdupzmXX5z3kS8aeG1Tt+sdmVahyDof7l5tFngpihY3
-rfiR+oW46rHRVAiN1S+UEv7Zhl0b3K5dSDK/8FdYnuTQtjJhGMLFeOU3OaGxwva0
-4npTcola7kR5zgL5wrrtZfD0hCM3N61aMXC+tA4R0fdsDnuf4ER3CAyzCWmMWMCP
-d8iD/ZYy8O9TXiwAwyWzPfnQqzU0lsGZHqVVuBedJ+8Z7pCyWg0=
-=8cvo
------END PGP SIGNATURE-----
-
---Tc46MtP68xeSJcKZ--
