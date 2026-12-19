@@ -1,90 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797639111;
-	b=wNDRUFpeD9ihA4TF+FCBjPIHsiPVtDbZjVcGWbAyuBpKapP2o7ke28Qn2l7nAHwl6jzU
-	 RyAGglOxG/z7eNC8D/+radWI9XLkPCCRZAogG/JZtTr0lJNq0SnpO2TaoWZ1KIf+gknDr
-	 oTfKgDgYeq72p1UMzHWQWbPrQG2H57s37oWiIP51ZMkJ+thhLeiPuAuvqeBvpP3xCdkJy
-	 ZQrd8/FlIj2PwIoruOZIgH/WtAoW/S1gF3PBf50Q5rsdcbhxcGjrHfsarxsZZ+teoUP+W
-	 duQksv01o9OXllnWYGpbTv9B2GO6mDXjrUs+EVJPcvfGoMx/GiDozaqrisdbPtTTjcA==
+	t=1797640818;
+	b=mAE63t369NpQGA9rubpPf5fie9aaUPDq/mSF0nzsc774kiJaNPHiyhDiWs6J7CiFFV8t
+	 HBeai8CHPLuANysIWlTsILnJpycMfMmPGLnxEdIj5HTkouf0V6VqBM10BK8yPvXpJvCFw
+	 wz9JLeXQxv0Sjv3kqvro1g7Q5quNr+5HYHDwCYIlhtwbQgU6ITIGKgdAYru5Ro/C21pFy
+	 bnUDKTK1Bq5D+NpArAHTbxd/Su5mcrtaMtWZe59CGRMWTkQ2iXnqsUsIzAXdjloZCk1gX
+	 wWaV0FPni9VrRXp1gmeuTUziUvZGyGk4l7i7hMyXRNN5CnGpWjUUKxXQRK/T8JBxVlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797639111;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jsif6vuRDuKPcatbn/NJ73XoEwznnhCJxbegcVl1V8w=;
-	b=n0fscyJJinc/N4crhkC6Smg4P9sCqaz91QRIt0VPPSDhYOcuK83HOMRBczvXPtYhCUN9
-	 IM0zTPv0wH5LgtaqEZYoMvhy7GQFm00MXx6MR/8ElTnrm25S7LxBb9wQJlafyAJOe8qrM
-	 jWtNyJDmMp/SIrRANWWNphq9zuuR7aIqkvFvm8Nu1AMAmH/+XEoR0SlqV/dGEIQSMOgBa
-	 AIS2CJCFpdtoKEYZcPy8UYX41d4at9jpn2E6AtR04oIsGpBf8+ZtXRI20B1cn7X/1S5Bo
-	 2jG6PTVIXXMTsXDqLpVCDkIATImMX8+eILIwbNufRllu1vuLbH/fuEbTzuaD4C1XeUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797640818;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=IPOS2HacaHOuRATuBk1wpO4kkgQ7P2km9WikTx85R8c=;
+	b=n2KgTSVc1vqco8XVdGkoN0+ysmnbfJZJinHkwcdRjYFnExzsPnzRmtwK4FRFKhGmS4Ue
+	 keDRpHquoNbtJtetP11Bj5UWvxb/tqH/47AjUU+iyIWfsTYdKs16eUWKqhxTueC2z5Akm
+	 8PdN0x2JkQoJqe9cZfTgqZJZzCb69KCTSe9aUDRQKz8HXd6ksbWYYlPTSk+8WvCGe4AQD
+	 wEQ5WXaRs0P6o43csLgXboypkaVaaAhTzPWdosrPZBlBzAVLIgnmoks5C4RtSRY9L7nO6
+	 HntmjqceXIbzqnIOC7FRXVHlYS+U0atg0LUghlSOF2LbXLrGFbN6glWleJpw1OLcESw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DtgzdcXp;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=MrlIn597;
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D20A5606A32F
-	for <linux-watchdog@vger.kernel.org>; Sat, 19 Dec 2026 00:11:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D20A5606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C90F8606A32E
+	for <linux-watchdog@vger.kernel.org>; Sat, 19 Dec 2026 00:40:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C90F8606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DtgzdcXp
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5603d476bc8so28006211cf.1
-        for <linux-watchdog@vger.kernel.org>; Fri, 18 Dec 2026 16:11:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797639110; x=1798243910; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jsif6vuRDuKPcatbn/NJ73XoEwznnhCJxbegcVl1V8w=;
-        b=DtgzdcXpQBd1NQ47sx/BCqjjchiNm+ouAKDpx1yACbcZMHf8Gw/jZuOb2KraKefvOa
-         jFYojzn33N+sZBLqMttoUZj9SsuAxuaXVhIg19967PIPbAwJqIv85jO6xX9plQ7bwSzs
-         oSuoH2+EtegTOfod0CJQB/AT/mwe6qSI9zdGcIb2TZr0dmYLWTpDKS2njwIdHBw1IbKy
-         +29xTd3B/++jYIhk/Ytil6v9F1T0Ozw3bdcW3Mupn1rSqMXI9dQZtvSP3YAY5cbkX75c
-         dhaEXuJsV2uvJFcWms1ZKNsIoftbzt9Q4yc2BywbIXA3Dx0ZGTaXimlqCTGTy7ue6lDE
-         N11A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797639110; x=1798243910;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jsif6vuRDuKPcatbn/NJ73XoEwznnhCJxbegcVl1V8w=;
-        b=enTwBVSlTglQz+Gui5VQARm++2+z1/3x2lt89wzb205xNErLtQUmqvjkIHxPAKZ2Jg
-         AOyspQYDgGaw+nY7jvOldN4Joqj3W2i2yyU9qvgynbEztVK+YuYSPA2xz7lVO/hXKSwy
-         432huiTlQijNU2uY6hgxrU+4CdqPtTMxkEBCwg2oJi63vddN0QIbvff/HGq9Y9Yb38NH
-         eTSKLg5jxsDaPBzjjInbhSzrvICyOpfW6ap3fZ11qd4ocWlHTRtvnSmdHGTnhIxIOyPO
-         5JEHigJaoAR7XEYpE9yKyDRUCrZk310PX2PtrseDdo0CWpua+CZv8PYBcvVPaiog7ol7
-         SSWA==
-X-Forwarded-Encrypted: i=1; AL+hErGjP7KfHh9b79EWrqIS+dBLP4cnKOH3j5puqIajf8w3u0C5rueFZcO+cd+Rh63qYbvprxAjJIHUD0wWhzFOQA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWgEycu2RmAFugfESctp3PEuLfPrppoqQnkfedvdlKBGdgm2Ze
-	FsUK1Oy/wmpUEn6HoxmRbq1Zssx47OKL04hXJMK4GzMdHxS7fxrVkUHs
-X-Gm-Gg: AZFdTZduGXCXfbPt+15QpZjnOdiP8AwUVRkl2ZP/AswExjx/wIw4ad0KjGiPYQTh6xo
-	hnKiRN6JExT/5esiXZMtN5sNqxLALWdf6+M/o9wRP8DsfVhkkM03sMxnfyBMcB33RtfWTOG7fOv
-	9UVG/hlohXxIqtU8lK9AZ8NGpuEmRkqy6SInYekHKfYgzLGD4Cz/buiZSSSQa+1SO8MEK1SIrS+
-	RtbTnYZKsQuxgS5UVyFXuiwm0VbrLGxyqXNtvhOGSzrH8muXWFo/+R1fEt4iuyP0B+wxkjXMiOu
-	ctUiXtWHWXqNL5k+Y2TLZYDRvugwkd4VcKN7rTBYl7KmYK4WASPsoM6vcCwpZfuqS2f+DgV7MRT
-	xbAWk8ec9F8asHSO29hjZjIca+QSo7BD0CUO80y8dR6QYGzee1jXGgBLRoZOOm372miojyqI9eg
-	CpkFqHLv4kVtmWEPuPRB2TtrqKGYnuA/PY7hrLUNy552ulzI/f5fHvdDAfCHeLtSvxRFp64FhX2
-	3vibwEmG6Ig2Le+egFmB4FIVeMkPinziKWgh4pPowtgfJlOrLU3yngf8ivJk/DC+Xn8WYnIwfC7
-	wgrPaexeZnBOrwtL1MnkrSivKzNaU/WlVEPgR3PeawjB3m5PUqYsR78R0fo81Eb/V14iAje3b+z
-	A6XBJH803bNTVdLBVofhCoS/r3e0vVJQzmzFoxuufX+U7HRx4VioUQnQJ/44hjEutr97EL3nudA
-	RP2e9l817edISRXwhIj98njL+qF2/jikveyJu60YsC
-X-Received: by 2002:a05:622a:1390:b0:560:3c3e:3453 with SMTP id d75a77b69052e-5606a63cb90mr4014641cf.72.1797639109689;
-        Fri, 18 Dec 2026 16:11:49 -0800 (PST)
-Received: from [10.110.1.132] (pool-108-26-173-186.bstnma.fios.verizon.net. [108.26.173.186])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a66bfb4sm1444861cf.19.2026.12.18.16.11.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 16:11:48 -0800 (PST)
-Message-ID: <a9a96817-cd7e-4e33-aa98-c434373901b0@gmail.com>
-Date: Fri, 18 Dec 2026 19:11:47 -0500
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=MrlIn597
+Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
+	by cmsmtp with ESMTPS
+	id edGvxPBHiX1kweiUjxKt52; Sat, 19 Dec 2026 00:40:17 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id eiUixNuYOI1BWeiUjxbS6h; Sat, 19 Dec 2026 00:40:17 +0000
+X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b25d271
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=tMbimApMe2a-YZgqEVMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=IPOS2HacaHOuRATuBk1wpO4kkgQ7P2km9WikTx85R8c=; b=MrlIn597OpEdWrqmFaCksKgQ+c
+	hwkxVSRubk6K9sLwDApEhwoAGl6WALDTN7fi/7iaUBaZmf9yOym+NHpxRIg2ZUKCzeBfcKJ1+OSSM
+	LGRutE0szK0Mpu3s0S+4g1jQo68zsmD4FUCuCddlQa26PrF9pDbpBCoYGu3tlUBuZIVXE1Ic1nZdM
+	RkWyVSMUoWj2EX8+04TsRWUAv8PCdtJrOz2rGvpN9kk2gJTRWdAY7cm5Vq1nl2HEP4cd9dNx1GyfC
+	yXGKtmDphqxlwltF2lXQTVaudYAGX0KkuqQMqAxN4CG1jFzHg3Q7LmeWqGrt0uh2VWPXne04HNHim
+	x3LayZoA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53952 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xeiUi-000000047hl-1x5q;
+	Sat, 19 Dec 2026 06:10:16 +0530
+From: Guenter Roeck <linux@roeck-us.net>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-watchdog@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL] watchdog updates for v7.5-rc1
+Date: Fri, 18 Dec 2026 16:40:13 -0800
+Message-ID: <20261219004015.4016037-1-linux@roeck-us.net>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -94,92 +82,290 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/6] arm64: dts: mediatek: add MT6835 and Motorola Moto
- Pad 2026 (sycamore)
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
- <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Sean Wang <sean.wang@mediatek.com>, Wim Van Sebroeck
- <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
- <tglx@kernel.org>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- linux-watchdog@vger.kernel.org
-References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
- <uVxkJ1daXO59Ijfx6RkVn1sB0MmJF5gIKpwDC-XbWAtZykHkui4Y-WvagOhKJrIg11DdJM2aNlfqVYFHfabZYm4-JXYpF6ev4nngi9wBhB8=@protonmail.com>
-Content-Language: en-US
-From: Haipeng Lin <jimmie.lin@gmail.com>
-In-Reply-To: <uVxkJ1daXO59Ijfx6RkVn1sB0MmJF5gIKpwDC-XbWAtZykHkui4Y-WvagOhKJrIg11DdJM2aNlfqVYFHfabZYm4-JXYpF6ev4nngi9wBhB8=@protonmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xeiUi-000000047hl-1x5q
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:53952
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 6
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfDLjV3vfpLQfB1tnrc5Ddi4RSdSQ/ScDVO6m9RPz77nkefunA2u7OV4Ges1w884Zwt0ryP8b5PaKMb/5F67pmh7Auqq3vUsW4Vptwz2btrfqqD4oVOc9
+ rltjq0eAY/vAa4/Mn+Uo8eYroYEdgF5ok9kn/4Yw41CkyXpFiisgsbnbtqDXNGdNHiSvBDnca2yC7X2jvb1mP3Win6S2z0cf9iiZTbcVX2HhAcOYYooE/Lgu
 
-Hi,
+Hi Linus,
 
-On 12/18/26 2:52 AM, Roman Vivchar wrote:
-> Hi,
-> 
-> On Friday, December 18th, 2026 at 7:02 AM, Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org> wrote:
-> 
-...
-> ...
-> 
->> Bootloader notes:
->> Lenovo's build of MediaTek LK refuses to boot unless the DTB provides
->> certain nodes it expects (SCP, VCP, empty emicen/emimpu/emiisu nodes,
->> and /product_region). Because those do not describe mainline kernel
->> hardware, they are kept out of this series and merged at test time with
->> fdtoverlay [4], alongside a minimal placeholder dtbo overlay for LK's
->> dtbo partition (details in [5]).
-> 
-> If you want to stop LK from polluting dtb (with, say, their downstream
-> properties or android cmdline parameters) you can replace it or shim
-> with uniLoader or U-Boot. It should provide better experience than dtbo.
+Please pull watchdog updates for Linux v7.5-rc1 from signed tag:
 
-Thanks for the tip!
+    git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git watchdog-for-v7.5-rc1
 
-> 
->> Testing:
->> This tablet has no accessible UART and the minimal series has no USB or
->> display, so the series was tested headless with a small initramfs that
->> checks at 50 s uptime that:
->> - all 8 CPUs are online;
->> - systimer is the broadcast timer;
->> - both clusters enter the PSCI idle states;
->> - cpufreq exposes both cluster policies;
->> - mtk-wdt is bound;
->> - both PMUs are registered;
->> - sysfs cache topology matches the DT.
->> Then it reboots the (originally Android) tablet into fastboot at 70 s
->> on pass, or later on failure. It was observed that the tablet rebooted
->> into fastboot at 70 s confirming all checks passed (and mtk-wdt was
->> correct or the watchdog set up by LK would have restarted the device at
->> ~31 s).
-> 
-> That's an interesting way to test things. I wonder if simplefb works
-> for this (unless you have a command mode panel).
-[...]
+Thanks,
+Guenter
+------
 
-Thanks for the suggestion. The panel is in video mode so simplefb does
-work, but needs a non-upstreamable patch. LK reserves the framebuffer
-as an ordinary reserved-memory region that arm64 refuses to ioremap(),
-and LK halts if the DTB adds a nomap reserved-memory node overlapping
-its own. So there's a hack early-boot patch to read the range LK passes
-in /chosen (atag,videolfb-*) and mark it no-map before the linear map 
-is built. All of this is of course not needed when there's a display
-driver but that will come as a later series.
+The following changes since commit 1e8695a6f621a287927d96c57d7a3d5677c7138b:
 
-The interesting "headless" way to test probably is a remnant from my
-frustration where LK kept halting until a specific set of things were
-in the DTB and so on, so I asked a LLM work it overnight autonomously
-by booting blind and catching the device at preloader to read the LK 
-logs, and flash a new boot image to keep trying.
+  watchdog: booke_wdt: wait for the other CPUs to update the watchdog (2026-12-13 19:23:31 -0800)
 
-In hindsight, many of these quirks probably were already known, just
-not to me :-)
+are available in the Git repository at:
 
-Best regards,
-Haipeng
+  git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git tags/watchdog-for-v7.5-rc1
 
+for you to fetch changes up to 679a863b3e2f20e25e510d628fc27b610d618517:
+
+  watchdog: booke_wdt: drop stale header line, load message and alias (2026-12-13 19:23:52 -0800)
+
+----------------------------------------------------------------
+Watchdog changes for v7.5-rc1
+
+Summary of watchdog subsystem updates for the v7.5 merge window:
+
+* Core & pretimeout:
+
+  - Protect pretimeout governor access with RCU and call nmi_panic() from
+    pretimeout_panic() when invoked from NMI context.
+
+* New driver & driver migration:
+
+  - Add arm_twd_wdt driver for ARM11/Cortex-A5/Cortex-A9 MPCore TWD
+    watchdogs.
+
+  - Convert MIPS Alchemy MTX-1 to gpio_wdt (adding software-node and
+    hw-min-interval-ms support) and remove the obsolete mtx-1_wdt driver.
+
+* Driver fixes & enhancements:
+
+  - ath79_wdt: convert to the watchdog core, depend on OF, allow COMPILE_TEST.
+
+  - booke_wdt: convert timeouts via time base frequency, report
+    WDIOF_CARDRESET, detect running boot watchdogs, and drop stale metadata.
+
+  - octeon-wdt: serialize per-CPU countdown/IRQ state with raw spinlocks
+    and add panic_on_timeout module parameter.
+
+  - stm32_iwdg: probe hardware version, detect running watchdogs on older
+    revisions, and support ICR-based pretimeout ack on IWDG v4.0.
+
+  - gpio_wdt: keep GPIO level when taking over a running watchdog with
+    hw-min-interval-ms, and add reset-from-wdt-gpios bootstatus support.
+
+  - orion_wdt, sunxi_wdt: stop/restart watchdog across system suspend;
+    orion_wdt also switches to device_get_match_data() and devm APIs.
+
+  - qcom-wdt: trigger watchdog bite on panic at priority 255 on IPQ SoCs.
+
+  - bcm7038_wdt: add restart callback; max63xx_wdt: add wdi-gpios support;
+    da9062_wdt: add dlg,wdt-sd support; sp5100_tco: HP t630 DMI quirk.
+
+  - New SoC/ACPI support in s3c2410_wdt (Exynos8855), mtk_wdt (MT6768,
+    MT6797, MT6833, MT6895, MT7629 resets, MT8163), and intel_oc_wdt
+    (INTC109C); minor cleanups in bcm2835_wdt, rzv2h_wdt, and sp805_wdt.
+
+* Device tree bindings & files outside drivers/watchdog/:
+
+  - DT binding additions for Allwinner, Apple, ARM TWD, GPIO, Loongson-7A,
+    Maxim max63xx, MediaTek, Qualcomm, Samsung, and STM32 IWDG watchdogs.
+
+  - arch/mips/alchemy/ (board-mtx1.c, mtx1_defconfig): acked by the MIPS
+    maintainer for the MTX-1 migration from mtx-1_wdt to gpio_wdt.
+
+  - include/dt-bindings/reset/: MediaTek TOPRGU reset ID headers acked by
+    DT maintainers alongside the MediaTek watchdog bindings.
+
+  - MAINTAINERS: add ARM TWD entry and list watchdog subsystem branches.
+
+----------------------------------------------------------------
+Adam Banko (1):
+      watchdog: sp5100_tco: Enable the timer on HP t630 Thin Client
+
+Alexander Letuchiy (2):
+      dt-bindings: watchdog: mediatek,mtk-wdt: Add compatible for MT6895
+      watchdog: mediatek: Add support for MT6895
+
+Alim Akhtar (2):
+      dt-bindings: watchdog: Add Exynos8855 watchdog compatible string
+      watchdog: s3c2410_wdt: Add support for Exynos8855 SoC
+
+Andrej Picej (1):
+      watchdog: da9062: Add support for dlg,wdt-sd property
+
+Antonio Borneo (2):
+      watchdog: stm32_iwdg: add pretimeout support for iwdg v4.0
+      dt-bindings: watchdog: st,stm32-iwdg: add access-controllers property
+
+Artem Novak (1):
+      watchdog: bcm2835: add newline to dev_info message
+
+Bartosz Golaszewski (1):
+      dt-bindings: watchdog: qcom-wdt: document the Seca watchdog
+
+Ben Grisdale (2):
+      dt-bindings: watchdog: mediatek,mtk-wdt: Add MT8163
+      watchdog: mediatek: Add support for MT8163 TOPRGU/WDT
+
+Carl Smith (1):
+      watchdog: octeon-wdt: Add a panic_on_timeout parameter
+
+Chuanhong Guo (2):
+      dt-bindings: reset: mediatek: add MT7629 TOPRGU reset indices
+      watchdog: mediatek: add MT7629 reset controller support
+
+Clément Le Goffic (2):
+      watchdog: stm32_iwdg: get hardware version during probe
+      watchdog: stm32_iwdg: detect whether the watchdog is running
+
+Ethan Nelson-Moore (1):
+      watchdog: sp805_wdt: remove redundant GPLv2 license header
+
+Fil Dunsky (1):
+      watchdog: Add ARM TWD (MPCore private) watchdog driver
+
+Florian Fainelli (5):
+      watchdog: gpio: Allow devices described by software nodes
+      dt-bindings: watchdog: gpio: Describe minimum heartbeat intervals
+      watchdog: gpio: Support watchdogs with a minimum heartbeat interval
+      MIPS: Alchemy: Use the GPIO watchdog driver on MTX-1
+      watchdog: Remove the MTX-1 watchdog driver
+
+Guenter Roeck (1):
+      MAINTAINERS: List branches associated with the watchdog subsystem
+
+Igor Velkov (1):
+      watchdog: orion_wdt: stop the watchdog during system suspend
+
+Kathiravan Thirumoorthy (1):
+      watchdog: qcom: Trigger the watchdog bite on panic for IPQ SoCs
+
+Komal Bajaj (1):
+      dt-bindings: watchdog: qcom-wdt: Document SM8750 watchdog
+
+Lad Prabhakar (1):
+      watchdog: rzv2h: Drop WDTRCR_RSTIRQS define
+
+Lee Jones (1):
+      watchdog: octeon-wdt: Serialise countdown and IRQ state with per-CPU raw spinlock
+
+Linus Walleij (2):
+      watchdog: bcm7038: Add a restart callback
+      dt-bindings: watchdog: arm,twd-wdt: Allow power domains
+
+Mayank Rungta (2):
+      watchdog: pretimeout: Protect governor access with RCU for NMI safety
+      watchdog: pretimeout_panic: Use nmi_panic() when invoked from NMI context
+
+Muzaffer Kadir (1):
+      dt-bindings: watchdog: qcom-wdt: Document MSM8952 watchdog
+
+Neil Armstrong (1):
+      dt-bindings: watchdog: qcom-wdt: Document SM8650 watchdog
+
+Nguyen Minh Tien (1):
+      dt-bindings: watchdog: sunxi: add Allwinner A733 compatible string
+
+Pablo Mazzini (1):
+      dt-bindings: watchdog: sun4i-a10-wdt: add Allwinner B288
+
+Pali Rohár (2):
+      dt-bindings: watchdog: maxim,max63xx: Add wdi-gpios
+      watchdog: max63xx_wdt: Add support for specifying WDI logic via GPIO
+
+Roman Vivchar (4):
+      dt-bindings: watchdog: mediatek,mtk-wdt: fix mt6797 compatible
+      watchdog: mediatek: add mt6797 support
+      dt-bindings: watchdog: mediatek,mtk-wdt: add mt6768
+      watchdog: mediatek: add mt6768
+
+Rong Zhang (1):
+      dt-bindings: watchdog: loongson,ls1x-wdt: Add compatible for Loongson-7A
+
+Rosen Penev (8):
+      watchdog: ath79_wdt: depend on OF and allow COMPILE_TEST
+      watchdog: ath79_wdt: convert to the watchdog core
+      watchdog: orion: Use device_get_match_data()
+      watchdog: orion: Use devm APIs for clock and watchdog management
+      watchdog: booke_wdt: report resets forced by the watchdog
+      watchdog: booke_wdt: convert the timeout with the time base frequency
+      watchdog: booke_wdt: tell the watchdog core about a running watchdog
+      watchdog: booke_wdt: drop stale header line, load message and alias
+
+Rui Cao (2):
+      dt-bindings: watchdog: mediatek,mtk-wdt: Add MT6833
+      watchdog: mediatek: Add MT6833
+
+Steffen Trumtrar (2):
+      dt-bindings: watchdog: add reset-from-wdt-gpios binding
+      watchdog: gpio: add reset-from-wdt support
+
+Sven Ulland (1):
+      watchdog: gpio: Keep GPIO level when taking over a running watchdog
+
+Vítor Hugo Silva (1):
+      watchdog: intel_oc_wdt: Add INTC109C ACPI ID
+
+Yang Siyuan (1):
+      watchdog: sunxi_wdt: stop the watchdog across system suspend
+
+Yureka Lilian (2):
+      dt-bindings: watchdog: apple,wdt: Add t6041 compatible
+      dt-bindings: watchdog: apple,wdt: Add t8142 compatible
+
+ .../bindings/watchdog/allwinner,sun4i-a10-wdt.yaml |   4 +
+ .../devicetree/bindings/watchdog/apple,wdt.yaml    |   2 +
+ .../devicetree/bindings/watchdog/arm,twd-wdt.yaml  |   3 +
+ .../bindings/watchdog/linux,wdt-gpio.yaml          |  16 +-
+ .../bindings/watchdog/loongson,ls1x-wdt.yaml       |  13 +-
+ .../bindings/watchdog/maxim,max63xx.yaml           |   6 +
+ .../bindings/watchdog/mediatek,mtk-wdt.yaml        |  10 +-
+ .../devicetree/bindings/watchdog/qcom-wdt.yaml     |   4 +
+ .../devicetree/bindings/watchdog/samsung-wdt.yaml  |   6 +-
+ .../bindings/watchdog/st,stm32-iwdg.yaml           |   3 +
+ MAINTAINERS                                        |   9 +-
+ arch/mips/alchemy/board-mtx1.c                     |   8 +-
+ arch/mips/configs/mtx1_defconfig                   |   2 +-
+ drivers/watchdog/Kconfig                           |  45 +-
+ drivers/watchdog/Makefile                          |   2 +-
+ drivers/watchdog/arm_twd_wdt.c                     | 692 +++++++++++++++++++++
+ drivers/watchdog/ath79_wdt.c                       | 276 +++-----
+ drivers/watchdog/bcm2835_wdt.c                     |   2 +-
+ drivers/watchdog/bcm7038_wdt.c                     |  30 +
+ drivers/watchdog/booke_wdt.c                       | 244 ++++++--
+ drivers/watchdog/da9062_wdt.c                      |  18 +
+ drivers/watchdog/gpio_wdt.c                        |  59 +-
+ drivers/watchdog/intel_oc_wdt.c                    |   1 +
+ drivers/watchdog/max63xx_wdt.c                     |  24 +-
+ drivers/watchdog/mtk_wdt.c                         |  63 ++
+ drivers/watchdog/mtx-1_wdt.c                       | 245 --------
+ drivers/watchdog/octeon-wdt-main.c                 |  10 +
+ drivers/watchdog/orion_wdt.c                       | 118 ++--
+ drivers/watchdog/pretimeout_panic.c                |   8 +-
+ drivers/watchdog/qcom-wdt.c                        |  26 +
+ drivers/watchdog/rzv2h_wdt.c                       |   2 -
+ drivers/watchdog/s3c2410_wdt.c                     |  27 +
+ drivers/watchdog/sp5100_tco.c                      |  36 +-
+ drivers/watchdog/sp805_wdt.c                       |   6 -
+ drivers/watchdog/stm32_iwdg.c                      |  65 +-
+ drivers/watchdog/sunxi_wdt.c                       |  32 +
+ drivers/watchdog/watchdog_pretimeout.c             |  45 +-
+ include/dt-bindings/reset/mediatek,mt6768-wdt.h    |  19 +
+ include/dt-bindings/reset/mediatek,mt6797-wdt.h    |  25 +
+ include/dt-bindings/reset/mediatek,mt8163-wdt.h    |  23 +
+ include/dt-bindings/reset/mt7629-resets.h          |   9 +
+ include/linux/watchdog.h                           |   2 +-
+ 42 files changed, 1561 insertions(+), 679 deletions(-)
+ create mode 100644 drivers/watchdog/arm_twd_wdt.c
+ delete mode 100644 drivers/watchdog/mtx-1_wdt.c
+ create mode 100644 include/dt-bindings/reset/mediatek,mt6768-wdt.h
+ create mode 100644 include/dt-bindings/reset/mediatek,mt6797-wdt.h
+ create mode 100644 include/dt-bindings/reset/mediatek,mt8163-wdt.h
