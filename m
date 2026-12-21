@@ -1,101 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797886735;
-	b=cFImAFCxMJm6yyANgmYyojt7SfimsNmF/eY9Zmo/WM0UDneYr6NcEprTo/nzG/s87XTK
-	 RJfD9m3HnL3JiAFqA52XN1BkcByojSdMtvmYGWHDmSyDaOg36PcgttnxXbYIT5RTXFFfL
-	 jC2jLTvwFZmo32fhccXfa6QwlIxeE9iQmbZvOwfMD8fgOEsHgH55nzTb6IwcsySCHfSMX
-	 V+6Bnw8kE0wT/rFoz2wTnfcWKu4ALQhRuTazT3J4iV4jhTRvy0wpamA4g8DXM5vtZn6NH
-	 UJloWt2rTMRSvlRFXaU6TgLIRofFctxYEwhrvPKm/OwbEZRgRiBw5X4MbGjjgips3xQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797886735;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797896777;
+	b=BrjVDkKHzeZGw+NFSA7Tzqs6B+w0NFFW/xSYt5vv449tn1nbjfaCKrYM+7rxmBXaC6B1
+	 bb58dQDehOCdElH6608BKmo/TTHkPsFEgovaVKbIonnGZK8qdGIC7K4UvJBF+CxeWws/U
+	 d5ambQpT4rVY6GrraP0nJKxMBx5VKwfFu/J4RE1YNJIEqy/oPh9pFZ/mfM4KZOSyq70fv
+	 PAACuwJ75z4LbJLjWYBKRwBHKbEF1Kb8p0fUfiwnqIp3N8lmnHlib+PhlypFWaj6d/7EV
+	 q/R0p4AJ1Hoqdy1aTfWDeZrHjCw4dp8xBD+3JwTT3vl7hiNAvym5AM0A70/2POZIboA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797896777;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
-	b=x94ZNK6ryOeoPVN3Kt3ltsSDZkyuAqJhb3m1QuB9AbGmUP+u89UGF2VaVQshlPBEbIiZ
-	 dme8xZWEO8Ko7gdFSkYu3DogDNxBWK8S3V1rZhDmgomJbSzHybIgsUosC6ctFQ95MoLMO
-	 PIHjpn5jzX7mw733fL6yl03JfF0h7pqrGAPqbWqRlt5lbw1oiazKFmbVVwPwUXiXfU5Vg
-	 dYRtyvbUUmSbmtmBtncJkO1UOgDq+Kz+zShuUn8OvIhUGWDqWMd009msHbhloEGSFOsi5
-	 Ab9Hm3ZyfXNNpriyaU0jQE3VmCv1iFa3qSAdiU5nLzCfUETG3T4UUfOnbJqvSoQcRjw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CFdjcV5o;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.43
-Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Nx+qCO7v8Jn2KgkZdi5vh/jhu9eYdAkZSj8iSOv0MX4=;
+	b=vQ2ROpdW72Mj6nUBON6znjeITdC2yb6c0UHtE/+trBz2q0lTa9wnkyIIzVFhHuyzyLNB
+	 vpsdihCYjOQz9HsGHo5vqRfwn2ebqoV1+XZA++osRcL9nbnUR4yHz2P8++pCcPC2WRPql
+	 B1uEYJCwd42e+JecekwicbtqO0jm+2pI827pr82z5ElhD9YO/tf7BCpXssVhxVJKz6dJs
+	 JssnW2clsI5vRILQGQuWL4id6aXZCO/dxk4cpoogWeTyAwL2NIR0bRhjCxRHnkO78fuKW
+	 CwG0KNF2/bUrrQkSAZjYg7h6gZwy0vHAmpQ2wdbQFUHTxRXBnKFU4WGOgXd9V+uTj1A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QRIVjnym;
+	arc=none smtp.remote-ip=209.85.167.173
+Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 572E6606A333
-	for <linux-watchdog@vger.kernel.org>; Mon, 21 Dec 2026 20:58:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 572E6606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCF55606A68E
+	for <linux-watchdog@vger.kernel.org>; Mon, 21 Dec 2026 23:46:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCF55606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CFdjcV5o
-Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-86649c36fa0so143452a34.0
-        for <linux-watchdog@vger.kernel.org>; Mon, 21 Dec 2026 12:58:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797886733; cv=none;
-        d=google.com; s=arc-20260327;
-        b=C9/97b48cf73NDrwliu5dpK8nIxwF+1j/oPg2I25NFQ2lbbCKxJjMIigm4DDSl9Nj5
-         1bXCM+/+2zSAsZjBky1aRjVp+RkTt+35f2M9tpZAdw5Q2+vkpbxPT3ZnjWN2DhxfGnEM
-         vIEKROSOJWw+uQPaIPUwj436Ff7NZDinMYmEIkKyy0oVPShytMFPLJ86u6kUkLob3IVH
-         l7FiJoYedFXlp7DFbyJtw/FZCCU4twLnb/SSgaWJahikjzHrtR/lmp2KDH3dASEhQv31
-         21a5Xh9zr3NAXrP/US1ZD1E2KkfSNZYPaEyJKX2TgyE+N1AJhD+DZD3lAMTZKoJhWwJf
-         jaLw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
-        fh=kqo978goQ424Zfa3riPwxR84kacF98mQLsgkvvXBSsw=;
-        b=h73/J650Q/lwDOZaeiKxpdFF0DGqQNmtzTjElWRTOTzTQlc8/T5+2+9J6c5R8d/Vvs
-         VJEv5DYghHNn3xVsir0z9gVKbxxGZ9aXOY+8I5SIt4sx3tR4WmO3EFFei9rIkExtFxoq
-         4A/8SYHeJn8JmvTs91rOKYZ0qBJPghc/+Ursyg1top/nXTPbOS/25V+K7pHg9OGlkp3i
-         A2TN5eqJ85/Cm6ynuwkBdjXYz9Z65z8zoGIbx8DCkANg71Qlk8FTeRvDeoJAjX5cW2Ih
-         SYeMYqIxqCbhsdDNfxFgff4KYWOZzCRJVRrknZB82B0F55Yy8Ci7YI/Z3clWKv0AfJNc
-         8h6A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QRIVjnym
+Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-4d7034a99a9so116198b6e.3
+        for <linux-watchdog@vger.kernel.org>; Mon, 21 Dec 2026 15:46:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797886733; x=1798491533; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
-        b=CFdjcV5oU3RsODfpzOY87B6sB5BXBmvb0Y2xCOzknsKao2aGQS3iD02Jo2E8XP9z/V
-         bNYFvm1XvQb/BMHmT5LBcbB8ss1KwmRh/8dWmgfdTBrFCZ4EmiCq7gcPE1By5eN//QxP
-         NGfbI0gPYbYULudc2oqjueEyl0kOGKS2N/t5mHzfxRB9o4+//y+sUSVfOfS9FQtxLsHT
-         Ye38lSV/JeSNA4Fp8z4tUng8mfV66WKO+fjoaGiI9nwM+y8MuZAYQucUsVAZPdRqC0A4
-         K65vaxKEFo2dUUWnnj4KWTjC/QVU9yAig9EYN1MwZxm1Um5AqoLA6ImUiP/IMMntMOvc
-         j0wA==
+        d=gmail.com; s=20260707; t=1797896772; x=1798501572; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Nx+qCO7v8Jn2KgkZdi5vh/jhu9eYdAkZSj8iSOv0MX4=;
+        b=QRIVjnymmcJn1uVpwARZIKQewqUq0on15VQt+QPZk6+wY+yQlbyCFOoUzcU+QrqP5a
+         S4kVyDNiYJxX4hFnQt5NVBws0eU+9iD6E3aHEOScgHgfZQFBx/fk6BpUwYNJieN1cL7A
+         klmxcBx9UP39oEtwhu+tYGEbHE5lSvjGWbefnTS2U6cksnAQ+elNxKaa+hbS6TQMlkSO
+         4C9gdE5V05y4tYZUgPfL3BH83SM/Jm4C/azSJyfMTujn5ERJP4J58EjPD9QoKvm5x5/Y
+         p5lco+S6MYLk8ZRPRb2A3ZgUlGWCs4uRrAODZ4c3n30AUFZcu6XOVvgeFmhN0bSvysn3
+         7rRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797886733; x=1798491533;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
-        b=cIn7xpo8cyBIgLwRUQN63QH5WbG3I2FzrG4GAZNH4+0UHEnzeNTYSJYNXHBuIHmLpV
-         yFHdgdFNBwCOt/wvhHRIEUfCZhjOO8WJIDXAKnOr89EEJmauWSin0+swSGKsJf7aOZbP
-         PrmfbKn8qiJJS/8VQgdS+ATJ/aX7Umf3/BjU0/fcM7T5QigTtQWjdKsxyq30P1UlGj4X
-         Cgn+i3EMBErQqNDRVlSJqrKmmQiAnWURCru4IqAQyhPv5egk40MhJbH/Apa+CxiAp9Fk
-         15flQnSZsQe8G51Rez3u6bcVbcg+B/v0pdii4hyv6nmjxerFd3ITiEIFYpGU/A6Bxr8D
-         mqDg==
-X-Forwarded-Encrypted: i=1; AL+hErHeQDz1r1yj4bMENX9w2oLHGmyrI8Kj44HyFfKX29455LbKZcAc02mAPX53oyahtrlx/6ALYLOk42ulpYBTFw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPYMrsrk5o0916vFJI0eMHvJHD2ivNGNOEeOza25a/jh1fgfGF
-	956sEwKxliRWEkiI5f5Tuuawd7dwIrzExjDRO3xjGC0GvKiAJ9SHDKt359SInHWZ7RwXpDRjujp
-	zVpbq2wPNrBwX/YUqdBRUVSk3XKl3ZOYCtNIQRq46TabxA+4hCZoteiWFREM=
-X-Gm-Gg: AZFdTZec8OWgLVZsrgemtDmmXHHqpiPiUJK7Ny2ye2h328nFUJDeEK3fTcrweTRGSDD
-	wArTVgmG0nolkmSq91lXCBxJODy1Rmdg2gqOTXjbrm1P9/ZA38iY0TlnG0Lh3paOWEq5ifbImVI
-	XK8Z9lUNtcMdwBAX/n4xihVqHqfZC4X8C0enREvQowEvkI1woGgyiJ2SpmElPYQg1qb/TyVQs5y
-	NbuMRbKPO+wr6P4iO0cPLyMMMWTVoxv1pGaigzvfAaiLq8FGAlruKrgyIasqI+b32B7GKjvZ8p9
-	1LShVbRQy7fr+aWRRezwDRZo6KqPgVPFcKxPfAnoBXiJeBNsjxA1nHfL0yIZNOdn/6Vb9kbg31o
-	eqf+SM9g0KjPm5DxPFbAhlcTRVA8USVdiuJyhc3feRHZkkdMlhv66TIT1rjHyApzSNW7z5JWu3A
-	1t7id9gqdmmlWGDAlBX8jAvZ2NjYGU5QnCMqkD
-X-Received: by 2002:a05:6830:84a2:b0:864:4cf7:f4f2 with SMTP id
- 46e09a7af769-8667b50c24cmr886014a34.25.1797886732873; Mon, 21 Dec 2026
- 12:58:52 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797896772; x=1798501572;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Nx+qCO7v8Jn2KgkZdi5vh/jhu9eYdAkZSj8iSOv0MX4=;
+        b=CHYXT91CHKB5eWW//UwoqFTKMXfto/HsztR2tPNScnVe+Mn9Xvv3Y7TMbQ2BxiM/Dp
+         Phl0tgDqzexUtjTPInUcVP/c/NK0lNgmyesf+tY/cjaAB1eeSZGAD5l2RBdKkgpFUaNy
+         t1SV2I1iGGOxN5hvF9sdAlOoVK1Xw2TEy0ohXMiydzi86mbUblOLswwyYokEE/e6dt0g
+         R8gwb8QNUuXTEN90666pne9cdPqsGajEIt99pwrULUhDchmnkCZ4lsSvc1H9nmgIh2cS
+         lwsezQSXHU2k2CVqA0R+R/QwBX+yDeQdCGUiz+qWC1bladPxnodAtuLpCi1ANzWoHaLq
+         WxKQ==
+X-Gm-Message-State: AB4q+uEJHcTt0+0kb+XSOnev438MLVJDP1NfpWH+2bShmRWTExQrcfvv
+	gmTClrDCcdC0wWw4ZPKc7IcafPD1mMV2JcuAAGIm9QI7VbL2cku6STfW
+X-Gm-Gg: AZFdTZfv+x6a+985xhHnteSgE6uft9lW023Rc+75rs8fburaudUVAro0J8tLh76Sjwd
+	272eVRChuFyuMyrR+a36CKwo8D3V5gyIvth4dmkOJ9OqOI1zZc2A1spGDomiWafn70hMusBIOmi
+	OQyEub2/UN8HmQq1ykvA0RYGcWoOp4jt9BpUBVQNYJ6PNdDpu+8bzOqdmUsI6spsHbSilBfgUhR
+	+b4Y86Pi+Rj/LQd/p4YtUBnubOT4/bgYOZIamGqqsspl9LWZrz8xVgghy8aQ3ieRoPgMOklk2ng
+	lYLIFSvxQULFryW91AM9jcbro8JzzEYpbzTzfqYALlLfI+ZAb0fUDOxHeG4k7mABSrR6IOZU8JY
+	E+/lLtm98abcfSiJxfEC/odou1+THTmj8NjSHI7sHk1JDiXdRsFj2SA09ltMVrVQmQ7n70gbzAk
+	FZwTwCrYtw6yTngyhffvwvHum8BjJglzuEu6+v1jpSfK2MNhObKX5yl+SAPGYI9XfQt6YfWXjky
+	iQGB8DO7c9HKAiXOQFQZqHU1cCogDLjl2imGsw0bv2fSCXZGp3WMhcQ017BdbdKoZCmCYaXmgdE
+	lrtmOKE1oEW7kro12BYB9FCkUbp4uICwOPaO2ChzV4hE9FBNGrmVzt+1i+QDnDVFGahoCR8gsv3
+	lS5vwssnJIu/YqfCzG8fjaa5EO5ncFlIpjT3+rP8=
+X-Received: by 2002:a05:6808:1310:b0:580:4669:9eed with SMTP id 5614622812f47-5899d8ba5bamr346661b6e.59.1797896771628;
+        Mon, 21 Dec 2026 15:46:11 -0800 (PST)
+Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-585664aad72sm5883376b6e.8.2026.12.21.15.46.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 15:46:11 -0800 (PST)
+From: Luyao Bai <bailuyao1997@gmail.com>
+To: Johannes Thumshirn <jth@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Michael Moese <mmoese@suse.de>
+Cc: linux-watchdog@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] watchdog: menz069_wdt: release mem region if registration fails
+Date: Mon, 21 Dec 2026 23:46:03 +0000
+Message-ID: <20261221234603.1012221-1-bailuyao1997@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -105,95 +96,95 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216182337.2106581-1-mrungta@google.com> <20261216182337.2106581-2-mrungta@google.com>
- <86zeu4tfge.wl-maz@kernel.org>
-In-Reply-To: <86zeu4tfge.wl-maz@kernel.org>
-From: Mayank Rungta <mrungta@google.com>
-Date: Mon, 21 Dec 2026 12:58:40 -0800
-X-Gm-Features: Aa3M54q7tikr8BFNok73_uBYuRYjMXHcb09w59Vw64FuFltGcvSqtscFMUyoROw
-Message-ID: <CABz7rdDUE1GXB3BhH44VuZwSC_RGBPOC=-u75hjJYj_yMyYN2g@mail.gmail.com>
-Subject: Re: [PATCH v5 1/5] irqchip/gic-v3: Make NMI EOI safe against
- concurrent affinity updates
-To: Marc Zyngier <maz@kernel.org>
-Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-watchdog@vger.kernel.org, 
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Douglas Anderson <dianders@chromium.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 1:38=E2=80=AFAM Marc Zyngier <maz@kernel.org> wrote=
-:
-> [...]
-> > @@ -660,13 +660,17 @@ static bool gic_arm64_erratum_2941627_needed(stru=
-ct irq_data *d)
-> >       range =3D get_intid_range(d);
-> >
-> >       /*
-> > -      * The workaround is needed if the IRQ is an SPI and
-> > -      * the target cpu is different from the one we are
-> > -      * executing on.
-> > +      * The workaround is needed if the IRQ is an SPI and the target C=
-PU is
-> > +      * different from the one we are executing on. Because handle_fas=
-teoi_nmi()
-> > +      * invokes EOI without desc->lock, a migratable (non-per-CPU) SPI=
- NMI can
-> > +      * race with gic_set_affinity(); always apply the workaround in t=
-hat case
-> > +      * to avoid reading effective_affinity locklessly (IRQD_PER_CPU i=
-s
-> > +      * immutable while active).
-> >        */
-> >       return (range =3D=3D SPI_RANGE || range =3D=3D ESPI_RANGE) &&
-> > -             !cpumask_test_cpu(raw_smp_processor_id(),
-> > -                               irq_data_get_effective_affinity_mask(d)=
-);
-> > +             ((in_nmi() && !data_race(irqd_is_per_cpu(d))) ||
-> > +              !cpumask_test_cpu(raw_smp_processor_id(),
-> > +                                irq_data_get_effective_affinity_mask(d=
-)));
->
-> I don't really see what the irqd_is_per_cpu() check buys us. NMIs are
-> rare and few, SPI NMIs are almost non-existent, and those that would
-> eventually be global are a count of exactly *one*.
->
-> Please keep things simple.
->
+men_z069_probe() requests the IP core's register region with
+mcb_request_mem(), which is not device-managed, and releases it on the
+devm_ioremap() failure path and in remove(). The result of
+watchdog_register_device() is returned directly, though. If the
+registration fails, for example because no watchdog id is free or the
+character device cannot be added, the region stays requested and every
+later probe of the device fails in mcb_request_mem() with -EBUSY.
 
-Makes sense. I will drop the irqd_is_per_cpu() check and simplify this
-to just in_nmi() in v6.
+Release the region when watchdog_register_device() fails.
 
-> >  }
-> >
-> >  static void gic_eoi_irq(struct irq_data *d)
-> > @@ -688,10 +692,12 @@ static void gic_eoi_irq(struct irq_data *d)
-> >  static void gic_eoimode1_eoi_irq(struct irq_data *d)
-> >  {
-> >       /*
-> > -      * No need to deactivate an LPI, or an interrupt that
-> > -      * is getting forwarded to a vcpu.
-> > +      * No need to deactivate an LPI, or an interrupt that is getting
-> > +      * forwarded to a vcpu. Use data_race() because handle_fasteoi_nm=
-i()
-> > +      * runs EOI without desc->lock while sibling state bits may updat=
-e
-> > +      * concurrently (e.g. during affinity migration).
-> >        */
-> > -     if (irqd_to_hwirq(d) >=3D 8192 || irqd_is_forwarded_to_vcpu(d))
-> > +     if (irqd_to_hwirq(d) >=3D 8192 || data_race(irqd_is_forwarded_to_=
-vcpu(d)))
-> >               return;
->
-> As I said above, I don't think this belongs here. Either the helpers
-> are always safe and the annotation belongs to the helper, or this
-> isn't safe at all.
->
+This was found with an experimental script that looks for probe
+functions that return the result of their last registration call
+directly although an earlier failure path in the same function releases
+a resource. We wrote it for a research project that turns review
+feedback on earlier kernel patches into search rules. The hit was then
+checked by an AI code review agent, and I confirmed it by reading the
+code.
 
-Understood. I will drop the data_race() annotations from irq-gic-v3.c
-and leave gic_eoimode1_eoi_irq() untouched. I'll defer to Thomas on
-whether the helper in include/linux/irq.h should be annotated.
+I have no MEN hardware. I tested in a QEMU guest on
+v7.4-769-g64d0b2eb8742 with a test module that registers an MCB bus
+without hardware behind it and adds a 16z069 device, so that the
+unmodified men_z069_probe() runs through the bus core, with the N-th
+allocation made to fail (fail-nth), N counting up from 1 until a run no
+longer reaches its fault (74 runs). Without this patch,
+watchdog_register_device() failed in 40 runs; after each of them the
+region was still requested (/proc/iomem: "200000000-200000fff :
+z069-wdt") and probing the same device again without a fault returned
+-EBUSY. With this patch it failed in 39 runs and the region was free
+after each of them; a final probe without a fault bound the driver. Not
+tested on real hardware.
 
-Thanks,
-Mayank
+Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
+warnings.
+
+Fixes: 81ceed41d0c2 ("watchdog: add driver for the MEN 16z069 IP-Core")
+Reviewed-by: Michael Moese <mmoese@suse.de>
+Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
+---
+ drivers/watchdog/menz69_wdt.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+Changes in v2:
+- Shorter error path, as suggested by Michael Moese: release the region
+  if ret is set and return ret in both cases. No functional change from
+  v1. I kept Michael's Reviewed-by because this is the form he proposed.
+- The automated review of v1 suggested going to the release_mem label
+  instead. That needs the label to return a variable and a change to
+  the devm_ioremap() failure path, so I took the smaller change.
+- Test rerun with v2 on v7.4-769-g64d0b2eb8742; numbers in the commit
+  message updated.
+
+v1: https://lore.kernel.org/r/20261220185415.3912469-1-bailuyao1997@gmail.com
+
+The fix and this changelog were drafted with an AI coding assistant and
+checked by a separate AI review pass; I reviewed the analysis and the
+change before sending.
+
+The test module used for the reproduction above is not part of this
+patch; I can send it if that is useful.
+
+diff --git a/drivers/watchdog/menz69_wdt.c b/drivers/watchdog/menz69_wdt.c
+index 61434604f902..42c3147c0fa8 100644
+--- a/drivers/watchdog/menz69_wdt.c
++++ b/drivers/watchdog/menz69_wdt.c
+@@ -104,6 +104,7 @@ static int men_z069_probe(struct mcb_device *dev,
+ {
+ 	struct men_z069_drv *drv;
+ 	struct resource *mem;
++	int ret;
+ 
+ 	drv = devm_kzalloc_obj(&dev->dev, struct men_z069_drv);
+ 	if (!drv)
+@@ -130,7 +131,11 @@ static int men_z069_probe(struct mcb_device *dev,
+ 	drv->wdt.parent = &dev->dev;
+ 	mcb_set_drvdata(dev, drv);
+ 
+-	return watchdog_register_device(&drv->wdt);
++	ret = watchdog_register_device(&drv->wdt);
++	if (ret)
++		mcb_release_mem(mem);
++
++	return ret;
+ 
+ release_mem:
+ 	mcb_release_mem(mem);
+
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+-- 
+2.43.0
+
