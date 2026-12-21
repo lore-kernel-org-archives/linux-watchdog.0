@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797858129;
-	b=zyEVOEfoX8lzQvkKTTpKUL++utSKtbPIiNRcadrlfIctPei7Rqt8NVAXHR1aI8ThC43H
-	 Dc68lYEOx/kzHBT2vWEV+3u5X/WP6y1Jc3IfPWM0ax8GRwoEYI9dmZotpORwduq+B65Hb
-	 aZvgwySOHIAec0QMc7s7IXdziknr8Nx+XEnCdB+kIqu62ebc2HjOm0BIspLO+0nMk9uJp
-	 MaMyZw5EUodJFviMLPvfpMBmcxjKOHIYXUOXV7wnDbD0VZXsHiX9eyyQafJ+Gn4YI82+P
-	 p4JA0KATUAaJq/R7L1N/rejVdS0q9eLIDBK7ELavr/TOckitRl/RK4rKOAdsuHPA6kw==
+	t=1797858454;
+	b=C036PGNbfGobSUTtSKxkdnhCOfXkj30hAjatb1+tVEYHIm37FQc6ZJffl7a9skBWFzBc
+	 1YqOEowzilK9dSS5kh4/aUhLRECY+61OZwQKehnkamsLsShIafKWBK9Fln/4mk4H6eNAK
+	 8zQDaMTvUEbYjO8MOX1V9ruUXkH6A1tb5zZKIWi6k/8XqffgJvdSQKYmkBYVI5R3r07+T
+	 //w2I8OTW17v50yOyOr2sjZQ5kKcE+hO32iIIr+ys6K7PQpqpINfZWCbGaUekf3JBfNl7
+	 rH66dlrjyoqGDVeonGV8+v55l9m3Sk74V14cri6CYO/mRgVgfkk0WBoOPmsa10GfI8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797858129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858454;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=PM0eomboFuWuTD7hTFIsBvQJalD70OK8/a8M563edpg=;
-	b=C1GShYMJhF8QGNKeto9LQSJ1pvFRfmyWnJnSsfa/m3wTl/KIUMlpBg/5ixIt04oV7BJq
-	 1wiC8NmldZlrPOqUv31VEO9vPn9q9164Amka8GXOyL2wXVvFk9SQolOV0W8UUIZvLRPWT
-	 fQ1rmnsmcSkq91Pv9MFO+wEidCFlLJaAI+Qm/I5Dr7rfnJKaUTIgVpQSJh9ZZwA2bYdFc
-	 9jvfD94TRverTIGfcMP41m1L7NsYlSyDqSYrw3Gl5B7jb/qLjZhd+aNjk3qB3TT63MZ0Z
-	 RtPuwEsHASha0cBuAW6Sip9V/O4SKXN5JLYvksVDoc7g3HYtsywpx27XY2+ODG2xYew==
+	bh=P5y1X61qEaus78H+XV8ksDPiYJbySvM4aP7vaCnDAME=;
+	b=GamW9Uoyr2JzAEh0SCAo/FwbcKcpObsxnguhMSwskbs/TEv0BQzqDQYCl9eIIGPl0QAo
+	 DtS5TpLgaa2f7tbGNgsZ6Sp9NwfmrbcvGx4ecA32oh8QVaTaCw8+BUMIHm+EAyCHnM2vq
+	 n0oVmyVOggKyDh3S/QRNzpo3cEJmYdpQF3OIE/iVoSM81xvG1PRArF6TNpzaZU88CCmBL
+	 Frsf9R3XMBmVQaWOPJlNDiNcwdmwXziK0TXYhRh5EWCe195KY5pvqGJcS9X+XBpLgrbF+
+	 DdoayYbEKl0jFB68EMbeA6dEDrBjdDsvUdLXzRojJLNZjxbqsBacrRLIJ5xaGldDo1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LZrUWyCd;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=OVZOxEw6;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27539606A333;
-	Mon, 21 Dec 2026 13:02:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27539606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77C08606A31A;
+	Mon, 21 Dec 2026 13:07:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77C08606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LZrUWyCd
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=OVZOxEw6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797858127;
-	bh=i0Ym/w043z3N8KCARRt6CMUJhbpUUGZybi6BtmUcMVk=;
+	s=mail; t=1797858450;
+	bh=dird9li3MLAARnyPwvLA06lUlN1dZ70gK5VX+fi6fI8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=LZrUWyCdB3lyTCcDMWTQXkA8JWfMAm8uJk5OJAl8ihx3UMd7G2D3vUI+ez2m+MlPr
-	 G1offUE4x3JafBM/ryWi4nDGKR2I8uEVqrMVfZJxzeLRnWuMGVcpOSDwrwY9YIH+K4
-	 /XQ6N0NBZz+smJKwnLWXWtrWRcicGA3csL7NmT/wdhEJtZVVFW/1iMqYRePYl8BA84
-	 FHBxadL4g5G6vkp2IoBDXnNNwsCRqN2JPIO6Pyn0JVnog1Gw6doF0GrrMJtYlnJ8l5
-	 S32q7hUuZ9AZLPRZc68pSubxx6z0TFQr/LsUyeZLBEjEYrZ87NGrpxs0f2qybW8knv
-	 3rsBb0kZo6j7A==
+	b=OVZOxEw64zVgNj4n2+dlATJXXBGmy8dYvfDd9T2cFmMYQQm3/GIMaHxns+q7M+ka4
+	 FipzCCy7XFt3ALG6h837+n1TKpdzz/Vh3VEE5+l+1f+9MiaPyuVRz0qbwkEFf87HdS
+	 oLE5O6sfUdC9LIS30LzWjnwdgsJPqD6nmJaXW/slJ6ozQ5vmIpxBCY1NjG3k7xs25K
+	 i1KV+3QEdvhFBLPclGtUnpyqEkAbfDrThVWuLaFMlgW4KeFlF8NWofzDKaGdUBVKss
+	 DOuEw29T8kIlu9ShFc1DqATHlC45qwhsm3qWi2ENg4hZxs19MRjYSgJPfBTLpfXhwg
+	 4LVBkH96MFA3g==
 Received: from [100.64.1.21] (unknown [100.64.1.21])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 081A717E0E33;
-	Mon, 21 Dec 2026 14:02:07 +0100 (CET)
-Message-ID: <7039ba5e-7021-46a1-8546-5ab207a02fd8@collabora.com>
-Date: Mon, 21 Dec 2026 14:02:06 +0100
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 88B0417E0E33;
+	Mon, 21 Dec 2026 14:07:29 +0100 (CET)
+Message-ID: <fa71e674-ba3b-439e-999c-87681b830968@collabora.com>
+Date: Mon, 21 Dec 2026 14:07:29 +0100
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -62,7 +62,7 @@ List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6/8] watchdog: mediatek: add mt6768
+Subject: Re: [PATCH 0/8] arm64: mediatek: initial support for mt6768
 To: Roman Vivchar <rva333@protonmail.com>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
@@ -77,33 +77,58 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
  linux-serial@vger.kernel.org, linux-watchdog@vger.kernel.org
 References: <20261126-6768-init-v1-0-abc364a2447e@protonmail.com>
- <20261126-6768-init-v1-6-abc364a2447e@protonmail.com>
- <c7fb410c-06b7-434f-8823-ff429f0d080d@collabora.com>
- <NMotS2Ysd0W5xktPFfXfoy-qWZpyv562Xr3y8NJ4K_nSolPFA_Z8t_pXi7_SeYKjo1O-B1m1VIVoORVeXePG4la6nD_Y-zYRXjJMYwuIzmg=@protonmail.com>
+ <af676d90-23cb-4df4-a02f-0679aedb02ec@collabora.com>
+ <cYCBxSlTrFfWzcZbGL7udkazT7XVAFfrM9xsBODQtOCEVYrRZGiiw0JD3xyFZUITQv3HQaYD9E4NjdkUaioJzF6rWm-Rxm47x_pCaaNGcy4=@protonmail.com>
 From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 Content-Language: en-US
-In-Reply-To: <NMotS2Ysd0W5xktPFfXfoy-qWZpyv562Xr3y8NJ4K_nSolPFA_Z8t_pXi7_SeYKjo1O-B1m1VIVoORVeXePG4la6nD_Y-zYRXjJMYwuIzmg=@protonmail.com>
+In-Reply-To: <cYCBxSlTrFfWzcZbGL7udkazT7XVAFfrM9xsBODQtOCEVYrRZGiiw0JD3xyFZUITQv3HQaYD9E4NjdkUaioJzF6rWm-Rxm47x_pCaaNGcy4=@protonmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/21/26 13:27, Roman Vivchar wrote:
-> On Monday, December 21st, 2026 at 2:11 PM, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com> wrote:
+On 12/21/26 13:24, Roman Vivchar wrote:
+> On Monday, December 21st, 2026 at 2:12 PM, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com> wrote:
 > 
 >> On 11/26/26 13:39, Roman Vivchar via B4 Relay wrote:
->>> From: Roman Vivchar <rva333@protonmail.com>
+>>> This series adds basic support for the MediaTek mt6768 SoC and Xiaomi
+>>> Redmi Note 9 smartphone (codenamed "merlin").
 >>>
->>> Add support for mt6768 watchdog, which provides 12 software resets.
+>>> The mt6768 is a 64-bit SoC featuring six Cortex-A55 and two Cortex-A75
+>>> cores, typically paired with LPDDR4X memory and found in low to mid range
+>>> phones.
 >>>
->>> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+>>> This series requires custom TF-A and U-Boot forks, because the device
+>>> shipped with broken PSCI implementation and bootloader that pollutes dtb.
+>>> TF-A: https://github.com/mt6768-mainline/arm-trusted-firmware
+>>> U-Boot: https://github.com/mt6768-mainline/u-boot
 >>
->> This commit and the watchdog bindings should go in a separate series.
->> Please split.
+>> Define broken?
+>>
+>> Is it as broken as literally all MediaTek SoCs from that era?
 > 
-> This commit depends on watchdog bindings. It already got applied in
-> Guenter's tree, so if v2 is needed I will drop it.
+> No, mt6768 is a bit better, because we have SMP working. However,
+> even on 6.6 vendor TF-A cpuidle would cause RCU stalls, and hotplug
+> requires invoking SiP to properly power down the core. DVFSRC init SiP
+> call doesn't exist on 4.14 TF-A.
 > 
-> Best regards,
-> Roman
+> This said, I would prefer to not rely on stock bootloader. The older
+> SoC (and device) the worse firmware it has.
+> 
+>> There must be a way to get this booted with the stock bootloader... perhaps
+>> remove the PSCI support from the DT for now, so that you can upstream it at
+>> least with basic serial?
+> 
+> I really don't want to go with stock bootloader because
+> 1. it's not possible to boot without having SCP and chosen nodes
+> 2. it needs device-specific dtbo with nonsense which shouldn't exist in
+> upstream
+> 3. it injects root=/dev/ram after boot image cmdline, so booting from
+> eMMC without initramfs is not possible.
+> 4. device name gets replaced with generic mediatek,MT6768
+> 
+I see. That's really the usual brokenness.
 
+I guess that you're *also* upstreaming the TF-A and U-Boot support then to the
+respective projects?
 
-Ah I missed that mail. This is good then - you can ignore my comment :-)
+Cheers,
+Angelo
