@@ -1,64 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797904350;
-	b=zxA7g+edwADQWPoLCxlzgVIwVlndaIudkMSLC2SuyF8cA22DrXfE8XW6pRgkDOwJ8pGP
-	 FVhGp9w9r4yol5PkhdjQv/SDVhDrDcZGoA1XEi6K4nuVTQy6zF0SgVBb8GUOQjNQq7fsX
-	 W97eloCtGMa06DmDae7QCZkd4Wnc9DjpJaEi0OtdQwlULFkZ457vEpMFB3QTz/ZwEKxSA
-	 djaJRAYDnP6V3Qd1PehhiYxdrKQPZJD3yElPvYbuT2qh7Q8piRSAMR9YUPFLVBkl2PWev
-	 ceEf3EbInM7ytJnzQ3Frk4y0YtIx3b7U1lC1Gxz2hl/xlD/rdnDkHw5IH1uVrZ2IyxA==
+	t=1797934857;
+	b=kiYSWQRr4o4pZmErBlvTXwqzsXLgES66IEQNiDUs71C5QdT+tsX2eSwIIlt/IgKWBDr/
+	 QHg77gwwfQ07x5eVtlb1vZ1N1puPb/Drc9MzNotzK/+alzWk1x3rMjy7oUh41KzoxSsTe
+	 hM6+sErHJNwwwE14vmsX3XTMneXBFo6Vf0NNeju+Qk3L50cXTGF2YlVHk2KlB9TNFmSyj
+	 11hzpaPN8hF0uceu37vaS7esE7Q3+DoPOb68U/0tyag6wkswVNzZ9Fvv8QLrinG1LsDKS
+	 m3OEfhNuN/a0xaRSx9U4BBgvrASTPnCB2OGlCl9lGApqoBfrQyE+eZSn9xN5hlw2zWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904350;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=MD87XWVVyt3An/Yu6omv1rPeKLB2RJyyfHOI4Rp/28Y=;
-	b=OUogbCgjSykATzVqZn0ZT2rjQeBak1H2v6Gb3GMyVyMHiwEwyss7aPhW6IHGH9tCsAL0
-	 osFeE+bunsPX0PcdB+ExTzHHGmKFoIP2LM5azI3I6Y1uyZ1MrvPsfzPReUT9jtZvElfsd
-	 M5hdyMtKS7mmGwT5MYqjKawt2NUfqQdBgvuSceKPMdm3GGHG+/eV0985stAA1cjsXr2X9
-	 duXilmxJm5k+JYj2M1ipB4LPRBQVUfrSg6aPvkB514qwbvylSx0yPF1rkpuQvOF/FFkP3
-	 pztr8rTZuCfyHMr1BQacHdysMDl7K5mFRL68URoUHXhMFEdmZdG3EgZRYGybRJJ2uBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934857;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=l/sbcwMrg8nAzcAKI+VENYHOz52dOCwOIJEZ4y2eZpI=;
+	b=DJPnzIVEgA9qYuXArvlCq4ypNv1DmT8Cx13agu7I5c6ajAS8e7q/qI0h4wMLEv18NYVa
+	 4RD5FOrdVd9I9QN3YDra2s4usUbGUECOPxnVWK9AMeBah2MqTY8biAPCAh90rJ319ln0r
+	 N886U5BLvc2ShWUvmSK98QwB8aprpqPOcAjD33JdxaGPkcoCY/K7dWcktKR/g7Bb4fNbS
+	 e/sfabzuems6i0iSzQPmRQunFI0WFkFDvOnZZuaYeqf4dRgKXofZjz7vLCAhYvIZ+PEm7
+	 3gv7qRi/C4VqM6mm3ox37uH+ETisdD9lbkPdVg8dF+NHpEUlUVMfKMYzKUrJIzF7iTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OXWi7/ys";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC7D606A333;
-	Tue, 22 Dec 2026 01:52:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXWi7/ys
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A73B1F000DA;
-	Tue, 22 Dec 2026 01:52:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797904350;
-	bh=MD87XWVVyt3An/Yu6omv1rPeKLB2RJyyfHOI4Rp/28Y=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=OXWi7/ysu56BqWZF8qA5iQNba+h0vUmYs/B8obAOW4e/RoOG8sHXSRH6qWotK8kWV
-	 97gwE10TbuWYBWD6K8mCB6D9SbMFnh2wHI+yo3l5ZaRl+4XHRwy8hodWDzO0kJewKG
-	 5WbZwps67pGY3nEApEXjlVzL1WZ+n5QAmvuwJpbViSIQ4fCUSXvRxzTeDr601ai5eS
-	 Sb/TyfCQmiVTCGm8uC8zLym7XDKXNiOqG8MpuVs9cjpLcv/gCJCCfgD28R+52HAYAf
-	 QgLjxwt6a+DD0McZXzJiZ1xOUtIuzzE6fbYPFMMslMjSlNFFqdAz9UOxRKBiBHT3GP
-	 07IFxTaQG2TyQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32AEC3808236;
-	Tue, 22 Dec 2026 01:52:30 +0000 (UTC)
-Subject: Re: [GIT PULL] watchdog updates for v7.5-rc1
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261219004015.4016037-1-linux@roeck-us.net>
-References: <20261219004015.4016037-1-linux@roeck-us.net>
-X-PR-Tracked-List-Id: <linux-watchdog.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261219004015.4016037-1-linux@roeck-us.net>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git watchdog-for-v7.5-rc1
-X-PR-Tracked-Commit-Id: 679a863b3e2f20e25e510d628fc27b610d618517
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 1aa643d05f86199a67b924b9b8dc6c2ba331ff18
-Message-Id: <179790434877.532978.2189991420001779875.pr-tracker-bot@kernel.org>
-Date: Tue, 22 Dec 2026 01:52:28 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D006606A337;
+	Tue, 22 Dec 2026 10:20:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D006606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xfvH7-000000005LP-3tTd;
+	Tue, 22 Dec 2026 10:20:52 +0000
+Date: Tue, 22 Dec 2026 10:20:46 +0000
+From: Daniel Golle <daniel@makrotopia.org>
 To: Guenter Roeck <linux@roeck-us.net>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: Yang Siyuan <hsyysy@163.com>, Wim Van Sebroeck <wim@linux-watchdog.org>,
+	linux-watchdog@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] watchdog: sunxi_wdt: stop the watchdog across system
+ suspend
+Message-ID: <179793472232.162685.10946289177337190571@makrotopia.org>
+References: <ece4aa08-fb86-4f76-b4b8-a9351a71df14@roeck-us.net>
+ <20261118005048.385059-1-hsyysy@163.com>
+ <164e54ff-8a1f-4841-92eb-7fe1b7815a64@roeck-us.net>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -67,16 +56,16 @@ List-Subscribe: <mailto:linux-watchdog+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <164e54ff-8a1f-4841-92eb-7fe1b7815a64@roeck-us.net>
 
-The pull request you sent on Fri, 18 Dec 2026 16:40:13 -0800:
+On Tue, Nov 17, 2026 at 08:24:27PM -0800, Guenter Roeck wrote:
+> Applied.
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git watchdog-for-v7.5-rc1
+Could this be marked for stable?
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/1aa643d05f86199a67b924b9b8dc6c2ba331ff18
-
-Thank you!
-
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Any s2idle suspend longer than the 16s timeout ends in a watchdog
+reset on effected platforms; with this patch on 6.18.y, suspends
+survive normally, and it applies cleanly to 6.18.y and 6.12.y.
