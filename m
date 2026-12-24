@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109665;
-	b=fqYTUNdvwrT5RmKiJJuF5+Ts6KzcimOkDaVqAy17S5g1q+lw4i3TnGQCjQC/Ou8mNBMc
-	 gyQnUnv4TbDpGXWdAnhP9FD74r+s2VxbUi2gtm7kY9KImDj1bfeHijLz7d6LkT3wwA9/R
-	 bCfCZEyojZ7W/Qhnj+gI43fu/E17JyDIPotrseUQcjbP+SsBaQTJ2N6ib+PF/IvwB/hNr
-	 VMVZfGr0hQPsecM1KaghGWTX8DDnFOY2oKHO7YI9LIxUDMFEBs8BL08mPziqpdbdeMI8k
-	 jxtA50c9gE4yS0XEaD+eakiQWtoUXjtfUbxde7GLNi5I/3MOPYYL2A31pKeh3q/OeGA==
+	t=1798109691;
+	b=IK1IllDEL0esaU1jRa+c23JqTpsEVkCTmJUXv4DXxuYi+ykyiBTMmpNJgKVPgFYXUJ6p
+	 UuU7IFQHxSem07SmcE5MXHg2l98JrlGNDBbfiH/MCTBG4dfxwwU3EAMDKQDGabbFJ7zgB
+	 mAZUJ+gzUY6QO5bZohYnCLUsA5UjxO7B89P7rOtLT/7ia0YAfc887WRJf04Iln7ykqzu/
+	 6GnnWKDUkBKXXGMjPP3EzB8OLUOjuBary/gse9RcreLki8zrjGETFeR4iZFf9KA1Yxw/1
+	 LKbKkmqwUvPtYrETCveSuGfBJzBcK+fQ9NSaQtpl/IaVteUZ6IwGgUCeNk7FuCg5cBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109691;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jiXuY3ay8XIw8kl5cZGdJuc/VpL5nnOvqvTDYYuDYoU=;
-	b=wTne3Xs+enErN5rr4PiP5kD2zC5AO4oZvDvzOG5eH2db2sjsoq2WFk9NX014XMPo/soN
-	 gTPTA7gQTMDINR1yV3ZneZFau/4sHC8yfs+gUPA76rTorZNVR1ramtdzu0WoczfZJ4ixN
-	 qY+RX5zrPeLuutK3hjRaDnRRy1iuIYzaoLutne63vBQCXwDYY8OclcY0kNIddYkObhg6H
-	 4F3Flpc0vUG2AMsA5XJYgrRDOz99A21atEt+W2YbpZ1HDX1iMrl9MgtcGgDvvKi7QIwoL
-	 V3kOYRQh+b8WGubAllmEVGWIL3pOfhBMo8QipUx6OjI/W7xdFKucw46lARhQ03lhNLw==
+	bh=MYqWWfMvW3I4G67bphLh2LxOuHIVvmNg5WnLCjOS0FE=;
+	b=r/PzZaYB4tWO+vLs5ir1PK3FlJK5nU9foRZJJvUCmcLcFJ7TwyhnRUC/oDyphZPLons6
+	 i2MIAFj0DUtu5s6ax53eGhWwYTzGGeNSlOjLeKZj+h3aqTW8Qen/ke2YcwkUS0verAJ5v
+	 8ZhNeUxV64Ad4P7OM0XUgEdqo3+pQM4DYLmk32HtCUcB5hV+CUMTScWT/HL7CTT3i0tpi
+	 J42fjyHZHcXBU3YGAyg+KiwWbXTJmV1oFRpdsos1t48k52tDwvfs2eC+oeJjPeV0BXk/3
+	 zpHlZn3pQSPNfjs6QL5Ja5B0ost219NTm7DrW+RAHsbJ/DIs4UEuKFIaQiEeSIsnMdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gzh8VUI0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQdQZCgg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE34606A31A;
-	Thu, 24 Dec 2026 10:54:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B432B606A33F;
+	Thu, 24 Dec 2026 10:54:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gzh8VUI0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2760F1F000D9;
-	Thu, 24 Dec 2026 10:54:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQdQZCgg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C0D61F000DB;
+	Thu, 24 Dec 2026 10:54:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109665;
-	bh=jiXuY3ay8XIw8kl5cZGdJuc/VpL5nnOvqvTDYYuDYoU=;
+	s=k20260515; t=1798109691;
+	bh=MYqWWfMvW3I4G67bphLh2LxOuHIVvmNg5WnLCjOS0FE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Gzh8VUI0nOQK16lPe2f+XOFP7r8oqyag7Ito0wMcxnz69/HlHri8fNy9u/Jp3RiUf
-	 QvSLONzuncKGfB/kg4CMlN0DHF+KxrVDoiuG2y4eWnTdLwAVcwZAJVpOu2XP+MkAcU
-	 omdFktV/oYQlNvu6Qvj5xxzDc/IQTzpvHAiOEum8KDnBGvEaEex2oSjYZ8jrwRyy+H
-	 syGDPjgLPthdneKzmu0WEHAp99N7+n5gemcwHxJegeIbvpuxIORC/JAkjQfhmVxebF
-	 oHvx6nlBda76+oFGU+0A5VMzhPW6kJaGxwFrwDVHec9WkXzrvaX0wANCuC5QL5n2jC
-	 Xq+wPhol30Z/A==
-Date: Thu, 24 Dec 2026 11:54:21 +0100
+	b=KQdQZCggbgCHqLj9P/qOhIlulLtXK4xBt7YOUtMNm5IMgEA34cvOk9WO+PJc5Aklz
+	 3/00Ef2h/8Y16taVgc4YJLL3e6RVLbEyZ9Oj8ZVzT/yMYgIbkRJTuu0SdvQ5sNKMMw
+	 4inJzCwfGmZ1GBMOIf0YchO6nvj9Cmi2pGgRINpAl22pWG1oIxB9cIOFnvQXlplZlK
+	 7jZM4o4kaVPmrZjsrVfayIXlafyuLgVV6VDRND+iIDANfEY0EGTGtTNg+GzaTKXa3Z
+	 P4sXn8V1M/OBIu0NkHfFl6nl5F24DT7yoj0CkkFXfSuVoIxW8iNm/pY6H+7+GRCJOF
+	 nW9uPeLT6Jwwg==
+Date: Thu, 24 Dec 2026 11:54:48 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Akari Tsuyukusa <akkun11.open@gmail.com>
 Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, 
@@ -53,11 +53,11 @@ Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
 	"open list:ARM/Mediatek SoC support" <linux-kernel@vger.kernel.org>, 
 	"moderated list:ARM/Mediatek SoC support" <linux-arm-kernel@lists.infradead.org>, 
 	"moderated list:ARM/Mediatek SoC support" <linux-mediatek@lists.infradead.org>
-Subject: Re: [PATCH 1/2] dt-bindings: watchdog: mediatek,mtk-wdt: Fix MT7629
- compatible
-Message-ID: <20261224-striped-futuristic-ocelot-cfb620@quoll>
+Subject: Re: [PATCH 2/2] arm: dts: mediatek: mt7629: Drop MT6589 wdt fallback
+ and add reset-cells
+Message-ID: <20261224-gentle-gaur-of-science-e3fac1@quoll>
 References: <20261223095529.953352-1-akkun11.open@gmail.com>
- <20261223095529.953352-2-akkun11.open@gmail.com>
+ <20261223095529.953352-3-akkun11.open@gmail.com>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -69,17 +69,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261223095529.953352-2-akkun11.open@gmail.com>
+In-Reply-To: <20261223095529.953352-3-akkun11.open@gmail.com>
 
-On Wed, Dec 23, 2026 at 06:55:28PM +0900, Akari Tsuyukusa wrote:
-> Since MT7629's TOPRGU reset layout is not compatible with that of
-> MT6589, so commit f20038554558 ("watchdog: mediatek: add MT7629 reset
-> controller support") added dedicated reset support for MT7629.
-> As a result, `mediatek,mt7629-wdt` is no longer compatible with
-> `mediatek,mt6589-wdt`.
+On Wed, Dec 23, 2026 at 06:55:29PM +0900, Akari Tsuyukusa wrote:
+> MT7629's TOPRGU reset configuration does not match that of MT6589.
 
-This is so not true... at least according to above commit, which clearly
-states they are compatible.
+Does not seem to be true according to
+f200385545586f8a5979af3ea73d6900af7943f4 commit.
 
 Best regards,
 Krzysztof
