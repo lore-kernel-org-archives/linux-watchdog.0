@@ -1,75 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031196;
-	b=c8iCCy6FCnLHOAhGXvNjNf/NnVmix3XFixzbOwb8JRRARP2Atk7slcUzWhwpk1VBkcqP
-	 5iYfsODLHquw7vxixUIfuqsetzjAQmi1ebRIZqD4zXhONB3BTnbO3FqiM7w9nEVHzzqOi
-	 zGGCBcupv3aPxTyGal58rikr7UC09O4NNGa4qugjGQVCa2iugU54syU0s31EPmW/5fqu4
-	 0tqngwlaBxhMU3gKj+35YAyBKT4O4wWM6pfSJ8JaCBL8ZY1GKnkXSbznCiJdDWdHqPeIY
-	 yCL5N2gZ3ECHrOdhhgeSE4rwrCHZnVQZhdgnMVwNEDJx+VxOYvTJJObk/nkPb2lvO+w==
+	t=1798109521;
+	b=SLrMkLf1TUmzT62NZgZgjPQy7x9bqGLslAetSsAHSgmRO311WzfgvauVFxcPNX8Tg5r7
+	 fY1Ln1epr7t8a/PISU5pyn1iTMkOVjtCErpViNwbUZCX/6Vt6rJF+XBuC2GxZwTGzLkNC
+	 GM9HYGQC8BT65lMnbS5n9Ft92/qaaPTr4IoN7HTE5UdpL/lRnaviAjIZAxthDKarRyBP6
+	 +HMRMRGTjAtXOdPWy+/Tgwi+HlYdG7EKezkIkLo1imzGxZtJ5LsqVz3+qNAls5EJDEtFR
+	 moabAMiXCh5niDOZ7UcGZEMCckDnYM6Di+7KgELRFZ6TkZmj62xpp4t8eD5hiA0DnCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031196;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
-	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=TH31jAh+3/yEzXMv3q5Mk3kLI6tHDxBMtM2tJv9bRIc=;
-	b=FwW2Xs3WPYIniSyaPyEA9wihC8tZNHbES2mvIeW/t5RNJK9kDlw3uCwBVQQ4AoRvCeQY
-	 uepX7+1HtHE0arqGDciU5BNXWgGHVLd0TZldEhckujq8wXHA3xxnay9NmVO6JMBqPur6j
-	 9m62KPWVEVZp3S5qGAXR/nc1SVJO1i/gMZb6N6LzaFDHhHIJIaGx0UytINjXOSKOCiG00
-	 rOMM/87xq1oGE+Of2HxW9PRCixNcJ8cJ/qewIGHQayPlDWmrVrTtbKFp8NTmAuVSQjc6y
-	 fa6MhTsn3kEaquNeSVV3P3SzZocXXULDGPTFc7zFKgEbxZUn4WblIQG9siYFIiD1ayw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109521;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9reJyBvkpVfz/n7M6B0EZWnddnm4VtmWzW04cze+quY=;
+	b=PMAvGEojdlJnvUWwu8/qUcWorkvL1Pv7/yAYgC/OO0NFtoQ5svXWv+aZudU/Ct6q52pk
+	 Q9txjfWDwfRvhX34aj+A2MbyZmNdC3bEH4Ga14xCDKMrcZYFrmbv2AoYK+PNS7Tw+ZjtA
+	 nF7VZbkJzSLBxgHs7sBNJuJ6aMsThToRd7aFhWPabErWrkeb4gJnioLJpxObu/wLCtWEg
+	 AKSNEVtPb9+P8atTERjngJbM+FWrRdjXZnN/SV6uVpaeaRJHFwIxR5O/yemROntn2zRDP
+	 MYUAeP3WyHdskDgUgWWw0VE4eAX9cmX6bdmc6o8xUGKiIXE5zak93ggtjvtM/LZ3kFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvZEPdEp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=by0hiqrV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03AFC606A33E;
-	Wed, 23 Dec 2026 13:06:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 909D0606A327;
+	Thu, 24 Dec 2026 10:52:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvZEPdEp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F5CC1F00AC4;
-	Wed, 23 Dec 2026 13:06:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=by0hiqrV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 782EA1F000DC;
+	Thu, 24 Dec 2026 10:52:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798031195;
-	bh=TH31jAh+3/yEzXMv3q5Mk3kLI6tHDxBMtM2tJv9bRIc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=OvZEPdEpLLIieCQ8kmn5XVAhF2DLPGTvWPqCR31krOBXl0xyADgVu3tjzA6ijyE09
-	 YYD1TC+/kU51upte3cQTjsxmMAPvpTv81iNgZydyijGrcvjEFyXaMakxCL7VX2Wke0
-	 D93GA/kQo2pyDAY00WVxteU6f807+eIN34IKQNsDscP8FCE8fkqNSK+At/sA6DCuv4
-	 4HbU+YmI4G/0q/LKJoi1w3VY65ZXJDoYjdCgWSzlAl3AT5CRjcRXCciH6eViJi3czP
-	 VHxdDqO03gKNg+ZkDBGgakRbI3k8caz8rek3dbd1kiHUWB3ZoN8Wl5E1BSqGsJcqiL
-	 vFkhSUYAfPN5Q==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xgM37-0000000EvIk-18oQ;
-	Wed, 23 Dec 2026 13:06:33 +0000
-Date: Wed, 23 Dec 2026 13:08:28 +0000
-Message-ID: <87wlp0m9f7.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Mayank Rungta <mrungta@google.com>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Douglas Anderson <dianders@chromium.org>
-Subject: Re: [PATCH v5 1/5] irqchip/gic-v3: Make NMI EOI safe against concurrent affinity updates
-In-Reply-To: <CABz7rdDUE1GXB3BhH44VuZwSC_RGBPOC=-u75hjJYj_yMyYN2g@mail.gmail.com>
-References: <20261216182337.2106581-1-mrungta@google.com>
-	<20261216182337.2106581-2-mrungta@google.com>
-	<86zeu4tfge.wl-maz@kernel.org>
-	<CABz7rdDUE1GXB3BhH44VuZwSC_RGBPOC=-u75hjJYj_yMyYN2g@mail.gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1798109521;
+	bh=9reJyBvkpVfz/n7M6B0EZWnddnm4VtmWzW04cze+quY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=by0hiqrVjzXPtXVCfDgrcl24FKknDq6FWtl6CrwKKo2ZD5Zbel3sICggodX4AtvsE
+	 rKZqAD9zhfuPHdabcSj/PwTTr7phlrGwnHZc2mNdUicyY12JKI7EVZqV1AEUcLS0O4
+	 wuCn76fM1kbKHw8JoHQSnCmYwLz/ON7iVp6CuArADi9E/cR32bJM+EPh5+CpWtQz8h
+	 G0YKOGh7simAVARHq1Xm6t4FQa3mw4AlJf5/EayLpcAc6TAKeuhqkYO248X5/yp0KC
+	 BL74tK832iiu3+Gz1NXAET7m3cmOtkiJ3TX31TEzMjkJrma6NsHq61C28v1DRihNZ5
+	 vYLSK17krtj2g==
+Date: Thu, 24 Dec 2026 11:51:58 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Akari Tsuyukusa <akkun11.open@gmail.com>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, 
+	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Ryder Lee <ryder.lee@mediatek.com>, 
+	Chuanhong Guo <gch981213@gmail.com>, 
+	"open list:WATCHDOG DEVICE DRIVERS" <linux-watchdog@vger.kernel.org>, 
+	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>, 
+	"open list:ARM/Mediatek SoC support" <linux-kernel@vger.kernel.org>, 
+	"moderated list:ARM/Mediatek SoC support" <linux-arm-kernel@lists.infradead.org>, 
+	"moderated list:ARM/Mediatek SoC support" <linux-mediatek@lists.infradead.org>
+Subject: Re: [PATCH 1/2] dt-bindings: watchdog: mediatek,mtk-wdt: Fix MT7629
+ compatible
+Message-ID: <20261224-certain-parrot-of-courage-aa7eef@quoll>
+References: <20261223095529.953352-1-akkun11.open@gmail.com>
+ <20261223095529.953352-2-akkun11.open@gmail.com>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -78,54 +66,22 @@ List-Subscribe: <mailto:linux-watchdog+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: mrungta@google.com, tglx@kernel.org, radu@rendec.net, wim@linux-watchdog.org, linux@roeck-us.net, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-watchdog@vger.kernel.org, konrad.dybcio@oss.qualcomm.com, dianders@chromium.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261223095529.953352-2-akkun11.open@gmail.com>
 
-On Mon, 21 Dec 2026 20:58:40 +0000,
-Mayank Rungta <mrungta@google.com> wrote:
->=20
-> On Thu, Dec 17, 2026 at 1:38=E2=80=AFAM Marc Zyngier <maz@kernel.org> wro=
-te:
-> > [...]
-> > > @@ -688,10 +692,12 @@ static void gic_eoi_irq(struct irq_data *d)
-> > >  static void gic_eoimode1_eoi_irq(struct irq_data *d)
-> > >  {
-> > >       /*
-> > > -      * No need to deactivate an LPI, or an interrupt that
-> > > -      * is getting forwarded to a vcpu.
-> > > +      * No need to deactivate an LPI, or an interrupt that is getting
-> > > +      * forwarded to a vcpu. Use data_race() because handle_fasteoi_=
-nmi()
-> > > +      * runs EOI without desc->lock while sibling state bits may upd=
-ate
-> > > +      * concurrently (e.g. during affinity migration).
-> > >        */
-> > > -     if (irqd_to_hwirq(d) >=3D 8192 || irqd_is_forwarded_to_vcpu(d))
-> > > +     if (irqd_to_hwirq(d) >=3D 8192 || data_race(irqd_is_forwarded_t=
-o_vcpu(d)))
-> > >               return;
-> >
-> > As I said above, I don't think this belongs here. Either the helpers
-> > are always safe and the annotation belongs to the helper, or this
-> > isn't safe at all.
-> >
->=20
-> Understood. I will drop the data_race() annotations from irq-gic-v3.c
-> and leave gic_eoimode1_eoi_irq() untouched. I'll defer to Thomas on
-> whether the helper in include/linux/irq.h should be annotated.
+On Wed, Dec 23, 2026 at 06:55:28PM +0900, Akari Tsuyukusa wrote:
+> Since MT7629's TOPRGU reset layout is not compatible with that of
+> MT6589, so commit f20038554558 ("watchdog: mediatek: add MT7629 reset
+> controller support") added dedicated reset support for MT7629.
+> As a result, `mediatek,mt7629-wdt` is no longer compatible with
+> `mediatek,mt6589-wdt`.
 
-More importantly, is accessing any of the irqd bits safe when no lock
-is taken? This is the question you need to ask yourself. My take is
-that it isn't, but you should be able to solve the problem in a
-different way: should an NMI be forwarded to a vcpu? Probably not.
-
-	M.
+There is some mess around this, multiple conflicting patches from more
+than one person.
 
 
---=20
-Jazz isn't dead. It just smells funny.
+Best regards,
+Krzysztof
+
