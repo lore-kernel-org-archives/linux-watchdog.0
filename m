@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798296633;
-	b=4AzItN7b562SFYMDT4anrHL5ATsyd74y10faAa1o3k4S6gO9IRN57wWFh9TdoprglA3r
-	 w5PLhqN8B+MpX9/KarB9ZI2+4FPr2hnvBK13uRJFEaPxQ1qyYrOs5wX1R9NMe8PuDuJ4h
-	 EejRy8XcR+GyUDaKqfi5IT9SPHGYWvZbvff/GUdDa4z21ForWMTzIkEnfl0KaUdW/HkN4
-	 E8wTqKwyybSQVf3I2uJldI9bHdKUrHDhqH0hPDVb8/J4bH+XFQE/vELL7+e97N5GdNE6R
-	 fzzQY8G2hQQVlz64bVzFNjPvMc7wKnUH6fmy21t2tjDBaj/4r7ZsOFFNMvjvVO0+GEg==
+	t=1798296646;
+	b=evZw6O+f5Xe3CCR/Ok/CgU5Q/beQRuD3l30GGk9Np4hgmIVV3h4dTYma1lS06rQlzF5R
+	 xBaKqj8UKndsrm6S8C1uAv53VfwbPO1BSGENWQLKELLb3ezPCCwA0LIMGNMFBqMWl1kZZ
+	 Xr+zfQAR3pVm3UcxojO6wl3OlsO4xQTOL3IN2QlRMn7P42E+JnlcfRMgWdh0jlog3qnRU
+	 4bgsJpm2LzNUFsRESXjHc/6DbwCaRsFWOeLXAqUYYpLrWBDZJBln3/aWDHKbisQ9c/1dw
+	 Gxs8UEj5jcsGLbDzKrrNn8p1eTC+nXnU/Kt6aT8tt4yASchD6skWiLSz5ijh/KHHAlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798296633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798296646;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Debian-User;
-	bh=dW1a/Di9xi3aX2EcS3ASG7TB8B4DZ7eM80Im+Dr9VII=;
-	b=48NVN7BFJF9rAqXR8MwjBmX7SAJhbFGhOYUxuTTpZJH59ZUFIqVLlQXn04SXd058LSrv
-	 E815zgmtEPi+voniLEWJnIaPHfGvdOxNE5ry7MgL95QN+2JcPeBzVrSHyvjCV0n4YAOrA
-	 e02vYc9vlfY7Wz1+d57vfv+3CyU40fpqq0dtssOh21qcOEiPIv0s1vInOLxDHOmCf+ofD
-	 yj356E5UHyvIsTxET4HppS59mdhPu4+V2IR77xQJXTB0MKCs6zCW/Jbk1vFS3p+1G4P4W
-	 TGoZRlQlsHyN7K3SYNGuDjr66XhVpHooByk6uZKpV1mwUDYe85K9xUCGUPCpFDdo4tA==
+	bh=EoGfr8vzbC0Ltjz5Sm27X+cqZogt4o4TcAtmWue5iVU=;
+	b=nKorSHi6u/1p9HMSITXP6oMEBzgs8i8uiureeiCdRfl6uuGsO7jYEqCuNA0hOnHMH59P
+	 TArhq+b1+n8njeDJLDKAnE9npQQJIr1gdZVD1KmckWZbCvieUr+GIh/Kj2jNP2SFNZqsQ
+	 Yvm+8Ew5ei1N4nNrSwffDH71yYzwn6T+Umpxca43EgZ7CQK+iy6iK1Gy7ayYmngnXeBOl
+	 gk4KjxOujRpQnj9bDXvzMebH1wKFK2OtsaF18lvC936/sn1hu/twhaGszMlqd9vkf2X67
+	 b3jfgFQbwe2vbo3U2A1Wgrzn74+zUxidvP6ESOBy4yiibwlnRQbuMHmjZ49akpKHFDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=debian.org;
 	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=qYIYvuq5;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=IKNnyFEo;
 	arc=none smtp.remote-ip=82.195.75.108
 Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ECBC606A31A;
-	Sat, 26 Dec 2026 14:50:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ECBC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93ABB606A31A;
+	Sat, 26 Dec 2026 14:50:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93ABB606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=qYIYvuq5
+	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=IKNnyFEo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
 	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
 	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
 	Content-Type:Content-ID:Content-Description;
-	bh=dW1a/Di9xi3aX2EcS3ASG7TB8B4DZ7eM80Im+Dr9VII=; b=qYIYvuq5G+bVZYBup50VqR220L
-	d3y5ugJwQYZLPXxSEloG85DSHhlYFWN+XTLSJdj7PgIdLAVHcgNv+7rZXYUYwZQsCyckEgl9L5T5f
-	JPIVI3M0JmHu4j7QNz5pRQWwBGz/iORXIqWWgw7yEXHDpSRWbVKbAAxyrZX0YUXICWIwB9bz5EaP4
-	HXgGepxd0xJ3Qaem+AzI/sYeftA4/ABNtCiJ19CooJKQHCtS5YNKYxxcUgcKiT0YYAutUeJ/UWsvK
-	rtI6FYurHrKGwG0IFPUC1xtiWxV8ZWeYY9crKKyOxFCDEDm1oMXp+KBmhhzdSYqZfQHqkqMkd2ZFf
-	Z+yOpzmA==;
+	bh=EoGfr8vzbC0Ltjz5Sm27X+cqZogt4o4TcAtmWue5iVU=; b=IKNnyFEoQLaq3vE/dfdaztpl3s
+	kw9BkWAFxJgZURCwoexYE9BWz769Be2MQ/HvNfaD/QvvBo5MbkQNeVPkH0ZPd1f35CE+D4yCenJ9z
+	0hxOGaV/J4kLB2belo7dgGioXcaNv/j57eOCAr/7TSOxx0iGKxMrIFHe8doT2QL8t7MeG+EANNFn/
+	WTy/j68aI0HGoXZsogKFA5ZTJhL90Bo08d+IpsdREeXm932EmKt92mEbQ0BPGtIFr0mD2FVC/svQ9
+	JqJZYOFu6OfDtWhYzMCqswEZDiLdic18LoJhevA6lE7iqxS3sIuwolxrEzSJe7m5F00DE5QCqjmhq
+	hFK8DhQg==;
 Received: from authenticated-user
 	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
 	(Exim 4.96)
 	(envelope-from <emfox@debian.org>)
-	id 1xhT6K-004jBa-2S;
-	Sat, 26 Dec 2026 14:50:28 +0000
+	id 1xhT6X-004jCE-38;
+	Sat, 26 Dec 2026 14:50:42 +0000
 From: Emfox Zhou <emfox@debian.org>
 To: Arnd Bergmann <arnd@arndb.de>,
 	Krzysztof Kozlowski <krzk@kernel.org>,
@@ -70,9 +70,9 @@ Cc: Drew Fustini <fustini@kernel.org>,
 	Guenter Roeck <linux@roeck-us.net>,
 	linux-watchdog@vger.kernel.org,
 	Conor Dooley <conor.dooley@microchip.com>
-Subject: [PATCH v4 1/5] dt-bindings: vendor-prefixes: add FFalcon Technology
-Date: Sat, 26 Dec 2026 22:50:00 +0800
-Message-ID: <20261226145004.5-2-emfox@debian.org>
+Subject: [PATCH v4 2/5] dt-bindings: arm: mstar: add the M7642 and the FFALCON
+Date: Sat, 26 Dec 2026 22:50:01 +0800
+Message-ID: <20261226145004.5-3-emfox@debian.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261226145004.5-1-emfox@debian.org>
 References: <20261226145004.5-1-emfox@debian.org>
@@ -88,27 +88,29 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Debian-User: emfox
 
-FFalcon Technology is the company behind the FFALCON televisions, which
-are sold as TCL FFALCON. TCL is its largest shareholder but it is a
-separate company, and the "tcl" prefix is already taken by Toby
-Churchill Ltd.
+The m7642 is a TV SoC that MediaTek markets as the MT9652. The 65S535D
+Pro is a 65 inch 4K television from FFALCON, the TCL FFALCON brand.
 
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Emfox Zhou <emfox@debian.org>
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ Documentation/devicetree/bindings/arm/mstar/mstar.yaml | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 5471a06f93f1..aad42b2e93f3 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -610,6 +610,8 @@ patternProperties:
-     description: Shenzhen Feixin Photoelectic Co., Ltd
-   "^feiyang,.*":
-     description: Shenzhen Fly Young Technology Co.,LTD.
-+  "^ffalcon,.*":
-+    description: FFalcon Technology
-   "^fii,.*":
-     description: Foxconn Industrial Internet
-   "^firefly,.*":
+diff --git a/Documentation/devicetree/bindings/arm/mstar/mstar.yaml b/Documentation/devicetree/bindings/arm/mstar/mstar.yaml
+index 937059fcc7b3..d9ec936ec66b 100644
+--- a/Documentation/devicetree/bindings/arm/mstar/mstar.yaml
++++ b/Documentation/devicetree/bindings/arm/mstar/mstar.yaml
+@@ -37,6 +37,12 @@ properties:
+               - thingyjp,breadbee # thingy.jp BreadBee
+           - const: mstar,infinity3
+ 
++      - description: m7642 boards (MediaTek MT9652)
++        items:
++          - enum:
++              - ffalcon,65s535d-pro # FFALCON 65S535D Pro
++          - const: mstar,m7642
++
+       - description: mercury5 boards
+         items:
+           - enum:
