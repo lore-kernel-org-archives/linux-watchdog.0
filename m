@@ -1,48 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798412732;
-	b=ZEJANxcj64pQM9zGZcxT+l5mWH4W2iWVUr6ulnJ6F/+2nqPt0/j+FeNmu7KJZCSCAVgn
-	 iQFO0zfMbnj5YbjpwUnH69wDzdYGlQ4SH/V5qtDGeWU17EPtnsEeQyloHJksKlPc9JWdt
-	 5QA7XVsL9Jb/dc8x9MSVONL/VY4BYnT5c4OFSsQOabsJfoFEpzzjVVY397dHvu94Cg5jJ
-	 zAIvvArBwsypwklL3bgxpvNYoByAmGQ/IvuuS6spxG1WCZrF2zjbKYBsYlRABH99P2IU3
-	 7uhWtofNveC9YMFhgIZCPlri6nf47oK8Rerps1O32Td4dW66YnfEoWOzZVkwQ+LtYBQ==
+	t=1798415155;
+	b=VgmgvTz3l/oLBr+W7vilNYDso6kNS86a867fjd2EAshoTiyXpbjK7UkikoiQtwGwarus
+	 yvZKw/KELAEoUJdqqstQJK8yUXnIFU7f4E0WMVGpF9Q2yNI9NHM5oUl01SJ0vElypRJPO
+	 Wpy7GeKf6cuJ/TgwX/gp4BK8Liw/R6Ts4NphWFCKCOnZ4/CG9mxQSs1Ly6/nJadN27DjA
+	 4rPQNrLofVOyypgH3qd63GCR6sEVbOtD8pJSIjCoFebYh902nDwwrfxgDFhAn2Ax1XnvW
+	 Hd0wlV3swhJXikYbhCORDcgkGKTIoWVlQ+Wtz9lJjAMTkn7XtoAf1OqzWstgxpAOmVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798412732;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=cUiOR5fcUNyZ+KAm9pcopgIAwqIre/M1U+2XRBsURHA=;
-	b=TtcaiqpHFpW6G5SZXQjFrHUoKEMIB+hoswuwNnDZRF3Q5cS7gIlhVsleAcyGFcNzD1kk
-	 WwVEk3hI62gewuYAjK55+Lcbnrj/4z8H5V5V8+ZdgpTHjjKi842FiuU3pt4sDb+erCeY9
-	 L0fx62/K1J+oawgeigONhVWc+VdHv5EaRcGkI3YdKHoEnXw4G8p1otbRsB8oYnbNEuBoV
-	 qMOJXqCER6Ez5YfgXpdVGNdRO851COpVqm322aKgvCcpQOLGW9g2Z+WpcHsDR3djttTud
-	 rCZ4bn8aldIsFxroo6MrNGpNrUt2vPm/OXfW8P5fXfl4UCEF9TJaRiHsGJ8s2oSxwmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798415155;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=5XANjql6hpz8rvao7aPhKNK0inNGaDnx40MjUcbk2p4=;
+	b=TmEGDpObN2FD+IrS2Pg1/SY15jLtc5feqtbBNU5hgHUNCw9tPiff6WXxsKy78GsOC2KJ
+	 exWnlXK5Lo1BoKZvDywBVz6NcZezjgyeRH/VL2WRAxEWFZbeBRXJKMUrPi9xhY4UhSk3d
+	 rsX1UnBneb4gtKgf4eFJG8TW/Mv8t0ZiPx00NqieAyZleM/xRoGXXFKVadKPM+Vra34Qo
+	 KEM9Nr+N7v5stYtFpFAwpajG/ouY2RUtZa8cpbHYVcRcNrwuSz+/rPFgzMGgldB4XrTbC
+	 f9slLK72dyWlcakV8F3/Xs/KchHBvnKRfrOPlJDFaSY1KqhlDsiFrfHYgTG5BLo40eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOsZwJJL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hWq3vKPG;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3A8606A337;
-	Sun, 27 Dec 2026 23:05:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E875606A33A
+	for <linux-watchdog@vger.kernel.org>; Sun, 27 Dec 2026 23:45:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E875606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOsZwJJL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 476EF1F000DB;
-	Sun, 27 Dec 2026 23:05:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798412732;
-	bh=cUiOR5fcUNyZ+KAm9pcopgIAwqIre/M1U+2XRBsURHA=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=AOsZwJJLmA3xaEdf6kCsPWsGhmfgOrH8ind3m2nfvhCF6CGSbywr2eY9I1SR0x61V
-	 ZToCXX6ZL+mAd1xvvK1S+BEq/o0kFjT8rJAjcPPDaRjszF7R7SgAcHO0HwPDTdNBBx
-	 RXRfZiSlovZlPrUeevejp7AtXaLDVYkZLBrwK8z0Q2bkfaKaXwTMd9gSPxhYlfgGvk
-	 yTEE/qbOxDfrL+hPDvbu9fxoOTPRygT0UXyio/wVHZARli5o+SqwJ6ndrEsz3KzxYh
-	 ELob5Gqd5+KVcE4rIp8Z+uXwZUEaiI5SFdLQB/evhAphlp32D9jcw75XOSKraIZaBA
-	 nOcSoyuXwmP2g==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 188144172D79;
-	Sun, 27 Dec 2026 23:05:30 +0000 (GMT)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hWq3vKPG
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4eff4679153so4083114f8f.2
+        for <linux-watchdog@vger.kernel.org>; Sun, 27 Dec 2026 15:45:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798415153; x=1799019953; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5XANjql6hpz8rvao7aPhKNK0inNGaDnx40MjUcbk2p4=;
+        b=hWq3vKPGaY4FCSR1Ls+7zTe7m1SHMCb4qKomSk9YypgVhU4K8L5WoCrDaFeZ8ZE646
+         ybuEu9Cc3icxKqwojvOp7XkKSx2+jourEqt4e7dPydRHTOqvLUbxKy06UwAhv3mjUUdh
+         JdvZhBYnssda6JfwNFDYENiVAkhGs95TtNML3bwLaoQ2R1vQRxHe+bBaNFdSXjM3/7Og
+         GEzdK6cYu3TIhq2o8aXO5FY0yWmwILl+YFxoNHfCpsFyRu9DZ3oeJSLEaTU1KclcfC5K
+         lwW7EsFnQQr4uASQ5GYqoQFwMqv1v/rK3J+vm2Ltfk1Dv0sy5JQ7+zzM3X0DtMGlKo+N
+         F1jw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798415153; x=1799019953;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5XANjql6hpz8rvao7aPhKNK0inNGaDnx40MjUcbk2p4=;
+        b=zdEzBencVy2tHEOalCbPfr/ku59iee2udHi2vM2m+YtiUDpT8YWicp9vq8uKdJ95DX
+         C+PSkC9UTJjkC+beYUTwUrcyNkjZL0NWlaCWhGyOaC3g9iLNKrCyw/gXm/aSXp1P22uk
+         jQHOgxzyp6TPP9Tvuc+aT9lUPA8+4ucIiVNEUyLshDsQbN7FLmabOfTmJ5kJhoChhLUJ
+         tyHBIw5SNbBZb2RdDXpMtym/DIkAxApVSrdfzSFZ58Ykcjq54BbVkPf58KH5oj4Wz6v8
+         dLO5UAis9v8S1QzZ5KALb7MycTpfeRtQsI/g29/g2i2Peb0DM/bFmtP1o7xsiBfjQ4kS
+         ZSUw==
+X-Forwarded-Encrypted: i=1; AL+hErEQ2RBH3ZeLtSJhjQ8cNtJf4ThzAAaDOy/DNvUTPFTsvoSECLypnPdAIMeG0JhTsoSDSlxL+oqcuyvto9kbjw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uES6EB7H19KEFDssRQZAxn1e1ZyZSf3zEH5wx+S9DSjXsEEVYlL
+	BjLqOqY3OLvAFMEhJdYXTa2K7x1hXYZfHeHw+n7ArIF358OkuigE7thYZX62Dm51cQA=
+X-Gm-Gg: AZFdTZdrPm68+ZNfTKaPj1MLG/M3ptibtMQjP3v5VnCYFWp08sCflrhdxMiYOJUpV4X
+	gHX/beIf0S4biI596BRJrpmp634i3lOpw7qMu//RW/EITHwtIsD6TqlRP3Nke3KZnld30Fsb1yC
+	+EPfVZV2CrDEpKmc43WH0CWA6HC7UgBZRTe7xe/8MUyAtGtu29RZ9TYiWAYodxucqa9aQUXlmbs
+	LFlGDEG0Sdzmw2Zw9TyRSODQVEvYbNhFt4SOrVH8HwazDyCM2IspXvzSMyXBmII/GZ6reavDGgZ
+	bol3TP+YEs0Akr8uYhGfSfgfBtI8A/pbhRHOEiZeNFIRo65n0SBdIgXmv5UQGZfjkQSZ+QrXGf2
+	1J17pa72azyKL8+dm4eEYJVBsb3PbHe8jNfpR8T08142j8kLnfLJldHYE5XlUinpvrx1tBicGvK
+	NPAHbqor6bnDmKDuTjvf+GBjpnrutNrM63/AbbdcRN6dfGo1qcTwjh1ZnVB0E/wJHFi+U1uITua
+	b7Y0Zl1yh7HfgCEu1CfnFjqEm+FhVBAf4pT82h11wESKNZzfizAyeraP9dQaJhmygFHv6puyGKx
+	Frnox+CWjxBzeQPnBMLn91TOhgUk6nw0nKsf7wFLnAgklxpWO9gyg28VZbxKIA==
+X-Received: by 2002:a05:6000:26cb:b0:4f1:5768:1419 with SMTP id ffacd0b85a97d-4f157681581mr14981152f8f.57.1798415152736;
+        Sun, 27 Dec 2026 15:45:52 -0800 (PST)
+Received: from [192.168.0.163] ([51.37.238.74])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635cfsm29834605f8f.29.2026.12.27.15.45.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 27 Dec 2026 15:45:51 -0800 (PST)
+Message-ID: <857ee496-0d9e-47c6-ac94-640e9f30b36f@linaro.org>
+Date: Sun, 27 Dec 2026 23:45:48 +0000
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -52,62 +90,53 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH RFC 27/48] regulator: qcom_usb_vbus: Support devices
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC 28/48] usb: typec: qcom-pmic-typec: Support devices
  created by the PMIC driver
-From: Mark Brown <broonie@kernel.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
- Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
- Thara Gopinath <thara.gopinath@gmail.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, 
- Linus Walleij <linusw@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Sebastian Reichel <sre@kernel.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Wim Van Sebroeck <wim@linux-watchdog.org>, 
- Guenter Roeck <linux@roeck-us.net>, Nam Tran <trannamatk@gmail.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org, 
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org, 
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, 
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
+To: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>,
+ Linus Walleij <linusw@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck
+ <linux@roeck-us.net>, Nam Tran <trannamatk@gmail.com>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
  linux-sound@vger.kernel.org
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-27-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
- <20261227-b4-spmi-pmic-flat-v1-27-b3488aad9392@oss.qualcomm.com>
-Date: Sun, 27 Dec 2026 23:05:17 +0000
-Message-Id: <179841271700.962067.5551725054284238319.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=594; i=broonie@kernel.org;
- h=from:subject:message-id; bh=EKwebYv5c++7EO24cFV9cto5FnILTLSx2O3zBBJP7/4=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLINZ66bxlm4592B95cUAn8nbvz7w+GamEZPbdgn/42ek
- pVv9ojrdZSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiFk0Mf2XkVlZs8K0XFVpy
- NvH+oRnPnjxcr/WzqWHhy01bwng3/V7JyNAnZlpkKZqv6b40JvmEoKvzhJjbdVf6ppWHmN0+xrS
- ohgMA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+ <20261227-b4-spmi-pmic-flat-v1-28-b3488aad9392@oss.qualcomm.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-28-b3488aad9392@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, 27 Dec 2026 05:55:31 +0200, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com> wrote:
+On 27/12/2026 03:55, Dmitry Baryshkov via B4 Relay wrote:
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
 > The driver depends on the device node of the function for the register
 > base and the match data. This prevents it from being used if the
 > function is instantiated by the PMIC driver, as such a function has no
@@ -116,9 +145,6 @@ On Sun, 27 Dec 2026 05:55:31 +0200, Dmitry Baryshkov <dmitry.baryshkov@oss.qualc
 > Use the helpers which support both cases and add a platform device ID
 > table, so that the driver can be matched and loaded for such devices.
 > 
-> [...]
-
-Acked-by: Mark Brown <broonie@kernel.org>
-
--- 
-Mark Brown <broonie@kernel.org>
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
