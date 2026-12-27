@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798297222;
-	b=GkNUo4xtZHbsS8hpSGMm2ZTytn4O2GRIsOvUctN3PyuWSQoo7PFDwuk1xVKylZLa8ZVX
-	 SyiZJbAEv4kil1EVcyu18m4G8aQbLVXTU747T/8GssSZyuxAMOGxXDic7wfJJuETO75mA
-	 tCqZt38piJTgeNeGPbzqJHB1AFL/TeOKYERxufOjtBOjCi1Wr+zpAFApp4bt7K94GXwzu
-	 Lf/roKBgwNPhtRqE37iL+OEFdAr1GXQg+O5mQ34Dke2sULU1bARjurQrw3yWzQzOC0y1I
-	 vVhIc46030yQOYoydvGjlgRarard1ddASw4ZkhA+CQiXMRJtbm3tE/qvd+XeL5AWarw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798297222;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=aRklRc0lmppBA0Jp6Q2EoyJ+mEqSMhwlGA41w5B+HHM=;
-	b=RcTR4dVGGdVy1N5hZ9hhletw2znUMa266l6M61s1JmfUFussZ/Z7iL8EWhJ9IsKOHnW3
-	 m/Ysl7eX+gF7aHCgEt8Kb4zLMkrIRAUBT9KjvB6W/Fc2gnXdIARZvem5cfSp1v6aFCuF+
-	 vZH49bKeeJ0Dmi9ss8pVGTA8tva0VYVYrReb4jMLReDBVi8sG/GZJdlchjqOO5ury8rSN
-	 d4OsEQIc3TVvWKMEgjzcHgNYJYuzZgkN7Gg4noPGflGJbYBzwUhO8M7gcxBPFr1MC3vXk
-	 ehs3OCA6b0l9HZrfYuBwUGaz9ymHtE/rI+1MsMxMZ2tYVelEVqtmkC72oIvOSYa2Msg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atndoRQF;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798343761;
+	b=zK+rX5Xk/jXt6mR7D5N8hYiCPGfgH2hNem8lNg6rD5xSjr5AOwbxhR7lMhvG/3imyPoi
+	 pgrRErq81gPzFo2xc6E/botu7JvyZ13GI83k+pg9Z2WKnQi1kdsnhyFhGNs9CbrqI0oD5
+	 GqQqyxlr32cN5a/vEpwo8S1SsiEbe5wexKUFVV+hraloKcLEgEQehmut/Rq9MfM7YtdWG
+	 ZlTbUzFDMJev2IT+AjXyc2zT+pvk6E9tkL0wbi7KIgZGbR1c3ofEzeaVJtjcOJON/krIO
+	 fRzeSQJ9f1Qol3/PBztIBdy17lFFQR4V35Oy0ICRQjQxFTylUFj4w16lIoYHM0QHfaA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343761;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4c3AjXzWDP5p6bOWLiQhVK64Twwh90G13n5LnytGKZE=;
+	b=O2CH1eYrKiKnE414vkKzk0ta+fDQGwr2mwBN4+/IMf/ieEoHUUXBFH9zvLG4Q3g6SGT3
+	 KhSQ2JHARsSU4OHTQWi6deX1/ijm5rH8+NZFkbEqPmNcSvnEd6TYNJKhiNWWAMpa6jY7h
+	 tjfGMMNMXon82EDgYc3XWPZcyqiZ3u/H8uIelUwq/9VgNxt+8X9Jrn4zAkS6gviHicUCk
+	 7/BKjzh5R4FciIcIT+zaFYTPUGTXGYC61oTWUuNJILGBAzmzz9XIRPd3dAl9+TXnxGfUx
+	 SyHOLiCFg+a6Eb2EOi7rJCgOtBfiZTV/V2rpYSx9DkNDbsI7+cs48a+VnSfMqTY3VCw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6DNimkx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AFA9606A31A;
+	Sun, 27 Dec 2026 03:56:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6DNimkx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798343760;
+	b=UOvBCmIEcXNIcWph2kLGym36DuXX9/YZz40RvqiAf9AJLacfNp5S2A26pRYjsXfoX4HI
+	 EG2DJ5nT5ydF/rkVuyE2K7dyrSKIQLpTp8gqJaKU3TqgUNVJGm4NYPg/+hSEJuD1thOFV
+	 TqMfoDAMD+hBQDK4DU6ccWCQNUBW1I3QsdTT/HDlC2fY43QBPT/uR4WKDIdM1ntw4f0N/
+	 sYBXdAM+UxRSOL6CMo284gAo7YUtcmcAmw2vNXZhlWEHFEKKW9eYmDCYOsdhD/mH+XVKb
+	 SnpUFE13f4tYtB/LAXkNm3UQ2XgMr2+EJbrMT55SJHLUR+LXpfzYXmIGMDe74cjl5fw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798343760;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4c3AjXzWDP5p6bOWLiQhVK64Twwh90G13n5LnytGKZE=;
+	b=TWynAaYXDiMWutWrG0cI+jKyP+c6Wndz9ImYEFsdiJZRTNij1SWUWtdZza5bh/iixS47
+	 Wjs2/UEWThKsmMWN2+IznweGxBbt4OPrB23BmIAES0sdY3jryhmvBTXhvRoixkadOqPr6
+	 fnX78Vl879o8cAlj94M6L7so05xgT8HEVzjjkFsbZobIuBlQHQp6nh56TL3nySYc5WFi+
+	 29syDu+XqeXuGMiapT5edataNF2AVdfVLy0npV988MUawn5a4EMf9RHPM+adkZ4cW1NE6
+	 XDKlzfK99b8BPcLzKJ84PtalsHiJJAMa8orcD23+Po7rkvienOujUF85fj62E/aPr8A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C8B606A31A;
-	Sat, 26 Dec 2026 15:00:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atndoRQF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C1F21F000D9;
-	Sat, 26 Dec 2026 15:00:21 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6963C1F000DD;
+	Sun, 27 Dec 2026 03:55:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798297221;
-	bh=aRklRc0lmppBA0Jp6Q2EoyJ+mEqSMhwlGA41w5B+HHM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=atndoRQFWqMigLkfH6GYs8l3gm5tzKo6JHeadUE90dApuPG+u6eKKJLlHU+K/SWJs
-	 idpW40rdSf7cnVp05Z35ftxnJ35GnJjRfN91z1KPrYJ7subKVWk9H0yKYx1cxuv7v+
-	 t37mAYwfpmCPvPXMU15Mo3QIZWiWJ6orT2prcaDeJrse5TptyumvedlWbhiGjdfGbT
-	 Twe8RN4qsbOQeKYOOmj9uhk+GKq/gz9EQTtkO/m8j5wltV+TkIi7axsJ5Crr3+jIia
-	 KZBkUGnW8iWYHTVpvvOpvwDleJkqm0U+8dtG48YHidnFUwCXxFzFRvuFMG+1h8bI8U
-	 5mRj8Sk2Vj9Pg==
-Message-ID: <sashiko-outbox-289055@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 4/5] arm64: dts: mstar: add the M7642 SoC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Emfox Zhou" <emfox@debian.org>
-Cc: devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261226145004.5-5-emfox@debian.org>
-References: <20261226145004.5-1-emfox@debian.org>
- <20261226145004.5-5-emfox@debian.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798343760;
+	bh=4c3AjXzWDP5p6bOWLiQhVK64Twwh90G13n5LnytGKZE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=I6DNimkxXn98E+Hinix555DR48vQdPqDOkXQG1xjWNuC+0eDgEzmO5G+mPMvruF40
+	 KV4+ZkhVDAabYEJNBCMJlv/qmlpX+OMGsNARzimdaM8stJ3WCqKG6XaofMvVnqWquL
+	 WmoiGxpf97v97/FcwoavxPLu2y5h7tzMU/o9LRCN4Upt5h1bPQQMnTRilhp7/IwiG0
+	 lIku72eY1GGPLrQaP6b1fg/U8Fw4vd4fqDR1vJ+FnIr1vTKsVNrXl2ReiO8Jad9KST
+	 mBUiGkj+BtGwUEy7JGsrw1Q0oXdChVez2f7REnTgEsjngRJEn+jb1d8WIOumMURp3Z
+	 AkD/0HxHSjNcg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E6DFD57EFF;
+	Sun, 27 Dec 2026 03:55:58 +0000 (UTC)
+From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Date: Sun, 27 Dec 2026 05:55:05 +0200
+Subject: [PATCH RFC 01/48] dt-bindings: spmi: Allow several user IDs per
+ device
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -60,58 +83,109 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 15:00:21 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-b4-spmi-pmic-flat-v1-1-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+ Linus Walleij <linusw@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Sebastian Reichel <sre@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Nam Tran <trannamatk@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org, 
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, 
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
+ linux-sound@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1514;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=4QP2aCnrFa4mJgWddC5iNJ5iMEaVBS2aS0EftJHCMjw=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwdc0GW4iCNrlxZpnRnxV7fmHdrJGDp/0aJO
+ I12LT7f2vaJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMHQAKCRCLPIo+Aiko
+ 1ZnpCACTG2Zyens92GJ/6wwTJVK8WGxxLH9h8cWmygKP6BBfUKP7o/67CQvJZzzg9l92fcLYph6
+ Mvnss3ulQrnPHtCiV5h/y6y/866Pl2giZ/pkM4t4r9H6d/rLme5RPscojEoY6l2QheWpAM1toBn
+ ihmyiunk3abnqu1vdWFeV6ashTdFeZNNNNeeohho92EGUhz6S6IS6qmv4JqLreqjW0z0IuHbjDb
+ 1mMz5RvOa6e6QPUqR51P97232lmZy/ncEbLXqZtTJGeEfxBqKfvbEgYRCHhNHYpImz3IguB8dcu
+ UD2AqKS42pnNu0sCkFE/G1LTyY7tHooILqHMOChkVOxdS9Sl
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Endpoint-Received: by B4 Relay for
+ dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
+X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reply-To: dmitry.baryshkov@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] MAINTAINERS: missing mstar/Makefile coverage and dangling board
-  DTS pattern
-- [Low] MAINTAINERS: ARM/MSTAR M7642 section placed out of alphabetical
-  order
---
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-commit 95a29a6e27bb602923c9564328fb0d60c3955a79
-Author: Emfox Zhou <emfox@debian.org>
+A single SPMI device can respond to several user IDs. It is common for
+Qualcomm PMICs, which split their peripherals between two of them. The
+schema permits just one reg entry, forcing such a PMIC to be described
+as two unrelated devices.
 
-arm64: dts: mstar: add the M7642 SoC
+Allow listing all user IDs used by the device.
 
-This commit adds the ARCH_MSTAR Kconfig option, the base device tree for
-the MStar M7642 SoC, the new mstar dts Makefile, and a MAINTAINERS entry.
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+ Documentation/devicetree/bindings/spmi/spmi.yaml | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 108f16c465a42..cd359b1797ce3 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -3340,6 +3340,13 @@ F:	drivers/watchdog/msc313e_wdt.c
->  F:	include/dt-bindings/clock/mstar-*
->  F:	include/dt-bindings/gpio/msc313-gpio.h
-> =20
-> +ARM/MSTAR M7642 TV SoC SUPPORT
+diff --git a/Documentation/devicetree/bindings/spmi/spmi.yaml b/Documentation/devicetree/bindings/spmi/spmi.yaml
+index c1b06fa5c631..d65e74f79eb9 100644
+--- a/Documentation/devicetree/bindings/spmi/spmi.yaml
++++ b/Documentation/devicetree/bindings/spmi/spmi.yaml
+@@ -37,15 +37,17 @@ patternProperties:
+ 
+     properties:
+       reg:
++        minItems: 1
++        maxItems: 16
++        description: one entry per user ID the device responds to
+         items:
+-          - minItems: 1
+-            items:
+-              - minimum: 0
+-                maximum: 0xf
+-              - enum: [ 0 ]
+-                description:
+-                  0 means user ID address. 1 is reserved for group ID
+-                  address.
++          items:
++            - minimum: 0
++              maximum: 0xf
++            - enum: [ 0 ]
++              description:
++                0 means user ID address. 1 is reserved for group ID
++                address.
+ 
+     required:
+       - reg
 
-[Severity: Low]
-Should this section be placed before "ARM/MStar/Sigmastar Armv7 SoC support"
-to preserve alphabetical order?  scripts/parse-maintainers.pl sorts section
-headers by case-insensitive ASCII, where space sorts before slash.
+-- 
+2.47.3
 
-> +M:	Emfox Zhou <emfox@debian.org>
-> +L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
-> +S:	Maintained
-> +F:	arch/arm64/boot/dts/mstar/m7642-ffalcon-65s*
-> +F:	arch/arm64/boot/dts/mstar/m7642.dtsi
 
-[Severity: Low]
-Should these F: patterns also cover arch/arm64/boot/dts/mstar/Makefile?
-Because the ARM64 PORT entry excludes arch/arm64/boot/dts/, the new Makefile
-is left without a maintainer even after the rest of the series.
-
-Also, arch/arm64/boot/dts/mstar/m7642-ffalcon-65s* matches no files at this
-commit, which triggers a warning from scripts/get_maintainer.pl
---self-test=3Dpatterns until commit "arm64: dts: mstar: add the FFALCON 65S=
-535D
-Pro" adds the board dts.  Using F: arch/arm64/boot/dts/mstar/ would cover t=
-he
-Makefile and avoid the unmatched pattern here.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226145004.5-1-=
-emfox@debian.org?part=3D4
