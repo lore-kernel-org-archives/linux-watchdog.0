@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798343765;
-	b=4pMDucmLHdKRWKtzy0qw1G+/uRrtUMGikpXXw1V5XZC48Pxt5nvlS0h8AXFwUX3FmrRI
-	 66nyLwKHHBLCWnDxH0L3MSuFTM6uWEuyOsBA7tYA+C964BKYOgzzbCfT72vmgfKDYKKCb
-	 YKST1DxF9p0Ex381xwGvmLHhK780FWO9BKoZIDJVZW+U8ionmasYZ0vjfsjEPDGc6kCBv
-	 8w+6Kr3O4kGzy3doalZ79DhXtCpMxF/uvbtTJaW62jLbKAw8EI8XGvdJQBwI+aYyDvrd6
-	 Yt4kj+t3xytEFwqEQ8TF7m4tm4kW+fP+Z79Mjw4kXtPKITBkNt0zYWfhSkgBBY/lOYg==
+	t=1798343769;
+	b=prvlix1CuyRt//psjVanNFGFfsYDv60FBRo1b7jmKpliXdrj5zaAc6mw+f0WbShKB2/d
+	 NVgyn42TZ2QHkDTtb3ub13NWAv4XUEGrnip0b6Dmn+/mi2s4Lo4BuOwBA7OTaq96MmHMh
+	 U1ohMhrEoyrdU2YWZ9CT1AdqUHIETzGeQfjvyhglZHrYl9d6sX8dr/gE1ptKBGennpFpP
+	 6rBWq8OQJuzNUUCK2iDrg3o9jcjwdq/HjCBPruK5aAbkk+JcDinMxNVR0OGiQppFBeG2d
+	 8rY6tEPbRLXGi1EKHu6Yd0DcCxhhHAm1BFyNNTxXkLEPOLnjxBGsqrIvkXpEylQ7fkw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798343765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343769;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=f+eiIUrJcnNHtTQmQHNjo8rqfYrMUNq4vnLxHS9+v1s=;
-	b=c5YUJ4mUSD+TCkFapigMA4Aj7dnWOtcV0e743hIXjmAIhusUiA4NdEBe9A+yaVcnAUsI
-	 l7ptnLQCTBx2ShoWW5vD6Y7b4qbht1jGrl4DrYGZjLhKkfRbFPg+e1kK3RPBErmh0ASqs
-	 Goh8pq0IKo4NFbILoOI6GyLwhhGHaZG1r0tSLlga0Edh2iXQfZH85J+ZAOOgDQcm/ejvc
-	 fTVbcQV1/FGisA6knoHJCkthpgN3NOxq0jyOOrm/9CRoPplRJJDTmDoieF1NdN/RQfLhS
-	 5fxQenc34+jRlYTS5l9Mcya0JBo15JuwXsSlzguXfuGz32oRhbZgeVwoEUtARsB2Ccg==
+	bh=9LPofTiCk2U2T9SzZIbQYDOAsVJkCRv2cxZPrdXsERQ=;
+	b=gC4kYi5CDrwblH4tkWrJCpJr0Ru1p61dxNEVQY9UVgbVHHFFcdtRgVZ3LHLB129H2pQB
+	 tvuS5VQazziv1QwGUN1WlA6pv2m3qG7//g9PU8UG8sNMxs6I0PC+etfKUIogNgtRdnskL
+	 c/hnHpaMK3eZZ2WSvrpqHryQo+5XTiufnZhnWbKqu+ACq58OH+m6ctfZEJPwUPyJSIMl7
+	 080+ED4xB/zBCOBzBdmn4Q3cO96yJEz8aMinf1Pfkzrhl/tMYI3u10VeFxHX3Zq2zAt6i
+	 0RK6TnhwQy2bPw0yelrPnpz70R0kFypRxv7/bxaReFHTdGQEgenkaqWOCkPXxMeM1BA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTtDxchE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBq5ZTNN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E4D60A260B;
-	Sun, 27 Dec 2026 03:56:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F388860A5BC3;
+	Sun, 27 Dec 2026 03:56:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTtDxchE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBq5ZTNN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798343765;
-	b=gmc5iTEso7Ry2T/PWwVQJqGAlbE5nbsregm4+AxaV6tFqIrJnAXjRu9PGEWMJgjPkO2V
-	 VVf6D8gmrTxTRd/m+ccrYbn4fMNRjMFDjtgLs6IDHNHp4Tck9ETVsimJDQwINJZRpG9UB
-	 ZWTe1l4rfmYbEgMmpp6OGO7b+eysqvIAblF6Y6rKYhrQG+ZuX2xk/2M7s+vCBU7znnsKk
-	 ucap9sbZNENkuAbndwRsYXzM0KxE56KT4elZm3O2glEg+zuYEMU1nehtPT6XI3B/aZzCg
-	 yYuggWSZzxx9cuk2hhbuWZ/EGGJdf5mzDfUtU1WRH6aGGNjsJNtOwGyQc4WJeqt9huw==
+	t=1798343768;
+	b=BLcWR+V0ZbdsCZQolJXpDKRPnBIkP8rRR7+ewintouBRJkaiB+qZz3NttK3cCeZbREUo
+	 heN6jtdB1VxQxPcEq81MQ4WqP6HV8mxntPJPzr/UU2v1EOVNsLUWcacrnMp+nkgph5PlQ
+	 axDDSKexmxLB305BMmckhlVkiSoWgURApb+58IXvMt7SG4MPxqozOcv+QdvS56xCEko4X
+	 USdq0iUfrMdg8I8H8UmT9LOoSt9WyyGU9n0TN7X4KyJqzr8VhP59pmV+uJ3NC4TMmLW91
+	 IqPUyzoELYnEo2CQpcNdYinWLgtJi8xc9n/6gLn0yCCd4+tHq4kJmOj59+6BycNm6cg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798343765;
+	c=relaxed/relaxed; t=1798343768;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=f+eiIUrJcnNHtTQmQHNjo8rqfYrMUNq4vnLxHS9+v1s=;
-	b=jQoblEZ7+JPRg/yZjZqDU7sp1YHxcZnzK52vqsGM5snSXlB1y5ezlql2g6t+wYJhXVn2
-	 Z4L8ErpIxqki1Lp3vZ+ZgY8cDHata4mFwqCrWwXOKRQNHbCIvlCZSv7NbqregBtAdDb3U
-	 vKilB/Z0OIRD4+7kdASD1AkUrmVIrODBRFoDcBkceho755oIwBR3RbsNnCMq593NDKMgW
-	 PGBgAPxCp3wF5c413JxYoQLy7YID6Cmj6IKbzU8vRDGKBcKDhWcJGq97m+xDqmvjXcDj0
-	 hxluxy6lQ7S2UaVtGMOI3+Qb3GBzXWb/TcPNTAxLXlpTTSm7qRA91pUgbx9WAJXLlpw==
+	bh=9LPofTiCk2U2T9SzZIbQYDOAsVJkCRv2cxZPrdXsERQ=;
+	b=huepzDHpKI+waDL7DgFCu7XlBEoOwwdXb5FrnQWqUaKXpz57w6v/Jh4Pm6qj5BD6DOjR
+	 9gZiMIYNMsKOt0D/vwMbRzXiFbdq6RgFqch10BY/dp2qU72/aJH/m2CqROiCSa16uFwrV
+	 vlmZreyVwGDZnu0yMFMVDp1/Oq+EpEJU+4YGMRkSPgZ3mFnvO3LIH2YcatQAcQPFhcMtd
+	 ZmOvSogAgi8UjjZD90RjX9P0FNZ1oHCXUi2xNH4F7ghfJpvON6EhAMNTTbov7SOxp82L5
+	 zyHbMC7DMffkpsjmUvEetibuP92u6OhW0aYiJTm8zPobN6RSqo6M47TZweKCPMhbsNQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C6AD61F008B0;
-	Sun, 27 Dec 2026 03:56:01 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 087151F00AE7;
+	Sun, 27 Dec 2026 03:56:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798343765;
-	bh=f+eiIUrJcnNHtTQmQHNjo8rqfYrMUNq4vnLxHS9+v1s=;
+	s=k20260515; t=1798343768;
+	bh=9LPofTiCk2U2T9SzZIbQYDOAsVJkCRv2cxZPrdXsERQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZTtDxchEeBrKdWr9pZ51D/X4AncxhDUiHlHh1GRs/I4GKWDo9k/SLkC98xeUpU7H5
-	 gRZ7evCxFu4ENGfMC1mHMdSzb8AjCYqkwocLqJLTjiD7odsDkSDw5VPTJJ4LWp56Gb
-	 bfuDtN4Qi709tg3IpYihFr6O3ai9j6VOoGRttWWLk2Ciw6ptc/zIhwEVN0qPQdfYr5
-	 xJnRhKNbfMHEByBcFb0PYXsqKOl/cBaB11fwl/65FBcqiUylCytuco51GBbyrWae93
-	 Z/ubIXVPRbnviv12RSt/l8WyqdLsui/7H7LEtocxDZTaMhYrpfSCCQ40Pn0VxJjFgr
-	 GI7ORFuDtgJuw==
+	b=oBq5ZTNN2yDtR1GvDDEGiyydZ4B/3dSOzWB9ud6Lz1rnrJBDNk92V9e5UXg5sNXqp
+	 cohcRoIpDff+hAYWPAKGNYfoGZuHYZCGhW0aVHlkLnfmpb8uPnkM1hz5T9W1/+c3hT
+	 xj6QUlKipUS8icTUEkv9foSiFD1tBSRE4bFStlawJtYYKwtXmZt1T0TWH1JX0LZZRS
+	 qPnwkBJWVUwkOgK0oDm/AQ8EyzEb0hiCqjf89UDfm7s+oBRxexQWIy0HsYIpCgck+w
+	 Tu6H3z2QSrozYT3HdfUfmaafn3/8LbftiVl1X4T0Q16hDMyNaQZsESq+radAIPeHe7
+	 lfgRwfFiEEVTw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0379457F12;
+	by lkml.kernel.org (Postfix) with ESMTP id 8B97D57F1A;
 	Sun, 27 Dec 2026 03:56:00 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sun, 27 Dec 2026 05:55:09 +0200
-Subject: [PATCH RFC 05/48] driver core: platform: Add
- platform_get_match_data()
+Date: Sun, 27 Dec 2026 05:55:11 +0200
+Subject: [PATCH RFC 07/48] mfd: core: Allow cells to share the OF node of
+ the parent
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
+Message-Id: <20261227-b4-spmi-pmic-flat-v1-7-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2184;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2268;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=3KG067nrTBsO6cwxnuAvdQvzlYftmw9cOKQjS3khD1s=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwh8m9ZP7ZR4kKMonuuyaEYxpy76pADRRo3G
- R4jrbEowECJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMIQAKCRCLPIo+Aiko
- 1dhqB/9px+EKyK5rXy4i/N5JUigM9rqcT5qYViPLtYIp/brCwLsDv3Bcu9m6y2ZFhoe/gZ9R7vz
- 5eGa18RY3mdbZxvhsSJS2eF4A6fxEtFyEFXvHXJ/FA9wkAaou0/d3dypHiJmrwZXO4Y6FC3fFTY
- YbUA21Q42+XSm3q5MgOw7oFS9yJ3i8QbVvs8pmxJvmYA/aX3z8qatYWCHIu6GU3CAVFJ6PO2sPy
- W9PmQe/WbXpZoDh55R7Rrv1GzCASGAcAje+nOMEU/SytINKW5obptI+KhcajTbUNbVPJcze+qIY
- 6HXzR6pOz1N6FzKDU/Htw3yGtNRXdxCWlZ09T2dbIVXiaS4V
+ bh=0NGFfO74JoetS0bcvI8A4fPh6lTov99O2iOlTwoi+m0=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwjPNfCRlQhYcBFnBT4K7YXV5daWUAS6fmeu
+ FRurWqPhrCJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMIwAKCRCLPIo+Aiko
+ 1asVB/9K7Q0P3sVdnju/j8XxZjeCmtrSXT15/7G1Izmo4gqPKe8sIZWBzIXDEC6qIUSwE6JAoAH
+ 59sH0AKLpERcG1twHjt/88kOWgDLfTXXKyzoCz6Td3719nwzvzKPabhuOGTOlVnQz26IkjvsY4K
+ 5KptD1G44EczP8rNXh+O4z+ts11/fLYzKDUF2EuhcyYGqD2jI5mDLpFzxugV91DDNm+rgN6hpwt
+ sh+YEI/w0gA+g0XwTSqLicZgArRpK9zJhPj6TsCz/N6nwPhf/juuDFAagHtH8ATZjWKOtQuUtK3
+ /iCmNY/IB6NA9K1mDxiPunb8F+Qf1LopwT6oHHlnXNnsTgKu
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,70 +142,67 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-A platform device can be matched either by the firmware node or by the
-platform device ID table. device_get_match_data() handles only the former
-case, so the drivers which support both have to look at the ID table entry
-on their own.
+If the functions of an MFD device have no OF nodes of their own, the cells
+are created without a node. However, a function still needs one if it is a
+provider, like a thermal sensor or a PWM controller, as its consumers
+refer to the node of the parent. The function drivers have to replace the
+node of the device while probing it.
 
-Add a helper which checks both, similar to i2c_get_match_data() and
-spi_get_device_match_data().
+Add a flag to share the OF node of the parent with the cell and a macro to
+define such cells.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/base/platform.c         | 26 ++++++++++++++++++++++++++
- include/linux/platform_device.h |  2 ++
- 2 files changed, 28 insertions(+)
+ drivers/mfd/mfd-core.c   |  3 +++
+ include/linux/mfd/core.h | 14 ++++++++++++++
+ 2 files changed, 17 insertions(+)
 
-diff --git a/drivers/base/platform.c b/drivers/base/platform.c
-index 7e3d874c9208..766c77d661f0 100644
---- a/drivers/base/platform.c
-+++ b/drivers/base/platform.c
-@@ -1232,6 +1232,32 @@ platform_match_id(const struct platform_device_id *id, struct platform_device *p
- 	return NULL;
- }
+diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
+index 16ad4fd26357..7f5dae618568 100644
+--- a/drivers/mfd/mfd-core.c
++++ b/drivers/mfd/mfd-core.c
+@@ -191,6 +191,9 @@ static int mfd_add_device(struct device *parent, int id,
+ 	if (ret < 0)
+ 		goto fail_res;
  
-+/**
-+ * platform_get_match_data - get match data of a platform device
-+ * @pdev: platform device
-+ *
-+ * Get the data from the firmware match table of the driver and, if there is
-+ * none, from its platform device ID table.
-+ *
-+ * Return: match data or NULL if there is none.
-+ */
-+const void *platform_get_match_data(const struct platform_device *pdev)
-+{
-+	const struct platform_device_id *id;
-+	const void *data;
++	if (cell->use_parent_of_node)
++		platform_device_set_of_node_from_dev(pdev, parent);
 +
-+	data = device_get_match_data(&pdev->dev);
-+	if (data)
-+		return data;
-+
-+	id = platform_get_device_id(pdev);
-+	if (!id)
-+		return NULL;
-+
-+	return (const void *)id->driver_data;
-+}
-+EXPORT_SYMBOL_GPL(platform_get_match_data);
-+
- #ifdef CONFIG_PM_SLEEP
+ 	if (IS_ENABLED(CONFIG_OF) && parent->of_node && cell->of_compatible) {
+ 		for_each_child_of_node_scoped(parent->of_node, np) {
+ 			if (of_device_is_compatible(np, cell->of_compatible)) {
+diff --git a/include/linux/mfd/core.h b/include/linux/mfd/core.h
+index faeea7abd688..12bb550413f8 100644
+--- a/include/linux/mfd/core.h
++++ b/include/linux/mfd/core.h
+@@ -43,6 +43,14 @@
+ #define MFD_CELL_RES(_name, _res) \
+ 	MFD_CELL_ALL(_name, _res, NULL, 0, 0, NULL, 0, false, NULL)
  
- static int platform_legacy_suspend(struct device *dev, pm_message_t mesg)
-diff --git a/include/linux/platform_device.h b/include/linux/platform_device.h
-index 3bd0f1f0d870..60ffe95fe794 100644
---- a/include/linux/platform_device.h
-+++ b/include/linux/platform_device.h
-@@ -43,6 +43,8 @@ struct platform_device {
- 
- #define platform_get_device_id(pdev)	((pdev)->id_entry)
- 
-+const void *platform_get_match_data(const struct platform_device *pdev);
++#define MFD_CELL_PARENT_OF(_name, _res)					\
++	{								\
++		.name = (_name),					\
++		.resources = (_res),					\
++		.num_resources = MFD_RES_SIZE((_res)),			\
++		.use_parent_of_node = true,				\
++	}
 +
- #define dev_is_platform(dev) ((dev)->bus == &platform_bus_type)
- #define to_platform_device(x) container_of((x), struct platform_device, dev)
+ #define MFD_CELL_NAME(_name) \
+ 	MFD_CELL_ALL(_name, NULL, NULL, 0, 0, NULL, 0, false, NULL)
  
+@@ -97,6 +105,12 @@ struct mfd_cell {
+ 	/* Set to 'true' to use 'of_reg' (above) - allows for of_reg=0 */
+ 	bool use_of_reg;
+ 
++	/*
++	 * Set to 'true' to share the OF node of the parent, if the cell is
++	 * described by it rather than by a node of its own
++	 */
++	bool use_parent_of_node;
++
+ 	/*
+ 	 * These resources can be specified relative to the parent device.
+ 	 * For accessing hardware you should use resources from the platform dev
 
 -- 
 2.47.3
