@@ -1,148 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798351219;
-	b=Cm0/cT1VKNvN9B1I3J4rk8j2zAhRbiHtc1M897EIqwIA7aZ6ko4YjLgXUKSHQD1Z2z3Q
-	 Z4GBQucZ3qFn/ixjGEQBpVv8sZVRiD6x53b39AaNDC+Q6PFCJvYD3U1fiV8+lNm7kBCUd
-	 daxJ/I2yC+oXDZdRwrIOfIZMhy3T/DAvUWx5xc1txGlmi+zr7lem8oJtZiHFIBtK1qSB6
-	 l9ALaweK/WpxnRGXcbfdQDnnYHxqPzu3l1KBtjs+kkoeF8/jFqgWFCIrIzmY2gfNsChH4
-	 W6Ak2gaz4UA/pb2gVWkhcEYfemdS801ddVuvVo15nMRRgSog2cUXVwGHO+nIEcTVpfg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798351219;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=3+7o+vgA53fVdNkqKgUGwwNq07WioeWfBW3tMZdltHA=;
-	b=vI4yR9Cvzq2RocdemPW9H30jgcfCK46SgiBlC6gMKGBX3qCldknGXrzjlmVNEUYRQzkg
-	 dg9cfU7ZL59NfO/Bmu7BkDyDZrjYJKRhSULxaEXuusJq3BQ5QyALr+eNOj6ZCW/wKlhBZ
-	 /wLc/PLrOx3pv3CjiVxwLoeLh2t1Hpecr0m+A3waM+ekZHFyaijXBdUvt7mXbFujOkVHy
-	 xQGuKUPv/hRQTiQqeNz2XI6hhVrQ1tNiYPBFdmY/x/0zto0vdnPpBUbqS+PCEkx4KRudU
-	 hx0RnGkVoIzcDalUfa6ca5YAiYE3a+402i1ixkCDbN6kEh/tiCsEuYQQ2g3q8bdfEXQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqsSRINX;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798369464;
+	b=JQJ5Nw7ElRIDwV+fLL2aitkVa0HYIvxh5NMOl/zAFzOcMxd1ZeW+MsG5M0ss3xVrvkFT
+	 KRUwt3/IZdciMFFaY+l8SANrjBccpDYhu8TFc3GvLT/WW95OlqZc3nQqbBFGhAA1pLkTp
+	 N0ReR5Jdme2O7Jiw2OTafHiYt5ZmxZC9bLJVho44MH6yTRDEXGMhCjRv+MFsyKjo7RIea
+	 Wgz8ztVdcS+gKRz2tkpIAQwNoFreCee+xgp353OlpiRjiWhSkSD2/giAMJin1OXSngvpb
+	 rZxfL8deoSs5INgFN3H8AcSY3dmUmgOuZon2clrfROB0ds0Gn7Nfjw8S70toldP9w7g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798369464;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pMf5rYVh6cV7thNmYVqNG9fH637Pg8ZNeN9qf6ZcXoE=;
+	b=H8xFsMaIIuFmIq13bKuI9uqwJwCU6MaGAbLj1zD29G0pdp19lKl1rEULp3bGnPzZMHR3
+	 3SaAKqith9tyZud1NugmDX/dkiiVLFAkbHbjl2RdiLk9UfJx7oIJUy/bODb/b0bPtrAsZ
+	 i4lPSfx7V23NXVIlDWU/j15VrelysmgqJ0qctiVF0VK8Gxd0KwP8Saf34auStI4oQsmkJ
+	 0HtOof3j5zHnUnqpUWaeEPbkQMKnPp0QN4I2DVZQhxgjGvONLP1oybfmqYCohAElFnIvx
+	 DvwIfIl7N0iyAkHI2I5fZFJELCcQdyp4X//Ts2ER4kyAvSnx1jfC6M7Nbbf1DUASRxQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKdPuD6L;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 429C3606A31A;
+	Sun, 27 Dec 2026 11:04:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKdPuD6L
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798369463;
+	b=2iEyR7s3rZRgNdWkpksO3Vp7IHrNGXiktgnlWjAl47QOpzJxm0kpx/OF3P6/8lMtpum1
+	 vCFwXz9sxyTHOE2oRIBbJhCGXmIdMKTUvcUSr5gBxi8HI1KLnu+U0r0kincjzX0JenJ0h
+	 qUb6sQepWU5pVkrBgjJTQNK+pv4rmGEupSs4ESXHMSw1Cc/fiC2OL818lAIs2UU1HfYWq
+	 sw2YijgfQk4YjYetU4AkfAm8hJ0W0Zoy0glzDDfPOUxLI6Ptab0VXDpQpFnSe49+Diae+
+	 EuvBBQ09Ww/SdWCPHiDIUQ+A3hWb8JFlClvfdz2CdVmdT985YnkrO64XeYtBEanAjJg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798369463;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pMf5rYVh6cV7thNmYVqNG9fH637Pg8ZNeN9qf6ZcXoE=;
+	b=yFqetez5dHyWkXZh4x3SIfL5TSHxaUizIjo1naKQPfbbfLzgRaFoS3bB/3VmQP7VjXZP
+	 UwUc3PkagPFRjt7gHG6klgYGjozwcoMJ2SpRd7MHUgFGzy5tkKZ3KS3EihrwS30i2rtLq
+	 +C3fEb3nJNAZFHASJxyqh4i+oefVBjjmj0pDKFSvktpPyz8yO0ozFzzIwCF1xP2ELDwOp
+	 7k66lqpsvfQ1zhWJdIYea7ATi736GRfPjWpVgR8RxWbPOaOflIh/WHy3YEueyByZRPNqc
+	 1jVBLrslxqnKk5W2KAdsOTIfug5gO4CbsEs5J9LjTu/UwGjgwpgtacHELXHgCOZ6SeA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EF0C7606A320
-	for <linux-watchdog@vger.kernel.org>; Sun, 27 Dec 2026 06:00:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF0C7606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqsSRINX
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1d6231bbce7so1792827c88.0
-        for <linux-watchdog@vger.kernel.org>; Sat, 26 Dec 2026 22:00:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798351218; x=1798956018; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3+7o+vgA53fVdNkqKgUGwwNq07WioeWfBW3tMZdltHA=;
-        b=HqsSRINXxXc/iRPCA+mvZK49nTuStnaF4vD0Jeh51ApP9D6rbyDO7HdVNNIFhjL4wj
-         RW4ijztTIHt1Izu+kQNu9+D1DH4ljkKPR14OzuPwZBKYgQcgir4oGBwQAfyVs5k6bPkf
-         4PPg9MqAomNT5ZQufQomtoN9AIvd9+FBLKMSfEOOe+Tyu8xqqi35ZcmcsfSpD29/16Zi
-         vAT0Y2n+JB/INzCET0GrIksbm+KSuzcL1+/y7qm3cn9+1SMYGAFlLpKNw1H14easenEO
-         AYMpiC2kzGASBL1mS6/57vf6T9M7dCk98kquudRcbwP0L35klRb7s+KCio0TYEMemDM/
-         aeAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798351218; x=1798956018;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3+7o+vgA53fVdNkqKgUGwwNq07WioeWfBW3tMZdltHA=;
-        b=WrhMdKMPqiT70iGPhhVsXrKAa23IghzyZECkx9io7BF5JuhKMKX/qL+USBfM+W3nVO
-         Qx5AROMXQGMS1tDIY9/JJ3e8XgMavuTe2DkAKo+bpFNAd1eHLpiyy+kyDry7I5900BX5
-         Kv0K6b68B2AbYH68D9C+5ZLlD96Sm17VIS53qUfcN0hjjeZPvZpmDmrTXuwg5fWKSUC6
-         titxE88oxkDTDKPDCgUYMJkizSOMm+uyVcBoR+diBPRb74qEKAC9O9/f9fk84jXAxPMr
-         fuF4r4AFh20Lww/Baj9QuLA3888U0klAvTtrW3Fl93AGhKDdQqkEFuV0ccd2e+wcU/uR
-         iBJQ==
-X-Forwarded-Encrypted: i=1; AL+hErH2NCkQ+EgfrRIYKr8zN7FFuUiOKTKu7j3dKtmbj/in3JOHWti1xVuKeGV+EFwYM14fgEXvR4nL8IitX1O2/A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHRVrGl7xC8pbrn6r0S2uI5MdLuuk+zxaS37Qjx31MAq/NhY3p
-	NWnaJqEQL7vw6G75smkrR0Z60ajFnYX+nqxGA1RYk1mzhYc7RU4YSp3Q
-X-Gm-Gg: AZFdTZew4fOduBmdZVI18FdJui2KV/+9Jeo9OAUiebSQcl4o+P54Ef+b2QbTAg+BYQc
-	77jHHNcgLzMqy11uUaKzLpIoViGejM9vh7zZmySFwFOkFGAB+j6mXkmO44BFgqRBW7HmwJyHTuR
-	rR9DD5yDsPtJRLFTsvG43fL1yb3awRYWfVJevBXzNqF+uaPkjktpEGyKD54JzsYn7erNuRFZrLb
-	g7wb2gWdHqa5n2aWJBWiMLbs1XjhMsLoKgar4upn8EbL1eNHy2e8iPn+T/qTtscOxpfwl63h29D
-	fdSi+GmnOMjFnPQ5mn53GFXN5+NN4lp+kfDTOGiWRh8Z3As4AjMaWTz+beZaQFAlYBBVxxg81hf
-	p+i2HvUcfblJ/VWA3KVfBn/B7bwE8kaRWQcCrvEpiIGwDlHL+kLeJpmLjTLH6gPULIh0pC60FNf
-	oS9lDxTOykT/lwaBlGkz7vieTi3F7mMDRH90p+l+QsB8b7LoGd1fDfEzk2SMprUXVAzUw+b7hA5
-	eTDq6i4TLHKuDDg7EIKb/oF4SCsTgSQIAj9Oq1irllk7ZAsSFehWIA7KCaJJjLxer4sqWqgzYlC
-	cgR8DBRclmntk3NnLs630tFeJ6JRBgjGFZwZHf8mLhRU2UxX2+j/sDzRDZyZ+t/tFPMUePB+yQF
-	igKeZYxQ5PzomSyE=
-X-Received: by 2002:a05:701a:cb86:10b0:16d:1e24:5cc3 with SMTP id a92af1059eb24-1c9b893e7demr15812470c88.19.1798351217908;
-        Sat, 26 Dec 2026 22:00:17 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:761a:7f50:ebf3:f0fd])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18dd03sm74160311c88.5.2026.12.26.22.00.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 22:00:16 -0800 (PST)
-Date: Sat, 26 Dec 2026 22:00:16 -0800
-Message-ID: <f8c0b248c4b5740043911e91e8430d64@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: dmitry.baryshkov@oss.qualcomm.com
-Cc: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno Sá <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Nam Tran <trannamatk@gmail.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	mfd@lists.linux.dev,
-	driver-core@lists.linux.dev,
-	linux-pm@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC 22/48] Input: pm8941-pwrkey - support devices created by the PMIC driver
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-22-b3488aad9392@oss.qualcomm.com>
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com> <20261227-b4-spmi-pmic-flat-v1-22-b3488aad9392@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 57DF01F000DA;
+	Sun, 27 Dec 2026 11:04:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798369463;
+	bh=pMf5rYVh6cV7thNmYVqNG9fH637Pg8ZNeN9qf6ZcXoE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=fKdPuD6LlYxY+b2pXA2E5eocTzkJgS/f405vgot5nqYRpX3nNuflLNVbzmLm+Zw/e
+	 dQ9u5wm5KSPdCPLKQuc1p1+05le45c9AseEWyzI00lLnGW3pAiaLe304Wsx8xBvxRn
+	 xo3yWpM7uWDbHqFX++X9IuogXfjMMiDz/PrDDgf7czw68+aNp8vA9rJtNINyiiNu6A
+	 7HKVh85hhNVGbeGSkuc1Ah/iOKwVUIHO6JD9b1asWFiiWxXeZuTAKW4cAQ0fmRBPwk
+	 KxGXXKyuEP+aGEJbJRZ81Fuy/NlK85RQvB3sVqO8YRbuYjt9dFdS32tMDXw52q36Zu
+	 6QNGmKsIObtzQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CBCF55804F;
+	Sun, 27 Dec 2026 11:04:22 +0000 (UTC)
+From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
+Date: Sun, 27 Dec 2026 11:03:16 +0000
+Subject: [PATCH v5 1/2] dt-bindings: watchdog: gpio: Describe reset-enable
+ GPIOs
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -152,85 +83,74 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-gpio-wdt-enable-gpios-v5-1-d9a0f9182e78@wizle.tech>
+References: <20261227-gpio-wdt-enable-gpios-v5-0-d9a0f9182e78@wizle.tech>
+In-Reply-To: <20261227-gpio-wdt-enable-gpios-v5-0-d9a0f9182e78@wizle.tech>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Robert Marko <robert.marko@sartura.hr>
+Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Anatoliy Oleinikov <admin@wizle.tech>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798369461; l=1583;
+ i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
+ bh=7keWO9xFgj0KZrpWw2Vep0ILsA9gZydDKjr6wz9e3nQ=;
+ b=cqrop6LnFhZN7jldikQTFm8W77YAnwDN0/UWFjPVifhKbZm2Ml0tZaXX/UeVDliKEczf884+y
+ XTxo11OtTFFApFR2djyho9i3wBBnworqAEAEGkAH5vl4B8IW36OeLY0
+X-Developer-Key: i=admin@wizle.tech; a=ed25519;
+ pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
+X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
+ auth_id=1720
+X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
+Reply-To: admin@wizle.tech
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
-Hi Dmitry,
+From: Anatoliy Oleinikov <admin@wizle.tech>
 
-On Sun, Dec 27, 2026 at 05:55:26AM +0200, Dmitry Baryshkov via B4 Relay wrote:
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
->
-> The driver depends on the device node of the function for the register
-> base and the match data. This prevents it from being used if the
-> function is instantiated by the PMIC driver, as such a function has no
-> reg or compatible properties.
->
-> Use the helpers which support both cases and add a platform device ID
-> table, so that the driver can be matched and loaded for such devices.
->
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-...
-> @@ -290,18 +292,28 @@ static int pm8941_pwrkey_probe(struct platform_device *pdev)
->  		}
->  	}
->  
-> -	addr = of_get_address(regmap_node, 0, NULL, NULL);
-> -	if (!addr) {
-> -		dev_err(&pdev->dev, "reg property missing\n");
-> -		return -EINVAL;
-> -	}
-> -	pwrkey->baseaddr = be32_to_cpup(addr);
-> +	if (platform_get_resource(pdev, IORESOURCE_REG, 0)) {
-> +		error = qcom_pmic_get_base(pdev, 0, &pwrkey->baseaddr);
-> +		if (error)
-> +			return error;
->  
-> -	if (pwrkey->data->has_pon_pbs) {
->  		/* PON_PBS base address is optional */
-> -		addr = of_get_address(regmap_node, 1, NULL, NULL);
-> -		if (addr)
-> -			pwrkey->pon_pbs_baseaddr = be32_to_cpup(addr);
-> +		if (pwrkey->data->has_pon_pbs)
-> +			qcom_pmic_get_base(pdev, 1, &pwrkey->pon_pbs_baseaddr);
-> +	} else {
-> +		addr = of_get_address(regmap_node, 0, NULL, NULL);
-> +		if (!addr) {
-> +			dev_err(&pdev->dev, "reg property missing\n");
-> +			return -EINVAL;
-> +		}
-> +		pwrkey->baseaddr = be32_to_cpup(addr);
-> +
-> +		if (pwrkey->data->has_pon_pbs) {
-> +			/* PON_PBS base address is optional */
-> +			addr = of_get_address(regmap_node, 1, NULL, NULL);
-> +			if (addr)
-> +				pwrkey->pon_pbs_baseaddr = be32_to_cpup(addr);
-> +		}
->  	}
+Some boards gate the reset output of a GPIO-fed watchdog with GPIOs: it
+resets the system only while those lines are asserted. The TPV706 on
+the TP-Link SG2218 switch needs two active-low lines.
 
-Why go through qcom_pmic_get_base() if you are already calling
-platform_get_resource() here? Saving the resource pointer and using
-res->start directly avoids the duplicate lookup and lets us drop the
-dependency on soc/qcom/qcom-spmi-pmic.h. Something like this:
+Describe them as reset-enable-gpios. They have to stay deasserted until
+the watchdog is fed, so a gpio-hog cannot drive them.
 
-	res = platform_get_resource(pdev, IORESOURCE_REG, 0);
-	if (res) {
-		pwrkey->baseaddr = res->start;
+Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
+---
+ Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-		if (pwrkey->data->has_pon_pbs) {
-			/* PON_PBS base address is optional */
-			res = platform_get_resource(pdev, IORESOURCE_REG, 1);
-			if (res)
-				pwrkey->pon_pbs_baseaddr = res->start;
-		}
-	} else {
-		...
-	}
-
-Otherwise this looks good to me.
-
-Thanks.
+diff --git a/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml b/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
+index ae85f1b39..20e85121e 100644
+--- a/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
++++ b/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
+@@ -18,6 +18,13 @@ properties:
+     description: gpio connection to WDT reset pin
+     maxItems: 1
+ 
++  reset-enable-gpios:
++    description:
++      GPIOs that gate the reset output of the watchdog. It resets the system
++      only while all of them are asserted.
++    minItems: 1
++    maxItems: 2
++
+   hw_algo:
+     description: The algorithm used by the driver.
+     oneOf:
+@@ -73,6 +80,8 @@ examples:
+     watchdog {
+         compatible = "linux,wdt-gpio";
+         gpios = <&gpio3 9 GPIO_ACTIVE_LOW>;
++        reset-enable-gpios = <&gpio3 10 GPIO_ACTIVE_LOW>,
++                             <&gpio3 11 GPIO_ACTIVE_LOW>;
+         hw_algo = "toggle";
+         hw_margin_ms = <100000>;
+         hw-min-interval-ms = <1600>;
 
 -- 
-Dmitry
+2.47.3
+
+
