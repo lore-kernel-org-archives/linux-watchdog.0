@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798344474;
-	b=zkb34cnwVvdlhOVdb/CXr6PhISc5gxkNM6a/OHSCs01JSN5LuDioIUuzjVsyojuSzc4t
-	 UPJ02cru7PuIuatmA7CdvnO5cQFD1rOM02Lb0vZoP2FVxFHPNuDM+eKS/1OOH4nTGsGFC
-	 ZoW07lDFKJFjXsMiHjFL/Gs28T1l9Q7xiRNHSxT4uhywETg7Mo9RI9WYV9mgn41SB9fmE
-	 R5nWlGj0P36Q/duF6I50SE0tVS2hNB6dMUfhe9EryqoC9rkis3zYuCRW1JsrXv14YovI7
-	 rmxBrxaVSEgtz0xBeU3M5DHua6hdAeOh5wrzk/BxUSjfwFiW/m82YsU7qPTNKHEl8Zg==
+	t=1798344562;
+	b=0s+OrtHQPDP7anSjEPoJYYWp9p4umZFMqrcST60U07X+kdzXG9BUg7Vh2NSeW5jN08XS
+	 ZV0xgOysR6qZjN4CADu7zjY2pGKjBuz4koIDOgXe4jYQzamvRMILGWLrv0ycIG35haAR1
+	 T1eATPZ963fdwbO6tRmUdgaQ3XAjiqxydSFHXDKx35JlacsOVNnSuEb7bsFjIjrSrZh4v
+	 khAygDPX4G9yhkxUUs9iQwvr2h5UDZJPUuE4BmF/qE31lepHNMewVyXIGiqsHkdIZCpnE
+	 GwibZkRn8npTtVGX7WDaZUESPceRz479ZAvDLEy5damNVcWW/maSWO8Ffj5jGnRWVGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798344474;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798344562;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=n3vP7dv0qUlQ8Grt8SNsDI3qVYbZP9BOXlwBzT9nqjc=;
-	b=kpWp9Uwyv9Y+S+JKfZv6pGo63PTt/HaFXXYDcCo2Nc0OK4pucoQP3ybT0B3GF9NDOWcI
-	 k7DU4+AKtzygtqeo11JZFWGlQuHEDLqphh2Al5Me4oNBTjaKf6IEp8YspLHL5qklgv9UJ
-	 uwIN076d8A8z96TC/3LmPtP6V7c9BxHuT1ZhfJ9MoyQaYIVYmofLluGju2/8LBTV4IJ/r
-	 EGkG1zkwq7RM/5ld6KBLTmDyvgp/ZMq6dTfKtm60amR2wgH+8AxV6G7ml1KAbciHnWt2a
-	 Pt2lrAlmc2MY7Tf+rNjNGc8J1R71Je16HVEKmlWjDteiNmk2s48U/etFHTQH3Tjlo/Q==
+	bh=E1LeBHV+B9vnMnNwro36M0WCCPl2ZxLr6OQSJhgft6I=;
+	b=QOWw3h5BBQl81uiVaX1gFfLeGMKRaIZqmWSWrcqx1vd8oJ7awisMQQjjtDBBYUWTtmlF
+	 n6CpyxNuokjUONf9EDV2RgFLwLpKWfdw2D4QfDtFj6Z9HKSFtVr2cCyO7t++cjwKtlzi7
+	 lUR9I+tzjp8vYUeXaZobLgjetdz28bqOHuokhKrIB+IS3gDpdFKu3Ge+3kpfw4WUdUQEM
+	 f3cF4gH8iw/q1oKuxpV1hF+CTLl4aGJjlgapBCAZ0FLL3tkawMexsb1Kl55Th5e9dgn8k
+	 qHyAfmZjNushOwjRGtbG0EA0bUV3AFq5gwzoxpoDAk5OSP4Y8i5CO9+G8tqGRE6pFEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=diFMtNYw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b6EQwECG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 035AE606A33E;
-	Sun, 27 Dec 2026 04:07:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76B2B606A31A;
+	Sun, 27 Dec 2026 04:09:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=diFMtNYw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27BAD1F000DE;
-	Sun, 27 Dec 2026 04:07:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b6EQwECG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60F551F000D9;
+	Sun, 27 Dec 2026 04:09:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798344473;
-	bh=n3vP7dv0qUlQ8Grt8SNsDI3qVYbZP9BOXlwBzT9nqjc=;
+	s=k20260515; t=1798344562;
+	bh=E1LeBHV+B9vnMnNwro36M0WCCPl2ZxLr6OQSJhgft6I=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=diFMtNYwQ5t3gYM20fiB9R1D939KsjHspeOgrcdUHnXMdLSGzwQ/WNgt/v5grXt1A
-	 yX9+lqxKKNFpKTP//NFGc1s18/ZJEmNEoTHL1z283jCeUcmZWTOsxldvgAjyla5K0C
-	 yP1hMnMu5BYxcy/0jqKmjH2fYEtbsCslGMwTF7Fjz7TbZ3+W2EbCHKPqtlAECMtEeO
-	 AwMLV5ROB0YIQnSMrzKlpn4nlMMaI1Wj1FimL2x4gUtfQfuVAyaCPVM3nFjw/MPDhk
-	 NFi+xpZpO0JaDK+RaMprrdqp4zGFmj8syeddkNiPzlR/pnEwyTKkHyBt1GhcEOhZRT
-	 /Yu7qN8H2tPTw==
-Message-ID: <sashiko-outbox-289359@kernel.org>
+	b=b6EQwECG5zYjs0S5NNxgZ65L8POunZL0TATzlqa/xWIxdfZwCxMuVae2ACtNX+Qnt
+	 O22y9QZNTmwo+M3YhQA5qx0qt3uptNBXtU/QRqc28rbcYIiuFbWjfFAOsil47ZNQrp
+	 sCRvBeQrPwq2Tr2sBio+BcTcFa8RL7boaUgwptAkturnnbqPJLoBRGvnOZOJRZHXWc
+	 kEgZp+qSSbErthBtbffbnKoq2mO55O7MdSAyZzOOxaO+2bbU94twtt4BwckZpmKU+i
+	 9SeWXfC1aI5GfXy8txOL9DxxtPAPJXlstqG9jmWQbyTzZQB3HF1kQ3NExIfNY7gXnu
+	 qcKLPEj2LQQxQ==
+Message-ID: <sashiko-outbox-289363@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 05/48] driver core: platform: Add
- platform_get_match_data()
+Subject: Re: [PATCH RFC 06/48] of: device: Do not report a modalias for
+ nodes without a compatible
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, "Alexandre
  Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-6-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
- <20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
+ <20261227-b4-spmi-pmic-flat-v1-6-b3488aad9392@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
@@ -62,97 +62,139 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 04:07:52 +0000
+Date: Sun, 27 Dec 2026 04:09:20 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] driver core: platform: unsafe cached id_entry use in
-  platform_get_match_data()
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] of: of_node_has_modalias() breaks name-only OF module
+  autoloading
+- [High] of: -ENODEV in of_device_uevent_modalias() breaks direct-return
+  bus uevents
+- [Medium] of: unnecessary devtree_lock acquisitions in
+  of_device_*modalias()
+- [Low] of: TOCTOU race between of_node_has_modalias() and of_modalias()
 --
 
-commit 2fc9cd068c1b782031ebeb3b1f81798ee5be5f93
+commit f11f39613faa8e41d2ebd4237e4aa5ac97e0f1d7
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-driver core: platform: Add platform_get_match_data()
+of: device: Do not report a modalias for nodes without a compatible
 
-This commit adds platform_get_match_data() to look up a platform device's
-match data from its firmware match table first and fall back to its platform
-device ID table entry.
+This commit adds of_node_has_modalias() and makes of_device_modalias() and
+of_device_uevent_modalias() return -ENODEV when a device's of_node has
+neither a compatible nor a device_type property, allowing bus code to fall
+back to its own modalias.
 
-> diff --git a/drivers/base/platform.c b/drivers/base/platform.c
-> index 7e3d874c9208d..766c77d661f07 100644
-> --- a/drivers/base/platform.c
-> +++ b/drivers/base/platform.c
-> @@ -1232,6 +1232,32 @@ platform_match_id(const struct platform_device_id =
-*id, struct platform_device *p
->  	return NULL;
+> diff --git a/drivers/of/device.c b/drivers/of/device.c
+> index b3dc78f2fa3aa..a2f5d19b03074 100644
+> --- a/drivers/of/device.c
+> +++ b/drivers/of/device.c
+> @@ -181,6 +181,12 @@ const void *of_device_get_match_data(const struct de=
+vice *dev)
 >  }
+>  EXPORT_SYMBOL(of_device_get_match_data);
 > =20
-> +/**
-> + * platform_get_match_data - get match data of a platform device
-> + * @pdev: platform device
-> + *
-> + * Get the data from the firmware match table of the driver and, if ther=
-e is
-> + * none, from its platform device ID table.
-> + *
-> + * Return: match data or NULL if there is none.
-> + */
-> +const void *platform_get_match_data(const struct platform_device *pdev)
+> +/* Nodes holding only the configuration of a device can't be used to mat=
+ch it */
+> +static bool of_node_has_modalias(const struct device_node *np)
 > +{
-> +	const struct platform_device_id *id;
-> +	const void *data;
-> +
-> +	data =3D device_get_match_data(&pdev->dev);
-> +	if (data)
-> +		return data;
-> +
-> +	id =3D platform_get_device_id(pdev);
-> +	if (!id)
-> +		return NULL;
-> +
-> +	return (const void *)id->driver_data;
+> +	return of_property_present(np, "compatible") || of_node_get_device_type=
+(np);
 > +}
-> +EXPORT_SYMBOL_GPL(platform_get_match_data);
+> +
+
+[Severity: High]
+Does rejecting nodes without compatible or device_type cause a regression in
+module autoloading for devices that match solely by node name?
+
+scripts/mod/file2alias.c:do_of_entry() emits of:N<name>T* aliases for
+of_device_id entries that specify only .name, which matches the
+of:N<name>T(null) string produced by of_modalias().  of_match_device() and
+of_request_module() also continue to match name-only nodes.
+
+On LEON SPARC systems, AMBA PnP PROM nodes (such as GAISLER_GRCAN in
+drivers/net/can/grcan.c) have neither compatible nor device_type, and
+scan_one_device() names each platform_device after its 8-hex-digit phandle.
+Returning -ENODEV causes platform_uevent() and modalias_show() to fall back
+to platform:<phandle>, which no driver matches, breaking automatic module
+loading.
+
+Using an explicit per-device opt-out (such as dev_of_node_reused() or a
+dedicated device flag) would avoid breaking name-only OF nodes.
+
+> @@ -191,7 +197,7 @@ ssize_t of_device_modalias(struct device *dev, char *=
+str, ssize_t len)
+>  {
+>  	ssize_t sl;
+> =20
+> -	if (!dev || !dev->of_node || dev_of_node_reused(dev))
+> +	if (!dev || !of_node_has_modalias(dev->of_node) || dev_of_node_reused(d=
+ev))
+>  		return -ENODEV;
+> =20
+>  	sl =3D of_modalias(dev->of_node, str, len - 2);
 
 [Severity: Medium]
-Can falling back to the cached pdev->id_entry pointer cause a use-after-free
-or return another driver's driver_data?
+Does dropping the !dev->of_node fast path and calling of_node_has_modalias()
+before dev_of_node_reused(dev) introduce unnecessary devtree_lock contention
+here and in of_device_uevent_modalias()?
 
-platform_match_id() stores a pointer into a candidate driver's id_table in
-pdev->id_entry, and nothing clears it on probe failure, unbind, or
-non-id_table matches.
+of_find_property() takes the global IRQ-disabling devtree_lock before
+__of_find_property() checks if (!np).  On CONFIG_OF kernels where platform
+or I2C devices have a NULL dev->of_node (such as arm64 ACPI servers), every
+modalias or uevent read now acquires devtree_lock twice instead of returning
+immediately, and reused-node or normal DT devices also take extra
+devtree_lock round-trips.
 
-If modular driver A matches via id_table, is unbound and unloaded, and
-driver B later binds via OF or ACPI with NULL match data,
-platform_get_match_data() dereferences freed module memory (or returns
-driver A's driver_data if driver A is still loaded).
+Checking !dev->of_node || dev_of_node_reused(dev) before
+of_node_has_modalias() (and guarding if (!np) inside it) avoids the extra
+lock acquisitions.
 
-__driver_attach(), bind_store(), and platform_find_device_by_driver() also
-call platform_match() -> platform_match_id() without device_lock(dev) or
-checking dev->driver, racing with platform_get_match_data():
+> @@ -253,7 +259,7 @@ int of_device_uevent_modalias(const struct device *de=
+v, struct kobj_uevent_env *
+>  {
+>  	int sl;
+> =20
+> -	if ((!dev) || (!dev->of_node) || dev_of_node_reused(dev))
+> +	if (!dev || !of_node_has_modalias(dev->of_node) || dev_of_node_reused(d=
+ev))
+>  		return -ENODEV;
+> =20
+>  	/* Devicetree modalias is tricky, we add it in 2 steps */
+
+[Severity: High]
+Does returning -ENODEV here break uevent delivery for buses that forward
+of_device_uevent_modalias() directly without a fallback?
+
+macio_device_modalias() in drivers/macintosh/macio_asic.c (and similarly
+ibmebus_bus_modalias(), sunxi_rsb_device_modalias(), and
+dp_aux_ep_dev_modalias()) returns of_device_uevent_modalias() directly from
+bus->uevent.  When dev_uevent() propagates -ENODEV for a node lacking
+compatible and device_type, kobject_uevent_env() aborts before broadcasting
+the netlink uevent or setting state_add_uevent_sent, and uevent_show()
+returns an empty file.  Direct-return modalias_show() callbacks on those
+buses also fail with -ENODEV.
+
+[Severity: Low]
+Can a concurrent property removal under CONFIG_OF_DYNAMIC race between
+of_node_has_modalias() and of_modalias()?
 
 CPU0                              CPU1
-driver_A probe()
-  platform_get_match_data()
-    device_get_match_data()
-      -> NULL
-                                  __driver_attach(driver_B)
-                                    platform_match()
-                                      platform_match_id()
-                                        pdev->id_entry =3D id_B
-    id =3D pdev->id_entry  <-- data race / wrong driver_data
-    return id->driver_data
+of_device_uevent_modalias()
+  of_node_has_modalias()
+    of_property_present() -> true
+                                  of_overlay_remove()
+                                    ...
+                                      __of_remove_property()
+  add_uevent_var(env, "MODALIAS=3D")
+  of_modalias()  <-- emits of:N<name>T(null)
 
-In addition, platform_match() returns early on driver_override and OF/ACPI
-matches without setting pdev->id_entry, so platform_get_match_data() returns
-NULL even when the bound driver has a matching id_table entry.
-
-Instead of reading pdev->id_entry, platform_get_match_data() could search
-to_platform_driver(pdev->dev.driver)->id_table directly with a read-only
-helper (after checking pdev->dev.driver and id_table), matching
-i2c_get_match_data() and spi_get_device_match_data().
+of_node_has_modalias() and of_modalias() each acquire and release
+devtree_lock independently, without holding of_mutex across both calls.  If
+compatible or device_type is unlinked in that window,
+of_device_uevent_modalias() (and of_device_modalias()) still emits
+of:N<name>T(null) instead of returning -ENODEV.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-b4-spmi-pm=
-ic-flat-v1-0-b3488aad9392@oss.qualcomm.com?part=3D5
+ic-flat-v1-0-b3488aad9392@oss.qualcomm.com?part=3D6
