@@ -1,105 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.58
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798454200;
-	b=eO8TyYsnpvqGPqEYSgogkEB8lSbeqlx55P2MkBGgdGLWcBbvh+lH6r+E6A/JZ0clJhRQ
-	 LpkqsHK1V1RkMjanUN7wlQfWS6XevPEhcMlppmcCGGUjmDZypMJQbXnVudNxuE3zcKg8t
-	 0Xdc6lZzW+EyshYDLi4UPsm5oKHiAEs7CS8eguabEkOSyUzaY4GaCRS1afiYADtiZ5DI2
-	 Qfy/34yGLB9AveUGR9fNbRPog4h+eLIKe5NhFMcIWGll4LWqh/fuhRQsM+XT/46xIHUu8
-	 AKBLCud8aK1jaUeBco6lBHeDgL9/6oJ4Dw0vV8l02YMgyfxWnkeNE1NupfH9kd23D5A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454200;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
-	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=keNOIqhHYaGxp1fpBIziJFivpZ3etFtMaPwYDbq/800=;
-	b=tXqnzcufbILugBP15IAgp0gnAxCJYK3UzMJhjr0ertB1Cm521tfrlQd2uRWC06whJlel
-	 2V6kjYPz8ZzNCZp+dcDZ0kFanIlotdY6b+N1FIQ2Olv5WN4sncu6C8beEx/WJOA/tllrb
-	 4ONpAPIFHubT8MrenJDUOO+8tJ2eADygON1tqq5RpvlTdPXcTabrqcKcuCDuhAPR5VWJz
-	 40IvhvEN6LuzNKRx+1g25Z4Ref3iB0MnMmncTTMmSQ/oM26sYE2f7uJbEeCUQl09LAg0/
-	 UqsMTQrO2xvZ6tgg/3YWU7WLiv+xsgo4GH86FB5lEfTNt+5zqVS6z0h7k90UR9LJx/A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axis.com;
-	spf=pass smtp.mailfrom=axis.com;
-	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b="hJedvl//";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.58
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013058.outbound.protection.outlook.com [52.101.72.58])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798457024;
+	b=usnXMWiA8FI4kQc+E7LuDUV1Q5YpXxlkL0DauuqcrWPv1qCLMu/aDuvyzmyxVgCHf/lb
+	 w+AY+mB4rxNlgRSm+eBJtIyz0xRbJllstN/6DJ63B3YFFW9zr/B2GGgdh+rmXCu3qHds7
+	 Tj9oL73+KEK5dL+w0FDokMasNa+DdRo01BpZrX6HX8p1D9Rlxftjh8xoRZN9/CBNxxBpy
+	 tmLV35EPeNhE69wJbUS71kSRwcdECe7MC9S/hcAUqkIfy8orepZJns1NsPHL+HRCgGsOG
+	 knMfy9j6u+fLXxxJPRnSk8YbwYmOFWZNJT/hkYLzDmkFH8s6XqQjQy6NFT2GE860ChA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457024;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ejNJdqYncCdBoVS9jUxaca0hmAccqAg8L2w2YsX0HP8=;
+	b=LwOKL1IO+7/JNWylg6bCIBzupYa6lF3qXh4ArHniUvYxd0ZnOQ1QKTdCqAlOrk6hlzx0
+	 Lzy4WBrZMvbAS3eAtihyw9TLPR8mda6f52xCQdmupRPsEs17QmMVDAYo/0fq9guuuLr5J
+	 oiIM/l2UWm+DPKpJgqF6aWZFjhLKNXfjAJcrDCU8QViq3Rdo5D3M1F3yJ9/W11Xn5aUNB
+	 E4hrfb1Gc6pTuWx1LwQTdI2zkKLF+faT66p9doUX0xys07SR7L4U3y8H9QKfdCeUgUVUM
+	 aGQbN68SnHMqYvi9VzOiEIZUt4XWHml4B7Try6nNxwrEbS/aHnJsU0o+t2mvAPOt66w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 173C9606A31F;
-	Mon, 28 Dec 2026 10:36:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 173C9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axis.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=hJedvl//
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=urYZIsZvJoAP9tzu3N+jPW2pJL2GEwlkJHVyTy2E4z3nd+4drlY/leGY90NcrQENcPmpS/KEYgubWSmZmem3TXiCfNKrtQtKVe98fAYjpcfe3FiPVxDBsEF7MBB7fUJlCRVuDskpakFSq5Xbmgb2ii7k7vVPQlFMj+u0i/5ed1oY/C24DpxVfRk7xf/K+qeGuyphvxY+bIsGyTo6GTaVTHq+MG0XT4/HT0a6dNS62jK1gzPi+c2y2440ukGC9WFUTqvIjfVx5khiZUjedBzbrDk2SvoTnQpStfCb+YsVRgc52cGX5kXH5000u3eXu5rHY7OKaAVzlpda8Ak7ADdL7g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=keNOIqhHYaGxp1fpBIziJFivpZ3etFtMaPwYDbq/800=;
- b=HG2YXZWr6ogErbRBX2t0AnFQm4FMM6vQXl/mKxUzRnbn095XSLDGXL5c0wVXL13ODXh/1G9HUgjYtbMSSaXRodcHRiIW34jlnf80B7m45Bzu2IrFHijQdPZLUKrAgTkMpJpTIxSRFQYz1Z1WPYhE8PT/kS94hqd1NkJ6TJvNpBNI5PwQHW67h26U9X1gatjTleByfshxartj2fc8Yu0Fg9bNWj09KH9YLy/CxP3/faDfUAkcuIgqd8V2yNQQ9BM2r9zqvMQ5XAyWz6w0bhPsILHE0IbsPG2Dkd7yPaDiAoi0AtZcVatErLgKJuBte9rsQ7ITiPxqyAHywgqE4NY/aA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 195.60.68.100) smtp.rcpttodomain=kernel.org smtp.mailfrom=axis.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=axis.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=keNOIqhHYaGxp1fpBIziJFivpZ3etFtMaPwYDbq/800=;
- b=hJedvl//oga2VQcAlAnIVQgdVfqcfgbj4BtgPhQ+jHONzQLcseFquU2B7ld5X/63EVqdLO25fUeq6nZIlgls9QesgwMpbw9G3EPvd/EqK/wbQFD3fTJbJJm5mbatiTGdtw07TUW17PoaMU4XGCs70im3c8niazp+hxDeGAM0W5w=
-Received: from VI0P190CA0006.EURP190.PROD.OUTLOOK.COM (2603:10a6:800:29c::14)
- by AS8PR02MB6632.eurprd02.prod.outlook.com (2603:10a6:20b:254::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 10:36:36 +0000
-Received: from MI3PEPF0000847F.eurprd02.prod.outlook.com
- (2603:10a6:800:29c:cafe::26) by VI0P190CA0006.outlook.office365.com
- (2603:10a6:800:29c::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend Transport; Mon,
- 28 Dec 2026 10:36:36 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=axis.com;
-Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
- 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
- client-ip=195.60.68.100; helo=mail.axis.com; pr=C
-Received: from mail.axis.com (195.60.68.100) by
- MI3PEPF0000847F.mail.protection.outlook.com (10.167.240.166) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 10:36:36 +0000
-Received: from se-mail10w.axis.com (10.20.40.10) by se-mail11w.axis.com
- (10.20.40.11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Mon, 28 Dec
- 2026 11:36:35 +0100
-Received: from se-intmail01x.se.axis.com (10.4.0.28) by se-mail10w.axis.com
- (10.20.40.10) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Mon, 28 Dec 2026 11:36:35 +0100
-Received: from pc66231-2602.sto.se.axis.com (pc66231-2602.sto.se.axis.com [10.133.4.42])
-	by se-intmail01x.se.axis.com (Postfix) with ESMTP id 303864013;
-	Mon, 28 Dec 2026 11:36:35 +0100 (CET)
-Received: by pc66231-2602.sto.se.axis.com (Postfix, from userid 21940)
-	id 1F98F305C427; Mon, 28 Dec 2026 11:36:35 +0100 (CET)
-From: Kanak Shilledar <kanak.shilledar@axis.com>
-Date: Mon, 28 Dec 2026 11:35:56 +0100
-Subject: [PATCH v2 2/3] dt-bindings: samsung: exynos-pmu: Add compatible
- for ARTPEC-8 SoC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0BC8606A68A
+	for <linux-watchdog@vger.kernel.org>; Mon, 28 Dec 2026 11:23:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0BC8606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce41378f809so4017301a12.1
+        for <linux-watchdog@vger.kernel.org>; Mon, 28 Dec 2026 03:23:43 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798457023; x=1799061823;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ejNJdqYncCdBoVS9jUxaca0hmAccqAg8L2w2YsX0HP8=;
+        b=IhT7/u3p+wUxNYy7v6Mtoxsj/GvGj2qVLxBQRdIl1NdOonLUjTfs5Qc0XpsHl/aPaL
+         VTVDajYtcvo6bQHEu0iXms2TyOs712AeErB0NhrXk1zaV9KFcKcYw0KO2CR1wmTcumb4
+         otRcXZA+P6k8UqEyHq+UIIGCtCSXi6MEfwK4uADlViAcvAI89AAz7v1cOlgRtaCYwK+5
+         ynXmdU6DoAhvfJzOl05XbAJZXtvYNxkcIZZCEwEhqd4o0SplDeWRR/h7Z4SzQxO1SoJK
+         3d4X3TvrRk1YEiPRvvzKySRwC6a4lj1HHSnxJJhybOl07poQl0fiLwieeCgAZPz7S+GW
+         IUSg==
+X-Forwarded-Encrypted: i=1; AL+hErHiS4uLENmWGQeas15XvimN4xKH8vQHC+3ynC4o5NbDkr2KUaQRMqPJi5DuQllDUjZ/ojysdBBXS8RB6hj0Gw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHsVm9lZ8WHMEBlPRQiDrgql6oFxiG2TztugO7ohLZT4wVHj7rj
+	okORxVLfPD/no05o2bgWuFNwbTCwuhuSMfNacv4x8C8Fo7XlA1hVsjWt
+X-Gm-Gg: AZFdTZd28IhMjvM0+B2rXgXLOdbQL478XjLEfdrNM39CuN7Q04eHj+LQoneVeuGIGU7
+	NN0mtiK/Xqyc8/HdIUdZu0893zLrA5upN2RctrKAjqxN0O89omvEAtNOB7qSoAajDp0wa9DZ1oW
+	RHI2Kk83lTVxb2CtJV6vbn+VANLOyVReuIzRdWJAAkRE3ShMtWGGy1JQ1ON2cfKxTNd5Q205tcr
+	sUzt8AA3umCqK3VKU8Nb4/sEuuFbZ5bMaclrWmLYan0r/qbahGVUUO5N8seIcnMcQz2nUIND16U
+	ZFc100y+H0D7khhFRgUKqAGUOehSFtlOjXFa4JdCDPB2MtdS/iLMn2O9svmgW4FSU5JUhPOXbCB
+	dTvXRppFCPDAi1a7ZZvpIExVLAWVKhGz6iMkBga6V+bma1MK9yFbE1R5+OErTcD8iDeXNNQmVi1
+	6cgZEozjHlSTUEn5VT/hZniO6WhPjsbqu9Sj481QTdS2gyhUsHsL2IILzQl3twCXVFTYiCUVaRu
+	BYSGZ9SnDLyI5iQMaRwxVXGlUCGUqeap+vQdENDPrJzRdZ/xBJ2L7kuyBqI3Q5sVbOCNneYeqPJ
+	EtNsU/aBHCjXyjrmbfdWzGHCYlARSXCKYirUeTTpbUO9nzRt9VMQGKkhW09lcsskm+otKHacqYg
+	4BmFvaBeZm+M7RmVk7kWjtw==
+X-Received: by 2002:a17:90b:2681:b0:3b9:5ce0:fe90 with SMTP id 98e67ed59e1d1-3bbbbbc887dmr14536624a91.64.1798457022639;
+        Mon, 28 Dec 2026 03:23:42 -0800 (PST)
+Received: from localhost.localdomain ([134.195.101.30])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc453f585dsm15611552a91.7.2026.12.28.03.23.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 03:23:42 -0800 (PST)
+From: Hongyu Xie <xiehongyu1@kylinos.cn>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hongyu Xie <xiehongyu1@kylinos.cn>
+Subject: [PATCH v2 0/7] arm64/watchdog: close hardlockup detection and debuggability blind spots
+Date: Mon, 28 Dec 2026 19:23:02 +0800
+Message-Id: <20261228112309.71726-1-xiehongyu1@kylinos.cn>
+X-Mailer: git-send-email 2.32.0
+In-Reply-To: <20261228055646.13626-1-xiehongyu1@kylinos.cn>
+References: <20261228055646.13626-1-xiehongyu1@kylinos.cn>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -109,78 +111,152 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261228-artpec8-wdt-update-v2-2-d3f7a5e7e43f@axis.com>
-References: <20261228-artpec8-wdt-update-v2-0-d3f7a5e7e43f@axis.com>
-In-Reply-To: <20261228-artpec8-wdt-update-v2-0-d3f7a5e7e43f@axis.com>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck
-	<linux@roeck-us.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Peter Griffin
-	<peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, "Jesper
- Nilsson" <jesper.nilsson@axis.com>, Lars Persson <lars.persson@axis.com>
-CC: Krzysztof Kozlowski <krzk@kernel.org>, <linux-watchdog@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-samsung-soc@vger.kernel.org>, <linux-arm-kernel@axis.com>, "Kanak
- Shilledar" <kanak.shilledar@axis.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=863;
- i=kanak.shilledar@axis.com; h=from:subject:message-id;
- bh=Gou210qitXYb9rA2rnEx5n9Q4KZ8riGv+HeHKfl+p8s=;
- b=owGbwMvMwCV2JPnG7+2HZqUznlZLYsg2sl4p5y3ns7+uZfPlnxb/7T92bxH7KHc7LD5ghrFNZ
- 7jUNO0PHRNZGMS4GCzFFFnOGW2P3p/8T3eOtNMlmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
- EMjQMWLg4hSAqQ66wvDPaGHEBSuGzrX8HUmXy09va01NTy5stjg1tf2Un9468WmpjAxdGumHpWP
- b1M2UVzH2F6lmmn6rYpNKrg9bkCdwNkFnKQMA
-X-Developer-Key: i=kanak.shilledar@axis.com; a=openpgp;
- fpr=CDB0F1C8EAD5B522C7B3A77928221FF065DB55F9
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PEPF0000847F:EE_|AS8PR02MB6632:EE_
-X-MS-Office365-Filtering-Correlation-Id: 84fe9c3e-8ad2-4f2b-0bc9-08df64ce730f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|30052699003|376014|7416014|261223233116899003|82310400026|23010399003|1800799024|22082099003|18002099003|10067099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	mXhx0w5MN/GCs22VhLSa62xePENxf61yIUaY4GnK862BVcckFMfHyuCyoJJgCrqFBtTl3E07sp9bx2vCAiY9kr5fjdP2hWJmoEGSUpEGuNKY/p4yyZ6FyFxh6EjQMfBIV4yOTdiQcbmEfGE52EtiRx9R8PHrVJgdgR068U8n20uOikh85uwoJ6NfJK8aIQeFurYS2Ik/DUN+ijJ7oHD4OxfZeF+YcqViY+isjuhttntFQBTaj7zNXRp6SpUCIbjgvFGo63bxW6xRRlr8qzXIpTovkio5KZJwGpVdWZidbyf0pTostfU54wzjzPtck5FDIBf1r3I+QrgGW0XAF6I/ODX9SN3fd1ynAdCzN6kFDSu347TF6eYBvh9Ke9fPUzYm+qjIDq4xypI2rq0sjczKSN/H/wXmFw5JyrCbJISgYQt1Hodq9bwMAtASbaGDu/r64hF9R56hf/3Nx/L2mghDQXO7wU1k6hvUMkzqWhPa/y0hrosbcbqM4iyyn27O+wGxqixiqji5qm7ANsDNCfddzvKwPJ+jVNGfqEQH7yCQz/ss+fM1iSDh3vN2PSwPc63K83rJm9VcpE8xTaIApTK0oi9Bq1JE89zvpL/zrI0OF0MkxDz/Gn5a7d6+BF7vKXyAwFGe2+UnJ+iKIlN2GEOS1IDlEyQUZYKz9Snn7gWiukuld+wSQd0i3prNsRWUm0HQI58BLXR9t1l32NJd4b4TWw==
-X-Forefront-Antispam-Report:
-	CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(30052699003)(376014)(7416014)(261223233116899003)(82310400026)(23010399003)(1800799024)(22082099003)(18002099003)(10067099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	pe5uL6XcxphLSuHkHGdeIRVGkXX3nH0vmpZ3DWRtDbnC/0ahDhQ3UvxRE5ZoQHokD0yjoxg0IxMX1yREMqCw43LnyKuEey26AVnHab0g5YyxlEnoxuAXI76OCTUGaGdx6Zu6TQvNLMl4stcuDfMjvoaJs0Mh1pvlibi8a51Hw9YJUc/QQBRvg0FUxs8NaORy54qgFeBk44ms3Joic8sUBjbbWPgFA81IMuPDCz3t3HYOneZcKXCBsRO4YPgBDHihtyZlLypULo4qyPy/7A2Dj94Ids2wedeVKNQsFsJ0wyXFR0XTuBmGohI0gOSZB0PquIHH7KVgJY1JwRGxEbXjyRa/8mgO2LemU3xMuz9/XcUARjLXsvIeeW5pddfnZequrm69AUV64epU4klOrCV7EysanVR4GPF9hNR32JH+EepOCsJzDCYNipfVtcsowTqC
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 10:36:36.5693
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 84fe9c3e-8ad2-4f2b-0bc9-08df64ce730f
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MI3PEPF0000847F.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR02MB6632
+Content-Transfer-Encoding: 8bit
 
-Add Axis ARTPEC-8 PMU compatible to the bindings documentation. It
-reuses the samsung,exynos7-pmu design.
+On arm64 servers running Linux mainline (v7.4-20045-ga79543c10b20, commit
+a79543c10b20) with the Buddy hardlockup detector, SDEI cross-CPU NMI
+service (drivers/firmware/arm/sdei_nmi.c), and SBSA GWDT resume WOR
+restoration (commit 2c79eb9cc6b6 ("watchdog: sbsa_gwdt: restore WOR on
+resume")), several structural blind spots and lifecycle gaps remain:
 
-Signed-off-by: Kanak Shilledar <kanak.shilledar@axis.com>
----
- Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml | 1 +
- 1 file changed, 1 insertion(+)
+  - Touch livelocks: IRQ-disabled loops calling touch_nmi_watchdog()
+    can blind the hardlockup detector indefinitely.
+  - Virtualized guests: arm64 lacks kvm_check_and_clear_guest_paused()
+    and can emit false-positive lockups after host steal bursts.
+  - Panic/kdump window: hardware watchdogs such as sbsa_gwdt lack
+    WDOG_STOP_ON_PANIC to avoid resetting the machine mid-kdump after
+    a kernel panic.
+  - CPU hotplug stalls: wait_for_ap_thread() waits indefinitely without
+    reporting the stuck cpuhp step name or dumping the wedged AP stack.
+  - PMU counter contention: pinned userspace cycle events can steal
+    PMCCNTR_EL0 when CONFIG_HARDLOCKUP_DETECTOR_PERF is enabled.
+  - Idle / nohz_full blind spots: remote hardlockup reports omit target
+    idle/tick context, and isolated nohz_full cores lack a zero-jitter
+    external heartbeat watchdog.
 
-diff --git a/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml b/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml
-index 5bd39876e3b36..4f97cc3810eef 100644
---- a/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml
-+++ b/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml
-@@ -31,6 +31,7 @@ properties:
-           - const: syscon
-       - items:
-           - enum:
-+              - axis,artpec8-pmu
-               - axis,artpec9-pmu
-               - samsung,exynos2200-pmu
-               - samsung,exynos7870-pmu
+This v2 7-patch series closes each gap without touching steady-state hot
+paths, updates sysctl/kernel-parameter documentation, and adds 12
+per-patch KUnit unit/white-box tests plus deterministic LKDTM
+fault-injection triggers.
+
+Changes since v1 (addressing Sashiko AI review feedback):
+  - Patch 1: Default watchdog_touch_budget to 0 (opt-in) to preserve
+    the legacy touch_nmi_watchdog() contract; scale the budget by
+    watchdog_hardlockup_miss_thresh so buddy and perf modes align;
+    avoid 3x hardlockup_count inflation after exhaustion; clear
+    watchdog_hardlockup_warned on touch recovery/grace handoff; remove
+    remote touch_consec write race; pass sampled hrint to update_reset;
+    use SYSCTL_ONE_HUNDRED.
+  - Patch 2: Provide arch/arm64/include/uapi/asm/kvm_para.h instead of
+    generic-y wrapper; guard with CONFIG_PARAVIRT; call
+    paravirt_steal_clock() for Xen compatibility; initialize/reset
+    per-CPU steal baseline at CPU online/down_prepare under
+    local_irq_save(); require >80% steal burst (overflow-safe) so
+    moderate overcommit does not mask real stalls; reset only local CPU
+    watchdogs to avoid O(N^2) resume storms; re-touch once after
+    jiffies advances past the pre-pause value so wq_watchdog_touch()
+    does not record stale jiffies.
+  - Patch 3: Separate WDOG_ATOMIC_PANIC_STOP from WDOG_STOP_ON_PANIC so
+    watchdog.stop_on_panic=1 never invokes sleeping/locking ops->stop()
+    callbacks; register panic_nb at priority INT_MAX; set
+    WDOG_HW_RUNNING before ops->start() and check
+    watchdog_hw_running() || watchdog_active() in panic stop to close
+    start/stop transition windows; clear WDOG_HW_RUNNING before
+    ops->stop() matching watchdog_stop(); log effective
+    WDOG_STOP_ON_PANIC status in sbsa_gwdt_probe().
+  - Patch 4: Re-read cpuhp_ap_timeout inside the loop with overflow-safe
+    clamping; guard trigger_single_cpu_backtrace() on cpu_online(cpu)
+    and cap retries to 3; also dump st->thread via sched_show_task();
+    annotate st->state read with data_race().
+  - Patch 5: Make reserve_cycle_for_watchdog read-only (0444); gate on
+    arm_pmu_irq_is_nmi() and presence of GP counters; use
+    !is_default_overflow_handler() and permit PERF_TYPE_RAW cycles
+    (nmi_watchdog=r11).
+  - Patch 6: Decouple nohz_full heartbeat monitoring from
+    watchdog_timer_fn() and CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER
+    into an on-demand 1 Hz delayed_work under CONFIG_LOCKUP_DETECTOR so
+    polling works independently of sample_period/watchdog_thresh and
+    runs in process context (avoiding hardirq backtrace stalls and
+    32-bit jiffies wraparound); track registered CPUs in a
+    hotplug-gated cpumask with unified lock ordering; use per-CPU
+    WRITE_ONCE() instead of atomic64_inc(); guard KUnit-only helpers
+    with #if IS_ENABLED(CONFIG_KUNIT) for CONFIG_KUNIT=n + -Werror
+    builds; add proc_watchdog_nohz_thresh() to rearm/cancel on writes.
+  - Patch 7: Update KUnit tests for v2 overcommit, atomic-stop, and
+    raw watchdog cycle event checks.
+
+Architecture compatibility:
+  - Baseline: complies with the arm64 single-image model and runs on
+    ARMv8.0-A and later without compile-time architecture version gates.
+  - FEAT_PMUv3p5 (ARMv8.5+): arm_pmuv3 probes 64-bit counter support at
+    runtime via armv8pmu_has_long_event(). On pre-ARMv8.5 PMUs, standard
+    CPU_CYCLES events fall back to 32-bit GP counters while 64-bit
+    direct user-access cycle events return -EOPNOTSUPP/-EAGAIN rather
+    than truncating; arm_pmuv3.reserve_cycle_for_watchdog=0 restores the
+    legacy PMCCNTR_EL0 allocation policy if needed.
+  - PV_TIME_ST / firmware / GIC: kvm_check_and_clear_guest_paused()
+    short-circuits via static_branch_unlikely(&paravirt_steal_enabled)
+    on bare metal or hypervisors without SMCCC PV_TIME_ST. GICv3
+    Pseudo-NMI, EL3 SDEI v1.0, and SBSA GWDT are probed/enabled on
+    demand and do not block platforms lacking them.
+
+Testing:
+  - Build: arm64 cross-compile with KCFLAGS="-Werror" passed for all
+    modified translation units under both CONFIG_KUNIT=y (buddy and
+    perf detector configs) and CONFIG_KUNIT=n.
+  - KUnit: watchdog-hardlockup-debug suite passed 12/12 on QEMU arm64
+    (pass:12 fail:0 skip:0 total:12).
+  - Fault injection: QEMU arm64 EL3/SDEI/SBSA-GWDT fault-injection
+    scenarios verified touch-budget exhaustion & zero control,
+    no-pseudo-NMI buddy+SDEI, nmi_watchdog=0 sysrq/GWDT, nohz_full
+    heartbeat stall, PMU pinned-buddy & perf cycle-counter reservation,
+    early-boot GWDT handoff, cpuhp AP stall backtrace, suspend/resume
+    GWDT, panic stop_on_panic + ramoops, DAIF.I SDEI penetration, and
+    all-CPU freeze WS0/EL3 FIQ/BERT recovery.
+  - Static checks: scripts/checkpatch.pl --strict (ignoring
+    FILE_PATH_CHANGES) passed with 0 errors, 0 warnings, 0 checks;
+    scripts/kernel-doc -none reported 0 warnings.
+
+Hongyu Xie (7):
+  watchdog: add touch budget limit to detect touch_nmi_watchdog()
+    livelocks
+  arm64: paravirt: implement kvm_check_and_clear_guest_paused() via
+    PV_TIME_ST
+  watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
+  cpu/hotplug: add AP state transition stall timeout and backtrace
+    diagnostics
+  perf: arm_pmuv3: reserve cycle counter for kernel hardlockup watchdog
+  watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat
+    monitor
+  lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup
+    fault-injection tests
+
+ .../admin-guide/kernel-parameters.txt         |  48 ++
+ Documentation/admin-guide/sysctl/kernel.rst   |  32 ++
+ .../watchdog/watchdog-parameters.rst          |  11 +
+ arch/arm64/include/asm/kvm_para.h             |  33 ++
+ arch/arm64/include/asm/paravirt.h             |   9 +
+ arch/arm64/include/uapi/asm/Kbuild            |   2 -
+ arch/arm64/include/uapi/asm/kvm_para.h        |   2 +
+ arch/arm64/kernel/paravirt.c                  | 151 ++++++
+ drivers/misc/lkdtm/bugs.c                     | 103 +++++
+ drivers/perf/arm_pmuv3.c                      |  53 ++-
+ drivers/watchdog/sbsa_gwdt.c                  |  12 +-
+ drivers/watchdog/watchdog_core.c              |  75 ++++
+ drivers/watchdog/watchdog_dev.c               |   4 +-
+ include/linux/cpuhotplug.h                    |   7 +
+ include/linux/nmi.h                           |  23 +
+ include/linux/perf/arm_pmuv3.h                |   5 +
+ include/linux/watchdog.h                      |  30 ++
+ kernel/Makefile                               |   1 +
+ kernel/cpu.c                                  | 118 +++++-
+ kernel/watchdog.c                             | 416 +++++++++++++++++-
+ kernel/watchdog_kunit.c                       | 521 ++++++++++++++++++
+ lib/Kconfig.debug                             |  14 +
+ 22 files changed, 1639 insertions(+), 31 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_para.h
+ create mode 100644 arch/arm64/include/uapi/asm/kvm_para.h
+ create mode 100644 kernel/watchdog_kunit.c
 
 -- 
-2.43.0
-
+2.32.0
