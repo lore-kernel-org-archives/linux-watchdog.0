@@ -1,101 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798471532;
-	b=ouBgrx8jnQ2EUnYUX/c37IG0OUzHN9rRYCzBwJJ4d974X7qPaSwbiAUqJJWywrQAZAUc
-	 zuS5Lns+Mmbw1bA0weOD9Z+x+OWQtubOt1/mj6y1yffYl+eCsJUB3BbuYgL3zQFNYoEGN
-	 Zn5CGZYHZVMYOUJbE5bQU0pmAz71kj817MFa7bA8O7BeyWhjTVgi/UIu6tOhRK40RPG6d
-	 g1aqXP/AfMjPR3vHfRXdJjdpz/lRwYS66yyfMq2up4aNyE0KH2f2Ux06KncpSLKMQwN03
-	 PibGLCSpMrme8aB3ME0i6nEWO0L1GMH0RGYhWkjrwkqlz4k8azesnjxo+XTgnVxOuaQ==
+	t=1798498526;
+	b=Pcpn9h4KiNcNAgiKoN5kF6xqqeGRVerN5Js/uHhhlyK5bIRMgDok9DDOJhooHkpENPaq
+	 J+/2rBezBdd9yK5qltZLcxjSADeRSE0Wq1lpleFr1FRJ7nwTWxqK5+e+P8OwD0Pnw8+U2
+	 xyzYSOGUDXzt/N7ZjKGFqIkgYvdYoTsj/7i5fIeq46d6vrsciXkip/jF8WkOVCUvq8N8r
+	 ccJQAh+bUxePMD87z18j9/blW3Pw+ADTNa4QMMDZLo+MfKSrHW2RjhT5qh0dAk2mpfRsW
+	 9di/6XFz8xQ4Y2fH6wvD0KFEtmglg9Zhbpq6pLHeH0MB/iit5BA4EBeXGZo+AxxYAkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798471532;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=;
-	b=NOJVOx/jZRDwyurc0aM+Crw3HzsOy8DulNNHXD4vvj0OrknGqlDXmPC4uGeFBNzQGxgH
-	 XraoU4TYezjyg3QR5BikNpgpq86v3dN2KjnZJMd2jGnHISFydH2DbDkopJVUdipAE6fjN
-	 Yy1b4kec2aUezR613rx65N3S112Wk57SxD8dk7CCeePP1hYVTdaIpFzREiQqdyLpkBxYC
-	 PyX7vaMNcFJlVvcwXKlrQXETo0ypakMae2e/E6svbxV7Rf7hRgbUSBWQeBR+7Eu8UtkKI
-	 bKjvAEmsfES/HsTBJfylrnhcuRkVHd5oGT/0sMqqnlMl9RSbWqdqz5vo3t1T5XEaeJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498526;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=07NOUB4IDqIiX/qzzsUJD7u1x36MMTNPHW6uZHdRIUw=;
+	b=VJNE1+yVXgWQJQ6s21Cjjwsce7AJ+Og3VFT/3b8dnzO2lBzbswmIHe60LUYbtDwnE5t8
+	 Mi5hdNBfdWKunO/91rVMq2JOAOGgtcwnDoYDW3gjbwWdVH3WpZe3KCUcodQ1T7jy8hjPD
+	 GtkT5az1goxhmpehf1+B+mbtrSuQhg6BM5qphHYelemYYEVFdqgikg7R+EIRUJevz0Eoo
+	 CtvucKZ30HTOb/zIWJ1HbCRgq0YkSC2TEbTQ/O+jVftUF3bz2vAlZ2nxIsId4lvpgMylB
+	 pFIVx6UMeZHtrbwFyN9G+U3T258UGlP5RR+LBBYBcZFr+uncVKR0vNxFItzMuiMbozQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9ZvadDY;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB48606A31F;
-	Mon, 28 Dec 2026 15:25:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EB48606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9ZvadDY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798471532; x=1830007532;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=;
-  b=A9ZvadDY3Td8ALbl1rVRXqhV6eg/ab9ymEapjipNqkar82KvC1aKOISk
-   1EEfSYkHWby3VUP/a84g8gRUzNLA+UyF93mBI+6PM8tD6d+kQmq/7nvgY
-   2fgjxTPevR25HeKOyHsUwXGeRPkVfrgV6u3UaW5OYzC2gGue9tNACFxYK
-   5bNNITp9dSBmCfwd3fJ0hFWmXiGOHL9A3N5upDe2MiYqfbvKaLlIoWWLl
-   +q7Lph8Ii2OR41XS4PnrJ0s1SzhkbzcVQ3OvUQX5zM7ZLjiMzC3X6dPu+
-   f9RlbekN19FzkrK638z7arZNBm7Wl9HWDThxX8v45G0dYxJbIh/J1AqxZ
-   w==;
-X-CSE-ConnectionGUID: aRUpWn0ASoyzFxCyFHfmVA==
-X-CSE-MsgGUID: 4nLvkbA0Qq2m2rrVAneyfQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7546613"
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7546613"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 07:25:31 -0800
-X-CSE-ConnectionGUID: uRpkOcHqT1yovAbVOquLfg==
-X-CSE-MsgGUID: AYHUdhCQR02HoJBoUcoVuA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="22206351"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 28 Dec 2026 07:25:25 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiCbC-000000003l5-2yFD;
-	Mon, 28 Dec 2026 15:25:22 +0000
-Date: Mon, 28 Dec 2026 16:25:04 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hongyu Xie <xiehongyu1@kylinos.cn>,
-	Catalin Marinas <catalin.marinas@arm.com>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A44606A31F
+	for <linux-watchdog@vger.kernel.org>; Mon, 28 Dec 2026 22:55:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18A44606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f743644693so32204665ad.3
+        for <linux-watchdog@vger.kernel.org>; Mon, 28 Dec 2026 14:55:25 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798498524; x=1799103324;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=07NOUB4IDqIiX/qzzsUJD7u1x36MMTNPHW6uZHdRIUw=;
+        b=RFNVSKNmzjsSEn9HHB1Y/vD8EA0imn95at02NXnYu42RXcXp/MfEcTFdeZW9Fw/ALS
+         ea/fKLfh3we7Z5wbqoOP+S9NApL6x+iclL9ahk1/FaOsxg9Lmeth4OX7FM1t4tloUs7c
+         /Cot/l7buzFGP4XDwD55B0uQKd+UOtH5cLO1exwIp+QpIYAcPPuxxUTvWDv6Wxa28Li7
+         4b57+D4Nm9x/DtgNmLm2dOw1zs4V175a78x+KYLPlaCbh9598DXENL6MfC1AKAT9OHbM
+         qRzIRDQKKK7ipuZjUJoHbuHPeF8PgHRoVg/2m0nd5OnwznzvosUnNL5xQu+RTM+C/1h2
+         oMuQ==
+X-Forwarded-Encrypted: i=1; AL+hErE1rDDF5lmhSATQ8VXW+4ndz36CZc6bBvIT+8En0IEwZBqMdMENWY9YiuvPysdWQHD7frym/7W1EdMF3r8SBg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUl0cZIqwpZkS3RR6N31R2wZeLoyTeJ3jkGGF1ZhMkRCf8Ze8S
+	u5VCeNbBzzEa7gmj/VKUJHX+4Ym2x/sXtt06Yp98f1CG/NChbPpcw8Ed
+X-Gm-Gg: AZFdTZddHIYfCZuUZVINdNSE0bey389TX1X77ycKf4TenIur3R2t2TFyBG0Hpren0zx
+	HSh1syxm0b4nVeSRQz2gkwvq193naePxF4ol3IHatG56jkV5+Lf7Wcd0YhPTWMSxNRYr+2JKbUj
+	znWOK9G0d6ywgUNWvysDZvBdOvhtgNW0YXl671ElcKKhjzp1Fi+sg6io+k3ICmUMXbHxeXm8OHR
+	LgT1/E+4KztSggjELdQLQkj3dj5F8kPIh66kjzmoSMiQ/4wjXtzYMqG2Hfn5ZUt9hmJyOr3fwti
+	67naY9UOiPvo4YqVWqWKSGTuu+oOy61XEp+doxXK2aFEoraZkhGxxq00ponEwmHJ+Qzg/nfVwLI
+	l/49qRVqiGXmTBubMoFZcugvObtabv6HO+Xry75gncdTBSTA/L24xn3ilYX2o5pHbdLTh+tIzM/
+	vh+sryzZMmltlRhsbr5tg7b7ayds/2PBY2U75fjW1+Hn0vH4iQUVphGcOuKSAI/yykD4zyObPAk
+	3h/tJKqlLHSIasPuTMFCRxohrUWG8XB73ZWRe4hXdF8AGrZeZngmtSiRxDl9ik2xoYP6t/lV+lw
+	5Sk/wi2P7jvEKtaB1eRNZ1uRSbZoRaqH03iKzaV7UzC6b4DOmKL4RkKFtYsnCQsScY/EMR5Q+3v
+	d
+X-Received: by 2002:a17:903:41c3:b0:2f5:9ff9:5c53 with SMTP id d9443c01a7336-2f7722fed95mr167266365ad.31.1798498523961;
+        Mon, 28 Dec 2026 14:55:23 -0800 (PST)
+Received: from localhost.localdomain ([134.195.101.30])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7165f8cd7sm178314165ad.53.2026.12.28.14.55.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 14:55:23 -0800 (PST)
+From: Hongyu Xie <xiehongyu1@kylinos.cn>
+To: Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
 	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Marc Zyngier <maz@kernel.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>,
 	Mark Rutland <mark.rutland@arm.com>,
 	Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
 	Andrew Morton <akpm@linux-foundation.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Kees Cook <kees@kernel.org>,
 	Arnd Bergmann <arnd@arndb.de>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>, Juergen Gross <jgross@suse.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Juergen Gross <jgross@suse.com>,
 	Tony Luck <tony.luck@intel.com>,
 	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev,
-	virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and
- nohz_full heartbeat monitor
-Message-ID: <20261228162355.WOG1AQKF-lkp@intel.com>
-References: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
+	linux-watchdog@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hongyu Xie <xiehongyu1@kylinos.cn>
+Subject: [PATCH v3 0/7] arm64/watchdog: close hardlockup detection and debuggability blind spots
+Date: Tue, 29 Dec 2026 06:55:05 +0800
+Message-Id: <20261228225512.92926-1-xiehongyu1@kylinos.cn>
+X-Mailer: git-send-email 2.32.0
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -105,64 +108,224 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
+Content-Transfer-Encoding: 8bit
 
-Hi Hongyu,
+On arm64 servers running Linux mainline (v7.4-20045-ga79543c10b20, commit
+a79543c10b20) with the Buddy hardlockup detector, SDEI cross-CPU NMI
+service (drivers/firmware/arm/sdei_nmi.c), and SBSA GWDT resume WOR
+restoration (commit 2c79eb9cc6b6 ("watchdog: sbsa_gwdt: restore WOR on
+resume")), several structural blind spots and lifecycle gaps remain:
 
-kernel test robot noticed the following build warnings:
+  - Touch livelocks: IRQ-disabled loops calling touch_nmi_watchdog()
+    can blind the hardlockup detector indefinitely.
+  - Virtualized guests: arm64 lacks kvm_check_and_clear_guest_paused()
+    and can emit false-positive lockups after host steal bursts.
+  - Panic/kdump window: hardware watchdogs such as sbsa_gwdt lack
+    WDOG_STOP_ON_PANIC to avoid resetting the machine mid-kdump after
+    a kernel panic.
+  - CPU hotplug stalls: wait_for_ap_thread() waits indefinitely without
+    reporting the stuck cpuhp step name or dumping the wedged AP stack.
+  - PMU counter contention: pinned userspace cycle events can steal
+    PMCCNTR_EL0 when CONFIG_HARDLOCKUP_DETECTOR_PERF is enabled.
+  - Idle / nohz_full blind spots: remote hardlockup reports omit target
+    idle/tick context, and isolated nohz_full cores lack a zero-jitter
+    external heartbeat watchdog.
 
-[auto build test WARNING on linus/master]
-[also build test WARNING on next-20261221]
-[cannot apply to groeck-staging/hwmon groeck-staging/hwmon-next groeck-staging/watchdog groeck-staging/watchdog-next arm64/for-next/core v7.4]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+This v3 7-patch series closes each gap without touching steady-state hot
+paths, updates sysctl/kernel-parameter documentation, and adds 11
+per-patch KUnit unit/white-box tests plus deterministic LKDTM
+fault-injection triggers.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Hongyu-Xie/watchdog-add-touch-budget-limit-to-detect-touch_nmi_watchdog-livelocks/20261228-135640
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261228055646.13626-7-xiehongyu1%40kylinos.cn
-patch subject: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat monitor
-config: i386-randconfig-2002-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/reproduce)
+Changes in v3 (addressing Sashiko v2 review feedback and multi-domain audit):
+  - Patch 1: Track per-CPU watchdog_hardlockup_touch_exhausted and charge
+    intermittent hrtimer_interrupts_missed against the touch budget (with
+    signed-to-unsigned clamping on raw_missed > 0) so runtime budget
+    increases take effect cleanly without overflow/underflow; pair
+    smp_load_acquire() / smp_store_release() on
+    watchdog_hardlockup_buddy_grace across buddy CPU hotplug handoff and
+    wrap cross-CPU accesses to hrtimer_interrupts_saved,
+    hrtimer_interrupts_missed, and watchdog_hardlockup_warned in
+    READ_ONCE()/WRITE_ONCE().
+  - Patch 2: Provide standalone arch/arm64/include/uapi/asm/kvm_para.h
+    without defining _ASM_GENERIC_KVM_PARA_H; gate
+    kvm_check_and_clear_guest_paused() strictly on pv_time_active and
+    stolen_time_region->kaddr so Xen arm64 guests (!pv_time_active) do
+    not misclassify vCPU offline duration as a host pause burst; bracket
+    per-CPU stolen-time baseline initialization/reset around reg->kaddr
+    publication/unpublication under local_irq_save(); accumulate
+    consecutive >75% steal intervals up to thresh_ns while rejecting
+    sustained moderate overcommit; call rcu_cpu_stall_reset() alongside
+    local per-CPU watchdog touches to satisfy check_cpu_stall()'s
+    pre-call jiffies_stall cmpxchg contract and cross-caller steal-delta
+    consumption while omitting unrelated global clocksource and
+    hung-task resets.
+  - Patch 3: Embed per-device wdd->panic_nb on panic_notifier_list
+    (registered at the end of ___watchdog_register_device() and
+    unregistered in __watchdog_unregister_device()) for safe
+    CONFIG_WATCHDOG_CORE=m / driver module unload; clear WDOG_ACTIVE on
+    successful atomic panic stop without invoking tracepoints in atomic
+    panic context or altering watchdog_start(), and drop redundant
+    pr_fmt prefix.
+  - Patch 4: Measure elapsed stall seconds from ktime_get() rather than
+    summing timeout intervals; clamp timeout_sec to MAX_JIFFY_OFFSET / HZ
+    in unsigned long; record st->active_state in cpuhp_invoke_callback()
+    so wedged bringup/teardown callbacks report the active step; dump
+    idle_thread_get(cpu) (with a separate 3-attempt cap) when
+    !cpu_online(cpu) during offline teardown stalls.
+  - Patch 5: Maintain armpmu->irq_is_nmi via armpmu_update_irq_nmi()
+    across armpmu_register(), arm_pmu_acpi_associate_pmu_cpu(), and
+    armpmu_free_irq() so ACPI systems (where struct arm_pmu is allocated
+    after IRQ parsing) neither dereference NULL *armpmu nor leave
+    irq_is_nmi unset; require at least 2 GP counters when redirecting
+    64-bit cycle events to chained counters on pre-FEAT_PMUv3p5 PMUs and
+    reject 64-bit direct user-read (rdpmc) cycle events that cannot be
+    chained; keep PMCCNTR_EL0 reserved across
+    lockup_detector_reconfigure() and CPUHP_AP_PERF_ONLINE..
+    CPUHP_AP_WATCHDOG_ONLINE windows, cover nmi_watchdog=r11 and
+    fallback_wd_hw_attr, and resolve raw_smp_processor_id() for
+    task-bound (cpu == -1) events scheduled onto isolated CPUs outside
+    watchdog_cpumask.
+  - Patch 6: Drop the illegal-WFI heuristic classifier and keep concise
+    remote (idle_cpu=%d, tick_stopped=%d) context; eliminate preemptible
+    housekeeping_any_cpu() calls and replace WQ_UNBOUND delayed_work
+    with an on-demand 1 Hz DEFINE_TIMER(watchdog_nohz_mon_timer) pinned
+    via add_timer_on() onto an online non-monitored housekeeping CPU
+    (migrating off newly registered or offlining CPUs) paired with
+    DECLARE_WORK(watchdog_nohz_mon_work) on per-CPU system_long_wq;
+    serialize all (sysctl_watchdog_nohz_thresh, watchdog_nohz_hb_mask,
+    watchdog_nohz_mon_armed) transitions under raw_spinlock_t
+    watchdog_nohz_mask_lock; use unsigned long heartbeat counters and
+    export watchdog_nohz_heartbeat_is_registered() and
+    watchdog_nohz_heartbeat_thresh().
+  - Patch 7: Remove debugfs watchdog_bench microbenchmark code from KUnit
+    (keeping 11 focused KUnit unit/white-box tests using
+    VISIBLE_IF_KUNIT / EXPORT_SYMBOL_IF_KUNIT with depends on
+    WATCHDOG_CORE || !WATCHDOG_CORE); mask both PSTATE.I and PSTATE.F
+    (msr daifset, #3) in HARDLOCKUP_DAIF and HARDLOCKUP_WFI on arm64
+    (reporting XFAIL on non-arm64); serialize CPUHP_AP_STALL via
+    lkdtm_cpuhp_stall_lock and guard NOHZ_HB_STALL against pre-existing
+    registrations.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261228162355.WOG1AQKF-lkp@intel.com/
+Changes in v2 (addressing Sashiko v1 review feedback):
+  - Patch 1: Default watchdog_touch_budget to 0 (opt-in) to preserve
+    the legacy touch_nmi_watchdog() contract; scale the budget by
+    watchdog_hardlockup_miss_thresh so buddy and perf modes align;
+    avoid 3x hardlockup_count inflation after exhaustion; clear
+    watchdog_hardlockup_warned on touch recovery/grace handoff; remove
+    remote touch_consec write race; pass sampled hrint to update_reset;
+    use SYSCTL_ONE_HUNDRED.
+  - Patch 2: Provide arch/arm64/include/uapi/asm/kvm_para.h instead of
+    generic-y wrapper; guard with CONFIG_PARAVIRT; call
+    paravirt_steal_clock(); initialize/reset per-CPU steal baseline at
+    CPU online/down_prepare under local_irq_save(); require high steal
+    burst ratio (overflow-safe) so moderate overcommit does not mask
+    real stalls.
+  - Patch 3: Separate WDOG_ATOMIC_PANIC_STOP from WDOG_STOP_ON_PANIC so
+    watchdog.stop_on_panic=1 never invokes sleeping/locking ops->stop()
+    callbacks; register panic_nb at priority INT_MAX; log effective
+    WDOG_STOP_ON_PANIC status in sbsa_gwdt_probe().
+  - Patch 4: Re-read cpuhp_ap_timeout inside the loop with overflow-safe
+    clamping; guard trigger_single_cpu_backtrace() on cpu_online(cpu)
+    and cap retries to 3; also dump st->thread via sched_show_task();
+    annotate st->state read with data_race().
+  - Patch 5: Make reserve_cycle_for_watchdog read-only (0444); gate on
+    NMI delivery capability and presence of GP counters; use
+    !is_default_overflow_handler() and permit PERF_TYPE_RAW cycles
+    (nmi_watchdog=r11).
+  - Patch 6: Decouple nohz_full heartbeat monitoring from
+    watchdog_timer_fn() and CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER
+    into an on-demand 1 Hz monitor under CONFIG_LOCKUP_DETECTOR running
+    in process context; track registered CPUs in a hotplug-gated cpumask
+    with unified lock ordering; use per-CPU WRITE_ONCE() instead of
+    atomic64_inc(); guard KUnit-only helpers with
+    #if IS_ENABLED(CONFIG_KUNIT); add proc_watchdog_nohz_thresh().
+  - Patch 7: Update KUnit tests for overcommit, atomic-stop, and raw
+    watchdog cycle event checks.
 
-All warnings (new ones prefixed by >>):
+Architecture compatibility:
+  - Baseline: complies with the arm64 single-image model and runs on
+    ARMv8.0-A and later without compile-time architecture version gates.
+  - FEAT_PMUv3p5 (ARMv8.5+): arm_pmuv3 probes 64-bit counter support at
+    runtime via armv8pmu_has_long_event(). On pre-ARMv8.5 PMUs, standard
+    CPU_CYCLES events fall back to GP counters (requiring >= 2 GP
+    counters for 64-bit chained counters) while 64-bit direct user-read
+    (rdpmc) cycle events return -EOPNOTSUPP/-EAGAIN rather than
+    truncating; arm_pmuv3.reserve_cycle_for_watchdog=0 restores the
+    legacy PMCCNTR_EL0 allocation policy if needed.
+  - PV_TIME_ST / firmware / GIC: kvm_check_and_clear_guest_paused()
+    short-circuits via static_branch_unlikely(&paravirt_steal_enabled)
+    and pv_time_active on bare metal or hypervisors without SMCCC
+    PV_TIME_ST (such as Xen). GICv3 Pseudo-NMI, EL3 SDEI v1.0, and SBSA
+    GWDT are probed/enabled on demand and do not block platforms lacking
+    them.
 
->> kernel/watchdog.c:509:22: warning: 'watchdog_nohz_heartbeat_read_beats' defined but not used [-Wunused-function]
-     509 | VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
-         |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->> kernel/watchdog.c:501:23: warning: 'watchdog_nohz_heartbeat_is_registered' defined but not used [-Wunused-function]
-     501 | VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
-         |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Testing:
+  - Build: 5-matrix arm64 cross-compile with KCFLAGS="-Werror" passed
+    cleanly across (1) Buddy + KUnit + ACPI + PREEMPT + DEBUG_PREEMPT
+    full Image/vmlinux, (2) Perf NMI + KUnit + ACPI + PREEMPT +
+    DEBUG_PREEMPT full Image, (3) SOFTLOCKUP_DETECTOR=n + KUNIT=n +
+    SYSCTL=n, (4) LOCKUP_DETECTOR=n + PARAVIRT=y + ARM_PMUV3=y + ACPI=y,
+    and (5) full arm64 defconfig.
+  - KUnit: watchdog-hardlockup-debug suite passed 11/11 on QEMU arm64
+    under CONFIG_DEBUG_PREEMPT=y (pass:11 fail:0 skip:0 total:11).
+  - Fault injection: 12 live QEMU arm64 EL3/SDEI/SBSA-GWDT scenarios
+    (13/13 total runs with KUnit, zero DEBUG_PREEMPT or atomic warnings)
+    verified WFI idle/tick diagnostics, no-pseudo-NMI buddy+SDEI,
+    nmi_watchdog=0 sysrq/GWDT, nohz_full=2-3 heartbeat stall detection
+    & clean unregistration, PMU pinned-buddy & perf PMCCNTR_EL0
+    reservation, early-boot GWDT handoff, cpuhp AP stall task dump +
+    NMI backtrace, s2idle suspend/resume GWDT, panic stop_on_panic +
+    ramoops persistence, touch-budget exhaustion & budget=0 negative
+    control, DAIF PSTATE.I/F SDEI penetration, and all-CPU freeze
+    WS0/EL3 FIQ/BERT recovery.
+  - Static checks: scripts/checkpatch.pl --strict (ignoring
+    FILE_PATH_CHANGES) passed on all 7 commits with 0 errors,
+    0 warnings, 0 checks; scripts/kernel-doc -none reported 0 warnings.
 
+Hongyu Xie (7):
+  watchdog: add touch budget limit to detect touch_nmi_watchdog()
+    livelocks
+  arm64: paravirt: implement kvm_check_and_clear_guest_paused() via
+    PV_TIME_ST
+  watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
+  cpu/hotplug: add AP state transition stall timeout and backtrace
+    diagnostics
+  perf: arm_pmuv3: reserve cycle counter for kernel hardlockup watchdog
+  watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat
+    monitor
+  lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup
+    fault-injection tests
 
-vim +/watchdog_nohz_heartbeat_read_beats +509 kernel/watchdog.c
-
-   500	
- > 501	VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
-   502	{
-   503		if (cpu >= nr_cpu_ids)
-   504			return false;
-   505		return READ_ONCE(per_cpu_ptr(&watchdog_nohz_hb_mons, cpu)->registered);
-   506	}
-   507	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_is_registered);
-   508	
- > 509	VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
-   510	{
-   511		if (cpu >= nr_cpu_ids)
-   512			return 0;
-   513		return atomic64_read(&per_cpu_ptr(&watchdog_nohz_hb_cnts, cpu)->beats);
-   514	}
-   515	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_read_beats);
-   516	
+ .../admin-guide/kernel-parameters.txt         |  48 ++
+ Documentation/admin-guide/sysctl/kernel.rst   |  33 +
+ .../watchdog/watchdog-parameters.rst          |  11 +
+ arch/arm64/include/asm/kvm_para.h             |  32 +
+ arch/arm64/include/asm/paravirt.h             |   9 +
+ arch/arm64/include/uapi/asm/Kbuild            |   2 -
+ arch/arm64/include/uapi/asm/kvm_para.h        |  11 +
+ arch/arm64/kernel/paravirt.c                  | 168 ++++-
+ drivers/misc/lkdtm/bugs.c                     | 139 ++++
+ drivers/perf/arm_pmu.c                        |  39 +-
+ drivers/perf/arm_pmu_acpi.c                   |   1 +
+ drivers/perf/arm_pmuv3.c                      |  69 +-
+ drivers/watchdog/sbsa_gwdt.c                  |  12 +-
+ drivers/watchdog/watchdog_core.c              |  76 +++
+ include/linux/cpuhotplug.h                    |   7 +
+ include/linux/nmi.h                           |  52 ++
+ include/linux/perf/arm_pmu.h                  |   2 +
+ include/linux/perf/arm_pmuv3.h                |   5 +
+ include/linux/watchdog.h                      |  30 +
+ kernel/Makefile                               |   1 +
+ kernel/cpu.c                                  | 129 +++-
+ kernel/watchdog.c                             | 634 +++++++++++++++++-
+ kernel/watchdog_kunit.c                       | 452 +++++++++++++
+ kernel/watchdog_perf.c                        |  62 ++
+ lib/Kconfig.debug                             |  15 +
+ 25 files changed, 1982 insertions(+), 57 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_para.h
+ create mode 100644 arch/arm64/include/uapi/asm/kvm_para.h
+ create mode 100644 kernel/watchdog_kunit.c
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.32.0
+
