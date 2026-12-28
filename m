@@ -1,86 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798461350;
-	b=DR4uB8Okv6JYhANlh3ifVeQubU+A5tFrZRGzErBAiq9uoDdsM3l30s7o+JIKWWC5PjVK
-	 O62998lSzSlsAJvG6wP5mS+cfmsHnU99+q8c2mX6cW6jZFyX5a7Uk7daPkk+8eby9U+er
-	 TZaQbx94IdbWT3dJXvrmhua7oIyU6JO4+16tUC4NTPQk2W3soz/pFX67qs3huEyHga9Oe
-	 xTUzJNjnh7gA92cwhF+cHUZjcRKc+9Oyxz8E/XqPFDNJtDxfNHj//PPVbCe9rSZBc3xZl
-	 hHNqpvZn4TevXAjvwmnCAwR1kQ7sg8osipZD/ubue6OHMhF/JGotDzE+sIVwRw5+LvA==
+	t=1798471532;
+	b=ouBgrx8jnQ2EUnYUX/c37IG0OUzHN9rRYCzBwJJ4d974X7qPaSwbiAUqJJWywrQAZAUc
+	 zuS5Lns+Mmbw1bA0weOD9Z+x+OWQtubOt1/mj6y1yffYl+eCsJUB3BbuYgL3zQFNYoEGN
+	 Zn5CGZYHZVMYOUJbE5bQU0pmAz71kj817MFa7bA8O7BeyWhjTVgi/UIu6tOhRK40RPG6d
+	 g1aqXP/AfMjPR3vHfRXdJjdpz/lRwYS66yyfMq2up4aNyE0KH2f2Ux06KncpSLKMQwN03
+	 PibGLCSpMrme8aB3ME0i6nEWO0L1GMH0RGYhWkjrwkqlz4k8azesnjxo+XTgnVxOuaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798461350;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=usWppesPUHSZxu6z1OTVfIjIhwaej7ic8+tU09LaJ9I=;
-	b=gTOTKEAr+JFFCOdNY9jwEHI9rjzWcjycait5D73fejZqsHDxVzdAoTtRR+EbdWhD4K8l
-	 Spgmo+lDitZ+MGCTBCY6tHV16JeMcnQ21Pc4oZIZ4kY3IVKDGVCRoWdMXti/8fEFqGCHS
-	 2AB7OiTZvENT334mcP2111mANozWvauroxF8OAyj8ghgu0/IyafHjNAw5M+rZfGFbJTJv
-	 ZDdXy2yobC/gmZGV7k2Mr5osdsVuj8wMSszFLVNWDfENshotFriD/WxgOrFsfmQpN7HeK
-	 n6RLts7faUCtdNIDsbkDN3IOJ6yCGeLd2QY9e98M11x2p0fNlOKxTCaeCQSwaw+Wuww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798471532;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=;
+	b=NOJVOx/jZRDwyurc0aM+Crw3HzsOy8DulNNHXD4vvj0OrknGqlDXmPC4uGeFBNzQGxgH
+	 XraoU4TYezjyg3QR5BikNpgpq86v3dN2KjnZJMd2jGnHISFydH2DbDkopJVUdipAE6fjN
+	 Yy1b4kec2aUezR613rx65N3S112Wk57SxD8dk7CCeePP1hYVTdaIpFzREiQqdyLpkBxYC
+	 PyX7vaMNcFJlVvcwXKlrQXETo0ypakMae2e/E6svbxV7Rf7hRgbUSBWQeBR+7Eu8UtkKI
+	 bKjvAEmsfES/HsTBJfylrnhcuRkVHd5oGT/0sMqqnlMl9RSbWqdqz5vo3t1T5XEaeJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMpIObUB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9ZvadDY;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183E2606A31F;
-	Mon, 28 Dec 2026 12:35:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB48606A31F;
+	Mon, 28 Dec 2026 15:25:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EB48606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMpIObUB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C1E71F000D9;
-	Mon, 28 Dec 2026 12:35:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798461349;
-	bh=usWppesPUHSZxu6z1OTVfIjIhwaej7ic8+tU09LaJ9I=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VMpIObUB+OhoupofUd3i9PcxSzjiSwBKBg3eZT5+kb86pWBFJUEcG9DxF1jdhzVa1
-	 bRcjTzsBAvKtt1siOmw6TkdYb2yc0jFjA4CBxb1WeB6EJQQLVIS+TYYh8DfQ1Kc2AI
-	 tSMmVvMmJ/CsWL4M6DdScIYUVjvLR2kX15DVQDosAtQ912+Ev5Ss15lfaeni0Lfhnc
-	 y0lpjn2RE+J32qMR51HL3cXjy4qxH86DCmXuCanFd/n8QoZY9vovH3HK+lZ7stgyGi
-	 HIcgBhTwuxR7tBjKBMxAC1xlEyM0fMlBmtBHp6K6lo6ZXA/nG7M1LeDJqqQOMljLC8
-	 Dvpx+1L0zwybw==
-Date: Mon, 28 Dec 2026 12:35:25 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dmitry Baryshkov via B4 Relay
- <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
- Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
- Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
- <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
- <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
- <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
- Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
- Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
- Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC 32/48] mfd: qcom-spmi-pmic: Describe PM8150B
- functions
-Message-ID: <20261228123525.546826e9@jic23-hlaptop>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-32-b3488aad9392@oss.qualcomm.com>
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
-	<20261227-b4-spmi-pmic-flat-v1-32-b3488aad9392@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9ZvadDY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798471532; x=1830007532;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=;
+  b=A9ZvadDY3Td8ALbl1rVRXqhV6eg/ab9ymEapjipNqkar82KvC1aKOISk
+   1EEfSYkHWby3VUP/a84g8gRUzNLA+UyF93mBI+6PM8tD6d+kQmq/7nvgY
+   2fgjxTPevR25HeKOyHsUwXGeRPkVfrgV6u3UaW5OYzC2gGue9tNACFxYK
+   5bNNITp9dSBmCfwd3fJ0hFWmXiGOHL9A3N5upDe2MiYqfbvKaLlIoWWLl
+   +q7Lph8Ii2OR41XS4PnrJ0s1SzhkbzcVQ3OvUQX5zM7ZLjiMzC3X6dPu+
+   f9RlbekN19FzkrK638z7arZNBm7Wl9HWDThxX8v45G0dYxJbIh/J1AqxZ
+   w==;
+X-CSE-ConnectionGUID: aRUpWn0ASoyzFxCyFHfmVA==
+X-CSE-MsgGUID: 4nLvkbA0Qq2m2rrVAneyfQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7546613"
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="7546613"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 07:25:31 -0800
+X-CSE-ConnectionGUID: uRpkOcHqT1yovAbVOquLfg==
+X-CSE-MsgGUID: AYHUdhCQR02HoJBoUcoVuA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="22206351"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa013.fm.intel.com with ESMTP; 28 Dec 2026 07:25:25 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xiCbC-000000003l5-2yFD;
+	Mon, 28 Dec 2026 15:25:22 +0000
+Date: Mon, 28 Dec 2026 16:25:04 +0100
+From: kernel test robot <lkp@intel.com>
+To: Hongyu Xie <xiehongyu1@kylinos.cn>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>, Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>, Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and
+ nohz_full heartbeat monitor
+Message-ID: <20261228162355.WOG1AQKF-lkp@intel.com>
+References: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -90,118 +105,64 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
 
-On Sun, 27 Dec 2026 05:55:36 +0200
-Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
+Hi Hongyu,
 
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> The driver can only handle PM8150B if all its functions are described in
-> the device tree. List them in the driver to support the bindings which
-> use a single device node for the PMIC.
+kernel test robot noticed the following build warnings:
 
-Hard to find a way to order these to keep the shared stuff together, but
-maybe it is worth adding a breadcrumb or two to say that you did things like
-PMIC_IRQS_TYPEC_PORT because they are needed in a later patch?  Perhaps
-even name that device.
+[auto build test WARNING on linus/master]
+[also build test WARNING on next-20261221]
+[cannot apply to groeck-staging/hwmon groeck-staging/hwmon-next groeck-staging/watchdog groeck-staging/watchdog-next arm64/for-next/core v7.4]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->  drivers/mfd/qcom-spmi-pmic.c | 58 +++++++++++++++++++++++++++++++++++++++++++-
->  1 file changed, 57 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/mfd/qcom-spmi-pmic.c b/drivers/mfd/qcom-spmi-pmic.c
-> index 05c2d11645a2..1e3438bc30d2 100644
-> --- a/drivers/mfd/qcom-spmi-pmic.c
-> +++ b/drivers/mfd/qcom-spmi-pmic.c
-> @@ -97,6 +97,9 @@ static DEFINE_MUTEX(pmic_spmi_revid_lock);
->  #define PMIC_IRQ(_periph, _irq, _type)					\
->  	{ .periph = (_periph), .irq = (_irq), .type = (_type) }
->  
-> +#define PMIC_IRQ_NAMED(_name, _periph, _irq, _type)			\
-> +	{ .name = (_name), .periph = (_periph), .irq = (_irq), .type = (_type) }
-> +
->  #define PMIC_CELL_GPIO(_name)						\
->  	{								\
->  		.name = (_name),					\
-> @@ -160,6 +163,48 @@ static DEFINE_MUTEX(pmic_spmi_revid_lock);
->  		PMIC_IRQS(PMIC_IRQ(0x61, 1, (_type))),			\
->  	}
->  
-> +#define PMIC_CELL_LPG(_name)						\
-> +	{								\
-> +		.name = (_name),					\
-> +		.node = "pwm",						\
-> +		.usid = 1,						\
-> +	}
-> +
-> +#define PMIC_CELL_VBUS_PM8150B						\
-> +	{								\
-> +		.name = "pm8150b-vbus-reg",				\
-> +		.node = "regulator-usb-vbus",				\
-> +		.reg = { 0x1100 },					\
-> +	}
-> +
-> +#define PMIC_IRQS_TYPEC_PORT						\
-> +	PMIC_IRQ_NAMED("or-rid-detect-change", 0x15, 0, IRQ_TYPE_EDGE_RISING), \
-> +	PMIC_IRQ_NAMED("vpd-detect", 0x15, 1, IRQ_TYPE_EDGE_BOTH), \
-> +	PMIC_IRQ_NAMED("cc-state-change", 0x15, 2, IRQ_TYPE_EDGE_RISING), \
-> +	PMIC_IRQ_NAMED("vconn-oc", 0x15, 3, IRQ_TYPE_EDGE_BOTH), \
-> +	PMIC_IRQ_NAMED("vbus-change", 0x15, 4, IRQ_TYPE_EDGE_RISING), \
-> +	PMIC_IRQ_NAMED("attach-detach", 0x15, 5, IRQ_TYPE_EDGE_RISING), \
-> +	PMIC_IRQ_NAMED("legacy-cable-detect", 0x15, 6, IRQ_TYPE_EDGE_BOTH), \
-> +	PMIC_IRQ_NAMED("try-snk-src-detect", 0x15, 7, IRQ_TYPE_EDGE_RISING)
-> +
-> +#define PMIC_CELL_TYPEC_PM8150B						\
-> +	{								\
-> +		.name = "pm8150b-typec",				\
-> +		.node = "typec",					\
-> +		.reg = { 0x1500, 0x1700 },				\
-> +		PMIC_IRQS(						\
-> +			PMIC_IRQS_TYPEC_PORT,				\
-> +			PMIC_IRQ_NAMED("sig-tx", 0x17, 0, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("sig-rx", 0x17, 1, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-tx", 0x17, 2, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-rx", 0x17, 3, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-tx-failed", 0x17, 4, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-tx-discarded", 0x17, 5, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-rx-discarded", 0x17, 6, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("fr-swap", 0x17, 7, IRQ_TYPE_EDGE_RISING), \
-> +		),							\
-> +	}
-> +
->  #define PMIC_CELL_SDAM(_name, _base)					\
->  	{								\
->  		.name = (_name),					\
-> @@ -179,6 +224,17 @@ static const struct pmic_spmi_cell pm8150_cells[] = {
->  	PMIC_CELL_RTC(IRQ_TYPE_NONE),
->  };
->  
-> +static const struct pmic_spmi_cell pm8150b_cells[] = {
-> +	PMIC_CELL_GPIO("pm8150b-gpio"),
-> +	PMIC_CELL_ADC5,
-> +	PMIC_CELL_TEMP_ALARM,
-> +	PMIC_CELL_ADC_TM5,
-> +	PMIC_CELL_SDAM("pm8150b-sdam", 0xb000),
-> +	PMIC_CELL_VBUS_PM8150B,
-> +	PMIC_CELL_TYPEC_PM8150B,
-> +	PMIC_CELL_LPG("pm8150b-lpg"),
-> +};
-> +
->  #define N_USIDS(n)							\
->  	(&(const struct pmic_spmi_data) { .num_usids = (n) })
->  
-> @@ -198,7 +254,7 @@ static const struct of_device_id pmic_spmi_id_table[] = {
->  	{ .compatible = "qcom,pm8028", .data = N_USIDS(2) },
->  	{ .compatible = "qcom,pm8110", .data = N_USIDS(2) },
->  	{ .compatible = "qcom,pm8150", .data = PMIC_CELLS(2, pm8150_cells) },
-> -	{ .compatible = "qcom,pm8150b", .data = N_USIDS(2) },
-> +	{ .compatible = "qcom,pm8150b", .data = PMIC_CELLS(2, pm8150b_cells) },
->  	{ .compatible = "qcom,pm8150c", .data = N_USIDS(2) },
->  	{ .compatible = "qcom,pm8150l", .data = N_USIDS(2) },
->  	{ .compatible = "qcom,pm8226", .data = N_USIDS(2) },
-> 
+url:    https://github.com/intel-lab-lkp/linux/commits/Hongyu-Xie/watchdog-add-touch-budget-limit-to-detect-touch_nmi_watchdog-livelocks/20261228-135640
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261228055646.13626-7-xiehongyu1%40kylinos.cn
+patch subject: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat monitor
+config: i386-randconfig-2002-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/reproduce)
 
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261228162355.WOG1AQKF-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> kernel/watchdog.c:509:22: warning: 'watchdog_nohz_heartbeat_read_beats' defined but not used [-Wunused-function]
+     509 | VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
+         |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>> kernel/watchdog.c:501:23: warning: 'watchdog_nohz_heartbeat_is_registered' defined but not used [-Wunused-function]
+     501 | VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
+         |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+vim +/watchdog_nohz_heartbeat_read_beats +509 kernel/watchdog.c
+
+   500	
+ > 501	VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
+   502	{
+   503		if (cpu >= nr_cpu_ids)
+   504			return false;
+   505		return READ_ONCE(per_cpu_ptr(&watchdog_nohz_hb_mons, cpu)->registered);
+   506	}
+   507	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_is_registered);
+   508	
+ > 509	VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
+   510	{
+   511		if (cpu >= nr_cpu_ids)
+   512			return 0;
+   513		return atomic64_read(&per_cpu_ptr(&watchdog_nohz_hb_cnts, cpu)->beats);
+   514	}
+   515	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_read_beats);
+   516	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
