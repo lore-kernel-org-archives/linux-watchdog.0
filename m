@@ -1,86 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457829;
-	b=C9ovu6HbBhlNIIw6Grm1HNue3gwh+MFuatnK/vDMIxVy2JIy+SAGEhWoyjVBNk5TH0Q9
-	 yvKea7fNc0MwbPZaIw5Act7oXDc0ra3S1GcEZaeCA2xAkwpcZp5dnpvFb/l7GW4m2Yu/z
-	 J/0uuovgIDlPsU4bGwE/zR2BZbl77Dx+DyfPNWmMgPOLj78dlXY3vpwbd1PmtSOKgCy9/
-	 HzxqRpbpKDjo/w7uKN5tQvR4e2vp9t7z78qcvKONvuUHkt0pqgWPHD/WibqEawqLqgOQw
-	 x0CK+c+z8NVE+0HWVhuJt5I+QidOH5F2dIR81XitAPuWLEzEBq49zxXMK/NCho87P1w==
+	t=1798458017;
+	b=KTdzotaeOjciqNXzRsLPyQOmkFI0lKgSiMlkQB8JKAllldDPTpL7yg01yOKTacsWx1gF
+	 UOyLOssanIw/k+It6pQrTzAIRfLW31OKKA8hQYC8vUZmD2PQxhGGfsBSNkfJ2GxEJjziH
+	 Qr99tg+DHBWv6w2VsFAUYE6FdthLsKwf7GejkfLjC5STZrOwT2B65PdQU0fgcfJHEo+kB
+	 vKA3snrBRAf7mZ8evs281G3MWP633IeRN3hgicutvIqbYHxwbpHUSjS138j5JECWrKaxF
+	 J9eIRvxjkXaa9Hhc2jDmZB2R7qBPyo3GXFye9nTe6LvFbBW7v6IO6OOv3KlGxFhxzRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457829;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1oWTIFrxgbUBKRwdC42yuxuMLUCpNdGGxPp4rodIy38=;
-	b=xNMyOpbTqHJzmZrJGKpDA0M1d0vwLFQSX/bogBE/aVStm4F8lYr22uONwCVB0qT6YKuJ
-	 dl2KkhPxNBypjujYVqyDOvNLXmPAt47sEBT2cJMrQWhC+j1YcOEDZjxAzvt7j1QFPARgp
-	 oCJdvdZ77BGDh6OFG/sfxot8tvZqAVpA+DfvG8Bav/Qbz2ssKbFjwspLUSQCxRF/RpyXh
-	 w1BARjN2lWfVMjl1eE5rHfrV70W5tIxQEmgHMATw/Egi8XUuiOXOv2ACC4tRUgIBuqsVj
-	 7gtxCk6Imczl+VzuF1aPfn3loz7STuj2PDTxwskc3EEz6vlTpZdhOD2UN8RZi9b/7uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798458017;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mnR14F9ZMli9MUeBTBRFjJEaoHad2itdNaPLL3xTVaM=;
+	b=VQuZw9K/xpIZRBrFf46iBtTbtB1lANSy4o3kw182rcOOq1aGmb+imh9GzXXV0nW3giu2
+	 qPAAp0bqpD/b/0tKyfd+NvFy7PytXY9RHRsCF9xWFjV3cq5bDtOv9idN8+ORZxmPHp1fM
+	 Kw1vSO7jJmvBnH2HFl/RWE0C9W526IpT3zkyR/fo31lTf69sUQlvpUWL1Ms1LCd3MbSxV
+	 uO2uKi2sI+PtMex9CufuFVRcsgr6zzhydvt3ka5xT8zAj9F9YI8q3sKYqefibvPlJoOmr
+	 wzh7nffYDmoUtRP46wJrUAY3E+NaDIUR+LDO7JouhI+UvuzASWRNCA+Ljlaq5hiDtdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoudoEMB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EX98p1/M";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 705CC606A31F;
-	Mon, 28 Dec 2026 11:37:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 289FF606A31F;
+	Mon, 28 Dec 2026 11:40:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoudoEMB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC7551F000DA;
-	Mon, 28 Dec 2026 11:36:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EX98p1/M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A14E21F000D9;
+	Mon, 28 Dec 2026 11:40:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798457829;
-	bh=1oWTIFrxgbUBKRwdC42yuxuMLUCpNdGGxPp4rodIy38=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=NoudoEMBPjw16i0048pa2EH15+rZpR5neQIRsHrUfWkf0wKd71PU5TIrKj9BdtrWZ
-	 tqRZB9MKuGa8qceO+qx1kRFuMIaazhmPXfZdoB4rIxrQdWrWmq1SeRrnrup74UdMSm
-	 uMJRdAoTvDLgKyytun66QiLNQNN5yDURY1b6UpdwgK1xmCi+Q/OXFv7mdtw854KOLw
-	 aI13uVf4F34wGPIgWzkqFRB4NBYblU5xD1x3P6GbHLtpJcB1udnnZZV20rg/GRZw4W
-	 5fiOCVHC8ELi+xAO811MFpSaDsLrALbLcBY4lL7foJw0nTl9p9DfyOuTXqg0bq9lYJ
-	 T4uxrzoeBQ2Gg==
-Date: Mon, 28 Dec 2026 11:36:44 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dmitry Baryshkov via B4 Relay
- <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
- Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
- Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
- <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
- <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
- <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
- Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
- Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
- Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC 07/48] mfd: core: Allow cells to share the OF node
- of the parent
-Message-ID: <20261228113644.6a637147@jic23-hlaptop>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-7-b3488aad9392@oss.qualcomm.com>
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
-	<20261227-b4-spmi-pmic-flat-v1-7-b3488aad9392@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798458017;
+	bh=mnR14F9ZMli9MUeBTBRFjJEaoHad2itdNaPLL3xTVaM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EX98p1/MQ9t1EYch24UyxCqKLpDlG4XuCW3ji/CsWMg/1lVGZ6cI+iubQfaG/A4se
+	 j+81lKRSssfQLEs8L0OXjZkDlg9lY6CIa+XRMTMP00NwzaH4WDIU/nvC355LJUotN7
+	 R1kzVKSeVfrpzxWVyTXAFK+YYyo5+w/iCEM+PiZOSJxRinH8lH6RElWD6f6qrqK+jF
+	 YSHmC4zqi0U0XK2nnw2Ft36ehuPUkmUSVSeQ13JEgTxm6WEreMGwtcxkEWZs8bzDZf
+	 RrSzAr94OLropRN+NhHLKSwbIamBLBrtjobqitCLoiqUE581UoNqCwpMxPF82074nE
+	 X8AQmTph7jNOg==
+Message-ID: <sashiko-outbox-290321@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/7] watchdog: add WDOG_STOP_ON_PANIC support and
+ wire up sbsa_gwdt
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongyu Xie" <xiehongyu1@kylinos.cn>
+Cc: linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev, virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org, "Oliver
+ Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>, "Michael S.
+ Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261228112309.71726-4-xiehongyu1@kylinos.cn>
+References: <20261228055646.13626-1-xiehongyu1@kylinos.cn>
+ <20261228112309.71726-1-xiehongyu1@kylinos.cn>
+ <20261228112309.71726-4-xiehongyu1@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -90,84 +64,185 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Mon, 28 Dec 2026 11:40:16 +0000
 
-On Sun, 27 Dec 2026 05:55:11 +0200
-Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] watchdog: watchdog_start() clears pre-existing
+  WDOG_HW_RUNNING on start error
+- [Medium] watchdog: early WDOG_HW_RUNNING set in watchdog_start() races
+  reboot notifier
+- [Medium] watchdog: trace_watchdog_stop() in panic notifier can
+  deadlock or send IPI
+- [Low] watchdog: duplicated watchdog prefix in pr_warn_once()
+- [Low] watchdog: WDOG_ACTIVE not cleared on stop in
+  watchdog_handle_panic_device()
+--
 
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> If the functions of an MFD device have no OF nodes of their own, the cells
-> are created without a node. However, a function still needs one if it is a
-> provider, like a thermal sensor or a PWM controller, as its consumers
-> refer to the node of the parent. The function drivers have to replace the
-> node of the device while probing it.
-> 
-> Add a flag to share the OF node of the parent with the cell and a macro to
-> define such cells.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->  drivers/mfd/mfd-core.c   |  3 +++
->  include/linux/mfd/core.h | 14 ++++++++++++++
->  2 files changed, 17 insertions(+)
-> 
-> diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
-> index 16ad4fd26357..7f5dae618568 100644
-> --- a/drivers/mfd/mfd-core.c
-> +++ b/drivers/mfd/mfd-core.c
-> @@ -191,6 +191,9 @@ static int mfd_add_device(struct device *parent, int id,
->  	if (ret < 0)
->  		goto fail_res;
->  
-> +	if (cell->use_parent_of_node)
-> +		platform_device_set_of_node_from_dev(pdev, parent);
-> +
->  	if (IS_ENABLED(CONFIG_OF) && parent->of_node && cell->of_compatible) {
->  		for_each_child_of_node_scoped(parent->of_node, np) {
->  			if (of_device_is_compatible(np, cell->of_compatible)) {
-> diff --git a/include/linux/mfd/core.h b/include/linux/mfd/core.h
-> index faeea7abd688..12bb550413f8 100644
-> --- a/include/linux/mfd/core.h
-> +++ b/include/linux/mfd/core.h
-> @@ -43,6 +43,14 @@
->  #define MFD_CELL_RES(_name, _res) \
->  	MFD_CELL_ALL(_name, _res, NULL, 0, 0, NULL, 0, false, NULL)
->  
-> +#define MFD_CELL_PARENT_OF(_name, _res)					\
+commit 6f3eb06e24212199c59e2965690f7c7023534122
+Author: Hongyu Xie <xiehongyu1@kylinos.cn>
 
-That could be very easily assumed to mean this was somehow defining
-a node that represented the parent of something.
+watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
 
-It's a bit ugly but maybe
+This commit adds WDOG_STOP_ON_PANIC and WDOG_ATOMIC_PANIC_STOP support to
+the watchdog core via a panic notifier and global module parameter, and
+wires up opt-in panic stop support in sbsa_gwdt.
 
-MFD_CELL_WITH_PARENT_OF_NODE() avoids that?
+[ ... ]
 
-Or maybe I need more coffee..
+> diff --git a/drivers/watchdog/watchdog_core.c b/drivers/watchdog/watchdog=
+_core.c
+> index 2948fe52e0936..8ebaa8f931f23 100644
+> --- a/drivers/watchdog/watchdog_core.c
+> +++ b/drivers/watchdog/watchdog_core.c
 
-> +	{								\
-> +		.name = (_name),					\
-> +		.resources = (_res),					\
-> +		.num_resources = MFD_RES_SIZE((_res)),			\
-> +		.use_parent_of_node = true,				\
+[ ... ]
+
+> @@ -176,6 +183,50 @@ static int watchdog_reboot_notifier(struct notifier_=
+block *nb,
+>  	return NOTIFY_DONE;
+>  }
+> =20
+> +VISIBLE_IF_KUNIT void
+> +watchdog_apply_stop_on_panic_policy(struct watchdog_device *wdd,
+> +				    int param_override)
+> +{
+> +	if (param_override =3D=3D 0) {
+> +		clear_bit(WDOG_STOP_ON_PANIC, &wdd->status);
+> +	} else if (param_override =3D=3D 1) {
+> +		if (test_bit(WDOG_ATOMIC_PANIC_STOP, &wdd->status))
+> +			set_bit(WDOG_STOP_ON_PANIC, &wdd->status);
+> +	} else if (param_override !=3D -1) {
+> +		pr_warn_once("watchdog: ignoring invalid stop_on_panic=3D%d\n",
+> +			     param_override);
 > +	}
-> +
->  #define MFD_CELL_NAME(_name) \
->  	MFD_CELL_ALL(_name, NULL, NULL, 0, 0, NULL, 0, false, NULL)
->  
-> @@ -97,6 +105,12 @@ struct mfd_cell {
->  	/* Set to 'true' to use 'of_reg' (above) - allows for of_reg=0 */
->  	bool use_of_reg;
->  
-> +	/*
-> +	 * Set to 'true' to share the OF node of the parent, if the cell is
-> +	 * described by it rather than by a node of its own
-> +	 */
-> +	bool use_parent_of_node;
-> +
->  	/*
->  	 * These resources can be specified relative to the parent device.
->  	 * For accessing hardware you should use resources from the platform dev
-> 
+> +}
 
+[Severity: Low]
+Does this duplicate the "watchdog: " prefix in dmesg?
+
+watchdog_core.c already defines pr_fmt(fmt) as KBUILD_MODNAME ": " fmt,
+so this emits "watchdog: watchdog: ignoring invalid stop_on_panic=3D...".
+
+> +EXPORT_SYMBOL_IF_KUNIT(watchdog_apply_stop_on_panic_policy);
+> +
+> +VISIBLE_IF_KUNIT int watchdog_handle_panic_device(struct watchdog_device=
+ *wdd)
+> +{
+> +	if ((watchdog_hw_running(wdd) || watchdog_active(wdd)) &&
+> +	    wdd->ops && wdd->ops->stop) {
+> +		int ret;
+> +
+> +		clear_bit(WDOG_HW_RUNNING, &wdd->status);
+> +		ret =3D wdd->ops->stop(wdd);
+> +		if (ret < 0)
+> +			set_bit(WDOG_HW_RUNNING, &wdd->status);
+
+[Severity: Low]
+Should WDOG_ACTIVE also be cleared when ops->stop() succeeds?
+
+Because the guard checks watchdog_active(wdd), a nested panic on the
+panicking CPU re-runs panic_notifier_list in vpanic() and calls
+wdd->ops->stop() again on an already-stopped device.  If that second
+stop returns an error, WDOG_HW_RUNNING would even be re-set.
+
+> +		trace_watchdog_stop(wdd, ret);
+
+[Severity: Medium]
+Can calling trace_watchdog_stop() from the panic notifier deadlock the
+panicking CPU?
+
+watchdog_panic_notifier() runs at priority INT_MAX (before
+trace_panic_notifier) after panic_other_cpus_shutdown() has halted all
+other CPUs.  With tp_printk enabled, a halted CPU can still hold
+tracepoint_iter_lock:
+
+CPU0                              CPU1
+----                              ----
+                                  output_printk()
+                                    raw_spin_lock_irqsave(
+                                      &tracepoint_iter_lock)
+vpanic()
+  panic_other_cpus_shutdown()     <-- CPU1 halted holding lock
+  atomic_notifier_call_chain(...)
+    watchdog_handle_panic_device()
+      wdd->ops->stop(wdd)
+      trace_watchdog_stop(...)
+        output_printk()
+          raw_spin_lock_irqsave(
+            &tracepoint_iter_lock)  <-- spins forever
+
+With the hardware watchdog already stopped, the machine hangs before
+kmsg_dump or post-notifier kdump can run.  On nohz_full systems with
+trace_pipe waiters, rb_irq_work_queue() can also call irq_work_queue_on()
+for a stopped housekeeping CPU, triggering WARN_ON_ONCE(cpu_is_offline()).
+
+[ ... ]
+
+> diff --git a/drivers/watchdog/watchdog_dev.c b/drivers/watchdog/watchdog_=
+dev.c
+> index 9b175730fa989..605f5c2a2d706 100644
+> --- a/drivers/watchdog/watchdog_dev.c
+> +++ b/drivers/watchdog/watchdog_dev.c
+> @@ -274,15 +274,17 @@ static int watchdog_start(struct watchdog_device *w=
+dd)
+>  			watchdog_update_worker(wdd);
+>  		}
+>  	} else {
+> +		set_bit(WDOG_HW_RUNNING, &wdd->status);
+>  		err =3D wdd->ops->start(wdd);
+
+[Severity: Medium]
+Can setting WDOG_HW_RUNNING before ops->start() race with
+watchdog_reboot_notifier()?
+
+watchdog_reboot_notifier() runs during kernel_restart_prepare() while
+other CPUs are still active, and checks watchdog_hw_running(wdd) without
+holding wd_data->lock.  For drivers whose ops->start() sleeps on clocks
+or runtime PM (such as msc313e_wdt or starfive-wdt):
+
+CPU0                              CPU1
+----                              ----
+watchdog_start()
+  set_bit(WDOG_HW_RUNNING, ...)
+  msc313e_wdt_start()
+    clk_prepare_enable(...)       kernel_restart_prepare()
+                                    watchdog_reboot_notifier()
+                                      watchdog_hw_running(wdd) =3D=3D true
+                                      msc313e_wdt_stop()
+                                        writel(...)  <-- unclocked MMIO
+                                        clk_disable_unprepare(...)
+
+This can access unclocked or suspended MMIO registers and underflow
+clock or runtime PM counts, or leave the watchdog armed across reboot if
+ops->stop() runs before ops->start() enables the hardware.
+
+>  		trace_watchdog_start(wdd, err);
+>  		if (err =3D=3D 0) {
+>  			set_bit(WDOG_ACTIVE, &wdd->status);
+> -			set_bit(WDOG_HW_RUNNING, &wdd->status);
+>  			wd_data->last_keepalive =3D started_at;
+>  			wd_data->last_hw_keepalive =3D started_at;
+>  			watchdog_update_worker(wdd);
+>  			watchdog_hrtimer_pretimeout_start(wdd);
+> +		} else {
+> +			clear_bit(WDOG_HW_RUNNING, &wdd->status);
+>  		}
+>  	}
+
+[Severity: Medium]
+Can this clear a pre-existing WDOG_HW_RUNNING bit when ops->start()
+fails?
+
+Drivers without ops->ping (such as it87_wdt) enter this else branch even
+when the watchdog is already running from boot.  If ops->start() fails,
+clearing WDOG_HW_RUNNING stops kernel keepalives while hardware is still
+armed and leaks module and wd_data->dev refs on unregister.
+
+Preserving the prior state with test_and_set_bit() and only clearing
+WDOG_HW_RUNNING if it was previously clear would avoid this.  Also, this
+change to watchdog_start() is not mentioned in the commit message.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228112309.7172=
+6-1-xiehongyu1@kylinos.cn?part=3D3
