@@ -1,59 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798438989;
-	b=IB37sHx/wU19z8hrRVnbFOtvEa4f0L4ybpAYEAH+Bjm4uwxzvaimA1GMY4gdCjFhESiw
-	 Zup0C+WyvqALfh1OJ2cgCcyecJio03bGStp5tuffvWsO2MX167xRrXkJClf2z0hQhjw+q
-	 zWl2SFep/4ip79PV/qXklbw8xyUdEskr9QxbDZA+ZAaTdXlyi5pNHl6esXwND1BLwFZdO
-	 Q0yrxRzRQlIXcHAGgQ64+cXCiEFt8VmBcKas8TOZD8fQgmgRnFXpBQQv4GNMMr0SvFh0B
-	 qriShkW1ajL9LXN2EBGlLtV5adrzq9wufj18bHD3RCBHq3Kaig5HDv4mqfzPOUueSNw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798438989;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9je34hA1qVJMZaJnG0jOr1EHoi/fF5SdO2q4Lh86BNY=;
-	b=I6IUyRwcAjrG1BXy9uyc2NeGhNIkaMVz3W8ylQ5GuxK+AAEff5H2uutzy1bOZyeaucMH
-	 AFWO/XLxos0duNzrUacOsjj4k+QYzkqgJMD+1n6hEsiMSLAxXl0icPFaAe2aZ9FX35OEy
-	 me2MvKez9jI20HYgYGAzj+tJApTdNI4P2mdPWmRrdSdvoGVCcVpZ5Au+X0FSEtpK8jDFl
-	 LM3G0IwKIWgzQbHs6Udop6ZiGpvNhVyc2OLQDPedBztHlDmURkWfQiOOgusz4XEixYiJM
-	 jNlgj2GlqEyfuo3Is81Mv5DvutzJWspzeszay26trwZA18owRb+Lg/2JycSCuKPy0jA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lze0tOQG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.8
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798451480;
+	b=mEu1LG+C41QK3943AnuAA5po5NnUBH7qcUh1Y+svHhYbHi/itGFVPorELbP9OwK8418j
+	 9Klw7hI8qkVq92UML7a384EZg3vt3xwGWO0tOUyqJHS5dAP/biPgupbMpcYA7YI5RXZxY
+	 9cvEgHNsxjCnWiddVCtRVzdQDY73iuo1+Lrax02y0CRP+xp7Pa0+B/a+UjDYXtvSvTiu6
+	 gJiZ5Z5bVEHQjk+Et7SW2e8P3tb2ZIV/AA4wW4coT98g6+R/FSLR0gKj4DyzTdh+bjdpt
+	 ZDp37bnDOydYdi+jWpGWwJcuW/A+5gvpDuULVYMnN9Dr2A11JX/Cd1KVoc1eGTrjkRA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798451480;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Received:From:Subject:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 CC:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=NJIfqJ1ew7wSE21SZoJgI+ZGPU6YAxAMZybbAllRLOQ=;
+	b=ixUrHBdGgAEUBVmTMOb9d30ILl/Ze/a4vE8MvfdQaBAGeWemiMoKYbvlK40fJEg1i2yX
+	 u2R+sjh93lxnc7czoLqpZXdjn4iSFeypahoUdEuEII/q05pzKZxVx080P78VaUJvnizw/
+	 pVnmXfMa2IXG+laMiCqjPfiuGADthVZwT0HAippldp0S/lINaE6MHqlp5Gbz1lwGytNXX
+	 tnkVdk9Dt7Oyd0OgWcL0bnSW3o5Ce2C31+Z6oybjgkKzOVLtUxt5KiAG08I6Q+n5T2m50
+	 ucYhC1VPyDsFmQKYhHXAncLacX5rclJ+dVQCguK9toBZwSoWNVqY/ux116H46AxNyeg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=axis.com;
+	spf=pass smtp.mailfrom=axis.com;
+	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=f+QFD2rs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.8
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011008.outbound.protection.outlook.com [52.101.70.8])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03159606A31F;
-	Mon, 28 Dec 2026 06:23:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E30606A31F;
+	Mon, 28 Dec 2026 09:51:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10E30606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axis.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lze0tOQG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F6881F000DA;
-	Mon, 28 Dec 2026 06:23:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798438988;
-	bh=9je34hA1qVJMZaJnG0jOr1EHoi/fF5SdO2q4Lh86BNY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lze0tOQGksrUN1wUgL/uT4cmRhpigGgsLs2N+vPUAcu/DHWPMV81K56dIxiYNwiiz
-	 J6g4jZDlYfvH6i+cbZ85YYYsFgVArd/h9rvLhjY+N5Wk/1ieX+iQ1l/ZR4+aVgWNN0
-	 5aSB2wyNrbV/8LfLMmdsad8Nnm3lyurD/enVNJtyfzJ1uxTQHeSdoVcNnxsB2zBCxg
-	 Nqoe+NLL0v4tanMkW/2CaQTjqBszp+LImR9vZHDVEviNHb9xohvZUpgJCSjQY9Q4Zr
-	 KK4T/xbF4WzRAxjVZMTKhD8kIbWIf1BXxbLTIlwOV3nEC3Li4aUcfhiiCyRE1z1bbU
-	 ge1/aZVUl3xlQ==
-Message-ID: <sashiko-outbox-290060@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 7/7] lkdtm/bugs & watchdog: add KUnit white-box and
- arm64 hardlockup fault-injection tests
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hongyu Xie" <xiehongyu1@kylinos.cn>
-Cc: linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev, virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org, "Oliver
- Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>, "Michael S.
- Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261228055646.13626-8-xiehongyu1@kylinos.cn>
-References: <20261228055646.13626-1-xiehongyu1@kylinos.cn>
- <20261228055646.13626-8-xiehongyu1@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=f+QFD2rs
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=U0ATi70z6StPMhky6xuUYIZ6xVdt6RKRLBEdAqdeJs4xt3Ap1MZHiZ2fUecOtFpeSGtn6vg5LhGW6MagHdpeZ/HPNiu1UqSz4y1gKwozgmjTzpQifa9sy4qMy4Z53MRCIPB/mDf6Z+u9U1J9OLZejPrbYo6SntWhbHcHbfsemoBmVwW/HWCJzPYfc4HnS/ONFbD0loEQFtnl+k5gyMGKIKjjMWJGLC3Q+A5nAwLg0w5qdTwcecy3FrR80rsjCkfj0sMaKrKafOSyQT/KciJsZKDRYQZfif6x5jQl9LE+yuos6mhxW+383CVF02xIivnyHTV1G89vie1HDPYgGtPJ2w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=NJIfqJ1ew7wSE21SZoJgI+ZGPU6YAxAMZybbAllRLOQ=;
+ b=XXvahv1USJlGjvkYVK6gt4t4FuMTrSAXFMOZx7ElaAiuhNtHQArJfYyypwBZp61UmZZLH27DDEUGEdTKt1M6osTpRZtkcRvWfF35pPi/xPqD1ed1VAay6yuKlAyZhbyWhklZ0xpn+RS84pnWLqPL/9R6Eyi8pq9luNPdmuGtZvbx6yZl11WBJTTPbGzbRhj2ik2SFmIaBpdcS/AkG8iSh/B/Jw+IgBn/5Jf2+GgNJijXFrMqV8w1RrigchVIRSXgM/K1eADNS9F7Y0BWVENMvAw02L23J7Zz1e5zNB4Qe1jV2vR/sCOAASlx3hdd1OEhEtQVHlITXhhr7G8xdN3icg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 195.60.68.100) smtp.rcpttodomain=kernel.org smtp.mailfrom=axis.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=axis.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=NJIfqJ1ew7wSE21SZoJgI+ZGPU6YAxAMZybbAllRLOQ=;
+ b=f+QFD2rsvpbZ0loPC9tiGF6FSS9Luu1ABzcUD8QKI9hqrWMIlqKmiJ58TFDxtuwPKdHHif1qzvonY/ACZn/FQ/YH2OwzV+nXCAN5ri27oQYrocWll+Y/IUWZOfLxWs/JCIWdOKM0MkiTm9rBMRMmXsTI8znlr2IpMsDA70mFSR8=
+Received: from DB9PR05CA0005.eurprd05.prod.outlook.com (2603:10a6:10:1da::10)
+ by AMBPR02MB12041.eurprd02.prod.outlook.com (2603:10a6:20b:730::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 09:51:15 +0000
+Received: from MA3PEPF00000407.eurprd04.prod.outlook.com
+ (2603:10a6:10:1da:cafe::47) by DB9PR05CA0005.outlook.office365.com
+ (2603:10a6:10:1da::10) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend Transport; Mon,
+ 28 Dec 2026 09:51:14 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=axis.com;
+Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
+ 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
+ client-ip=195.60.68.100; helo=mail.axis.com; pr=C
+Received: from mail.axis.com (195.60.68.100) by
+ MA3PEPF00000407.mail.protection.outlook.com (10.167.241.152) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 09:51:14 +0000
+Received: from se-mail10w.axis.com (10.20.40.10) by se-mail11w.axis.com
+ (10.20.40.11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Mon, 28 Dec
+ 2026 10:51:13 +0100
+Received: from se-intmail02x.se.axis.com (10.4.0.28) by se-mail10w.axis.com
+ (10.20.40.10) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Mon, 28 Dec 2026 10:51:13 +0100
+Received: from pc66231-2602.sto.se.axis.com (pc66231-2602.sto.se.axis.com [10.133.4.42])
+	by se-intmail02x.se.axis.com (Postfix) with ESMTP id 114A1B13;
+	Mon, 28 Dec 2026 10:51:13 +0100 (CET)
+Received: by pc66231-2602.sto.se.axis.com (Postfix, from userid 21940)
+	id 041E7305D283; Mon, 28 Dec 2026 10:51:13 +0100 (CET)
+From: Kanak Shilledar <kanak.shilledar@axis.com>
+Subject: [PATCH 0/3] Add watchdog support for Axis ARTPEC-8
+Date: Mon, 28 Dec 2026 10:51:00 +0100
+Message-ID: <20261228-artpec8-wdt-update-v1-0-35cb63fb00dd@axis.com>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -63,344 +109,83 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 06:23:07 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAQxMmsC/yWMwQrCMBAFf6Xs2YVmi1r8FfGwJk9dkRiStAql/
+ 27U4zDMLFSQDYUO3UIZsxV7xgZu05G/abyCLTQm6WXnxDnWXBP8yK9QeUpBKxhuHFT32wHSUwt
+ TxsXev+mRLFbkqA+ehU5/WabzHb5+t7SuH/RA/yCDAAAA
+X-Change-ID: 20261211-artpec8-wdt-update-e183aa753e20
+To: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck
+	<linux@roeck-us.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Peter Griffin
+	<peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, "Jesper
+ Nilsson" <jesper.nilsson@axis.com>, Lars Persson <lars.persson@axis.com>
+CC: Krzysztof Kozlowski <krzk@kernel.org>, <linux-watchdog@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-samsung-soc@vger.kernel.org>, <linux-arm-kernel@axis.com>, "Kanak
+ Shilledar" <kanak.shilledar@axis.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1145;
+ i=kanak.shilledar@axis.com; h=from:subject:message-id;
+ bh=rfl+CfVzxRFnfzvLy8/M3OSLnSz31sMfVZGpZax+qxU=;
+ b=owGbwMvMwCV2JPnG7+2HZqUznlZLYsg2MmRLuXiV5eglAW67u4nLrWZPstCMODnjZ49bo29i9
+ rSI/b99OyayMIhxMViKKbKcM9oevT/5n+4caadLMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
+ IZChY8TAxSkAU/3+FMN/P6ueR9MZ3kxgYmWcqrCC4x3vv2oTpzmqP1Q8WjzmTOmQYPgfJLCdzUT
+ x9Gb2lNo5y5q2desHBBtunxKbY/tcMTS24AkjAA==
+X-Developer-Key: i=kanak.shilledar@axis.com; a=openpgp;
+ fpr=CDB0F1C8EAD5B522C7B3A77928221FF065DB55F9
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MA3PEPF00000407:EE_|AMBPR02MB12041:EE_
+X-MS-Office365-Filtering-Correlation-Id: dbad9260-47b4-4435-521e-08df64c81ca1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|376014|7416014|23010399003|261223233116899003|82310400026|1800799024|18002099003|10067099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	I487YIyOUiMNJVmBy0uXRg928EyreVb9z0eWnaov9cVmiY+tgTR/uOV9sB+mEvWdfTTC2l1t8JiCv0n9OpwvrcmMgcDpQksHcNaOydvHoAFISIfCZdZ9fPX/mMmeWOp9UsbglUQ42xhbnwf9KlJ4RBdxc+RukGG/36A02m2l+L6HkrU0Rc93x8EHyeAFjsn+woxc2/DJSqwNiN40Wm71TPcL9P5qsCeClkbo8hov+5e41/idch+u1iBVOggJRpb3nZheK3RiPGfl4ZAr1mO7IpDTavGtjzErllrINsm7b8X/abW+nXOM7nT02//uRTfaqJFnmMON9erBb4XigYnAPy/IpjiVoZ+bT+e6NTHQHmlSZHkMhA3N0Gko1K3h+kYdSoJgfGL6xaBPzFJ4xUOy4PECr3pzPCS753/xUtOmXpg+HxJ9up0znhcPHekQuy5LvDEJDIEBysqbyKkAnFPce0tJmvarzvpYg8fb9AcXDsELYfw+TqQ/rIwiRT2uX1/Fw6QXTI53wEMQ1t2Vji6P5s+qrrqUVrhBoDxkEzaIDeXj1UvJ2UdB1/Dk5fnxvmOiKqKnY8PSjubpuGSdPRh/iop+RdLzNHBG9Y/nnm3T29xhLY34btMLLc2jqPstmJrbHkLAvGZDvQBaPL1vf/ElIZU1j0oBmW1cF1d5s/6KnPrrP/L7NRsmn+gkp7lVPMbXGrMTUzPzCs5Bw+dcWtYs+w==
+X-Forefront-Antispam-Report:
+	CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(376014)(7416014)(23010399003)(261223233116899003)(82310400026)(1800799024)(18002099003)(10067099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	vfiGWgOsilfqw5LWdHEhNHJxOoTH3Di1YSe0q5VCO+lzhHQjN39xeR8/QYOxdTTtSCLw6Nv81QZK1CK94IODXYHOyMq7YamCb0bFNxveQhzHCkt3GGwHE+rU5glnyRsxJ55BfWg/hFHlr4EFCplag6pa/aU8fGUZgdfxNhgg1iAhdhSZd7A72ClVDhhP+w3+/xMGpJoqxYq/ITiy4msg0ZUYkPuZqRcm+t53M6S2Oorj4V9h28ci6qsOynJ7ZX0sKtn6nT8Ji3LnsB2W3gXynOQxeY6fzGkN+kRRSf/dYoOHGx4GduHIMpdQ6/+xyW183S6+3gAN4/6+rkTEmNy++eUXt2rx9T2GB+uk6Zz+IwsnHdVhDHP9W3fX91eV5N7XGTh1s+ksUN6PKXoAIafhXDg/uVL/PIdMzX7aK5QtqMNTyG6ShcOCSvNMzIj0eg6D
+X-OriginatorOrg: axis.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 09:51:14.5566
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: dbad9260-47b4-4435-521e-08df64c81ca1
+X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MA3PEPF00000407.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR02MB12041
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [Medium] lkdtm: lkdtm_CPUHP_AP_STALL() stalls 7s (<15s timeout)
-  sequentially on all APs
-- [Medium] lkdtm: lkdtm_NOHZ_HB_STALL() skips config/sysctl checks and
-  clobbers monitor
-- [Medium] lkdtm: lkdtm_HARDLOCKUP_DAIF() masks only PSTATE.I without
-  PSTATE.F on arm64
-- [Medium] lkdtm: lkdtm_HARDLOCKUP_WFI() wakes continuously on pending
-  IRQs without PMR mask
-- [Medium] watchdog/kunit: sleep-in-atomic KUNIT_EXPECT and live state
-  clobber
-- [Medium] watchdog/kunit: 0444 debugfs watchdog_bench mutates live
-  state on read
-- [Low] lkdtm: lkdtm_NOHZ_HB_STALL() disables preemption for 5.5s via
-  get_cpu()
-- [Low] lkdtm: HARDLOCKUP_DAIF and HARDLOCKUP_WFI hang non-arm64 instead
-  of XFAIL
-- [Low] lkdtm: new pr_info()/pr_err() calls duplicate pr_fmt lkdtm:
-  prefix
-- [Low] watchdog/kunit: watchdog_bench_show() runs 800k loops without
-  yielding
-- [Low] watchdog/kunit: WATCHDOG_KUNIT_TEST builds empty suite on UP/UML
---
+Axis, ARTPEC-8 SoC has a Samsung style watchdog timer. Add the missing
+watchdog and pmu controller nodes which stops the device from resetting
+after some time if and only if the watchdog is enabled by bootloader.
+ARTPEC-8 watchdog timer and pmu is similar to exynos7-wdt and
+exynos7-pmu respectively, thus use it as a fallback compatible.
 
-commit d0db0d416d4fdaeb64926a764dad33878d552660
-Author: Hongyu Xie <xiehongyu1@kylinos.cn>
+These patches have been tested on the ARTPEC-8 Grizzly development
+board.
 
-lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup fault-injec=
-tion tests
+Signed-off-by: Kanak Shilledar <kanak.shilledar@axis.com>
+---
+Kanak Shilledar (3):
+      dt-bindings: watchdog: samsung-wdt: Add compatible for ARTPEC-8
+      dt-bindings: samsung: exynos-pmu: Add compatible for ARTPEC-8 SoC
+      arm64: axis: artpec8: Add watchdog and pmu nodes
 
-This commit adds a KUnit test suite and debugfs microbenchmark for the
-arm64 hardlockup watchdog extensions, along with six new LKDTM crash
-types for hardlockup, cpuhp AP stall, and nohz_full heartbeat testing.
+ .../devicetree/bindings/soc/samsung/exynos-pmu.yaml        |  1 +
+ .../devicetree/bindings/watchdog/samsung-wdt.yaml          |  1 +
+ arch/arm64/boot/dts/exynos/axis/artpec8.dtsi               | 14 ++++++++++++++
+ 3 files changed, 16 insertions(+)
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261211-artpec8-wdt-update-e183aa753e20
 
-> diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
-> index 7c799fef89a89..985423d631022 100644
-> --- a/drivers/misc/lkdtm/bugs.c
-> +++ b/drivers/misc/lkdtm/bugs.c
+Best regards,
+--  
+Kanak Shilledar <kanak.shilledar@axis.com>
 
-[ ... ]
-
-> +static void lkdtm_HARDLOCKUP_DAIF(void)
-> +{
-> +#ifdef CONFIG_ARM64
-> +	asm volatile("msr daifset, #2" ::: "memory");
-> +#else
-> +	local_irq_disable();
-> +#endif
-> +	for (;;)
-> +		cpu_relax();
-> +}
-
-[Severity: Medium]
-Should this use "msr daifset, #3" instead of #2 on arm64?
-
-Arm64 requires IRQ and FIQ (PSTATE.I and PSTATE.F) to be masked together,
-as __daif_local_irq_disable() does.  Leaving PSTATE.F unmasked on
-FIQ-based platforms such as Apple Silicon (irq-apple-aic) allows timer
-and IPI FIQs to keep firing; with CONFIG_ARM64_PSEUDO_NMI enabled,
-el1_interrupt() sees regs_irqs_disabled(regs) true and misroutes normal
-FIQs into __el1_pnmi() NMI context.
-
-> +
-> +static void lkdtm_HARDLOCKUP_WFI(void)
-> +{
-> +	local_irq_disable();
-> +	for (;;) {
-> +#ifdef CONFIG_ARM64
-> +		asm volatile("wfi" ::: "memory");
-> +#else
-> +		cpu_relax();
-> +#endif
-> +	}
-> +}
-
-[Severity: Medium]
-Does lkdtm_HARDLOCKUP_WFI() actually keep the core halted in WFI when
-GICv3 priority masking is not active?
-
-When system_uses_irq_prio_masking() is false (the default without
-irqchip.gicv3_pseudo_nmi=3D1), local_irq_disable() only masks DAIF.IF and
-leaves interrupts unmasked at the interrupt controller.  Once the next
-timer IRQ asserts at the GIC, it stays pending because PSTATE.I is set,
-waking every WFI immediately so the loop busy-spins and PMCCNTR_EL0 keeps
-counting instead of simulating a halted-clock WFI lockup.
-
-[Severity: Low]
-Should lkdtm_HARDLOCKUP_DAIF() and lkdtm_HARDLOCKUP_WFI() print XFAIL and
-return on non-arm64 builds instead of hanging the CPU?
-
-Other arch-specific tests in this file (such as lkdtm_CORRUPT_PAC())
-report "XFAIL: this test is arm64-only\n" and return cleanly rather than
-triggering an infinite IRQ-disabled loop on unsupported architectures.
-
-[ ... ]
-
-> +static int lkdtm_cpuhp_stall_cb(unsigned int cpu)
-> +{
-> +	unsigned long flags;
-> +
-> +	if (cpu =3D=3D 0)
-> +		return 0;
-> +
-> +	local_irq_save(flags);
-> +	pr_info("lkdtm: CPU%u stalling inside cpuhp AP callback for 7s\n", cpu);
-> +	mdelay(7000);
-> +	local_irq_restore(flags);
-> +	return 0;
-> +}
-> +
-> +static void lkdtm_CPUHP_AP_STALL(void)
-> +{
-> +	int state;
-> +
-> +	state =3D cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-> +				  "lkdtm/cpuhp_ap_stall:online",
-> +				  lkdtm_cpuhp_stall_cb, NULL);
-> +	if (state < 0) {
-> +		pr_err("lkdtm: failed to register cpuhp stall state (%d)\n",
-> +		       state);
-> +		return;
-> +	}
-> +	cpuhp_remove_state_nocalls(state);
-> +}
-
-[Severity: Medium]
-Can lkdtm_CPUHP_AP_STALL() actually trigger the AP stall timeout under
-default kernel settings?
-
-cpuhp_ap_timeout in kernel/cpu.c defaults to 15 seconds, so a hardcoded
-7-second mdelay() finishes before wait_for_ap_thread() ever logs a stall.
-In addition, cpuhp_setup_state() invokes lkdtm_cpuhp_stall_cb()
-sequentially on every non-zero online CPU while holding cpus_read_lock
-and cpuhp_state_mutex, scaling the lock hold time to 7 * (nr_online - 1)
-seconds on large SMP machines instead of targeting a single AP.  On UP
-systems where only CPU 0 is online, it also returns silently without
-logging FAIL or XFAIL.
-
-[Severity: Low]
-This isn't a bug, but drivers/misc/lkdtm/lkdtm.h already defines pr_fmt
-with "lkdtm: ", so the new pr_info() and pr_err() calls in
-lkdtm_cpuhp_stall_cb(), lkdtm_CPUHP_AP_STALL(), and lkdtm_NOHZ_HB_STALL()
-will emit doubled "lkdtm: lkdtm: " prefixes.
-
-> +
-> +static void lkdtm_NOHZ_HB_STALL(void)
-> +{
-> +	unsigned int cpu =3D get_cpu();
-> +	int i;
-> +
-> +	pr_info("lkdtm: registering nohz_full heartbeat on CPU%u\n", cpu);
-> +	watchdog_nohz_heartbeat_register(cpu);
-> +	for (i =3D 0; i < 20; i++) {
-> +		watchdog_nohz_heartbeat_kick();
-> +		mdelay(50);
-> +	}
-> +	pr_info("lkdtm: stopping nohz_full heartbeat kicks on CPU%u for 4500ms\=
-n",
-> +		cpu);
-> +	mdelay(4500);
-> +	watchdog_nohz_heartbeat_kick();
-> +	watchdog_nohz_heartbeat_unregister(cpu);
-> +	pr_info("lkdtm: unregistered nohz_full heartbeat on CPU%u cleanly\n",
-> +		cpu);
-> +	put_cpu();
-> +}
-
-[Severity: Medium]
-What happens if lkdtm_NOHZ_HB_STALL() runs without
-CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER, with default sysctls, or on a
-CPU that already has a live heartbeat monitor?
-
-When CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER is disabled, the
-watchdog_nohz_heartbeat_*() helpers are empty inline stubs, so this test
-spins for 5.5 seconds and logs success instead of reporting XFAIL.  Even
-when enabled, sysctl_watchdog_nohz_thresh defaults to 0 so
-watchdog_nohz_check_stalls() returns immediately without detecting the
-4500ms stall.  Finally, watchdog_nohz_heartbeat_register() and
-unregister() have no refcounting, so this unconditionally overwrites and
-tears down any active monitor already registered on cpu.
-
-[Severity: Low]
-Can holding preemption disabled via get_cpu() across 5.5 seconds of
-mdelay() trigger an unintended softlockup?
-
-On watchdog test kernels configured with watchdog_thresh <=3D 2 (a 4-second
-softlockup threshold), starving the per-CPU softlockup kthread for 5.5
-seconds can fire a softlockup (or panic before unregistering if
-softlockup_panic is set).  Using migrate_disable()/migrate_enable()
-instead would keep the task pinned to cpu without blocking preemption.
-
-> diff --git a/kernel/watchdog_kunit.c b/kernel/watchdog_kunit.c
-> new file mode 100644
-> index 0000000000000..b6419a59259e4
-> --- /dev/null
-> +++ b/kernel/watchdog_kunit.c
-
-[ ... ]
-
-> +	cpu =3D get_cpu();
-> +	b0 =3D watchdog_nohz_heartbeat_read_beats(cpu);
-> +	watchdog_nohz_heartbeat_register(cpu);
-> +	KUNIT_EXPECT_TRUE(test, watchdog_nohz_heartbeat_is_registered(cpu));
-> +	watchdog_nohz_heartbeat_kick();
-> +	b1 =3D watchdog_nohz_heartbeat_read_beats(cpu);
-> +	KUNIT_EXPECT_EQ(test, b1, b0 + 1);
-> +	watchdog_nohz_heartbeat_unregister(cpu);
-> +	KUNIT_EXPECT_FALSE(test, watchdog_nohz_heartbeat_is_registered(cpu));
-> +	put_cpu();
-
-[Severity: Medium]
-Can calling KUNIT_EXPECT_*() inside get_cpu()/put_cpu() sleep in atomic
-context?
-
-On any failed expectation, KUNIT_EXPECT_*() calls kunit_fail() ->
-kunit_alloc_string_stream(test, GFP_KERNEL) -> kzalloc_obj(...,
-GFP_KERNEL), which may sleep while preemption is disabled.  As in
-lkdtm_NOHZ_HB_STALL(), this also unconditionally registers and
-unregisters the live per-CPU nohz_full heartbeat state without preserving
-an existing monitor.  Snapshotting the values inside get_cpu()/put_cpu()
-and running KUNIT_EXPECT_*() after put_cpu() avoids the sleep-in-atomic
-bug.
-
-[ ... ]
-
-> +static int watchdog_bench_show(struct seq_file *m, void *v)
-> +{
-> +	const int iters =3D 200000;
-> +	unsigned int consec =3D 0;
-> +	u64 saved =3D 0, t0, dt;
-> +	unsigned long last_j =3D jiffies;
-> +	bool warned =3D false, acc =3D false;
-> +	int i;
-> +
-> +	t0 =3D ktime_get_ns();
-> +	for (i =3D 0; i < iters; i++)
-> +		acc ^=3D watchdog_touch_budget_allow((i & 1) !=3D 0, &consec,
-> +						   3, false);
-> +	dt =3D ktime_get_ns() - t0;
-> +	seq_printf(m, "KBENCH touch_budget_allow_ns_x100=3D%llu iters=3D%d acc=
-=3D%d\n",
-> +		   div_u64(dt * 100ULL, iters), iters, (int)acc);
-> +
-> +#ifdef CONFIG_ARM64
-> +	t0 =3D ktime_get_ns();
-> +	for (i =3D 0; i < iters; i++)
-> +		acc ^=3D kvm_check_and_clear_guest_paused();
-> +	dt =3D ktime_get_ns() - t0;
-> +	seq_printf(m, "KBENCH kvm_guest_paused_ns_x100=3D%llu iters=3D%d acc=3D=
-%d\n",
-> +		   div_u64(dt * 100ULL, iters), iters, (int)acc);
-> +#endif
-> +
-> +	t0 =3D ktime_get_ns();
-> +	for (i =3D 0; i < iters; i++)
-> +		watchdog_nohz_heartbeat_kick();
-> +	dt =3D ktime_get_ns() - t0;
-> +	seq_printf(m, "KBENCH nohz_hb_kick_ns_x100=3D%llu iters=3D%d\n",
-> +		   div_u64(dt * 100ULL, iters), iters);
-> +
-> +	t0 =3D ktime_get_ns();
-> +	for (i =3D 0; i < iters; i++)
-> +		acc ^=3D watchdog_nohz_hb_check_one((u64)i, &saved, &last_j,
-> +						  &warned, last_j + 1, 5 * HZ);
-> +	dt =3D ktime_get_ns() - t0;
-> +	seq_printf(m, "KBENCH nohz_hb_check_one_ns_x100=3D%llu iters=3D%d acc=
-=3D%d\n",
-> +		   div_u64(dt * 100ULL, iters), iters, (int)acc);
-> +
-> +	return 0;
-> +}
-> +DEFINE_SHOW_ATTRIBUTE(watchdog_bench);
-
-[Severity: Low]
-Should watchdog_bench_show() yield between benchmark phases and serialize
-concurrent readers?
-
-Running up to 800,000 back-to-back iterations (including 200,000
-local_irq_save/restore + RCU cycles on arm64 and 200,000 atomic64_inc()
-calls) without cond_resched() can cause scheduling and IRQ latency spikes
-on non-preemptible kernels, especially with debug instrumentation such as
-KASAN or LOCKDEP enabled.
-
-> +
-> +static struct dentry *watchdog_bench_dentry;
-> +
-> +static int __init watchdog_bench_debugfs_init(void)
-> +{
-> +	watchdog_bench_dentry =3D debugfs_create_file("watchdog_bench", 0444,
-> +						    NULL, NULL,
-> +						    &watchdog_bench_fops);
-> +	return 0;
-> +}
-> +late_initcall(watchdog_bench_debugfs_init);
-
-[Severity: Medium]
-Should a KUnit module enabled by CONFIG_KUNIT_ALL_TESTS unconditionally
-create a permanent 0444 debugfs file that mutates live watchdog state on
-read?
-
-debugfs_locked_down() skips security_locked_down(LOCKDOWN_DEBUGFS) for
-0444 read-only seq_file entries on the assumption that reading them does
-not mutate kernel state.  Here, reading /sys/kernel/debug/watchdog_bench
-calls kvm_check_and_clear_guest_paused() 200,000 times on arm64, which
-mutates live per-CPU steal-time state and can consume real host-pause
-deltas or reset system watchdogs, and calls
-watchdog_nohz_heartbeat_kick() 200,000 times, which masks genuine
-nohz_full heartbeat stalls.
-
-> diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-> index ad803ac4bd3a2..72bad89bef405 100644
-> --- a/lib/Kconfig.debug
-> +++ b/lib/Kconfig.debug
-> @@ -2860,6 +2860,20 @@ config SYSCTL_KUNIT_TEST
-> =20
->  	  If unsure, say N.
-> =20
-> +config WATCHDOG_KUNIT_TEST
-> +	tristate "KUnit test for hardlockup watchdog debuggability extensions" =
-if !KUNIT_ALL_TESTS
-> +	depends on KUNIT
-> +	depends on WATCHDOG_CORE || !WATCHDOG_CORE
-> +	default KUNIT_ALL_TESTS
-
-[Severity: Low]
-Does WATCHDOG_KUNIT_TEST build an empty KUnit suite on UP/UML configs
-with KUNIT_ALL_TESTS=3Dy?
-
-Every entry in watchdog_kunit_cases[] is behind feature ifdefs, so under
-default ARCH=3Dum all_tests.config (where SMP, WATCHDOG_CORE,
-HARDLOCKUP_DETECTOR_COUNTS_HRTIMER, ARM64, and ARM_PMUV3 are all off)
-the suite compiles with zero test cases and causes filtered kunit.py runs
-to report NO_TESTS.  Adding a dependency on at least one of those five
-options would prevent enabling an empty suite.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228055646.1362=
-6-1-xiehongyu1@kylinos.cn?part=3D7
