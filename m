@@ -1,161 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.63
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798453642;
-	b=Oa1uPqW7moWNLJVWUXHnNHXKR7p3BzdzomSthnf3SY5aDOZxBCRVea+NsonV74YuJa4V
-	 RqUB0VDTM8fiJBAg7egFKutbK+ZdCa1pGYzSnXLJnWfq2e9N7cxkDmb8zPMFCTK6/Scb/
-	 agazzzf5Hwa/00t6zOcETuXEdTAB22pJE81+PwY1pdg0leiSGS3hmTAsKArj+7ERXoN/X
-	 IxiN65mB7P3zGPCzoQKGJDiepJlERt1aPejDS3aK4KugHkDG+BMm90i5fdD9YIFS8mzA9
-	 Ihy3yKoJ1F8OT3qfW2gFYy4gWWX6KFeb/ZiuqSvmV/tjUwoBjEzFObFsKgpaFXPh0nQ==
+	t=1798454201;
+	b=4HNaL0SaPQvtaGBQflwfRaCFgb6hfhWEyA1nVcVDurf79LuB0XU6v8UKTspTVYFGsKdf
+	 EYgdKVVGA0asJSh2WAB0FO85YTZRIcRYxRD0MyqJCFMrLDG+TCeFnKjjqJRxVp7PV7hNQ
+	 p3+/Rd/RimVY8eHOlcE0s7dc9ient2dDkm7roHdyInQ+CrwB2xSy42oDVv9OLCBXexSoD
+	 51GW/l60GkvwkJvkBGEXPQpIP/uguCIvVoL1JFgab+xDgFqGPHzsUI5gf/r8DX6CQ6xLg
+	 RFGF+0H4g7aGTjbKrQcPXIz3Dk0KwNvTjlQq7uoGvIrZ23JjhiqUudhR/aZE/s5JVEg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798453642;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:MIME-Version:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454201;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Received:From:Subject:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 CC:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=C5YcY2Ul6YBXGEh36XCAz4S4EFRstGOUDHJS2ouIRyk=;
-	b=jNvmmSFeswA/1FOZciCD5XARVICBJ44nqnFkwD2d+ZwMSYh4QN57udUVHvn7jw8Z+rBd
-	 GLQqjGa20P2Fg2Pp6ILOwsueN0UcihlhpySc9vKyucJyvpLRyldqF6OC/TpxUULHNQATI
-	 7BbQJvnI3mkdhItZpwyEUIwrt9KMDjafDTYViT15fAwa+o0A62xjruVU4TURt3hfykzVP
-	 eoS4UsvDC/dEujeHK5SZA6z8XVukeevdftChei27IdSElY+m085scXn5QrU5mENbi+a32
-	 uIwCiX7EbyUvopHRA5RLwjoaE3IDz57fwr0+hn9Xv/JekgzmITmC0fm29l4WDmgXeQg==
+	bh=3jIEfpgjE1Il7vWhqHJ1ZL5N55s02fv/tGxnYL5Pruk=;
+	b=5Hpo/5Uh1yYp4Gi725Vddpq0rHxAJwL8hoXvy0g66+GPSMKp9Clw17FvQrW6cmYwU+HX
+	 W7JKZV0xNxBC87e4xj8u2bA5v1Njgja3q1D6ZbjBwp9EXBEaNAr95ddKF+yUTBtW3eTVk
+	 yHgmJ4o8UtbexUJuofsah5sC+3eY7fqDz+cbPvx9jWLclAFTUKUdG/2K4jQ8PHo9JLmcc
+	 g8WQLaJQ9TEmi+RoD4EZ+cb5+Xa2MMwa6VdfkJmYnkwrOlvV0wu8h3+TYI5Jk+L+tWNYH
+	 FulufI2MJuFc06TvN7xJmefR0k/w3FkLvk/RsZ4QKWK/6ToLxeUsQSg/7am9vcoTaZQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=axis.com;
 	spf=pass smtp.mailfrom=axis.com;
-	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=gu+xxNQn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.63
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013063.outbound.protection.outlook.com [40.107.162.63])
+	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=c4GYcymM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.53
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013053.outbound.protection.outlook.com [40.107.159.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50EF2606A31F;
-	Mon, 28 Dec 2026 10:27:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50EF2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338C060A2601;
+	Mon, 28 Dec 2026 10:36:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 338C060A2601
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axis.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=gu+xxNQn
+	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=c4GYcymM
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lHjcAfDWALTfKiqzzZHHA3JBAS7gI7wWy0aOWvUp1pyTGSxeRk7P2C6Lrp/cMJhr7ELTAuQ8XvbqBRHQSgKha/9zhpFRrZhiL9FO+tS6aODfDDPJ9dAHUdxbJj8o8Cza3BRauv3ChTSMkA7JLqwv4x3tW3Z5DsnXLuyyPc3xvLoiblyviCHkq+dPT0TcWjetZ/k53MISALFL1LGkwidgww7pkaCEDElgqFT9sO45/4fmxIrYfzqqX3OAX7FAt3PLn8TA1/mnzPNq/BX5s6mumMpYhS4Cap/lyLFuSsyzcWJDcLP3FrsftoofLuffD+bv54XOO1FyPUfUidkJ0EIilA==
+ b=O22gt3bx/oePbSIC/z/3bfODh2UkKLihp1kC4ulnMrJvsOO7wSrYfOem665Dj6p49bBuVAZECbclHBHUiivwJ0TN/7kW2hVnzibiYdMcWdGnXjM+czfeGpATC8upZfzH1iKKNB87bttw/u7caZ798Tqx71tzXTuI5kSu+YyEpS2rV4iO0giBKUYKEmq5DrSZgCFpXlzTi2n/1E6ZXm/iP2KU0J3EMVkMh7HPCxgnHrf1n+SX0ajwiJzqZXIEO0w2KmfY4HioVUeDg4fZLyu84YRl9qS2c+8iNOnHLv2XqcQri1Zr7entyJRA9plz7vk/tU8mrwsYTCB2P110V76F+w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=C5YcY2Ul6YBXGEh36XCAz4S4EFRstGOUDHJS2ouIRyk=;
- b=HRaFjQAfuOfPUPDzU5yEive29cJ2/Oee6R1fz0hgtm2ysql2T676e7Xt5bVkm/3/smYLvDw+LLVSw2R8OUK/GK5XO006gAdDQrMJJe8e7BX5JTmZbMW/oFMKWOBcWnENCu4w8Aa+KKq+lc4JP94jAVFFF1dKZKMFL1hfMLHCaGyQ3IIjqHnfJSdUHFjQLlacXVGhAdRX69ZvUC7ATWxNpbAjef3F04z7k/4fAwak4ZKZM/yQR2DqEB9N/+b87OlKLny2Ar0yAKLhwLcE611weUuoY4MpIhMKtj/tSaYnJfKJkwCZkDJZ+d6QwS/gZW+443L3wRunSX3wpLb/yx/s7Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=axis.com; dmarc=pass action=none header.from=axis.com;
- dkim=pass header.d=axis.com; arc=none
+ bh=3jIEfpgjE1Il7vWhqHJ1ZL5N55s02fv/tGxnYL5Pruk=;
+ b=H47LS3qM2ascgGr4OvGn8X87cwg+x+AOXuG5YsLuxU67StdI/XT4whIDmBA2T3OWZAazlSiopaEeS972L9P20UNEVGsljFxqhQSTJwRrjHe6vs8mYeR7qcC2VkhwwRa7CUjwUS76PzjkpvZTp/W/5508+K9pdvTohDs3xPrkdN5FNrrBAzMRbGLK6eeftd/Ti1JO5ZaYqUtvTRLndzMM4oyQZOP1RWRzkrgnjkq0PuKf6/Lz8HsB1TQT4Z5BkQTEHF+wec8Y31NyoWcsNO96kVFlH3pj+dlraIaDeF24t9EQC2SluLpCugLh3X9yONm9FLdtU2pSGX1NbJvPsHGWOw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 195.60.68.100) smtp.rcpttodomain=kernel.org smtp.mailfrom=axis.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=axis.com;
+ dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=C5YcY2Ul6YBXGEh36XCAz4S4EFRstGOUDHJS2ouIRyk=;
- b=gu+xxNQnNjhta0JmHIdvWDAytQ2j+/Pts456lMxcjE7oeykxg5SwzqwUyvjV8BlQ3pB4bhkRjeQrVJEeTsOocuZiG/jY7UI3bR7r+DvvhhVTugO3IdW9ep0CWb+DtKe4F/kgOlgV+mdeTg8oZvBqog/vB6Fjw/3MzUj1joBZjzw=
-Received: from AS4PR02MB8766.eurprd02.prod.outlook.com (2603:10a6:20b:58e::17)
- by DB5PR02MB11890.eurprd02.prod.outlook.com with HTTP via P2P; Mon, 28 Dec
- 2026 10:27:18 +0000
-Received: from AS4PR02MB8766.eurprd02.prod.outlook.com
- ([fe80::17a0:c606:109c:7dc5]) by AS4PR02MB8766.eurprd02.prod.outlook.com
- ([fe80::17a0:c606:109c:7dc5%5]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 10:27:18 +0000
-From: Kanak Shilledar <Kanak.Shilledar@axis.com>
-To: "krzk@kernel.org" <krzk@kernel.org>, "linux@roeck-us.net"
-	<linux@roeck-us.net>, "wim@linux-watchdog.org" <wim@linux-watchdog.org>,
-	"robh@kernel.org" <robh@kernel.org>, "krzk+dt@kernel.org"
-	<krzk+dt@kernel.org>, "peter.griffin@linaro.org" <peter.griffin@linaro.org>,
-	Jesper Nilsson <Jesper.Nilsson@axis.com>, "conor+dt@kernel.org"
-	<conor+dt@kernel.org>, Lars Persson <Lars.Persson@axis.com>,
-	"alim.akhtar@samsung.com" <alim.akhtar@samsung.com>
-CC: "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, linux-arm-kernel
-	<linux-arm-kernel@axis.com>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-samsung-soc@vger.kernel.org"
-	<linux-samsung-soc@vger.kernel.org>, "linux-watchdog@vger.kernel.org"
-	<linux-watchdog@vger.kernel.org>
-Subject: Re: [PATCH internal-v2 1/3] dt-bindings: watchdog: samsung-wdt: Add
- compatible for ARTPEC-8
-Thread-Topic: [PATCH internal-v2 1/3] dt-bindings: watchdog: samsung-wdt: Add
- compatible for ARTPEC-8
-Thread-Index: AQHdlrEJHjG+rRqe50utd9Hxmu3S5rdyN82AgAAG1IA=
-Date: Mon, 28 Dec 2026 10:27:18 +0000
-Message-ID: <4e7948eacfea796523f95b4b5028a4ec13a879ff.camel@axis.com>
-References: <20261228-artpec8-wdt-update-v1-0-35cb63fb00dd@axis.com>
-	 <20261228-artpec8-wdt-update-v1-1-35cb63fb00dd@axis.com>
-	 <6acaa442-3d3a-44ca-a199-08b4592f82c7@kernel.org>
-In-Reply-To: <6acaa442-3d3a-44ca-a199-08b4592f82c7@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: yes
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=axis.com;
-x-ms-traffictypediagnostic: AS4PR02MB8766:EE_|DB5PR02MB11890:EE_
-x-ms-publictraffictype: Email
-client-request-id: 321dc0bc-7dc6-4ee7-bc62-dbe1c36efe85
-request-id: 618a2013-de4a-42e6-3b49-08df64cd2683
-x-ms-office365-filtering-correlation-id: 618a2013-de4a-42e6-3b49-08df64cd2683
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|7416014|23010399003|261223233116899003|366016|1800799024|6049299003|22082099003|18002099003|921020|38070700021|10067099003|261026121527099003|11063799006|4143699003|56012099006|4053099003;
-x-microsoft-antispam-message-info:
- 3jeg7PVmnLz8ob+oajBAx7gDaF8Doepsws3jP6TtocCWxQLgXZP07OvsRTzEwlIXINQ1gjAV4DEndNZrCu8iM+VopO6IEEN6OrGIRnRiATuiS+vhDbvBo8ruLpBnFJleNncbZ1uutQX60+JtSXTMmfT9/E5lgYLqbM9QNvQHjmDzFvVDaEny9KkprS3uOP94dGFCashAkB5V0jNHeHvPfYGI09/+G3vhATDM91TTDHUHuh277y5PcR4PRMlsOxnPCCL0BLW3NJzHIEt3CO1tS1RVy4cvwCCH5WUGwAowmRAjSjf9IdCyGW5w2vfXm7C0NTrvZD2K0V2EvZeTgmmfSDQjsRlxN6alkYJRxj2P49ylxIaBNBBwskifjRvzPCJlUkZIeO6HasPCC2xHOqgIq7Su9oKWDBPgqcdeC53X2vOo3KsEfCYwbeXAOcl38qF9R0/4LGmLRvDH7a75KPJ01wtELzA4EHvCml7+56OqfDZeUcfIppQZDzvbmQ7XYI0yi8jgJb6QhEra8dl3/3FLmz4vQqy2jXHXNWyneAt0Y40T+8YqoNANzWjACNDEt3ODOXBNHdncsHZM1PERvPmXK+L75FhOtMsIWgHo5q5im69NZbRn5nPrVaxqPiweSst02BOa0rH5Z2g1+3iLbQo2lUR280wQ2LUWtMF2ttX9deqHsPJidakMLvptox33ELM71GUAUB394wdna8xsaUTBuXpytBIRvWFxjLMYmFummEqBKDC/oK5a1whGuV9PLrGN
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(261223233116899003)(366016)(1800799024)(6049299003)(22082099003)(18002099003)(921020)(38070700021)(10067099003)(261026121527099003)(11063799006)(4143699003)(56012099006)(4053099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?c212emN5ZUlVM25CQ3ZoWWRFRFQ5Z3ZIRUxBcklBRGFkUnpEWnVFM0RCNEky?=
- =?utf-8?B?T0EwRGRTbmNUeFRvZGNwRTlZci9iRFNFczhCWjJobzFyTzA1dnNWdUhMbng4?=
- =?utf-8?B?Vlh4Vkl2cDQvb2YzeitLYnc0NjdBRFIrNThtNVE1VW5uVXJ5Q0xPVmNDa2Ns?=
- =?utf-8?B?TUtqZDZKa3h6T3Y3Y0NWMkx2T29RVy9ML3hPYm5RMDBROVhjSWl3NEovcWY2?=
- =?utf-8?B?YXNBWmFjcVkvMEtmakpQbUIrMkRNblVDcWhSaFd6TkdqeHZ6dGZhYVFFVzdF?=
- =?utf-8?B?cjZwQzhRNXdLSUtxMTZ2NXhRSy9Kd2FxYzJrSlZWK0xybXNBaGVMOHQ4cE9z?=
- =?utf-8?B?YUM1VnBJZ3RsaWIzM1RkWkNuQm9vMzlqQnVIK1ZpTWt6K2VoeEZVaVhZeHpT?=
- =?utf-8?B?WDVLS2ppSkxIUmRVSjFPaHdxd0VwbjJaOXBNKyt3ckcrQ1cvS0JabEFva0tx?=
- =?utf-8?B?MWFYQVVuRkZjckh1WThhM3gvSUtpd2ZtSVU3UTBSbXB4b2gyQ05uK2xwdzBz?=
- =?utf-8?B?SWY0d3FCUU8xU2M4SlZwVXA5cjBUcXMxeGtiL1FGckhVaXpaN3ZvRFJ5MzVH?=
- =?utf-8?B?S0xsdUpiUGExeDR5TnBuTXpZcVdXNFU4M2k2SEtZdkx0OVp1Mmwza3dOWHlG?=
- =?utf-8?B?QWFTU0Z2ZE1pUnd1cS9vd0JMWit0WnI2SEJEWUhLU20zMU9UWUR4NXZrOTZK?=
- =?utf-8?B?YWRxVGpmSk9ia1NWRWhlZ1h2UTQ4RUNJVTVmbTkvRmxFcUlSN1NBVmxtVkxy?=
- =?utf-8?B?ZTdrZW0xT05lTnVDVUdMdUZ1aEpiWWxxQ2VaZWFPajlzbFJKMVppU2RHVkVh?=
- =?utf-8?B?clJpOVYxSytUTlpBeDJTdTRXYlVtR0RuSW04elVxa2xlakh0VGpKSGdTdUFF?=
- =?utf-8?B?Kzd1cDJ1NzlPOEY2YWFpbUVVd0Rpak92MU5LanRVWXU3eDBXWlhMWTQzaUR6?=
- =?utf-8?B?Q3c3cWpYT0l0Z1RFZ25kU1Y3TlN5bzRTcDBlUmVuaUdzbkNUejQ4ZzZNT2Rj?=
- =?utf-8?B?TTFLaU9xRmVuVVVXblpWdVYzVXRsTW1nVHl2bjc5OFhkRFY3bGhxVHU0emlh?=
- =?utf-8?B?N2NHOUpxekNBR1pvb2Nia3ArVmxZbmQyaGJXcmE0T0lmSnlDMEpVRUZqTUNZ?=
- =?utf-8?B?RC9TWEJYUEFTUUdSRlNGYUJQWGpxWVRZaURLUWlMNkduNWI4Zm9sTHFQMExy?=
- =?utf-8?B?VGkwU0U2M2JCNzRiZ2c5SXZ4SXRJWURHeWNDdElDeDVuUW43aTFhUzVlQ0s4?=
- =?utf-8?B?Skx5cEpEbEhLVWVFd0pveS9ST1lyNVpVSG9JcHFub1RYUTVFbEJJWVdVNDA4?=
- =?utf-8?B?c1ZEb1ZjbDlSUWY3b3lseWlTS045eFdvQTR6RTJ3ME1Tb2MwWGRlYW15M1V6?=
- =?utf-8?B?M0hCR0NtcE84cGZ4QTJBbWxkUHc3YWpXbmw1TEk0V01GNy9OOTBxZS9QYW85?=
- =?utf-8?B?SXl5YkViOW1acGU1Y05idTA5ZW5rdGZPNmswR1ZGSXRyVHBwVWNHVnBWSTZZ?=
- =?utf-8?B?QXgwVzkrWFA4VHBTT25PRkk0S0k1VjdVdnUrMEx4NXNPTzhEaHVqbUNLWEht?=
- =?utf-8?B?TExFVmNBVGJsUmVEY3d4R21xYUs1V2U2b3BVd2pKVTdLSEVPVnc0Ny9uSzNW?=
- =?utf-8?B?bXJzM3VNSFZubHBIdnlmVzJXblQ4TWVLSzlLNFdxRE04bEU4VTdybFhkMEZT?=
- =?utf-8?B?T1pCWEtwbFRNS2xYY0VtWmd5Q2prS3pXQ1ZNYzBSVHlESGcwcmJSTHNhQkUr?=
- =?utf-8?B?ZFE5L1FQQUMwN1JFTEFpZ1M5ZWEraUdRM3ZyYXVKNlF3WnFPaEJEcUg5amYr?=
- =?utf-8?B?OWVOSjNCRTdkMkNLR01UKzIzV0xMenJlWVMrN2dJdERMbUZWQmRLVDltVE9k?=
- =?utf-8?B?bDlvZXNMWVlBeFB2YjBHV1FXWkFuRmx0dUpDK2Z2T05CNlp0L3ZlWVhRSnVC?=
- =?utf-8?B?OWxpTWN5R0l1eVl1SkptT05aVCtFQzlHRDhabzV5NmFFS0ljZW9nbWI2ekxY?=
- =?utf-8?B?bGpjNG1jaTFMaHFpQ2duNDZ1Qmt4bks3ZlZXOTRHbkFrSVFSbUhMNUR2bnhn?=
- =?utf-8?B?aCtZaTJlWUVoWk9adXo1Z2VZVVp1UnNyMFhDaU5BYjh6QmNCNUNsaytvR2k1?=
- =?utf-8?B?K3N6aThWcUZCSXpoSWtSVjVOb2M3NTJaVkM3V2hrZ1FIV3NsWkVDK3Y0Znd4?=
- =?utf-8?B?RlVCT24zOFEySzFiYmNSbnc5VmRTVFNRUUhhVEsxRVNOdTJha2hxcHRmYVQv?=
- =?utf-8?B?MEwvZTFZMnB4TUxKaTFBNTRUUGtrb1NvVmp5RGhYL1M1WU8yMXF5OHhnaFo3?=
- =?utf-8?B?ZHBCYk9mR1J6eU5xUDNXUjNjMU9PQzE1WlllUk5qQ0lUNFllZmZWdz09?=
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="=-7ASQ5Pw5mcBmHmtoxju5"
+ bh=3jIEfpgjE1Il7vWhqHJ1ZL5N55s02fv/tGxnYL5Pruk=;
+ b=c4GYcymMYopc2q3WOUQ8LTG5TwP2lCHUCttVJGb5Vkhkuvyf63lXGZz6Ei+nJkIGE5SqPL/xG+7GPBH55PXu4zCM/VN9wU87fBlQkSvuUd1H+dWeTBn5t7PbSZFlYnglaOjYJJAIkP/Qlh3dTfy8b+JdWjXJwCoPWScK74COoKo=
+Received: from VE1PR03CA0005.eurprd03.prod.outlook.com (2603:10a6:803:118::19)
+ by VI0PR02MB11644.eurprd02.prod.outlook.com (2603:10a6:800:312::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 28 Dec
+ 2026 10:36:36 +0000
+Received: from MI3PEPF00008499.eurprd03.prod.outlook.com
+ (2603:10a6:803:118:cafe::66) by VE1PR03CA0005.outlook.office365.com
+ (2603:10a6:803:118::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend Transport; Mon,
+ 28 Dec 2026 10:36:36 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=axis.com;
+Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
+ 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
+ client-ip=195.60.68.100; helo=mail.axis.com; pr=C
+Received: from mail.axis.com (195.60.68.100) by
+ MI3PEPF00008499.mail.protection.outlook.com (10.167.240.184) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.12 via Frontend Transport; Mon, 28 Dec 2026 10:36:36 +0000
+Received: from se-mail11w.axis.com (10.20.40.11) by se-mail10w.axis.com
+ (10.20.40.10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Mon, 28 Dec
+ 2026 11:36:35 +0100
+Received: from se-intmail01x.se.axis.com (10.4.0.28) by se-mail11w.axis.com
+ (10.20.40.11) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Mon, 28 Dec 2026 11:36:35 +0100
+Received: from pc66231-2602.sto.se.axis.com (pc66231-2602.sto.se.axis.com [10.133.4.42])
+	by se-intmail01x.se.axis.com (Postfix) with ESMTP id 2FED38C3;
+	Mon, 28 Dec 2026 11:36:35 +0100 (CET)
+Received: by pc66231-2602.sto.se.axis.com (Postfix, from userid 21940)
+	id 1DBC4305D284; Mon, 28 Dec 2026 11:36:35 +0100 (CET)
+From: Kanak Shilledar <kanak.shilledar@axis.com>
+Subject: [PATCH v2 0/3] Add watchdog support for Axis ARTPEC-8
+Date: Mon, 28 Dec 2026 11:35:54 +0100
+Message-ID: <20261228-artpec8-wdt-update-v2-0-d3f7a5e7e43f@axis.com>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -165,53 +109,89 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAIo7MmsC/22Nyw6CMBBFf4XM2jF9BCSu/A/CorSDjIlA2lIxh
+ H8X0KXLk9x7zgKBPFOAa7aAp8SBh34DdcrAdqa/E7LbGJRQhVRSovFxJFviy0WcRmciIclSG3P
+ JNSkB23H01PJ8SKv6y2FqHmTjbtoXHYc4+PdRTXLf/QKq/BdIEgXq3DaFbhshnLuZmcPZDk+o1
+ 3X9AILK4fnFAAAA
+X-Change-ID: 20261211-artpec8-wdt-update-e183aa753e20
+To: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck
+	<linux@roeck-us.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Peter Griffin
+	<peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, "Jesper
+ Nilsson" <jesper.nilsson@axis.com>, Lars Persson <lars.persson@axis.com>
+CC: Krzysztof Kozlowski <krzk@kernel.org>, <linux-watchdog@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-samsung-soc@vger.kernel.org>, <linux-arm-kernel@axis.com>, "Kanak
+ Shilledar" <kanak.shilledar@axis.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1307;
+ i=kanak.shilledar@axis.com; h=from:subject:message-id;
+ bh=lvLOilr2AXyqbDAvxtDJf0LngLWURzXeQgJzausKXZE=;
+ b=owGbwMvMwCV2JPnG7+2HZqUznlZLYsg2sp6jZrs5vGFXh6JcpvKX808+L9usc8nqedSxWTkWE
+ +QnS+kf6pjIwiDGxWAppshyzmh79P7kf7pzpJ0uwcxhZQIZIi3SwAAELAx8uYl5pUY6Rnqm2oZ6
+ hkCGjhEDF6cATPV5T0aGxb4f5FSqfz7WeXpPqPTA2ko1oTfhTxUWTq5rFJl33H+NOyPDMZXTvc/
+ PRK7X+vFX9o3Qk8NZdzZzWW9NM/12arGa/LFuFgA=
+X-Developer-Key: i=kanak.shilledar@axis.com; a=openpgp;
+ fpr=CDB0F1C8EAD5B522C7B3A77928221FF065DB55F9
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PEPF00008499:EE_|VI0PR02MB11644:EE_
+X-MS-Office365-Filtering-Correlation-Id: 52c1b674-1172-4bb5-77c0-08df64ce72ee
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|261223233116899003|1800799024|7416014|376014|36860700016|10067099003|261021121427099003|261026121527099003|261009223027099003|261102123227099003|11063799006|56012099006|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	gE8x03nRJJ/DAIxaqL6Cdcw++XhYKBUlzHZDtBjpBafG//6D5ZwNpnu7HNV7H4Walj/oX4le8pqjM3zh3smy2133OLWG1OSYs9MY4Qzc0NoB4qBqigI3xmzxf5BEUqKPUaR9v44uc2lPA3VP/60yJioCDDjB5PKam+J6t3Sc4Op9LdT3m/oFfYgDvwq2O7hiW8MxvbYEW0+2oTodWRNwhaZzMQjnsFZbv9u5o2MJqUtZOYT3akaFuD4NrqhbHU3eMjoSqhyDQEzzZ/jkkqRYljCWzLF0NARSiu37Xvjz3Yu5mekwr1FOtik5zjRqSVxaclYlz/RILVztDZkdSGWMGz+D/PFWBgXKsMo//jdW2qC2KqCVgpn2rEem/0mSQoY07zKB+orNXtu4kGGoLgmlGFw6uO84F+O8qVQPMnCeF1kygqu+3+WD4Q4e+U8aZah/zoBAB5d/sBXHeJMLorjl2YPvpe8MXaqcEdy7I/OMDKw9sHN/3n+qOgVPKx0JmO2mc65ow9RIoctrf5UC3aS+flRyDgI5a14vnorcZwCDXfD+XjtJaTA0/vU1qKYjcKEo2NoA0PnTlpDgo6tm1/KhKo+C1juPIOekAjmUMY74N9b6UENaMqi0QCXR/4zJdKWPsbq88GE5kJANDQpASkvnM5DWnKna1diQNS42DN/gYx4=
+X-Forefront-Antispam-Report:
+	CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(261223233116899003)(1800799024)(7416014)(376014)(36860700016)(10067099003)(261021121427099003)(261026121527099003)(261009223027099003)(261102123227099003)(11063799006)(56012099006)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	t4uhD6YhJPPmz7L3Y/uU2Uo/saQaIrnrAZvCe5jguLSGFbH95rbo8kJuJ+nfFyiXFmDBTyQMwzLk++AS5cW8gMjML6O/sCf2k0nyOaC8c3vBRQdYETHWcqfQTVOmUT92k1gpGaBZGEBVMygGBCZf0v0P9cilJujWXGNugWF4MFGwb1u5rjxF0dm+BxP2MPfWVWY2GN3Yu1A+ftfYYdlE1EO2XZ3nQTC4+803ZAkiEHlCHSpwGwBwm67/FMSCkveX6qVCSdPsADxqOs6ES5Y4febyZTFI54gND9Gl4Sh65Fcx9Tud2rwPJuyUsYIzSBC6auN51T4DumNC9mUAYZASLi+gip7BRnREO64tXtAsqjIumtDAJnNEuDnI51tdl2lhKbsQQ+4VAuDQqhGw9ehSvkoW5BDKu9ohP0g5kd28LmdzJCzBmCwGdG8MpDxer3ar
 X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR02MB8766.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 618a2013-de4a-42e6-3b49-08df64cd2683
-X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Dec 2026 10:27:18.7072
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 10:36:36.3379
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: zMsyT118byujwIct7bDS7Qg6i5LGroRPcqyglLOe5o1wEuz1SieztfhuOQM0YjlT
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB5PR02MB11890
+X-MS-Exchange-CrossTenant-Network-Message-Id: 52c1b674-1172-4bb5-77c0-08df64ce72ee
+X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MI3PEPF00008499.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR02MB11644
 
---=-7ASQ5Pw5mcBmHmtoxju5
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Axis, ARTPEC-8 SoC has a Samsung style watchdog timer. Add the missing
+watchdog and pmu controller nodes which stops the device from resetting
+after some time if and only if the watchdog is enabled by bootloader.
+ARTPEC-8 watchdog timer and pmu is similar to exynos7-wdt and
+exynos7-pmu respectively, thus use it as a fallback compatible.
 
-Hi,
-Sorry for the incorrect subject, I will fix the subject and send it.
+These patches have been tested on the ARTPEC-8 Grizzly development
+board.
 
-Thanks and Regards,
-Kanak Shilledar
+Signed-off-by: Kanak Shilledar <kanak.shilledar@axis.com>
+---
+Changes in v2:
+- Drop the incorrect "internal-v2" prefix.
+- Link to v1: https://patch.msgid.link/20261228-artpec8-wdt-update-v1-0-35cb63fb00dd@axis.com
 
-On Mon, 2026-12-28 at 11:02 +0100, Krzysztof Kozlowski wrote:
-> On 28/12/2026 10:51, Kanak Shilledar wrote:
-> > Axis ARTPEC-8 uses the samsung watchdog. Document the specific
-> > `axis,artpec8-wdt` compatible in samsung-wdt binding.
-> >=20
-> > Signed-off-by: Kanak Shilledar <kanak.shilledar@axis.com>
-> > ---
->=20
-> Please do not send us internal patches.
->=20
-> Best regards,
-> Krzysztof
+---
+Kanak Shilledar (3):
+      dt-bindings: watchdog: samsung-wdt: Add compatible for ARTPEC-8
+      dt-bindings: samsung: exynos-pmu: Add compatible for ARTPEC-8 SoC
+      arm64: axis: artpec8: Add watchdog and pmu nodes
 
+ .../devicetree/bindings/soc/samsung/exynos-pmu.yaml        |  1 +
+ .../devicetree/bindings/watchdog/samsung-wdt.yaml          |  1 +
+ arch/arm64/boot/dts/exynos/axis/artpec8.dtsi               | 14 ++++++++++++++
+ 3 files changed, 16 insertions(+)
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261211-artpec8-wdt-update-e183aa753e20
 
---=-7ASQ5Pw5mcBmHmtoxju5
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
+Best regards,
+--  
+Kanak Shilledar <kanak.shilledar@axis.com>
 
------BEGIN PGP SIGNATURE-----
-
-iJEEABYKADkWIQTOMrdbv2P+LZwbQtLEY9j7t8KaZwUCazI5gxsUgAAAAAAEAA5t
-YW51MiwyLjUrMS4xMiwyLDIACgkQxGPY+7fCmmew8QD+OG5DbyZsPRisDqWvxOpi
-phvmxhbOS7+4zitFymnCXbYA/AuqWiiWpiXbvFZcIDy0ZBPBmV3Ci2Cyfi7yaXEw
-YDsA
-=ZA0R
------END PGP SIGNATURE-----
-
---=-7ASQ5Pw5mcBmHmtoxju5--
