@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457157;
-	b=avA+tjOyqS+gBYVttkSy3j3GKiTKqZghSP7+t+QVDJXI+0aXR+74z26w9mQqNZqmmsjd
-	 KlkKbQVwkQHsCuGJe7mqxHDGn8zCG/1wn5r935cK24NLrM2ohacP9r0ZHgdCkNXtxD7s7
-	 RqZJGfJIb1bH7LnYuFpo41Jl0QzdHGAp9VPr6IZRHdHDaAAXNUSklIIsXSEcv+oVzmlE4
-	 1YFAX0NZdQ7cfFOcRA04XHef3AdsTszKufLIRqVOvaFR52gRFXVwHTIWHLglaXG7a0vt3
-	 oBxvUUEmyVzib+FquBqPYl2CDAnpJ/5vy/oCPnVQZ9WxoZCE1Y8jsxj/AnD+EfddF5Q==
+	t=1798457186;
+	b=UX4P7AwjRfz+Sk1bELdAp4XW0DN2pWE/pUQKJPdUsG6xTaE+NEESH7Tv3f6WPCWcUlM5
+	 aI1G2pGhBF6TcmIqIqkeIB16uSyOGwOU/CL6CV7B9V3E28hSYjzEfxJB/pQ7USu0UUTxL
+	 +dOPBN0sPVF7LVrcaqRCcT7U521JBDl3rZTAY6WW7fWbkHJVmoWv9XHWSvKOY7gwD1QeN
+	 T0F8wLhT+zjEhpmAbAOSzcR77hABt/c7GPKou2A19tuEK5pJCraGsYnLoklsNsRl6jiSd
+	 X8YbRb6cE5MvCSWelHDDqc7vzLoEbQhOhomchP6kamKuPvSK9JH/CejQiG0BNauMvvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457186;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Aq/lncOHFMJZekXBqobMZrysJGNSYSlwTtPD7ZjZquQ=;
-	b=W+oc6QZGTTUKwcwF5lAfBezohZkv45H942vxb4+2BA6JluamAPNrZqPsOwT6Ve31Q0sA
-	 kZzC88qjRgD3sPtrZHMeXufTnJO0Au+zI8P7rkMrt9J2Ju7tQlwHNcPZNVcmHK9Q40XD6
-	 imrH8gLBC9W5gxYTBUKoLcrTj752Yz8LHlYhWVj38MBc+pvID3qMPeZ0ifx71pMrJ71rF
-	 Js/mDuZsPJ/8vJIocPVRU9la/tO+C6sSyB09tGcpwJbSK+gShXbPVp4ZIvrHIxrRYXGYN
-	 dFt7Ygu8Dg63PW/nm6+ooWcOkn4+ERRFvGpEj8DmG/alBu7SxtvZSMX4+N8QmZ1ihhQ==
+	bh=ZamRFQn+TH4bOS0cGZ9qzxrw45VNMI67p3QVFyS0ARs=;
+	b=3yNEu+NfMsmcmzF+iPi3Vco3yGouFjzjLy7jT4tMJMMK400R5O8dIk8WIxGtIHE3xyfw
+	 ZL0VN6vDd6Wa0dn2vBVrY+sR6gET6tvyEW4LPk/goqBOtq7COfYFK9EemjWcRnrIrSAft
+	 7Kt3aQS8uQh7hxEeFDmvY0d9gufu/K+zVmVDp2c7cLR6J1XqOKy6KEENU/rRqt2w6UVCp
+	 lTExwP0vIFQ2UAq/BqQxMwiqozu61rrqZknddSh9pzCVVzsNGAmMba2DyFr05y91LzMCf
+	 rt08qYPSt45/oGFEsWzSwvRkiNDyLazLA+ahekyqgnM01+GEaik6G77peppAh2Q1awg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5397A606A684
-	for <linux-watchdog@vger.kernel.org>; Mon, 28 Dec 2026 11:25:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5397A606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B54C0606A69C
+	for <linux-watchdog@vger.kernel.org>; Mon, 28 Dec 2026 11:26:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B54C0606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce150734d53so2411342a12.0
-        for <linux-watchdog@vger.kernel.org>; Mon, 28 Dec 2026 03:25:56 -0800 (PST)
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8f23e273f34so2276063b3a.1
+        for <linux-watchdog@vger.kernel.org>; Mon, 28 Dec 2026 03:26:24 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798457156; x=1799061956;
+        d=1e100.net; s=20260707; t=1798457184; x=1799061984;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Aq/lncOHFMJZekXBqobMZrysJGNSYSlwTtPD7ZjZquQ=;
-        b=TfoSh8oxhp4dM5usGNROcCjkzcRn+FE5Nbv2ca2X+HnX8z1cL+VFwqHX9QRIOZExsX
-         f3S4FcuK/VlmBeuRKCSJPJYiXsdmrjGn0bXWJ4tkrg07zUOG+x/uFYBB2gkKQK53coFL
-         Q7hHWiJBY6QOL4JtPQ5cwL8JRkJAefm2xc7ne3xHWB4TtBB+yo92NSojK7+UxlmftoQM
-         Aymf4bQ/RbQlO5WVpNECpZCfcHFAtx8Nld63x9DUcMqK/CJuQGPNgMZUIWqWDoyNFYpJ
-         mxk/xugkW1Ee07iP2x5PGz/u4HRgx8rUGjtFVz7PSgvcFUHuwb/qM2Ol6MqyQUntfD+9
-         Xb3A==
-X-Forwarded-Encrypted: i=1; AL+hErH9gtHoRspA4n/V06zFZ5R8k/n058sa711XzzhDI1d86IGYfgmB18aCVuypkQB/nDTLKyMMRBFdnB7kNWuusw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2TfGAQeFCWoZsqhardjGQBUMhM0zi+kQpMI0Zw4yBp7lyvP+d
-	fY0UzETjsGNBBhSvl8mu2X/qmqxBtlJDjilAPwNW/8uXD5+YVJr9xKeV
-X-Gm-Gg: AZFdTZdGpdu9KaJrq0mmIveXrERp8+ARUnY/TP7ZX/NUtvl2ZzbywGoGjtUbSklzhf/
-	Ns0m4Qzhw6IHKMnMt+fJDe9LaNzzhMiWp3ARNWZXVbQEnXs50B0ViAtAHeVYlfcgWfF+/Wa/Miu
-	f+8kHXz18jx/5sLEXeq0pf0bK7FW8vLXw2biomWfD6vaYS39N6H/hqccZqmnNxKWWbrTs3ohWf8
-	hPEiRU2Fh50GcNks8NovnvQaxnc8KBpnh7PyPjjxE86/kXODOj4/OWBGGAVnLXiJH8esB5yxAaM
-	xwbKNV512OWbeCGDubHLgUmUTa6HohYigymJEwhxQijR5GakzCLLO2dyWBQsEHhhsWLn1z1MmW1
-	iRTgB/rg1Paw4vT3hwFVhJrtjEx5L0NvDiCA90jRzhD1elDqOMzHakQ9XzcluotuBQ45MnkdGbU
-	iIa17F+zcJeS32hpRx3mF0p/8iLtpMkHhqpp2BkHfO9TvZ6fzhw9MAFk4bF4ETROrDtrbyaBNZX
-	TMoaYWc6lF5NkUZVXcml5J8Rh7NPtekm6tHHHwmsiA2QJoYwMumPKLPvX5yICUPMKjfLHuT6r6M
-	ro+W67dq6AMs4dfvnJgxVJ1T4n/DfHq6Y8BkU1ulIJfI2M/NemzOV39TmT5BhluItgi5vaF3QYi
-	Q
-X-Received: by 2002:a17:90a:e70d:b0:3b9:4926:7df2 with SMTP id 98e67ed59e1d1-3bbbb6b57ccmr18410394a91.31.1798457155220;
-        Mon, 28 Dec 2026 03:25:55 -0800 (PST)
+        bh=ZamRFQn+TH4bOS0cGZ9qzxrw45VNMI67p3QVFyS0ARs=;
+        b=uFSmezJK2baoGUg1lsQ9TO2pHEzE2ipr6AVficQ2gG90gXMnIGrh0pkiinAbJt8PGu
+         GHKXshJmLs5qJzeO+Ot8yiBdCGq4sBKZXSM46mbgAp8w9EAx66iVDCGVSRjBNi4WyicJ
+         6OxS0HYgNBUmNJp3qKNXy/XlasI5e5Sh2RA7P1/CT1OgSB/juyOUWd7kPWgSGKHKSL1y
+         xvz2ptiqLiGb+w12LybD3JjiwSWISGZs8FSwJFhjbyvP0cD9ngzdnUundkQBDt9+MTi8
+         H0Ah7Yf0qP+BqkQdWoR2h5t7LCiGJnc0uP5R9K+ADTZOiRQzDZJ9UFJLW8sHpV/b2pZb
+         KSpA==
+X-Forwarded-Encrypted: i=1; AL+hErGv75vlOIUs3HyrzDzsO0hqiRT5k4wMbaASJvuwuTuVLdLMxVNyomHItwJwAYCQR9fnZFuRMJkrVYcciKzWug==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUmY0ccE15SC9S9U5iDp7SIQothZ9/5nssps+Pb2ZI591/qM23
+	nM4x+CI0mvhRDO+86vdgijiCDz1tqQVWUUTYyKqSybJGKkDCkD3jGCHd
+X-Gm-Gg: AZFdTZd7C3TRzBjTu8rjFZgOv6fEdhd6cWVpY1n/8DS2sxRbU464XHjIsKHBnsShdeK
+	vT2Od42VXAM4yL5yIVmkWyd0NS2N7CL6Jfhxm/cfLBBvYN0Cad1v3iDtj7X465cuHxWS01rfjgj
+	ndlx82zszO4chOXpeFB5AviOgqwoBhZ8/zlsDD85Z2AioiAN7JOZMZzlD3zIO+k5VT/6NfwC3Lq
+	dblM0InIOgvRwW1CsargjDhTwMmwv8MmLYHzI9R9fDaFY8cdWUfd9Tca6rZ8V7aCOOrrVtb88WV
+	KStxDvSFypWxoSTO1TRxR+MEmobYvku1vBx3Ph3QuVqKMzEQVMevsQ6kPuIVc3E1n16Ucnso1Rh
+	qBVkkRIm3IQ6w0qbkXsjnoxahYq7UfSf/EV3+R4UnSc/k5BziOUSBL9qal8OZhoI9sEGC4/P//Y
+	SRDfnpb6YiRZTcpuRSEUrgMsT6d4c28FnKcim5nG9DAm0GW7StigHLcjR3UTfMdkp3vOfK3oIB4
+	v8u/duB69sy/dKXBiny8vLuVXDhpFwoguGEiaF6e8QnkmXshEYsAmfgq4lbBydeUzFCeUB1OqLX
+	AKWkmMhU7vynHfpxXlwFuXQs3de4GALOPVAR02VgHvYzG2DWtUdz0V5tjhuInSg1my9MKYtyHrr
+	n
+X-Received: by 2002:a17:90b:3144:b0:3bb:7591:4a9a with SMTP id 98e67ed59e1d1-3bbbb7bf3a4mr15320869a91.33.1798457183980;
+        Mon, 28 Dec 2026 03:26:23 -0800 (PST)
 Received: from localhost.localdomain ([134.195.101.30])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc453f585dsm15611552a91.7.2026.12.28.03.25.10
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc453f585dsm15611552a91.7.2026.12.28.03.25.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 03:25:54 -0800 (PST)
+        Mon, 28 Dec 2026 03:26:23 -0800 (PST)
 From: Hongyu Xie <xiehongyu1@kylinos.cn>
 To: Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
@@ -96,9 +96,9 @@ Cc: Jonathan Corbet <corbet@lwn.net>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Hongyu Xie <xiehongyu1@kylinos.cn>
-Subject: [PATCH v2 4/7] cpu/hotplug: add AP state transition stall timeout and backtrace diagnostics
-Date: Mon, 28 Dec 2026 19:23:06 +0800
-Message-Id: <20261228112309.71726-5-xiehongyu1@kylinos.cn>
+Subject: [PATCH v2 5/7] perf: arm_pmuv3: reserve cycle counter for kernel hardlockup watchdog
+Date: Mon, 28 Dec 2026 19:23:07 +0800
+Message-Id: <20261228112309.71726-6-xiehongyu1@kylinos.cn>
 X-Mailer: git-send-email 2.32.0
 In-Reply-To: <20261228112309.71726-1-xiehongyu1@kylinos.cn>
 References: <20261228055646.13626-1-xiehongyu1@kylinos.cn>
@@ -114,341 +114,170 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-During CPU hotplug bringup or teardown, the lockup detector on the
-target AP is offline or not yet active. Because wait_for_ap_thread()
-waits indefinitely with wait_for_completion(), an AP wedged in a
-CPUHP_AP_* callback causes a silent hang on the control CPU without
-identifying the stuck state or capturing the AP's stack.
+On arm64 platforms using CONFIG_HARDLOCKUP_DETECTOR_PERF with NMI-capable
+PMU interrupts, pinned userspace or profiling CPU_CYCLES events can
+occupy PMCCNTR_EL0 and exhaust hardware counters, causing hardlockup
+watchdog scheduling or hotplug re-enablement to fail with -EAGAIN and
+move into PERF_EVENT_STATE_ERROR.
 
-Add a configurable core parameter cpuhp_ap_timeout (default 15 seconds,
-0 disables) and poll completion in wait_for_ap_thread() using
-wait_for_completion_timeout() with overflow-safe clamping. Upon
-timeout, log the exact CPU number, state ID, step name, direction, and
-elapsed seconds, dump st->thread via sched_show_task() (covering
-sleepable callbacks), and invoke trigger_single_cpu_backtrace(cpu)
-when cpu_online(cpu) is true (capped to 3 attempts so an unresponsive
-AP does not stall the control CPU indefinitely), while preserving state
-machine integrity until the AP completes.
+Add a read-only (0444) module parameter reserve_cycle_for_watchdog
+(enabled by default when CONFIG_HARDLOCKUP_DETECTOR_PERF=y) in
+arm_pmuv3 and document arm_pmuv3.reserve_cycle_for_watchdog= in
+kernel-parameters.txt. When enabled and arm_pmu_irq_is_nmi() is true
+on PMUs with general-purpose counters available, non-watchdog
+CPU_CYCLES events (distinguished via !is_default_overflow_handler()
+while permitting both PERF_TYPE_HARDWARE and PERF_TYPE_RAW watchdog
+events) decline PMCCNTR_EL0 in armv8pmu_can_use_pmccntr() and fall back
+to general-purpose programmable counters (while rejecting 64-bit
+direct user-access cycle events on pre-ARMv8.5 PMUs lacking
+FEAT_PMUv3p5 long event counters rather than misplacing them onto a
+single 32-bit PMEVCNTR<n>_EL0 counter), keeping PMCCNTR_EL0 available
+for the kernel hardlockup watchdog.
 
 Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
 ---
- .../admin-guide/kernel-parameters.txt         |   8 ++
- include/linux/cpuhotplug.h                    |   7 ++
- kernel/cpu.c                                  | 118 +++++++++++++++---
- 3 files changed, 117 insertions(+), 16 deletions(-)
+ .../admin-guide/kernel-parameters.txt         | 11 ++++
+ drivers/perf/arm_pmuv3.c                      | 53 +++++++++++++++++--
+ include/linux/perf/arm_pmuv3.h                |  5 ++
+ 3 files changed, 64 insertions(+), 5 deletions(-)
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index e2aa90614d71..a6869aca7697 100644
+index a6869aca7697..73a2abd2fc04 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1050,6 +1050,14 @@ Kernel parameters
- 				  keep the firmware configuration (default)
- 			An unrecognized value is ignored with a warning.
+@@ -595,6 +595,17 @@ Kernel parameters
+ 	arm64.nowfxt    [ARM64] Unconditionally disable Wait For Event with
+ 			Timeout and Wait For Interrupt with Timeout support
  
-+	cpuhp_ap_timeout=
-+			[KNL,SMP]
-+			Format: <uint>
-+			Timeout interval in seconds for waiting on a target
-+			AP thread to complete a CPU hotplug state transition
-+			before logging the stuck cpuhp step and triggering a
-+			single-CPU backtrace (default: 15, 0 disables).
++	arm_pmuv3.reserve_cycle_for_watchdog=
++			[ARM64,PERF]
++			Format: <bool>
++			Reserve the dedicated 64-bit cycle counter
++			(PMCCNTR_EL0) for the kernel perf hardlockup
++			watchdog when CONFIG_HARDLOCKUP_DETECTOR_PERF is
++			enabled so non-watchdog CPU_CYCLES events allocate
++			general-purpose programmable counters instead
++			(default: Y if CONFIG_HARDLOCKUP_DETECTOR_PERF=y,
++			otherwise N).
 +
- 	cpuidle.off=1	[CPU_IDLE]
- 			disable the cpuidle sub-system
+ 	ataflop=	[HW,M68k]
  
-diff --git a/include/linux/cpuhotplug.h b/include/linux/cpuhotplug.h
-index 1b6dba159bb2..3906a79ae967 100644
---- a/include/linux/cpuhotplug.h
-+++ b/include/linux/cpuhotplug.h
-@@ -496,6 +496,13 @@ static inline int cpuhp_state_remove_instance_nocalls(enum cpuhp_state state,
- 
- #ifdef CONFIG_SMP
- void cpuhp_online_idle(enum cpuhp_state state);
-+#if IS_ENABLED(CONFIG_KUNIT)
-+enum cpuhp_state cpuhp_ap_stall_state(bool single,
-+				      enum cpuhp_state active_state,
-+				      enum cpuhp_state cb_state,
-+				      enum cpuhp_state cur_state);
-+const char *cpuhp_ap_stall_step_name(enum cpuhp_state state);
-+#endif
- #else
- static inline void cpuhp_online_idle(enum cpuhp_state state) { }
- #endif
-diff --git a/kernel/cpu.c b/kernel/cpu.c
-index cb08b1784f54..f2aa690411fc 100644
---- a/kernel/cpu.c
-+++ b/kernel/cpu.c
-@@ -8,6 +8,7 @@
- #include <linux/init.h>
- #include <linux/notifier.h>
- #include <linux/sched/signal.h>
-+#include <linux/sched/debug.h>
- #include <linux/sched/hotplug.h>
- #include <linux/sched/isolation.h>
- #include <linux/sched/task.h>
-@@ -27,6 +28,8 @@
- #include <linux/lockdep.h>
- #include <linux/tick.h>
- #include <linux/irq.h>
+ 	atkbd.extra=	[HW] Enable extra LEDs and keys on IBM RapidAccess,
+diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
+index 6dff978deca3..92b42d4368d1 100644
+--- a/drivers/perf/arm_pmuv3.c
++++ b/drivers/perf/arm_pmuv3.c
+@@ -18,6 +18,8 @@
+ #include <linux/acpi.h>
+ #include <linux/bitfield.h>
+ #include <linux/clocksource.h>
 +#include <kunit/visibility.h>
 +#include <linux/moduleparam.h>
- #include <linux/nmi.h>
- #include <linux/smpboot.h>
- #include <linux/relay.h>
-@@ -58,6 +61,7 @@
-  *		single entry callback for install/remove
-  * @last:	For multi-instance rollback, remember how far we got
-  * @cb_state:	The state for a single callback (install/uninstall)
-+ * @active_state: Currently executing callback state, or CPUHP_INVALID
-  * @result:	Result of the operation
-  * @ap_sync_state:	State for AP synchronization
-  * @done_up:	Signal completion to the issuer of the task for cpu-up
-@@ -76,6 +80,7 @@ struct cpuhp_cpu_state {
- 	struct hlist_node	*node;
- 	struct hlist_node	*last;
- 	enum cpuhp_state	cb_state;
-+	enum cpuhp_state	active_state;
- 	int			result;
- 	atomic_t		ap_sync_state;
- 	struct completion	done_up;
-@@ -85,6 +90,9 @@ struct cpuhp_cpu_state {
+ #include <linux/of.h>
+ #include <linux/perf/arm_pmu.h>
+ #include <linux/perf/arm_pmuv3.h>
+@@ -31,6 +33,12 @@
+ /* ARMv8 Cortex-A53 specific event types. */
+ #define ARMV8_A53_PERFCTR_PREF_LINEFILL				0xC2
  
- static DEFINE_PER_CPU(struct cpuhp_cpu_state, cpuhp_state) = {
- 	.fail = CPUHP_INVALID,
-+#ifdef CONFIG_SMP
-+	.active_state = CPUHP_INVALID,
-+#endif
- };
- 
- #ifdef CONFIG_SMP
-@@ -154,6 +162,19 @@ static bool cpuhp_step_empty(bool bringup, struct cpuhp_step *step)
- 	return bringup ? !step->startup.single : !step->teardown.single;
++static bool reserve_cycle_for_watchdog =
++	IS_ENABLED(CONFIG_HARDLOCKUP_DETECTOR_PERF);
++module_param(reserve_cycle_for_watchdog, bool, 0444);
++MODULE_PARM_DESC(reserve_cycle_for_watchdog,
++		 "Reserve PMCCNTR_EL0 for kernel hardlockup watchdog cycle event");
++
+ /* ARMv8 Cavium ThunderX specific event types. */
+ #define ARMV8_THUNDER_PERFCTR_L1D_CACHE_MISS_ST			0xE9
+ #define ARMV8_THUNDER_PERFCTR_L1D_CACHE_PREF_ACCESS		0xEA
+@@ -983,6 +991,36 @@ static int armv8pmu_get_chain_idx(struct pmu_hw_events *cpuc,
+ 	return -EAGAIN;
  }
  
-+#ifdef CONFIG_SMP
-+static inline void cpuhp_set_active_state(struct cpuhp_cpu_state *st,
-+					  enum cpuhp_state state)
++VISIBLE_IF_KUNIT bool
++armv8pmu_is_watchdog_cycle_event(struct perf_event *event)
 +{
-+	WRITE_ONCE(st->active_state, state);
++	if ((event->attach_state & PERF_ATTACH_TASK) || !event->attr.pinned ||
++	    !event->overflow_handler || is_default_overflow_handler(event))
++		return false;
++
++	if (event->attr.type == PERF_TYPE_HARDWARE &&
++	    event->attr.config == PERF_COUNT_HW_CPU_CYCLES)
++		return true;
++
++	if (event->attr.type == PERF_TYPE_RAW &&
++	    event->attr.config == ARMV8_PMUV3_PERFCTR_CPU_CYCLES)
++		return true;
++
++	return false;
 +}
-+#else
-+static inline void cpuhp_set_active_state(struct cpuhp_cpu_state *st,
-+					  enum cpuhp_state state)
++EXPORT_SYMBOL_IF_KUNIT(armv8pmu_is_watchdog_cycle_event);
++
++static bool armv8pmu_cycle_reserved_for_watchdog(struct arm_pmu *armpmu,
++						 struct perf_event *event)
 +{
++	return IS_ENABLED(CONFIG_HARDLOCKUP_DETECTOR_PERF) &&
++	       reserve_cycle_for_watchdog &&
++	       arm_pmu_irq_is_nmi() &&
++	       (find_first_bit(armpmu->cntr_mask, ARMV8_PMU_CYCLE_IDX) <
++		ARMV8_PMU_CYCLE_IDX) &&
++	       !armv8pmu_is_watchdog_cycle_event(event);
 +}
-+#endif
 +
- /**
-  * cpuhp_invoke_callback - Invoke the callbacks for a given state
-  * @cpu:	The cpu for which the callback should be invoked
-@@ -186,6 +207,8 @@ static int cpuhp_invoke_callback(unsigned int cpu, enum cpuhp_state state,
- 		return 0;
- 	}
- 
-+	cpuhp_set_active_state(st, state);
-+
- 	if (!step->multi_instance) {
- 		WARN_ON_ONCE(lastp && *lastp);
- 		cb = bringup ? step->startup.single : step->teardown.single;
-@@ -193,7 +216,7 @@ static int cpuhp_invoke_callback(unsigned int cpu, enum cpuhp_state state,
- 		trace_cpuhp_enter(cpu, st->target, state, cb);
- 		ret = cb(cpu);
- 		trace_cpuhp_exit(cpu, st->state, state, ret);
--		return ret;
-+		goto out;
- 	}
- 	cbm = bringup ? step->startup.multi : step->teardown.multi;
- 
-@@ -203,7 +226,7 @@ static int cpuhp_invoke_callback(unsigned int cpu, enum cpuhp_state state,
- 		trace_cpuhp_multi_enter(cpu, st->target, state, cbm, node);
- 		ret = cbm(cpu, node);
- 		trace_cpuhp_exit(cpu, st->state, state, ret);
--		return ret;
-+		goto out;
- 	}
- 
- 	/* State transition. Invoke on all instances */
-@@ -220,18 +243,19 @@ static int cpuhp_invoke_callback(unsigned int cpu, enum cpuhp_state state,
- 				goto err;
- 
- 			*lastp = node;
--			return ret;
-+			goto out;
- 		}
- 		cnt++;
- 	}
- 	if (lastp)
- 		*lastp = NULL;
--	return 0;
-+	ret = 0;
-+	goto out;
- err:
- 	/* Rollback the instances if one failed */
- 	cbm = !bringup ? step->startup.multi : step->teardown.multi;
- 	if (!cbm)
--		return ret;
-+		goto out;
- 
- 	hlist_for_each(node, &step->list) {
- 		if (!cnt--)
-@@ -245,6 +269,8 @@ static int cpuhp_invoke_callback(unsigned int cpu, enum cpuhp_state state,
- 		 */
- 		WARN_ON_ONCE(rollback_ret);
- 	}
-+out:
-+	cpuhp_set_active_state(st, CPUHP_INVALID);
- 	return ret;
- }
- 
-@@ -266,10 +292,70 @@ static bool cpuhp_is_ap_state(enum cpuhp_state state)
- 	return state > CPUHP_BRINGUP_CPU && state != CPUHP_TEARDOWN_CPU;
- }
- 
--static inline void wait_for_ap_thread(struct cpuhp_cpu_state *st, bool bringup)
-+static unsigned int cpuhp_ap_timeout = 15;
-+core_param(cpuhp_ap_timeout, cpuhp_ap_timeout, uint, 0644);
-+
-+VISIBLE_IF_KUNIT enum cpuhp_state
-+cpuhp_ap_stall_state(bool single, enum cpuhp_state active_state,
-+		     enum cpuhp_state cb_state, enum cpuhp_state cur_state)
-+{
-+	if (active_state != CPUHP_INVALID)
-+		return active_state;
-+	return single ? cb_state : cur_state;
-+}
-+EXPORT_SYMBOL_IF_KUNIT(cpuhp_ap_stall_state);
-+
-+VISIBLE_IF_KUNIT const char *cpuhp_ap_stall_step_name(enum cpuhp_state state)
-+{
-+	struct cpuhp_step *step;
-+
-+	if (state < CPUHP_OFFLINE || state > CPUHP_ONLINE)
-+		return "unnamed";
-+	step = cpuhp_get_step(state);
-+	return (step && step->name) ? step->name : "unnamed";
-+}
-+EXPORT_SYMBOL_IF_KUNIT(cpuhp_ap_stall_step_name);
-+
-+static inline void wait_for_ap_thread(unsigned int cpu,
-+				      struct cpuhp_cpu_state *st, bool bringup)
+ static bool armv8pmu_can_use_pmccntr(struct pmu_hw_events *cpuc,
+ 				     struct perf_event *event)
  {
- 	struct completion *done = bringup ? &st->done_up : &st->done_down;
--	wait_for_completion(done);
-+	unsigned int bt_count = 0;
-+	u64 elapsed = 0;
-+
-+	for (;;) {
-+		unsigned int timeout_sec = READ_ONCE(cpuhp_ap_timeout);
-+		enum cpuhp_state state;
-+
-+		if (!timeout_sec) {
-+			wait_for_completion(done);
-+			return;
-+		}
-+
-+		timeout_sec = min_t(unsigned int, timeout_sec,
-+				    INT_MAX / HZ - 1);
-+		if (wait_for_completion_timeout(done,
-+						secs_to_jiffies(timeout_sec)))
-+			return;
-+
-+		elapsed += timeout_sec;
-+		state = cpuhp_ap_stall_state(READ_ONCE(st->single),
-+					     READ_ONCE(st->active_state),
-+					     READ_ONCE(st->cb_state),
-+					     /* AP updates st->state with plain writes */
-+					     data_race(READ_ONCE(st->state)));
-+
-+		pr_emerg("cpuhp: CPU%u stuck in state %d (%s) during %s for %llus\n",
-+			 cpu, state, cpuhp_ap_stall_step_name(state),
-+			 bringup ? "bringup" : "teardown", elapsed);
-+		if (bt_count < 3) {
-+			bt_count++;
-+			if (st->thread)
-+				sched_show_task(st->thread);
-+			if (cpu_online(cpu))
-+				trigger_single_cpu_backtrace(cpu);
-+		}
-+	}
- }
+@@ -993,6 +1031,9 @@ static bool armv8pmu_can_use_pmccntr(struct pmu_hw_events *cpuc,
+ 	if (evtype != ARMV8_PMUV3_PERFCTR_CPU_CYCLES)
+ 		return false;
  
- static inline void complete_ap_thread(struct cpuhp_cpu_state *st, bool bringup)
-@@ -763,7 +849,7 @@ cpuhp_reset_state(int cpu, struct cpuhp_cpu_state *st,
- }
- 
- /* Regular hotplug invocation of the AP hotplug thread */
--static void __cpuhp_kick_ap(struct cpuhp_cpu_state *st)
-+static void __cpuhp_kick_ap(unsigned int cpu, struct cpuhp_cpu_state *st)
- {
- 	if (!st->single && st->state == st->target)
- 		return;
-@@ -776,7 +862,7 @@ static void __cpuhp_kick_ap(struct cpuhp_cpu_state *st)
- 	smp_mb();
- 	st->should_run = true;
- 	wake_up_process(st->thread);
--	wait_for_ap_thread(st, st->bringup);
-+	wait_for_ap_thread(cpu, st, st->bringup);
- }
- 
- static int cpuhp_kick_ap(int cpu, struct cpuhp_cpu_state *st,
-@@ -786,10 +872,10 @@ static int cpuhp_kick_ap(int cpu, struct cpuhp_cpu_state *st,
- 	int ret;
- 
- 	prev_state = cpuhp_set_state(cpu, st, target);
--	__cpuhp_kick_ap(st);
-+	__cpuhp_kick_ap(cpu, st);
- 	if ((ret = st->result)) {
- 		cpuhp_reset_state(cpu, st, prev_state);
--		__cpuhp_kick_ap(st);
-+		__cpuhp_kick_ap(cpu, st);
++	if (armv8pmu_cycle_reserved_for_watchdog(cpu_pmu, event))
++		return false;
++
+ 	/*
+ 	 * A CPU_CYCLES event with threshold counting cannot use PMCCNTR_EL0
+ 	 * since it lacks threshold support.
+@@ -1024,12 +1065,13 @@ static int armv8pmu_get_event_idx(struct pmu_hw_events *cpuc,
+ 	if (armv8pmu_can_use_pmccntr(cpuc, event)) {
+ 		if (!test_and_set_bit(ARMV8_PMU_CYCLE_IDX, cpuc->used_mask))
+ 			return ARMV8_PMU_CYCLE_IDX;
+-		else if (armv8pmu_event_is_64bit(event) &&
+-			   armv8pmu_event_want_user_access(event) &&
+-			   !armv8pmu_has_long_event(cpu_pmu))
+-				return -EAGAIN;
  	}
  
- 	return ret;
-@@ -800,7 +886,7 @@ static int bringup_wait_for_ap_online(unsigned int cpu)
- 	struct cpuhp_cpu_state *st = per_cpu_ptr(&cpuhp_state, cpu);
- 
- 	/* Wait for the CPU to reach CPUHP_AP_ONLINE_IDLE */
--	wait_for_ap_thread(st, true);
-+	wait_for_ap_thread(cpu, st, true);
- 	if (WARN_ON_ONCE((!cpu_online(cpu))))
- 		return -ECANCELED;
- 
-@@ -1159,7 +1245,7 @@ cpuhp_invoke_ap_callback(int cpu, enum cpuhp_state state, bool bringup,
- 	st->cb_state = state;
- 	st->single = true;
- 
--	__cpuhp_kick_ap(st);
-+	__cpuhp_kick_ap(cpu, st);
- 
++	if (armv8pmu_event_is_64bit(event) &&
++	    armv8pmu_event_want_user_access(event) &&
++	    !armv8pmu_has_long_event(cpu_pmu))
++		return -EAGAIN;
++
  	/*
- 	 * If we failed and did a partial, do a rollback.
-@@ -1168,7 +1254,7 @@ cpuhp_invoke_ap_callback(int cpu, enum cpuhp_state state, bool bringup,
- 		st->rollback = true;
- 		st->bringup = !bringup;
+ 	 * Always prefer to place a instruction counter into the instruction counter,
+ 	 * but don't expose the instruction counter to userspace access as userspace
+@@ -1250,7 +1292,8 @@ static int __armv8_pmuv3_map_event(struct perf_event *event,
+ 			return -EINVAL;
+ 		if (armv8pmu_event_is_64bit(event) &&
+ 		    (hw_event_id != ARMV8_PMUV3_PERFCTR_CPU_CYCLES ||
+-		     armpmu->avoid_pmccntr) &&
++		     armpmu->avoid_pmccntr ||
++		     armv8pmu_cycle_reserved_for_watchdog(armpmu, event)) &&
+ 		    !armv8pmu_has_long_event(armpmu))
+ 			return -EOPNOTSUPP;
  
--		__cpuhp_kick_ap(st);
-+		__cpuhp_kick_ap(cpu, st);
- 	}
+diff --git a/include/linux/perf/arm_pmuv3.h b/include/linux/perf/arm_pmuv3.h
+index d698efba28a2..500d256474cd 100644
+--- a/include/linux/perf/arm_pmuv3.h
++++ b/include/linux/perf/arm_pmuv3.h
+@@ -315,4 +315,9 @@
  
- 	/*
-@@ -1330,7 +1416,7 @@ static int takedown_cpu(unsigned int cpu)
- 	 *
- 	 * Wait for the stop thread to go away.
- 	 */
--	wait_for_ap_thread(st, false);
-+	wait_for_ap_thread(cpu, st, false);
- 	BUG_ON(st->state != CPUHP_AP_IDLE_DEAD);
+ #include <asm/arm_pmuv3.h>
  
- 	/* Interrupts are moved away from the dying cpu, reenable alloc/free */
-@@ -1457,7 +1543,7 @@ static int __ref _cpu_down(unsigned int cpu, int tasks_frozen,
- 	if (ret && st->state < prev_state) {
- 		if (st->state == CPUHP_TEARDOWN_CPU) {
- 			cpuhp_reset_state(cpu, st, prev_state);
--			__cpuhp_kick_ap(st);
-+			__cpuhp_kick_ap(cpu, st);
- 		} else {
- 			WARN(1, "DEAD callback error for CPU%d", cpu);
- 		}
++#if IS_ENABLED(CONFIG_KUNIT)
++struct perf_event;
++bool armv8pmu_is_watchdog_cycle_event(struct perf_event *event);
++#endif
++
+ #endif
 -- 
 2.32.0
 
