@@ -1,58 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798562599;
-	b=wifJwloJEd+cuGqv0ymHmBhq0xTs5GwBqVzdtwkDzNyQxXnmhfgcRu5hPwioYIt9ALnn
-	 +3G9sWniFQ1LY7rd5ApT6s3Ie+RB9Ao92vlMWnjNbb1OmmGYBs2IHXCP237Pg5C2+JwMK
-	 YgFtD7Qzht+FiGhrHZG8gAkAYB2YkaCOmh3SA4Za3U/TpKYc9T70/VRfIxu4CMJnNuE+c
-	 EKYOyt6P0Z635nDfsMGPj+yIvQMfrnz3T6bVCVPtN3d8CkND6l2phiD9DrX2beaFN1tSD
-	 3ZIVOue5HRtz1sXSmcfBFgg8Xlh72fca5GknKnsuZv6eWvpC+FwbbAOpzZIb0hynKCw==
+	t=1798566008;
+	b=zeY71mhAnB/dogxEIkuvkDZ1yuC70HJ977haktxcT/qytq0pRN2Ua2ndsDwD9Vh4/1t1
+	 49/qHyXYgVLe1HAc7/hLx75gfLIWFeXGwspxc8oWuij+c0cOlV1ohFRgYlqxrjZnI82N3
+	 qP55TRvCTVmBKKooS6ObVcYbYAnF4whPHwv1kVk3cev0kPQgz1Hont18SMI/EfNdPWBmP
+	 gq2F7DVkDm3SWscePo4RQQjFPovj8IM9h7NAUFWuIUHHuXB6MJaj74jkXPNF0AQusLDfX
+	 fDW8EFQAFwMp/bnITZ/I/SI0QtrMCvI0W8GLX+1tXve1ys+OaHGcvM1jyHs6Ru90wBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798562599;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1NyOXNk3NRRgdcJrSep8I4SZ26dUtcYhBLNC5Bzlm0g=;
-	b=q+2yOg8LuX8qJ5WOCHYyHoGa887jpeByhQzZaYFlZdsx69Lr2JZSyAkLee6/TpchAnFr
-	 Uf8d2fmO0S6nVrXAgZqRj6xj7ktI9oX22D6RrrTeXCClKJfi9oGVHhUWDRww10j7/xra/
-	 uSsDaTbRZhLOZKdgyK6Yw6cQ1PAK2nPMSqFTo61BRmJef71l0uuy878xhAE2Oq+CyrVQM
-	 69r/YNJSC2N7P3Xl6skdeHnsXqkgUBtPRUs4MWXlQxNo5w496uaSvme1FyvsXT3yYRMNA
-	 YrsPBvie5BBscofmLCZNEQ/J+SUoaWOl1VLdU1onaDL+av4+lzPZpLYmLkcOHCY3xKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566008;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bh/CiNyetigxYCh7qjs4NuqXAOCO/XpUPpK21fxtxXU=;
+	b=L/D8l4sqt0VYsx1Y8Rx1HgzTvTHd7+TIXQx8wtY0ROX/waeDGY3q4p313LH/CvQaZdYE
+	 sDo+CYWlqlDyMgp3KpELCNszW05GWvv+JQd1qx4ZNKZ5fWE2P429YnJOD9Avoinnzr7tt
+	 0V534+u6vunIxFoG/H/gq0C9h1qbKVEGkD3NeqFhePEvCkoAImLfDd3fIl+uYJQaqZKIr
+	 tSKh3CiIDoQrk7u5yyHukpFbh4MO1qpqg58SnecLuaNtvnZqo4OgRCNYOVyRd1w61EvOE
+	 fzFZWphGwzzO+DOkAODYv3We7Fbh4lHX/2zBvLaeWfalK+uoQ5Uj9LLetrJDYK3hG3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ouf9eWK/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iskInpT6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13023606A31F;
-	Tue, 29 Dec 2026 16:43:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA66606A686;
+	Tue, 29 Dec 2026 17:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ouf9eWK/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2A5B1F000D9;
-	Tue, 29 Dec 2026 16:43:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iskInpT6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA71D1F000DA;
+	Tue, 29 Dec 2026 17:39:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798562598;
-	bh=1NyOXNk3NRRgdcJrSep8I4SZ26dUtcYhBLNC5Bzlm0g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ouf9eWK/zPmXsNIA1k8RxgONp/HNpIL+HDMyLr3h6D3QIHtjMRMzzkBFJNuVvbQjf
-	 1c2ZLHdr/xSA8Aw+++NTZEF4aZbfv7i0PXRlX0Ciyo3vRKRf98f2DwmGmEq2Fba1FZ
-	 d2x8pqKpxb++Xm7xeDK8oAOpBHgSsHpcgCnfAO4NkLjQIMQaV98iWUgkiBib44GRXf
-	 QvYCNEtZsPT1z9GcI8AMRhi0nlwO86fwm4cJ71FYh8FlPDgcp3m2Rk7Nhk5Xs+DpKj
-	 rS/yrL9i5cG4Fh6wVilcqHOwV62a4sreMjhcUJAxJ3/TAmZgj0ZXWehxzXs970t4t5
-	 K2u3tYaTOELug==
-Message-ID: <sashiko-outbox-291841@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 38/55] mfd: qcom-spmi-pmic: Support PMICs
- described by a single device node
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, "Alexandre
- Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-38-93df25316059@oss.qualcomm.com>
+	s=k20260515; t=1798566008;
+	bh=bh/CiNyetigxYCh7qjs4NuqXAOCO/XpUPpK21fxtxXU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=iskInpT6YD1yg9VdNPmnF0uk8tgDfNftfjU+dlUcJLU8apv65eg1gto/3kX0IH1It
+	 menYxqO6zTjXfVbjb4mexgKHsBiQXwvmL0PzqqYVqG+F9h0iPC1neEMavl0JdO5Mj8
+	 trD72ZCQFSq90qQYMvZDTYbsga24pzccup06zqmKxk0j1N1NNF5Pia6+UGwBqXUR5Y
+	 rC3NG//e3ULpPvl7EyfzRTT9V9Gtjcj4rrAhW8QE/K9XRlThqCqI9DjfbV3f/YL/7e
+	 gGMjBh9a+GuqwRK9ELVxWlLg9zgYrPA7mc9VdA94WenGOpy1L6a+4z8Eg3O15FOjzG
+	 tBlBrdf6YPl1Q==
+Date: Tue, 29 Dec 2026 17:39:43 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC v2 20/55] iio: inkern: Add a way to get a channel
+ from its specifier
+Message-ID: <20261229173943.22561bce@jic23-hlaptop>
+In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-20-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
- <20261229-b4-spmi-pmic-flat-v2-38-93df25316059@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	<20261229-b4-spmi-pmic-flat-v2-20-93df25316059@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -62,64 +90,75 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 16:43:17 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mfd: qcom-spmi-pmic: pass chip ID instead of cell arrays in
-  of_device_id.data
---
+On Tue, 29 Dec 2026 18:17:16 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
-commit 7380e7d446f8383e898d5f6868cebfb4c738fe0d
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> Consumers can get a channel only from their io-channels property. Some of
+> them refer to the channels in another way: a thermal monitor of a PMIC
+> ADC can be described by the node of the ADC, with each monitored channel
+> being one of its channel subnodes. Such a consumer has the node of the
+> provider and the channel number, but no io-channels property to look
+> them up in.
 
-mfd: qcom-spmi-pmic: Support PMICs described by a single device node
+I think I follow what is going on here. Given folk who look at this
+may not be looking at the rest of the series, perhaps an illustrative snippet
+of dt in this description. e.g.
 
-This commit adds support for registering PMIC child functions from
-driver-supplied cell tables when a Qualcomm SPMI PMIC is described by a sin=
-gle
-device tree node, starting with PM8150.
+            pm8150_adc: adc {
+                #address-cells = <1>;
+                #size-cells = <0>;
+                #io-channel-cells = <1>;
+                #thermal-sensor-cells = <1>;
 
-> diff --git a/drivers/mfd/qcom-spmi-pmic.c b/drivers/mfd/qcom-spmi-pmic.c
-> index 5ac75acc3c77a..f4dd400311a97 100644
-> --- a/drivers/mfd/qcom-spmi-pmic.c
-> +++ b/drivers/mfd/qcom-spmi-pmic.c
 
-[ ... ]
+                channel@4f {
+                    reg = <ADC5_AMUX_THM3_100K_PU>;
+                    qcom,ratiometric;
+                    qcom,hw-settle-time = <200>;
+                    qcom,adc-tm; /* This kicks off creation of consumer platform device */
+                    label = "board_therm";
+                };
+            };
 
-> +#define N_USIDS(n)							\
-> +	(&(const struct pmic_spmi_data) { .num_usids =3D (n) })
+> 
+> Split the lookup of the provider and the translation of the specifier out
+> of __fwnode_iio_channel_get() and export it, along with a resource managed
+> variant, to get the channel described by a specifier.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+
+One trivial thing below.  Otherwise looks fine to me.
+Given this code isn't exactly a low churn area, I'd probably want this one patch
+on an immutable branch (either that I create or someone else does).
+
 > +
-> +#define PMIC_CELLS(n, _cells)						\
-> +	(&(const struct pmic_spmi_data) {				\
-> +		.num_usids =3D (n),					\
-> +		.cells =3D (_cells),					\
-> +		.num_cells =3D ARRAY_SIZE(_cells),			\
-> +	})
-> =20
->  static const struct of_device_id pmic_spmi_id_table[] =3D {
->  	{ .compatible =3D "qcom,pm660", .data =3D N_USIDS(2) },
-> @@ -44,7 +204,7 @@ static const struct of_device_id pmic_spmi_id_table[] =
-=3D {
->  	{ .compatible =3D "qcom,pm8019", .data =3D N_USIDS(2) },
->  	{ .compatible =3D "qcom,pm8028", .data =3D N_USIDS(2) },
->  	{ .compatible =3D "qcom,pm8110", .data =3D N_USIDS(2) },
-> -	{ .compatible =3D "qcom,pm8150", .data =3D N_USIDS(2) },
-> +	{ .compatible =3D "qcom,pm8150", .data =3D PMIC_CELLS(2, pm8150_cells) =
-},
->  	{ .compatible =3D "qcom,pm8150b", .data =3D N_USIDS(2) },
+> +struct iio_channel *fwnode_iio_channel_get_by_args(const struct fwnode_reference_args *iiospec)
+> +{
+> +	int err;
+> +
+> +	struct iio_channel *channel __free(kfree) =
+> +		kzalloc_obj(*channel);
 
-[Severity: Low]
-This isn't a bug, but MFD convention prefers storing a chip enum or integer=
- ID
-in of_device_id.data rather than passing child cell arrays through the match
-table.
+	struct iio_channel *channel __free(kfree) = kzalloc_obj(*channel);
 
-Selecting num_usids and the static const cell array with a switch in
-pmic_spmi_probe() would follow that convention and avoid emitting an anonym=
-ous
-compound-literal struct pmic_spmi_data for each match-table entry.
+It's under 80 chars on one line. I wouldn't have minded if it was a bit over
+for that matter.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-b4-spmi-pm=
-ic-flat-v2-0-93df25316059@oss.qualcomm.com?part=3D38
+> +	if (!channel)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	err = __fwnode_iio_channel_get_by_args(channel, iiospec);
+> +	if (err)
+> +		return ERR_PTR(err);
+> +
+> +	return_ptr(channel);
+> +}
+> +EXPORT_SYMBOL_NS_GPL(fwnode_iio_channel_get_by_args, "IIO_CONSUMER");
+
+> 
+
