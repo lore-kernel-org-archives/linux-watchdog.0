@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561188;
-	b=vqtlUIHGrB/BNaOd6c+bQb9GPfgvf7WnE9FA2pC77Hfcb7A7Y68uyUEJOk+/etMHZnic
-	 hBrV5UtwVwvfLJCHJDfMziqx6/Q3qecUS1GPrK4j+N93HjptE/x+nKbS2f5jIMZ0UrimK
-	 hlt7k1IcYEcltbfJ4EFSDeOwG+BP7AQX8ICHYCHFFLajBXaqpsQo5dqNvV3AC68K38lGn
-	 ot0bhC0akXkf2xbWzXp9kLT6mAQn15BB1VFjfWDCYtEq6l/YRHWVxYGdQ6YSZmD8cxr5J
-	 01TiKDTNAM5IPiu8Lj2DvXdAk63vkbIDUf0CtVYBfhhGVdOjVfCstK9JGW3yh6Q+Rhg==
+	t=1798561190;
+	b=KQeaWbPNuK1BvfNcVrjYNJY5tKJoWs3x/bpdghcFStRwMv9sBvQeLH3VI//VizGGW2vJ
+	 cHgWci4+5Sf1sW3PUIWeJsRCj5ext0JFRGbWOz0zXxTxSeOw4PwkcGFJ6c5c5J0EAmhNL
+	 keLErcM5lBxUCdJAK0zxR43ujtSqY4xykxTDA4AwqQB7eJ1gaT12tVxgY5dDownIcl7ny
+	 5DXydB98Qyw9MlXLMBquMkr+Q3RSq7EmajneowrzHDhWz7BpjNUvj1ZXJpfvtfzSsY1Zl
+	 9we8xVKnv1LyOHphcZP9R4DJTDTmzzQIdpwqdgWwSqh2E+voRLAWr8ISKLkAzroLJkw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561190;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iDr8j3aYNPltDmOWoKDKE2mfAoB1VPVxHcOCa2/B2Fg=;
-	b=2oSh6uJsW9ohsZpt6zRG+tyKlBX38iYIHhj0feYfGrf11ir3bcmiY+j4l7ISPyY+1JBK
-	 TWS8D9rkBy/FuVgQn8sOWfa+qfI/ma0FxbKqxllhU66TV9+WgR4eohtcnySeXSkdrLwUN
-	 uNYdtIx+IRM5qC8pxbMToexlHXcB0IKBihmH0cYWuObKnxhJJ5DLB25iycFh5YftZTiy5
-	 j2R0nlNTwAAM3H+VssLJRbXwH9J0rFQ7pWLuX5k7Tsr2+3Rt4LYNT5nRk40fjy/gs8LF/
-	 dyPq1ZVyJT7So0IdbxmgaX6oPBuFIGV7emQLYzkKG91Qz4tyWTkhpPtFXwArWOt9OOA==
+	bh=DmKtHGrKgoCXjEEEmy68sW0fUngm0r63F7XBLVaZBPc=;
+	b=V6mN2viSxboAuMh/sH6lNyiIXxx+R9wwH/xit4sAIEASCFwUJp4BcAuAsr+6abDxDLFQ
+	 CrWO/+cW+UxniVSeizdiW+0TvOfBuwpQWO9O7ECnf/1u8bvKAD9H96sxF8AiHRUjNGf+8
+	 DHg/nqt5FjsSa9Oz9xOJCiPGBgqUq9grGQizfIUN5Q7G5jzMjsRwb8i24JZ6W3AqHcQ2o
+	 r4gIkVKGdGcWWQz6k1yPb8ikG4QeyEK29/mtU8FqG8vV1CcXLB67/mJYqsjNx+nZZmId8
+	 Eaek7eL2HUoSwavq+9w1nsujmFixxd0EmcnmgDImna40Mpo/OWpA4USBD8ZQeSc3RxQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kczn7HOY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OxYp/Me3";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD4646073FCA;
-	Tue, 29 Dec 2026 16:19:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA9CC6073FE2;
+	Tue, 29 Dec 2026 16:19:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kczn7HOY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxYp/Me3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561188;
-	b=eowbyo1zuJUxm09wntlxtQjx3YIYr8u0lCu1r8h8JtHm/uLxD6kBu3ueIVYmo7zFmTFp
-	 ANloVDiuc+JhPFM8tOtxHbg+CPeiUJn8yiw2QBkPcY2n+y3WNDKyUnvOouitVyq0RhLaw
-	 fNulE+R9WxV0cM0Efo1sSxbOTtUL6ihQZW8sqIA0skYsZ0Sq/NI2pYDOYs+nMcOfPf46l
-	 cG4m5oYO3QNWta37W5uQhZSbtEW3oOxG2ZZVQRaxgngrMmqXwyo61GkSflmC65sbWepqD
-	 trtgZCD9tdysPjxmbWER2rD3F57GUD4hPrIqk4h/rilxvXb8pOID2eBy6VHbGw9ybxA==
+	t=1798561189;
+	b=vFcwyz8Q7HoNYGv1KlAj5tq9L0GZcl7wxWyqm6+bVOKSMegRJFWPowMrBTFkncDov3uy
+	 6fKsBcDn9mWnE+a1Cq9UjvpNzvZFhLyBBzH91jGl0hdxw95yQ9gDIHp7CMZoEIz7JkJni
+	 ZQa4pKWVJZVXqY8bcpOmuJF55uH0DrDX+6ANvPcjgKdiq0PhYGD3WV13xDS5CUySZwH3K
+	 q5R7k8GvmrXuS1GYqIiIxjpca+jTOYvZHbKaFBVQa9d1HPInhMIWzgC+urzQrDtXgaQmi
+	 R8w/NUds673tmlBHOfIhF2u9EdhAeRBHiG2spiwXN6TNlhDcsXRlA4cNJYcLMw3Z9zg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561188;
+	c=relaxed/relaxed; t=1798561189;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iDr8j3aYNPltDmOWoKDKE2mfAoB1VPVxHcOCa2/B2Fg=;
-	b=Ijufo/O8tSCBx8J06V4rGHmkPht9WECOtLDczYT2WCtBhl3Ums/uJNvtocmxR8UmOgKb
-	 BNCsb8CFgxRCJlgk2u3bbTe2oF6n7HhDjuv/znJ1t/8Tt6fEiGRgn0DJALrg1ulqdiaX8
-	 y6vQAxJnbM7Cq7bZkn/Eg6+u8XiREXwlcHvUw93HXc3PfYdepD8veneMoyal7kFQNVfLe
-	 PvAPWq4GoV8NxrnjfoAZrVvsP49SrJy9NJWMYDqbUgTgox4MN02tJBTyhkIPBbafu3n9H
-	 bXDWoca9HJOyTSJkGAh+03X56Vf/z785KUeLgXRbEUswGWvNzoijr67auqS6ru+y3+w==
+	bh=DmKtHGrKgoCXjEEEmy68sW0fUngm0r63F7XBLVaZBPc=;
+	b=QzeZtTvA5fVXAlXHy1vpfNP/c3FNs/L4mVahZYWd3unfOVA0IH/GfVs/tbdfdOmsM/b1
+	 K9zXI2TiMoVRhSb6ZlyqLopJ2+2r3HrZsWRg9i8oMRxAmKMUoqW0pJWNQTh1nAX9Z7PDJ
+	 x/VxVHsM96YRV1x6kcMIfT0reYgczrVGiQTBnnSncHovpjuDiceaka8KMMrJYK0VOL1KC
+	 EbjIVqEksEuNoxBeSinG+SXeFF2Y4ra4tbBv29f4742Mfodo0mrZQhh7XGwe9XWwUp9Ln
+	 eBshd4r3xep649Lx9AEHQLMGXKV1kKnJkkV6cPA6IX9jVsL+9PhSTCcXnWy89CCFDFg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D17AF1F008B5;
-	Tue, 29 Dec 2026 16:19:42 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 125FD1F00AEA;
+	Tue, 29 Dec 2026 16:19:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561188;
-	bh=iDr8j3aYNPltDmOWoKDKE2mfAoB1VPVxHcOCa2/B2Fg=;
+	s=k20260515; t=1798561189;
+	bh=DmKtHGrKgoCXjEEEmy68sW0fUngm0r63F7XBLVaZBPc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kczn7HOYpuJ4StkFje/+Etx1UWdl2K8vXOle8hgARyxYHcwv/sRgivTgqrwiDKntk
-	 KB8hkn0n/Yq2tZ753w4SqqtwSu8p1WUERgn2ogDK9RuEFiWPwzOI9UkmbV4+dzi5IV
-	 wCQOTJbdJP+BUsnL8L5w0670Y6gMrbsCmRCDzRnTqF4wKAn1hrSULnbqRwF/f4kiKb
-	 +ZzQyDRn0pvb9vRdTK8Nn6t2rCQNbVn9FWEMwPvaqlw2mNvc/Vhgo1gFVZTErMHYA5
-	 yq4jaeII9WNvJp8BLW7mpDYK862rylU3gpV0oDnqCmsx7csJMknrxsb3iKJ7eMV9sL
-	 k+6ZjXNQ7km5A==
+	b=OxYp/Me37k4cbGsFIqxsZB90L2IxPHlg28yguJjpeIspE69FTW4Nuk4aSxdbq+MGZ
+	 f23r4cYRItN5+z8puBNIvA4lbnZE8H1g0TPGQ/JUYCxJcoAN1Mr7ZOxsHGsqo9oqfU
+	 HiHKb0P3J1lOd7Qed8ouk/SVn15AgdhcUCxyxbnjbi7/Tt2QdDOjOZy9yLlq8o4lb8
+	 e7V6N7DPfujd/h94PR4JBa/aP1lC5N7BhC3QHeZPMmv9SA8nyQdWPOPu6BShJ5hC08
+	 Pe1JArinQaH48Ru+L+9KXCWzq/bpplPNyqKDJXY3yanw5OeTf83ZqIoo0YBmaTFd+z
+	 TMf3sfFapXdzg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4D203587DB;
+	by lkml.kernel.org (Postfix) with ESMTP id D4D94587E3;
 	Tue, 29 Dec 2026 16:19:22 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:32 +0200
-Subject: [PATCH RFC v2 36/55] ASoC: codecs: msm8916-wcd-analog: Support
- devices created by the PMIC driver
+Date: Tue, 29 Dec 2026 18:17:34 +0200
+Subject: [PATCH RFC v2 38/55] mfd: qcom-spmi-pmic: Support PMICs described
+ by a single device node
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-36-93df25316059@oss.qualcomm.com>
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-38-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1970;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=15745;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=vSleoLz25TceV6GwGNdnFzduLVGKinoqgmHteQissuI=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM91TEs39my1EirFI3w9ZkOMB+7dHymCbThP65
- LBy4DU/ju2JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdUwAKCRCLPIo+Aiko
- 1dTjCACNdycZcYxD+JrphTeYpSon3tGdcHeC1qBfkZCBzMO/bDzKPaaqA2K2yrp9Zvu/LR3eO1i
- 52uAsQ5qtGF3jRnWCYfAwC0ISVdjd2xkPRXQIKUdSwyttIXeXJWR8fv7Ye8KGEmS7yL7YshoU67
- uDOQSSxUuyPImtYED4w7MVwkNLLNbqcSW5rkTgEegm5pd2hPOWNW0LPReT+/0EwnWX3NrbDDfUK
- leoLDt5CKQvKrdrSg7lclDyXaeBtAnfm1rYv0RCks4J0lg6di9BQGB/dKrE1IW6HbSQ0I50iYik
- dmk2tkSltaOe+UvcqERwrkRN2F5XRR9mSXqsqPIP+UP3+0ND
+ bh=FZbeE99GXnFWBkq3GXmweSI3KNM3khxKDNOtt3nl7kI=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM91XIR+Y2GIcnEKFlzJwMxyflvxUS+Etdhzwl
+ re73n/w7iSJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdVwAKCRCLPIo+Aiko
+ 1XGWB/9DWLkmLohLxMlqKvp+TgHlMpblw4RMTV9DbmRZUgzcf8NH08uWZBCA7GH4ZXg4mNKnxky
+ 0unvKJq0rD2ReneX9xsKVo1k+OS7n+fsFQdNlFxCzmZA4kFgS0iYPJMEnV1PuTk3zJfghS5hUIB
+ LuO5qhqoKxjetHkOfJqYp1DrDsPr9kOLW0gtqGClvcdpClMMd8sLQEz0lvjDJcYeu6twfGyvDLd
+ yfy0Li9GGktW0pmdnPNy9w+HYnCc798KNR70UH0Tu4SRdzPw+tSQYfWCDANSQGjkTd7FhVcACrH
+ /0v80jobOxGSNnatg00ZkLyaPZMDFsa0mn9BoO5H37HM891w
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,47 +142,515 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The driver gets the initial register values from the OF match data. This
-prevents it from being used if the codec is instantiated by the PMIC
-driver, as such a device has no compatible property.
+The driver relies on the device tree to describe all functions of the
+PMIC, including register offsets and interrupts. These do not depend on
+the board, so all users have to repeat the same data, adjusting the
+SPMI user ID in each of the interrupts specifiers if the PMIC is
+assigned a different one.
 
-Use the helper which supports both cases and add a platform device ID
-table, so that the driver can be matched and loaded for such devices.
+Let the driver supply this data for PM8150. If the PMIC node uses the
+new bindings, register an SPMI device for each additional user ID listed
+in the reg property and create platform devices for the PMIC functions,
+passing the resources to them. The parent of each function is the SPMI
+device it is accessed through, so function drivers can continue looking
+up the regmap in the same way. qcom_pmic_get() works only for the
+functions of the first user ID, none of the functions using it is located
+elsewhere.
 
-Acked-by: Mark Brown <broonie@kernel.org>
+The thermal monitoring function is configured by the ADC node, where
+the monitored channels are marked with qcom,adc-tm. It is registered only
+if there are such channels, like the other functions which are
+registered only if they are configured. The device reuses the node, so
+that its interrupts and pin states are not looked up there.
+
+A function whose interrupts can't be mapped, as they are routed to
+another processor, is registered without interrupts. Its driver may be
+able to work without them, like the RTC with the qcom,no-alarm property.
+
+PMICs described by the old device trees are handled as before. The new
+description is recognised by the lack of #address-cells and by the reg
+property listing all user IDs. The former is not enough on its own: the
+second nodes of PM6125, PMC8180C, PMP8074 and PMS405 omit it.
+
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- sound/soc/codecs/msm8916-wcd-analog.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/mfd/Kconfig          |   1 +
+ drivers/mfd/qcom-spmi-pmic.c | 395 ++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 393 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/codecs/msm8916-wcd-analog.c b/sound/soc/codecs/msm8916-wcd-analog.c
-index b7ce8e9447de..b771f80bea21 100644
---- a/sound/soc/codecs/msm8916-wcd-analog.c
-+++ b/sound/soc/codecs/msm8916-wcd-analog.c
-@@ -862,7 +862,7 @@ static int pm8916_wcd_analog_probe(struct snd_soc_component *component)
- 	snd_soc_component_write(component, CDC_D_PERPH_RESET_CTL4, 0x01);
- 	snd_soc_component_write(component, CDC_A_PERPH_RESET_CTL4, 0x01);
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 86da51203dc1..90ac9bdf76b6 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -1350,6 +1350,7 @@ config MFD_SPMI_PMIC
+ 	depends on ARCH_QCOM || COMPILE_TEST
+ 	depends on OF
+ 	depends on SPMI
++	select IRQ_DOMAIN
+ 	select REGMAP_SPMI
+ 	help
+ 	  This enables support for the Qualcomm SPMI PMICs.
+diff --git a/drivers/mfd/qcom-spmi-pmic.c b/drivers/mfd/qcom-spmi-pmic.c
+index 5ac75acc3c77..f4dd400311a9 100644
+--- a/drivers/mfd/qcom-spmi-pmic.c
++++ b/drivers/mfd/qcom-spmi-pmic.c
+@@ -3,17 +3,26 @@
+  * Copyright (c) 2014, The Linux Foundation. All rights reserved.
+  */
  
--	wcd_reg_init_data = of_device_get_match_data(component->dev);
-+	wcd_reg_init_data = platform_get_match_data(to_platform_device(component->dev));
++#include <linux/cleanup.h>
+ #include <linux/device.h>
+ #include <linux/errno.h>
+ #include <linux/gfp.h>
++#include <linux/ioport.h>
++#include <linux/irqdomain.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/of_device.h>
++#include <linux/of_irq.h>
+ #include <linux/of_platform.h>
++#include <linux/platform_device.h>
++#include <linux/slab.h>
+ #include <linux/spmi.h>
++#include <linux/string.h>
+ #include <linux/types.h>
+ #include <linux/regmap.h>
++#include <dt-bindings/interrupt-controller/irq.h>
++#include <dt-bindings/spmi/spmi.h>
+ #include <soc/qcom/qcom-spmi-pmic.h>
  
- 	for (reg = 0; reg < wcd_reg_init_data->seq_size; reg++)
- 		snd_soc_component_write(component, wcd_reg_init_data->seq[reg].reg,
-@@ -1397,7 +1397,14 @@ static const struct of_device_id pm8916_wcd_analog_spmi_match_table[] = {
+ #define PMIC_REV2		0x101
+@@ -27,14 +36,165 @@
  
- MODULE_DEVICE_TABLE(of, pm8916_wcd_analog_spmi_match_table);
+ #define PMIC_REV4_V2		0x02
  
-+static const struct platform_device_id pm8916_wcd_analog_spmi_id_table[] = {
-+	{ .name = "pm8916-wcd-analog-codec", .driver_data = (kernel_ulong_t)&pm8916_data },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, pm8916_wcd_analog_spmi_id_table);
++#define PMIC_MAX_USIDS		2
++#define PMIC_PERIPH_SIZE	0x100
 +
- static struct platform_driver pm8916_wcd_analog_spmi_driver = {
-+	.id_table = pm8916_wcd_analog_spmi_id_table,
- 	.driver = {
- 		   .name = "qcom,pm8916-wcd-spmi-codec",
- 		   .of_match_table = pm8916_wcd_analog_spmi_match_table,
+ struct qcom_spmi_dev {
+ 	int num_usids;
+ 	struct qcom_spmi_pmic pmic;
+ };
+ 
++/**
++ * struct pmic_spmi_irq - interrupt of a PMIC function
++ * @name:	interrupt name, if the function driver looks it up by name
++ * @periph:	peripheral ID
++ * @irq:	interrupt number within the peripheral
++ * @type:	trigger type
++ */
++struct pmic_spmi_irq {
++	const char *name;
++	u8 periph;
++	u8 irq;
++	u8 type;
++};
++
++/**
++ * struct pmic_spmi_cell - PMIC function which has no device node of its own
++ * @name:	platform device name, an ID known to the function driver
++ * @prop:	prefix of a PMIC property which must be present for the function to
++ *		be used
++ * @node:	name of the PMIC subnode with the configuration of the function,
++ *		NULL if the function shares the device node of the PMIC
++ * @child_prop:	property of a child of @node which must be present for the
++ *		function to be used
++ * @shared:	@node also configures another function, which is registered first
++ * @optional:	register the function even if @node is absent
++ * @usid:	index of the USID which hosts the function
++ * @reg:	base addresses, zero-terminated unless full
++ * @irqs:	interrupts used by the function
++ * @num_irqs:	number of entries in @irqs
++ */
++struct pmic_spmi_cell {
++	const char *name;
++	const char *prop;
++	const char *node;
++	const char *child_prop;
++	bool shared;
++	bool optional;
++	u8 usid;
++	u16 reg[2];
++	const struct pmic_spmi_irq *irqs;
++	unsigned int num_irqs;
++};
++
++struct pmic_spmi_data {
++	int num_usids;
++	const struct pmic_spmi_cell *cells;
++	unsigned int num_cells;
++};
++
+ static DEFINE_MUTEX(pmic_spmi_revid_lock);
+ 
+-#define N_USIDS(n)		((void *)n)
++#define PMIC_IRQS(...)							\
++	.irqs = (const struct pmic_spmi_irq[]) { __VA_ARGS__ },		\
++	.num_irqs = ARRAY_SIZE(((const struct pmic_spmi_irq[]) { __VA_ARGS__ }))
++
++#define PMIC_IRQ(_periph, _irq, _type)					\
++	{ .periph = (_periph), .irq = (_irq), .type = (_type) }
++
++#define PMIC_CELL_GPIO(_name)						\
++	{								\
++		.name = (_name),					\
++		.prop = "gpio-controller",				\
++		.reg = { 0xc000 },					\
++	}
++
++#define PMIC_CELL_TEMP_ALARM						\
++	{								\
++		.name = "spmi-temp-alarm",				\
++		.prop = "#thermal-sensor-cells",			\
++		.reg = { 0x2400 },					\
++		PMIC_IRQS(PMIC_IRQ(0x24, 0, IRQ_TYPE_EDGE_BOTH)),	\
++	}
++
++#define PMIC_CELL_ADC5							\
++	{								\
++		.name = "qcom-spmi-adc5",				\
++		.node = "adc",						\
++		.reg = { 0x3100 },					\
++		PMIC_IRQS(PMIC_IRQ(0x31, 0, IRQ_TYPE_EDGE_RISING)),	\
++	}
++
++#define PMIC_CELL_ADC_TM5						\
++	{								\
++		.name = "qcom-spmi-adc-tm5",				\
++		.node = "adc",						\
++		.child_prop = "qcom,adc-tm",				\
++		.shared = true,						\
++		.reg = { 0x3500 },					\
++		PMIC_IRQS(PMIC_IRQ(0x35, 0, IRQ_TYPE_EDGE_RISING)),	\
++	}
++
++#define PMIC_CELL_PON(_name)						\
++	{								\
++		.name = (_name),					\
++		.prop = "mode-",					\
++		.reg = { 0x800 },					\
++	}
++
++#define PMIC_CELL_PWRKEY						\
++	{								\
++		.name = "pm8941-pwrkey",				\
++		.node = "pwrkey",					\
++		.reg = { 0x800 },					\
++		PMIC_IRQS(PMIC_IRQ(0x8, 0, IRQ_TYPE_EDGE_BOTH)),	\
++	}
++
++#define PMIC_CELL_RESIN							\
++	{								\
++		.name = "pm8941-resin",					\
++		.node = "resin",					\
++		.reg = { 0x800 },					\
++		PMIC_IRQS(PMIC_IRQ(0x8, 1, IRQ_TYPE_EDGE_BOTH)),	\
++	}
++
++#define PMIC_CELL_RTC(_type)						\
++	{								\
++		.name = "pm8941-rtc",					\
++		.node = "rtc",						\
++		.optional = true,					\
++		.reg = { 0x6000, 0x6100 },				\
++		PMIC_IRQS(PMIC_IRQ(0x61, 1, (_type))),			\
++	}
++
++#define PMIC_CELL_SDAM(_name, _base)					\
++	{								\
++		.name = (_name),					\
++		.node = "nvram",					\
++		.reg = { (_base) },					\
++	}
++
++static const struct pmic_spmi_cell pm8150_cells[] = {
++	PMIC_CELL_GPIO("pm8150-gpio"),
++	PMIC_CELL_ADC5,
++	PMIC_CELL_TEMP_ALARM,
++	PMIC_CELL_ADC_TM5,
++	PMIC_CELL_SDAM("pm8150-sdam", 0xb000),
++	PMIC_CELL_PON("pm8998-pon"),
++	PMIC_CELL_PWRKEY,
++	PMIC_CELL_RESIN,
++	PMIC_CELL_RTC(IRQ_TYPE_NONE),
++};
++
++#define N_USIDS(n)							\
++	(&(const struct pmic_spmi_data) { .num_usids = (n) })
++
++#define PMIC_CELLS(n, _cells)						\
++	(&(const struct pmic_spmi_data) {				\
++		.num_usids = (n),					\
++		.cells = (_cells),					\
++		.num_cells = ARRAY_SIZE(_cells),			\
++	})
+ 
+ static const struct of_device_id pmic_spmi_id_table[] = {
+ 	{ .compatible = "qcom,pm660", .data = N_USIDS(2) },
+@@ -44,7 +204,7 @@ static const struct of_device_id pmic_spmi_id_table[] = {
+ 	{ .compatible = "qcom,pm8019", .data = N_USIDS(2) },
+ 	{ .compatible = "qcom,pm8028", .data = N_USIDS(2) },
+ 	{ .compatible = "qcom,pm8110", .data = N_USIDS(2) },
+-	{ .compatible = "qcom,pm8150", .data = N_USIDS(2) },
++	{ .compatible = "qcom,pm8150", .data = PMIC_CELLS(2, pm8150_cells) },
+ 	{ .compatible = "qcom,pm8150b", .data = N_USIDS(2) },
+ 	{ .compatible = "qcom,pm8150c", .data = N_USIDS(2) },
+ 	{ .compatible = "qcom,pm8150l", .data = N_USIDS(2) },
+@@ -250,8 +410,234 @@ static const struct regmap_config spmi_regmap_config = {
+ 	.fast_io	= true,
+ };
+ 
++static void pmic_spmi_usid_remove(void *data)
++{
++	spmi_device_remove(data);
++}
++
++static struct spmi_device *pmic_spmi_add_usid(struct spmi_device *base, u8 usid)
++{
++	struct spmi_device *sdev;
++	struct regmap *regmap;
++	int ret;
++
++	sdev = spmi_device_alloc(base->ctrl);
++	if (!sdev)
++		return ERR_PTR(-ENOMEM);
++
++	sdev->usid = usid;
++
++	ret = spmi_device_add(sdev);
++	if (ret) {
++		spmi_device_put(sdev);
++		return ERR_PTR(ret);
++	}
++
++	ret = devm_add_action_or_reset(&base->dev, pmic_spmi_usid_remove, sdev);
++	if (ret)
++		return ERR_PTR(ret);
++
++	regmap = devm_regmap_init_spmi_ext(sdev, &spmi_regmap_config);
++	if (IS_ERR(regmap))
++		return ERR_CAST(regmap);
++
++	return sdev;
++}
++
++static void pmic_spmi_irq_dispose(void *data)
++{
++	irq_dispose_mapping((unsigned long)data);
++}
++
++static int pmic_spmi_map_irq(struct spmi_device *base, struct spmi_device *parent,
++			     struct device_node *irq_np, const struct pmic_spmi_irq *irq)
++{
++	struct irq_fwspec fwspec = {
++		.fwnode = of_fwnode_handle(irq_np),
++		.param_count = 4,
++		.param = { parent->usid, irq->periph, irq->irq, irq->type },
++	};
++	unsigned int virq;
++	int ret;
++
++	virq = irq_create_fwspec_mapping(&fwspec);
++	if (!virq)
++		return -ENXIO;
++
++	ret = devm_add_action_or_reset(&base->dev, pmic_spmi_irq_dispose,
++				       (void *)(unsigned long)virq);
++	if (ret)
++		return ret;
++
++	return virq;
++}
++
++static void pmic_spmi_cell_unregister(void *data)
++{
++	platform_device_unregister(data);
++}
++
++static bool pmic_spmi_has_prop(const struct device_node *np, const char *prefix)
++{
++	const struct property *prop;
++
++	for_each_property_of_node(np, prop)
++		if (strstarts(prop->name, prefix))
++			return true;
++
++	return false;
++}
++
++static bool pmic_spmi_child_has_prop(const struct device_node *np, const char *name)
++{
++	for_each_available_child_of_node_scoped(np, child)
++		if (of_property_present(child, name))
++			return true;
++
++	return false;
++}
++
++/* Returns the node of a function, NULL if it has none, or an error if it is unused */
++static struct fwnode_handle *pmic_spmi_cell_fwnode(struct device *dev,
++						   const struct pmic_spmi_cell *cell)
++{
++	struct device_node *np;
++
++	if (cell->prop && !pmic_spmi_has_prop(dev->of_node, cell->prop))
++		return ERR_PTR(-ENODEV);
++
++	if (!cell->node)
++		return fwnode_handle_get(dev_fwnode(dev));
++
++	np = of_get_child_by_name(dev->of_node, cell->node);
++	if (!np)
++		return cell->optional ? NULL : ERR_PTR(-ENODEV);
++
++	if (!of_device_is_available(np) ||
++	    (cell->child_prop && !pmic_spmi_child_has_prop(np, cell->child_prop))) {
++		of_node_put(np);
++		return ERR_PTR(-ENODEV);
++	}
++
++	return of_fwnode_handle(np);
++}
++
++static void pmic_spmi_unmap_irqs(struct device *dev, const struct resource *res,
++				 unsigned int num_res)
++{
++	unsigned int i;
++
++	for (i = 0; i < num_res; i++)
++		if (resource_type(&res[i]) == IORESOURCE_IRQ)
++			devm_release_action(dev, pmic_spmi_irq_dispose,
++					    (void *)(unsigned long)res[i].start);
++}
++
++static int pmic_spmi_add_cell(struct spmi_device *base, struct spmi_device *parent,
++			      struct device_node *irq_np, const struct pmic_spmi_cell *cell)
++{
++	struct device *dev = &base->dev;
++	struct platform_device_info info = {
++		.parent = &parent->dev,
++		.name = cell->name,
++		.id = PLATFORM_DEVID_AUTO,
++		.of_node_reused = !cell->node || cell->shared,
++	};
++	struct platform_device *pdev;
++	unsigned int i, num_regs = 0, num_res;
++	int virq;
++
++	struct fwnode_handle *fwnode __free(fwnode_handle) = pmic_spmi_cell_fwnode(dev, cell);
++	if (IS_ERR(fwnode))
++		return 0;
++
++	struct resource *res __free(kfree) =
++		kzalloc_objs(*res, ARRAY_SIZE(cell->reg) + cell->num_irqs);
++	if (!res)
++		return -ENOMEM;
++
++	for (i = 0; i < ARRAY_SIZE(cell->reg) && cell->reg[i]; i++)
++		res[num_regs++] = DEFINE_RES_REG(cell->reg[i], PMIC_PERIPH_SIZE);
++
++	num_res = num_regs;
++	for (i = 0; i < cell->num_irqs; i++) {
++		virq = pmic_spmi_map_irq(base, parent, irq_np, &cell->irqs[i]);
++		if (virq == -ENXIO) {
++			/* The interrupts of the peripheral are routed to another processor */
++			dev_warn(dev, "%s: failed to map IRQ %#x.%u, adding without IRQs\n",
++				 cell->name, cell->irqs[i].periph, cell->irqs[i].irq);
++			pmic_spmi_unmap_irqs(dev, res, num_res);
++			num_res = num_regs;
++			break;
++		}
++		if (virq < 0)
++			return virq;
++
++		res[num_res++] = DEFINE_RES_IRQ_NAMED(virq, cell->irqs[i].name);
++	}
++
++	info.fwnode = fwnode;
++	info.res = res;
++	info.num_res = num_res;
++
++	pdev = platform_device_register_full(&info);
++	if (IS_ERR(pdev))
++		return PTR_ERR(pdev);
++
++	return devm_add_action_or_reset(dev, pmic_spmi_cell_unregister, pdev);
++}
++
++static int pmic_spmi_add_cells(struct spmi_device *sdev, const struct pmic_spmi_data *data)
++{
++	struct spmi_device *usids[PMIC_MAX_USIDS] = { sdev };
++	struct device *dev = &sdev->dev;
++	unsigned int i;
++	int ret;
++
++	struct device_node *irq_np __free(device_node) = of_irq_find_parent(dev->of_node);
++	if (!irq_np)
++		return -ENXIO;
++
++	for (i = 1; i < data->num_usids; i++) {
++		u32 reg[2 * PMIC_MAX_USIDS];
++
++		ret = of_property_read_u32_array(dev->of_node, "reg", reg, 2 * (i + 1));
++		if (ret)
++			return dev_err_probe(dev, ret, "missing USID %u\n", i);
++
++		if (reg[2 * i] >= SPMI_MAX_SLAVE_ID || reg[2 * i + 1] != SPMI_USID)
++			return dev_err_probe(dev, -EINVAL, "invalid USID %u\n", i);
++
++		usids[i] = pmic_spmi_add_usid(sdev, reg[2 * i]);
++		if (IS_ERR(usids[i]))
++			return dev_err_probe(dev, PTR_ERR(usids[i]),
++					     "failed to add USID %u\n", i);
++	}
++
++	for (i = 0; i < data->num_cells; i++) {
++		const struct pmic_spmi_cell *cell = &data->cells[i];
++
++		ret = pmic_spmi_add_cell(sdev, usids[cell->usid], irq_np, cell);
++		if (ret)
++			return dev_err_probe(dev, ret, "failed to add %s\n", cell->name);
++	}
++
++	return 0;
++}
++
++/*
++ * Nodes with a subnode per function have addressable children. Some of them
++ * have no #address-cells, but those describe only one of the USIDs.
++ */
++static bool pmic_spmi_is_single_node(struct device_node *np, const struct pmic_spmi_data *data)
++{
++	return !of_property_present(np, "#address-cells") &&
++	       of_property_count_u32_elems(np, "reg") == 2 * data->num_usids;
++}
++
+ static int pmic_spmi_probe(struct spmi_device *sdev)
+ {
++	const struct pmic_spmi_data *data = device_get_match_data(&sdev->dev);
+ 	struct regmap *regmap;
+ 	struct qcom_spmi_dev *ctx;
+ 	int ret;
+@@ -264,7 +650,7 @@ static int pmic_spmi_probe(struct spmi_device *sdev)
+ 	if (!ctx)
+ 		return -ENOMEM;
+ 
+-	ctx->num_usids = (uintptr_t)device_get_match_data(&sdev->dev);
++	ctx->num_usids = data->num_usids;
+ 
+ 	/* Only the first slave id for a PMIC contains this information */
+ 	if (sdev->usid % ctx->num_usids == 0) {
+@@ -281,6 +667,9 @@ static int pmic_spmi_probe(struct spmi_device *sdev)
+ 	spmi_device_set_drvdata(sdev, ctx);
+ 	mutex_unlock(&pmic_spmi_revid_lock);
+ 
++	if (data->cells && pmic_spmi_is_single_node(sdev->dev.of_node, data))
++		return pmic_spmi_add_cells(sdev, data);
++
+ 	return devm_of_platform_populate(&sdev->dev);
+ }
+ 
 
 -- 
 2.47.3
