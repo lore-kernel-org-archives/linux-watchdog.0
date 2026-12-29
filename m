@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798566008;
-	b=zeY71mhAnB/dogxEIkuvkDZ1yuC70HJ977haktxcT/qytq0pRN2Ua2ndsDwD9Vh4/1t1
-	 49/qHyXYgVLe1HAc7/hLx75gfLIWFeXGwspxc8oWuij+c0cOlV1ohFRgYlqxrjZnI82N3
-	 qP55TRvCTVmBKKooS6ObVcYbYAnF4whPHwv1kVk3cev0kPQgz1Hont18SMI/EfNdPWBmP
-	 gq2F7DVkDm3SWscePo4RQQjFPovj8IM9h7NAUFWuIUHHuXB6MJaj74jkXPNF0AQusLDfX
-	 fDW8EFQAFwMp/bnITZ/I/SI0QtrMCvI0W8GLX+1tXve1ys+OaHGcvM1jyHs6Ru90wBw==
+	t=1798566838;
+	b=LUtvEPnyU9Qv+cXXVLQHM92mhfqx4xPegFzAuJVxZjDQJXWytpb5Hf7GhceWiX3mW643
+	 qE+S8b4dUT1cKcHUncyIG5ctIqsdDZYs8ZckI4qam7QNAdIAjY6qCVYN8WYS/jgU7buHl
+	 VkFlrq2jsK4z3ORV1qTrN3eU5MTMsukEuBPbsXat5Hde7sYfVGQgcyZvCQwDnD1zCWMZ8
+	 +vBl5bcoqIY4kUMWOvtWdNj4FPN3OLYo4EStpDQIdMlDoYXQeVlfXv1FF/3nrTMRtWHGk
+	 EoNYiYaztNRTvtcxjcASGR2Jcq6Exe+D0Kme8dE33gi2gKrZQSoNpCYCscGuQqK+6Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798566008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566838;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=bh/CiNyetigxYCh7qjs4NuqXAOCO/XpUPpK21fxtxXU=;
-	b=L/D8l4sqt0VYsx1Y8Rx1HgzTvTHd7+TIXQx8wtY0ROX/waeDGY3q4p313LH/CvQaZdYE
-	 sDo+CYWlqlDyMgp3KpELCNszW05GWvv+JQd1qx4ZNKZ5fWE2P429YnJOD9Avoinnzr7tt
-	 0V534+u6vunIxFoG/H/gq0C9h1qbKVEGkD3NeqFhePEvCkoAImLfDd3fIl+uYJQaqZKIr
-	 tSKh3CiIDoQrk7u5yyHukpFbh4MO1qpqg58SnecLuaNtvnZqo4OgRCNYOVyRd1w61EvOE
-	 fzFZWphGwzzO+DOkAODYv3We7Fbh4lHX/2zBvLaeWfalK+uoQ5Uj9LLetrJDYK3hG3A==
+	bh=tU/oh+bdxm/TlQpbZfhCvHhSJNmy07x+7gJ3hpRhcU8=;
+	b=QzcbX92JYSDBla+/6urnNXvH9FH80zvT9Qq4lRsX+pZqkCkpcdGGcUAzdh/+s/R6lYeD
+	 otGToXuLN7J4/fz+YGxvQbU/ZkeYYWBLXHsL/B+5+1wkkfawHtK24yHwGKXi8upSmPi9W
+	 ngrQ2zwNWX9UtcAkrmapKIljz5kNmLFX1qOb6lA6JarArFWLyjCCNhbMEmgsAWgAcqcL8
+	 QsFFBw5D5AGTqP0S7XoYlybq7MbQEAM5/GSO7mBhGkLIQU8RB69EqX5u6+yJEH5/fCp12
+	 UksXMDdWbr0iLvn9u91IJHtQ6VfjAaoNneEWIoSZGyvNdoLMG31uhGnPDKuWPV/FplA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iskInpT6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1XnCuxJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA66606A686;
-	Tue, 29 Dec 2026 17:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA887606A31F;
+	Tue, 29 Dec 2026 17:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iskInpT6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA71D1F000DA;
-	Tue, 29 Dec 2026 17:39:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1XnCuxJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0CF41F000D9;
+	Tue, 29 Dec 2026 17:53:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798566008;
-	bh=bh/CiNyetigxYCh7qjs4NuqXAOCO/XpUPpK21fxtxXU=;
+	s=k20260515; t=1798566837;
+	bh=tU/oh+bdxm/TlQpbZfhCvHhSJNmy07x+7gJ3hpRhcU8=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=iskInpT6YD1yg9VdNPmnF0uk8tgDfNftfjU+dlUcJLU8apv65eg1gto/3kX0IH1It
-	 menYxqO6zTjXfVbjb4mexgKHsBiQXwvmL0PzqqYVqG+F9h0iPC1neEMavl0JdO5Mj8
-	 trD72ZCQFSq90qQYMvZDTYbsga24pzccup06zqmKxk0j1N1NNF5Pia6+UGwBqXUR5Y
-	 rC3NG//e3ULpPvl7EyfzRTT9V9Gtjcj4rrAhW8QE/K9XRlThqCqI9DjfbV3f/YL/7e
-	 gGMjBh9a+GuqwRK9ELVxWlLg9zgYrPA7mc9VdA94WenGOpy1L6a+4z8Eg3O15FOjzG
-	 tBlBrdf6YPl1Q==
-Date: Tue, 29 Dec 2026 17:39:43 +0000
+	b=L1XnCuxJA7QJgQpuJ0QtoE4hj73CjZNn4SWFColLjFkXkXabpzFz+1u0uVveEHU03
+	 a7kKwjiylUPzOphnHSkzHQGCylK8OvdH7rB6En+H/j04io8JmesHn1OeXVOcxz1TlJ
+	 gUb5b2AhqWgL5QgKurAGPa9jfLKj9SfFcO0djMEFNDCR8JtkqBfCjdwnBS2YL1eIA5
+	 /w7kmIqf3FQLCwwvqyiTZmXA6WLij5ZHOVEjDra/A2iRyVnUsBf3xp2/h+jnVnfZGp
+	 856LcBivkNSK26cd+LdEvhEFfem/6sip/NzrjOyGJDkzEQv6l9nv7OkHmeDcF6qhF5
+	 dULwnXCk3uqog==
+Date: Tue, 29 Dec 2026 17:53:33 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Dmitry Baryshkov via B4 Relay
  <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
@@ -74,12 +74,12 @@ Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
  linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
  linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC v2 20/55] iio: inkern: Add a way to get a channel
- from its specifier
-Message-ID: <20261229173943.22561bce@jic23-hlaptop>
-In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-20-93df25316059@oss.qualcomm.com>
+Subject: Re: [PATCH RFC v2 21/55] thermal: qcom: adc-tm5: Support devices
+ created by the PMIC driver
+Message-ID: <20261229175333.0b25939f@jic23-hlaptop>
+In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-21-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
-	<20261229-b4-spmi-pmic-flat-v2-20-93df25316059@oss.qualcomm.com>
+	<20261229-b4-spmi-pmic-flat-v2-21-93df25316059@oss.qualcomm.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
@@ -93,72 +93,141 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 29 Dec 2026 18:17:16 +0200
+On Tue, 29 Dec 2026 18:17:17 +0200
 Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
 > From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 > 
-> Consumers can get a channel only from their io-channels property. Some of
-> them refer to the channels in another way: a thermal monitor of a PMIC
-> ADC can be described by the node of the ADC, with each monitored channel
-> being one of its channel subnodes. Such a consumer has the node of the
-> provider and the channel number, but no io-channels property to look
-> them up in.
-
-I think I follow what is going on here. Given folk who look at this
-may not be looking at the rest of the series, perhaps an illustrative snippet
-of dt in this description. e.g.
-
-            pm8150_adc: adc {
-                #address-cells = <1>;
-                #size-cells = <0>;
-                #io-channel-cells = <1>;
-                #thermal-sensor-cells = <1>;
-
-
-                channel@4f {
-                    reg = <ADC5_AMUX_THM3_100K_PU>;
-                    qcom,ratiometric;
-                    qcom,hw-settle-time = <200>;
-                    qcom,adc-tm; /* This kicks off creation of consumer platform device */
-                    label = "board_therm";
-                };
-            };
-
+> The driver depends on the device node of the function for the register
+> base and the match data. This prevents it from being used if the
+> function is instantiated by the PMIC driver, as such a function has no
+> reg or compatible properties.
 > 
-> Split the lookup of the provider and the translation of the specifier out
-> of __fwnode_iio_channel_get() and export it, along with a resource managed
-> variant, to get the channel described by a specifier.
+> Moreover, the channel nodes of the ADC_TM function repeat the settings
+> of the ADC channels they monitor and refer to them by io-channels. The
+> reg property of these nodes is the index of the monitoring slot, which
+> the thermal zones have to use as the sensor ID, although it has no
+> meaning outside of the driver.
+> 
+> Use the helpers which support both cases and add a platform device ID
+> table, so that the driver can be matched and loaded for such devices.
+> 
+> The PMIC driver creates the function with the node of the ADC, as it
+> does for ADC5 Gen3. Monitor the channels marked with qcom,adc-tm, taking
+> the settings from the ADC channel and assigning the slots in the order
+> of the channels. Use the ADC channel number as the sensor ID and fail if
+> more channels are marked than there are slots.
+> 
+> Gen1 ADC_TM applies one decimation and number of samples to all
+> channels, while the ADC applies them per channel. Keep describing them
+> per channel rather than adding ADC_TM-wide properties to the ADC node:
+> take them from the monitored channels and fail if they differ. The
+> hardware settling time is read in the units used by the ADC, the delays
+> which only the older ADC5 versions support are rejected. Channels
+> without qcom,pre-scaling are monitored with 1:1 pre-scaling, the default
+> of the thermistor channels.
 > 
 > Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-One trivial thing below.  Otherwise looks fine to me.
-Given this code isn't exactly a low churn area, I'd probably want this one patch
-on an immutable branch (either that I create or someone else does).
+The usage of the new IIO functions looks fine to me.  One passing
+comment on a cleaner if slightly more way to handle optional dt properties.
 
-> +
-> +struct iio_channel *fwnode_iio_channel_get_by_args(const struct fwnode_reference_args *iiospec)
-> +{
-> +	int err;
-> +
-> +	struct iio_channel *channel __free(kfree) =
-> +		kzalloc_obj(*channel);
-
-	struct iio_channel *channel __free(kfree) = kzalloc_obj(*channel);
-
-It's under 80 chars on one line. I wouldn't have minded if it was a bit over
-for that matter.
-
-> +	if (!channel)
-> +		return ERR_PTR(-ENOMEM);
-> +
-> +	err = __fwnode_iio_channel_get_by_args(channel, iiospec);
-> +	if (err)
-> +		return ERR_PTR(err);
-> +
-> +	return_ptr(channel);
-> +}
-> +EXPORT_SYMBOL_NS_GPL(fwnode_iio_channel_get_by_args, "IIO_CONSUMER");
-
+> ---
+>  drivers/thermal/qcom/qcom-spmi-adc-tm5.c | 267 +++++++++++++++++++++++--------
+>  1 file changed, 202 insertions(+), 65 deletions(-)
 > 
+> diff --git a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+> index 12d30affcc5d..d2c04054cfb6 100644
+> --- a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+> +++ b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+
+> @@ -774,12 +782,83 @@ static int adc_tm5_gen2_init(struct adc_tm5_chip *chip)
+>  	return ret;
+>  }
+>  
+> +static int adc_tm5_get_dt_channel_config(struct adc_tm5_chip *adc_tm,
+> +					 struct adc_tm5_channel *channel,
+> +					 struct device_node *node,
+> +					 const char *hw_settle_prop,
+> +					 const unsigned int *hw_settle)
+> +{
+> +	const char *name = node->name;
+> +	struct device *dev = adc_tm->dev;
+> +	u32 value, varr[2];
+> +	int ret;
+> +
+> +	ret = of_property_read_u32_array(node, "qcom,pre-scaling", varr, 2);
+> +	if (!ret) {
+
+I'd do what we are tending to do in IIO for optional properties and
+improve handling of malformed properties on which we typically want to error out.
+It's a bit long winded though so up to you / thermal folk.
+
+	prop_name = "qcom,pre-scaling";
+	if (of_property_present(node, propname)) {
+		ret = of_property_read_u32_array(node, "qcom,pre-scaling", varr, 2);
+		if (ret)
+			return ret;
+
+		ret = qcom...
+
+> +		ret = qcom_adc5_prescaling_from_dt(varr[0], varr[1]);
+> +		if (ret < 0) {
+> +			dev_err(dev, "%s: invalid pre-scaling <%d %d>\n",
+> +				name, varr[0], varr[1]);
+> +			return ret;
+> +		}
+> +		channel->prescale = ret;
+> +	} else {
+> +		/* 1:1 prescale is index 0 */
+> +		channel->prescale = 0;
+> +	}
+> +
+> +	ret = of_property_read_u32(node, hw_settle_prop, &value);
+> +	if (!ret) {
+> +		ret = qcom_adc5_hw_settle_time_from_dt(value, hw_settle);
+> +		if (ret < 0) {
+> +			dev_err(dev, "%s invalid %s %d\n", name, hw_settle_prop, value);
+> +			return ret;
+> +		}
+> +		channel->hw_settle_time = ret;
+> +	} else {
+> +		channel->hw_settle_time = VADC_DEF_HW_SETTLE_TIME;
+> +	}
+> +
+> +	if (of_property_read_bool(node, "qcom,ratiometric"))
+> +		channel->cal_method = ADC_TM5_RATIOMETRIC_CAL;
+> +	else
+> +		channel->cal_method = ADC_TM5_ABSOLUTE_CAL;
+> +
+> +	if (adc_tm->data->gen == ADC_TM5_GEN2 || dev_of_node_reused(dev)) {
+> +		ret = of_property_read_u32(node, "qcom,decimation", &value);
+> +		if (!ret) {
+> +			ret = qcom_adc5_decimation_from_dt(value, adc_tm->data->decimation);
+> +			if (ret < 0) {
+> +				dev_err(dev, "invalid decimation %d\n", value);
+> +				return ret;
+> +			}
+> +			channel->decimation = ret;
+> +		} else {
+> +			channel->decimation = ADC5_DECIMATION_DEFAULT;
+> +		}
+> +
+> +		ret = of_property_read_u32(node, "qcom,avg-samples", &value);
+> +		if (!ret) {
+> +			ret = qcom_adc5_avg_samples_from_dt(value);
+> +			if (ret < 0) {
+> +				dev_err(dev, "invalid avg-samples %d\n", value);
+> +				return ret;
+> +			}
+> +			channel->avg_samples = ret;
+> +		} else {
+> +			channel->avg_samples = VADC_DEF_AVG_SAMPLES;
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+
+
 
