@@ -1,56 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798661523;
-	b=w8l45e3J0QXGtJPlq6iL7R90140ahsStE6044mqfUq3fB5nlrxsPARveUQXfsFiC+fbk
-	 rNQBCyOjJ9d7L3fqEbRus3zLH4VQxi/HsRbjYErPsZ2F299WR0Df7lRHTR4yOBsfIO5Sc
-	 BkfqY0RSigQDaKg1Yi53oLhUjfDxfnpgcm83dBNlYAcGoLXghjU1Se0TUuV7ouJxXEDEh
-	 OEiGMQJ9iIGBMnEM4+2IKr+wSBZPXARAK/RUlV6eBD1iyTLnBvIgva8RxQ6bRQYZnnWbu
-	 RJUI+qg4LMgk2GzFef27ruphtuxKRNO7iJXg4u/9C9avTdrOAsTybkjbSuPwq2XfuYg==
+	t=1798663546;
+	b=C+I8m9fxqfi/agIz3zc87ypPrNwrg0s5jVfjb5T+2ixjYdXOgjyc8UstZ7I4NzCRapol
+	 dVs4SRWiiAJFmaCwnpT3bPIyDkVo53nzPHDdLpnYMgzcLFuedTiH+IEPy0a+JjsYXiEk3
+	 By/7WLTnU5fhxsyHSy1TK8bCMGJYlzvbOInddqTwCRWcbLhFbHx1YoL3wb+DXLXYHrvow
+	 n2hT6qgCxXm+x3C1Ggt5PqZw3PnMepxNioMF2/mbqhbOBDS5sPeYmh18XES+T1qJqhxxC
+	 tLoSyUUcNuaBLKkc9vWV0Zw/w3F4/PGkagQdn5t7Oop9CD92MySNkWPut8wjtv61PhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798661523;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jUDZ7hNRAd3upj0LR7Drkq/nYmIWhcPp021i2/lE9vY=;
-	b=tyHxPYjfsNVpbtaaQKWnsoHE0OZOzHi3NEwEPxz2wF7jWOboNvt7H8WQHRXqKqunYela
-	 FpeghXHFLt9GSUWmlTw1XSlwwLDDbpav4tPZQie50GUnDb+UGfd5W0oKPvhjL0r4nwcq8
-	 beift5M9PGlS/F8WGBn7jY/b6xDsahnDduivq+XLuY+tQfWHhXqhjLfrz/ZNhqxJ2L7Is
-	 4AsQnypyDi0X3HiZzwhNIkd2e/lH3rLwTAm/C/7lSywYaXuFWdIpP/rHnXy3rGe+UmzNY
-	 jp1GcV7k0xwgePRL+3ECbTpyuNoYDDCgT4U52WaEl7R6NlCPpSghFkLySS1Xrsbf2BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663546;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=bllno/+Wlfn2llhmovRp3wOYNdHj5GrBoPXWi7xOZzs=;
+	b=YeqncN9Cu6zCiL4g2RbcpW6qCElz4G47ztLv7d/yw+3wIB1RwK+DLLYG7N4Ki/VUX7Yd
+	 82qtX1txdFH8g4PXEQAxZDZWXOfr26eudWTKr6Bx3U2PGIPFP1XOOKBtsGcEIYpsKEb9O
+	 em6IIpsdWa8E2y1h/LxOvid5tkHnxiB0AJkQNdZvlo5a9YJZjV4DMfr+bPVYYgqe1ilxx
+	 i4CXiwWaD3mYw6dMKb1u2/Ew4HjwrBSpS/qShoFaSChUqN6QTp1s4RaG9W6C566eQlLY7
+	 wn2QcnA7dHhl4gjUkQi0Z8654T50tg7mf3IER8fB8/zsexu0YrpPE4YqPK9dDpQTYJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CpiOHbvp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=szelinsky.de;
+	spf=pass smtp.mailfrom=szelinsky.de;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=aGmXjP0Z;
+	arc=none smtp.remote-ip=85.214.127.56
+Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211BB606A31F;
-	Wed, 30 Dec 2026 20:12:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E34DA606A684;
+	Wed, 30 Dec 2026 20:45:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E34DA606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CpiOHbvp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9193F1F000DA;
-	Wed, 30 Dec 2026 20:12:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798661522;
-	bh=jUDZ7hNRAd3upj0LR7Drkq/nYmIWhcPp021i2/lE9vY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CpiOHbvp2dN8Dex0UCnKurN3qcKFNL2SM7WxRAoF4J5EkjL9EmDE7hOjsKRaJ9rKE
-	 LR1y0g7wfhh8qOHe1qumV52TVmvw5TlEbZV8dD71HHstJFOIRZeDEPS3Q+fXZeZ4JJ
-	 GQgENMThdri7jK6RVV+ZK/9TFQEKJt+Rv/Ahx0YlR6kyelQM+LfiLoAtbOm5FHLF1B
-	 I9/jgqmge69CSD3tpn/m/g4jRIsiFyV3Yl1wb5hFS3pOcc+l8R7cCdsm7AqaLwTRRJ
-	 ZNQojDz3ScmkaPQIpY/Nac2+KTfIYWdnt8nDJprQxDr2qS33wGbkNmlrJoqPEk9ixT
-	 jquQdVx6/PUUw==
-Message-ID: <sashiko-outbox-293278@kernel.org>
-From: sashiko-bot@kernel.org
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=aGmXjP0Z
+Received: from localhost (localhost [127.0.0.1])
+	by szelinsky.de (Postfix) with ESMTP id 218CFE831F1;
+	Wed, 30 Dec 2026 21:45:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
+	s=mail; t=1798663543;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bllno/+Wlfn2llhmovRp3wOYNdHj5GrBoPXWi7xOZzs=;
+	b=aGmXjP0ZM0AjE9vHhUGo24rTwgYmFbmciBRvAyeNLKq40vVsSy2Ga1Ci+6zuGDPRdxfEs0
+	1JpeKMga2xpoDhVABkIs0WcRT1PRu+e2bmYZ+bbySLFo/nJyS29CBiFHCWPs3PwWZpY0X6
+	dioSfsUuNHZ28BMTkZYWMZ4/fzbQAUUlV0YxmnIl3+9q5S04JwnM+k+RIBqkosaGQy6bx2
+	rGk1m2TVf/jyI6z9vTjT2IW+PBvCaYdlSndYL51bww6t4mi29KLN27w32XndNPSWaiQc5W
+	zbiNzH1r7QVUJFHw7PuFUYWRzrH2s/zEtDbidbq1nmwYhA+livjatgI8fVafBQ==
+X-Virus-Scanned: Debian amavis at szelinsky.de
+Received: from szelinsky.de ([127.0.0.1])
+ by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
+ id ZCW7UNOTpL6A; Wed, 30 Dec 2026 21:45:43 +0100 (CET)
+Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
+	by szelinsky.de (Postfix) with ESMTPSA;
+	Wed, 30 Dec 2026 21:45:42 +0100 (CET)
+From: Carlo Szelinsky <github@szelinsky.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: Lee Jones <lee@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Manuel Stocker <mensi@mensi.ch>,
+	Bevan Weiss <bevan.weiss@gmail.com>,
+	Markus Stockhausen <markus.stockhausen@gmx.de>,
+	Jonas Jelonek <jelonek.jonas@gmail.com>,
+	mfd@lists.linux.dev,
+	linux-watchdog@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
 Subject: Re: [PATCH 4/5] watchdog: Add Hasivo switch management MCU watchdog
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Carlo Szelinsky" <github@szelinsky.de>
-Cc: mfd@lists.linux.dev, linux-watchdog@vger.kernel.org, linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261230200308.1903379-5-github@szelinsky.de>
-References: <20261230200308.1903379-1-github@szelinsky.de>
- <20261230200308.1903379-5-github@szelinsky.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 30 Dec 2026 21:45:35 +0100
+Message-ID: <20261230204535.1926399-1-github@szelinsky.de>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-293278@kernel.org>
+References: <sashiko-outbox-293278@kernel.org>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -60,90 +87,22 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 20:12:02 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] watchdog: hasivo_mcu_wdt leaves min_timeout unset allowing
-  timeout 0
-- [Medium] watchdog: hasivo_mcu_wdt_start() leaves MCU armed on ping
-  failure
---
+On Wed, 30 Dec 2026 20:12:02 +0000, sashiko-bot@kernel.org wrote:
+> - [Medium] watchdog: hasivo_mcu_wdt leaves min_timeout unset allowing
+>   timeout 0
 
-commit 67fbed3da2fd4f0bf8b30831cbd1ce8e99bea0ba
-Author: Carlo Szelinsky <github@szelinsky.de>
+Right. I could reproduce it in QEMU: after WDIOC_SETTIMEOUT with 0,
+the core stops pinging and the MCU would reset the board. Will fix in
+v2 by setting min_timeout to 1.
 
-watchdog: Add Hasivo switch management MCU watchdog
+> - [Medium] watchdog: hasivo_mcu_wdt_start() leaves MCU armed on ping
+>   failure
 
-This commit adds a watchdog driver for the Hasivo switch management MCU,
-using the parent regmap to arm, disarm, and ping the MCU.
+Right, also reproduced: after a magic close, opening the device again
+with a failing ping leaves the MCU armed while the core treats it as
+stopped. Will fix in v2: when start() fails, it disarms the MCU again,
+unless nowayout is set.
 
-> diff --git a/drivers/watchdog/hasivo_mcu_wdt.c b/drivers/watchdog/hasivo_=
-mcu_wdt.c
-> new file mode 100644
-> index 0000000000000..2dd093c1488e3
-> --- /dev/null
-> +++ b/drivers/watchdog/hasivo_mcu_wdt.c
-> @@ -0,0 +1,212 @@
-
-[ ... ]
-
-> +static int hasivo_mcu_wdt_start(struct watchdog_device *wdd)
-> +{
-> +	struct hasivo_mcu_wdt *wdt =3D watchdog_get_drvdata(wdd);
-> +	int ret;
-> +
-> +	ret =3D hasivo_mcu_wdt_cmd(wdt, HASIVO_WDT_CMD_ARM);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/*
-> +	 * It is not known whether arming restarts the MCU timer, so ping
-> +	 * it as well.
-> +	 */
-> +	return hasivo_mcu_wdt_ping(wdd);
-> +}
-
-[Severity: Medium]
-If hasivo_mcu_wdt_ping() fails after HASIVO_WDT_CMD_ARM succeeded, does this
-leave the MCU armed while the watchdog core considers it stopped?
-
-When userspace restarts the watchdog after a clean stop, watchdog_start()
-leaves WDOG_HW_RUNNING and WDOG_ACTIVE clear on error and starts no keepali=
-ve
-worker.  Nothing then pings the MCU, and watchdog_reboot_notifier() skips
-disarming it, causing an unexpected board reset 10 to 30 seconds later.
-
-Disarming the MCU on ping failure before returning the error would keep
-hardware and core state in sync.
-
-[ ... ]
-
-> +	wdt->wdd.info =3D &hasivo_mcu_wdt_info;
-> +	wdt->wdd.ops =3D &hasivo_mcu_wdt_ops;
-> +	wdt->wdd.parent =3D dev;
-> +	wdt->wdd.timeout =3D HASIVO_WDT_TIMEOUT;
-> +	wdt->wdd.max_hw_heartbeat_ms =3D HASIVO_WDT_HW_HEARTBEAT_MS;
-> +	watchdog_init_timeout(&wdt->wdd, timeout, dev);
-
-[Severity: Medium]
-Can leaving wdt->wdd.min_timeout unset allow WDIOC_SETTIMEOUT with timeout 0
-to stop the keepalive worker?
-
-Because min_timeout is 0 and max_hw_heartbeat_ms is set,
-watchdog_timeout_invalid() accepts 0.  With no set_timeout op,
-watchdog_set_timeout() stores wdd->timeout =3D 0 and cancels the keepalive
-worker before WDIOC_SETTIMEOUT falls through and returns -EOPNOTSUPP.
-
-That leaves wdd->timeout at 0 with the worker stopped, risking a board reset
-if userspace treats the error as a no-op.  With
-CONFIG_WATCHDOG_HRTIMER_PRETIMEOUT, WDIOC_SETPRETIMEOUT also underflows
-wdd->timeout - wdd->pretimeout in watchdog_hrtimer_pretimeout_start().
-
-Setting wdt->wdd.min_timeout =3D 1 would make watchdog_timeout_invalid() re=
-ject
-0 with -EINVAL before mutating state.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230200308.1903=
-379-1-github@szelinsky.de?part=3D4
+Carlo
