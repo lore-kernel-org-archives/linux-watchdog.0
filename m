@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798661018;
-	b=uUrj0a++WbqOM71DbmmEpj/Fg9zi96AItHTAIOg3eKudGIx6z5SKTezU+OBs3fZqmDTj
-	 0UAQxbQk7klbWvYV6KkgmtzPpEwxuEcRtrHG12a6rCjQkY3/filMTyLbD/1SVXO4V0bTV
-	 VhuXdyF9H1F1AkqK/WWoKTQJz1js+I+t7lpBxPsx9K7KI4ewXhU3Nd7zBAptzt0vD3J6+
-	 NIIrqONMsdo4Vi+Rv5/l1jSRGeQHF46LkQRUlItbo07vP+y3rgArxnnEmoDTT0cT2Lusv
-	 XDyF/PmT/Daf94HGmM4d9Gl5/WZfasCVaFcbbdM+38JrJjeyt5uYZSVIwZ8Bj6rsmJA==
+	t=1798661019;
+	b=EvREcy2XE/d+N/ZE58MbQwlhkiEdW4bOvanz0PFoR8tk0jiGogjs3r2MAMZsnrwLZdR7
+	 /WfX/Wmx/Xvy3p9gCPaI2SAhjhVtwFlYFBNVDiPSO0NlY4uvseVpnsJk05+IZvoZ+plwT
+	 vKwUKht4lR4uV0W3G8yJa8drA8cefFs0Q0ltNs4ryPZiBkN2bsdciT5HV8giUcivecQag
+	 OkIyGv93+U9u9oNUxU5eOHcHH976VXYYMtVUKZqyrT2fyOtSMIEkXFTLXX1ZusMmKtWnE
+	 ctnQkoUkO+0u7QkX38Uig/sOW3k50j7nJsQXARvel10dNQoe4mXGyMQLI8CxiIA8U7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798661018;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798661019;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=qTW5PlwSz8+GD27/LSBaVeLWxFlO5k51NJAgPWaLNq4=;
-	b=463Sv1MRP7Bn5PmC9bJhO08dsJTsozNC3CNiuse2nE9yngAfb7hin2wPoRT+X2UMgIiz
-	 K2kmNSULrnoQobhZvNcCtOuX8FUu+HlJJqVz5DMSiyQ+3zq3n6M9NU3e2cfhI1X1lomCJ
-	 rCk7Yyk2g7UyAaam/RtNUArslQE93KXVayX7aEqgYDgvMoXxxKgt0kdMhuKC81l1zk5gZ
-	 8VhMb6xTArOtLW8RcLIeMFPr5boi6S5MCO9PIx2ChMyfpD4NyN2z4AtOIX2GbOUX1wY8H
-	 eRCEsWTu0s9K+qEkO7F2k6PkSaZ+L/opWw/ZYRLGtGrW9Ugv/4hGw0dOYp/iaoTj8Hw==
+	bh=b3D1nWAsiHgSrz7r61iHthPgbw4irhXdWbrBj27LRbA=;
+	b=03o6G5sa/9b9AJYLibP6LGwUvNiB5TIeFuJSMQi+9bCW5qRYMyFqmz9tWUMt04Uaa4gN
+	 hZzWFVpkvHBlYHTokviexE752IyAaTPkXC/lCu/NDqQJopZbh5QJ1YpknZoU9N5FYYKKi
+	 FsGLiF6igFJZBdJqb4MnfphtWeu1/pHHHz+8fsVyIYiIKVJqGPOYMkFGGYRxCoCNyDWRM
+	 ncJUqxQDdVUQkPkx3Q5+CNapjjxqTduv/CFCZM/t4AaNUt34rfWnofZMHUjgziqGtXaAD
+	 tbe398D1HzV8MQbB7TZlS1NVVKwU7pAvPrBEIMjsHc4JBu8CIxcpCCl6GjMy5oId0lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=szelinsky.de;
 	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b="Q7f27/1Y";
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=OEPrVcfY;
 	arc=none smtp.remote-ip=85.214.127.56
 Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA7FC606A6A5;
-	Wed, 30 Dec 2026 20:03:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA7FC606A6A5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB5D0606A69D;
+	Wed, 30 Dec 2026 20:03:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB5D0606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=Q7f27/1Y
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=OEPrVcfY
 Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id BDB91E835A5;
-	Wed, 30 Dec 2026 21:03:35 +0100 (CET)
+	by szelinsky.de (Postfix) with ESMTP id 85171E835D9;
+	Wed, 30 Dec 2026 21:03:37 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1798661015;
+	s=mail; t=1798661017;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=qTW5PlwSz8+GD27/LSBaVeLWxFlO5k51NJAgPWaLNq4=;
-	b=Q7f27/1YqYNTzujpQOPycf3j8VhE6CMCH27PgZbi1hp84oUVg2C0a+N4zx9uQS6YuVHfL2
-	bBbnJfNB4kujVuReMFaLjNhcxsGzylFZyzW2agmtgsjWy8kmzOwOUCj4UvgtMvu32yK8ZS
-	9sIzAPZHrvOMQLCsyf2xJRBh5P+pCUwCIr+XE95yL7qdt1ipWuk/ie7oKWKRUs5l8qoL8u
-	jL9h73iVStRkj41067lrW+cJK7l7wMCGsiu57SyhrZKqzShzxGVgpcNE1nQHZSYpfQVQUg
-	uZb5WKQ7gMcu92F73QoCEIcueqLZiQScwpD13WUPBq8kbamENYnu1C+8kJ0Iyw==
+	bh=b3D1nWAsiHgSrz7r61iHthPgbw4irhXdWbrBj27LRbA=;
+	b=OEPrVcfY/cIWH6I+c2KVCH9uP/wjnL85eAH+9SvUzVp6IrNLSTFPKKPBz/hHperijGrSBZ
+	fCuML/dBNqkISZO+7OdWUgU1S07BfaLoSENNP5F8E+vKKGyfOC3wnqqgbl3yJLwwSYcikP
+	gRidOZ6j3dUtxO9QzxOUfl1KjSXvTTtYbAI3nO8KAAP6KJR45x4LpAJ4lw09OBKUAfFPbS
+	IBMRpVzb3ZRG4ezTKH0Wl8rKHCr5dUNh8kwhm/BwPJoj3iL0MZlnAad+tuIXbbUALo7imo
+	S1d9bIWUK20ls/5AryTEHcLbcFIoCzsHecCrfzFeCtKyX1PvRMrO9pgHMwLyKQ==
 X-Virus-Scanned: Debian amavis at szelinsky.de
 Received: from szelinsky.de ([127.0.0.1])
  by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id FzQFcyWpvye0; Wed, 30 Dec 2026 21:03:35 +0100 (CET)
+ id pJqvm70geFXu; Wed, 30 Dec 2026 21:03:37 +0100 (CET)
 Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
 	by szelinsky.de (Postfix) with ESMTPSA;
-	Wed, 30 Dec 2026 21:03:34 +0100 (CET)
+	Wed, 30 Dec 2026 21:03:36 +0100 (CET)
 From: Carlo Szelinsky <github@szelinsky.de>
 To: Lee Jones <lee@kernel.org>,
 	Wim Van Sebroeck <wim@linux-watchdog.org>,
@@ -72,9 +72,9 @@ Cc: Manuel Stocker <mensi@mensi.ch>,
 	devicetree@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/5] watchdog: Add Hasivo switch management MCU watchdog
-Date: Wed, 30 Dec 2026 21:03:07 +0100
-Message-ID: <20261230200308.1903379-5-github@szelinsky.de>
+Subject: [PATCH 5/5] hwmon: Add driver for the Hasivo switch management MCU
+Date: Wed, 30 Dec 2026 21:03:08 +0100
+Message-ID: <20261230200308.1903379-6-github@szelinsky.de>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230200308.1903379-1-github@szelinsky.de>
 References: <20261230200308.1903379-1-github@szelinsky.de>
@@ -89,343 +89,555 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The management MCU on many Hasivo switches resets the board unless the
-host pings it. Without a driver, the board resets 10 to 30 seconds
-after the MCU is armed.
+The management MCU on Hasivo switches reads two board temperatures and
+drives the fan by itself. Add a driver so that user space can read the
+temperatures and control the fan.
 
-The protocol has no public documentation. It was found by reading the
-stock switch firmware. An earlier version of this driver is used in
-OpenWrt on several Hasivo switches.
+The MCU reports which temperature sensors the board has, and whether
+it has a fan. Only those attributes are shown.
 
-The MCU firmware sets its own reset time, and the host cannot change
-it. The exact value is not known: tests showed 10 to 30 seconds on some
-boards, and it may differ on others. So the driver tells the watchdog
-core that the hardware needs a ping at least every 4 seconds, which is
-well below the shortest time seen. The core then pings the MCU every 2
-seconds, like the stock firmware, and handles the timeout that user
-space sets. The default is 15 seconds. The core sends its last ping 4
-seconds before that timeout ends, and the MCU then waits its own 10 to
-30 seconds. So with the default, the board resets 21 to 41 seconds
-after the last ping from user space.
+The fan has no tachometer, and the MCU can only turn it on or off, or
+let its own regulation decide. So the driver offers only the manual and
+automatic modes, and pwm1 is either 0 or 255. Writing pwm1 in automatic
+mode fails with -EBUSY, as the MCU would overwrite it anyway. Mode 0
+(fan at full speed) is not offered. It would be the same as manual mode
+with pwm1 at 255, and it would read back as that.
 
-The MCU cannot report whether it is armed. It is normally armed when
-Linux starts, but to be sure, the driver arms it at probe and marks it
-as running. So the watchdog protects the board from the start.
+A fan mode set by user space stays in effect after the driver is gone,
+even across a reboot, so a fan that was turned off would stay off. To
+prevent that, the driver puts the fan into automatic mode when it
+loads, when it is unbound and when the system shuts down.
 
-The driver disarms the MCU on reboot, halt and power off, also with
-nowayout. These boards cannot power off, so an armed MCU would
-otherwise reset a halted board.
+The registers come from the stock switch firmware. An earlier version
+of this driver is used in OpenWrt on several Hasivo switches.
 
-When the driver is unbound, or probe fails after arming, the driver
-disarms the MCU again, unless nowayout is set. Otherwise nothing would
-ping it any more, and the board would reset.
-
-Co-developed-by: Manuel Stocker <mensi@mensi.ch>
-Signed-off-by: Manuel Stocker <mensi@mensi.ch>
 Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
 ---
- .../watchdog/watchdog-parameters.rst          |  12 +
- MAINTAINERS                                   |   1 +
- drivers/watchdog/Kconfig                      |  19 ++
- drivers/watchdog/Makefile                     |   1 +
- drivers/watchdog/hasivo_mcu_wdt.c             | 212 ++++++++++++++++++
- 5 files changed, 245 insertions(+)
- create mode 100644 drivers/watchdog/hasivo_mcu_wdt.c
+ Documentation/hwmon/hasivo-mcu-hwmon.rst |  55 ++++
+ Documentation/hwmon/index.rst            |   1 +
+ MAINTAINERS                              |   2 +
+ drivers/hwmon/Kconfig                    |  11 +
+ drivers/hwmon/Makefile                   |   1 +
+ drivers/hwmon/hasivo-mcu-hwmon.c         | 390 +++++++++++++++++++++++
+ 6 files changed, 460 insertions(+)
+ create mode 100644 Documentation/hwmon/hasivo-mcu-hwmon.rst
+ create mode 100644 drivers/hwmon/hasivo-mcu-hwmon.c
 
-diff --git a/Documentation/watchdog/watchdog-parameters.rst b/Documentation/watchdog/watchdog-parameters.rst
-index f648be2b77e2..93765d27774e 100644
---- a/Documentation/watchdog/watchdog-parameters.rst
-+++ b/Documentation/watchdog/watchdog-parameters.rst
-@@ -207,6 +207,18 @@ geodewdt:
- 
- -------------------------------------------------
- 
-+hasivo_mcu_wdt:
-+    timeout:
-+	Watchdog timeout in seconds. The watchdog core pings the MCU
-+	every 2 seconds and provides this timeout (default=15). The MCU
-+	resets the board 10 to 30 seconds after the last ping, so the
-+	reset comes up to about 26 seconds later than the timeout.
-+    nowayout:
-+	Watchdog cannot be stopped once started
-+	(default=kernel config parameter)
+diff --git a/Documentation/hwmon/hasivo-mcu-hwmon.rst b/Documentation/hwmon/hasivo-mcu-hwmon.rst
+new file mode 100644
+index 000000000000..8a5c5ea14a34
+--- /dev/null
++++ b/Documentation/hwmon/hasivo-mcu-hwmon.rst
+@@ -0,0 +1,55 @@
++.. SPDX-License-Identifier: GPL-2.0-only
 +
-+-------------------------------------------------
++Kernel driver hasivo-mcu-hwmon
++==============================
 +
- i6300esb:
-     heartbeat:
- 	Watchdog heartbeat in seconds. (1<heartbeat<2046, default=30)
++Supported chips:
++
++  * Management MCU on Hasivo Ethernet switches
++
++    Prefix: 'hasivo_mcu'
++
++    Datasheet: not available
++
++Author:
++  Carlo Szelinsky <github@szelinsky.de>
++
++Description
++-----------
++
++Many Hasivo switches have an STCmicro STC8 microcontroller on the I2C
++bus, which runs Hasivo firmware. Among other things, it reads two board
++temperatures and drives the fan by itself. This driver handles that
++part of the MCU. The simple MFD I2C driver creates it.
++
++The MCU reports which temperature sensors the board has, and whether it
++has a fan. Only those attributes are shown.
++
++The fan has no tachometer, and the MCU can only turn it on or off. So
++pwm1 is either 0 or 255. In automatic mode, pwm1 shows whether the MCU
++drives the fan right now. It does not show whether the fan really turns.
++
++The fan mode stays in effect even across a reboot. So the driver puts
++the fan into automatic mode when it loads, when it is unbound and when
++the system shuts down.
++
++Sysfs entries
++-------------
++
++======================= ===================================================
++temp1_input		CPU temperature, in millidegrees Celsius (1 degree
++			steps)
++temp1_label		"CPU"
++temp2_input		System temperature, in millidegrees Celsius (1
++			degree steps)
++temp2_label		"System"
++pwm1_enable		Fan mode, read/write:
++
++			- 1: manual, pwm1 sets the fan
++			- 2: automatic, the MCU sets the fan
++
++			Switching to manual keeps the fan as it is.
++pwm1			Fan state, read/write: 0 = off, 255 = on. Values
++			below 128 turn the fan off, other values turn it
++			on. Writing fails with -EBUSY in automatic mode.
++======================= ===================================================
+diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
+index cf684203fab6..d2b6e797b6e4 100644
+--- a/Documentation/hwmon/index.rst
++++ b/Documentation/hwmon/index.rst
+@@ -93,6 +93,7 @@ Hardware Monitoring Kernel Drivers
+    gpd-fan
+    gxp-fan-ctrl
+    hac300s
++   hasivo-mcu-hwmon
+    hih6130
+    honor-fmi
+    hp-wmi-sensors
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 9ee8da8eb3a7..e2190abd9175 100644
+index e2190abd9175..e47fb4f276bc 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -11947,6 +11947,7 @@ HASIVO SWITCH MANAGEMENT MCU
+@@ -11947,6 +11947,8 @@ HASIVO SWITCH MANAGEMENT MCU
  M:	Carlo Szelinsky <github@szelinsky.de>
  S:	Maintained
  F:	Documentation/devicetree/bindings/mfd/hasivo,s1300wp-8xgt-4s-plus-mcu.yaml
-+F:	drivers/watchdog/hasivo_mcu_wdt.c
++F:	Documentation/hwmon/hasivo-mcu-hwmon.rst
++F:	drivers/hwmon/hasivo-mcu-hwmon.c
+ F:	drivers/watchdog/hasivo_mcu_wdt.c
  
  HDPVR USB VIDEO ENCODER DRIVER
- M:	Hans Verkuil <hverkuil@kernel.org>
-diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
-index 304628c4074d..d52618c32ae5 100644
---- a/drivers/watchdog/Kconfig
-+++ b/drivers/watchdog/Kconfig
-@@ -284,6 +284,25 @@ config GPIO_WATCHDOG_ARCH_INITCALL
- 	  arch_initcall.
- 	  If in doubt, say N.
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 5d908c976ad6..f7f9a31a9d9a 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -846,6 +846,17 @@ config SENSORS_GXP_FAN_CTRL
+ 	  The GXP controls fan function via the CPLD through the use of PWM
+ 	  registers. This driver enables pwm setting of the fans.
  
-+config HASIVO_MCU_WATCHDOG
-+	tristate "Hasivo switch management MCU watchdog"
++config SENSORS_HASIVO_MCU
++	tristate "Hasivo switch management MCU"
 +	depends on MFD_HASIVO_MGMT_MCU || COMPILE_TEST
 +	select REGMAP
-+	select WATCHDOG_CORE
 +	help
-+	  Watchdog driver for the management MCU found on many Hasivo
-+	  Ethernet switches. The MCU resets the board unless the host
-+	  pings it regularly. It resets the board 10 to 30 seconds after
-+	  the last ping. So the reset comes up to about 26 seconds later
-+	  than the watchdog timeout.
-+
-+	  If the driver loads late, the board may reset before it does.
-+	  So the safe choice is to build this driver, MFD_HASIVO_MGMT_MCU
-+	  and the driver of its I2C controller into the kernel.
++	  If you say yes here you get support for the temperature sensors
++	  and the fan of the management MCU on Hasivo Ethernet switches.
 +
 +	  This driver can also be built as a module. If so, the module
-+	  will be called hasivo_mcu_wdt.
++	  will be called hasivo-mcu-hwmon.
 +
- config LENOVO_SE10_WDT
- 	tristate "Lenovo SE10 Watchdog"
- 	depends on (X86 && DMI) || COMPILE_TEST
-diff --git a/drivers/watchdog/Makefile b/drivers/watchdog/Makefile
-index 8504dce82add..0e012f27ae52 100644
---- a/drivers/watchdog/Makefile
-+++ b/drivers/watchdog/Makefile
-@@ -240,6 +240,7 @@ obj-$(CONFIG_MAX77620_WATCHDOG) += max77620_wdt.o
- obj-$(CONFIG_NCT6694_WATCHDOG) += nct6694_wdt.o
- obj-$(CONFIG_ZIIRAVE_WATCHDOG) += ziirave_wdt.o
- obj-$(CONFIG_SOFT_WATCHDOG) += softdog.o
-+obj-$(CONFIG_HASIVO_MCU_WATCHDOG) += hasivo_mcu_wdt.o
- obj-$(CONFIG_MENF21BMC_WATCHDOG) += menf21bmc_wdt.o
- obj-$(CONFIG_MENZ069_WATCHDOG) += menz69_wdt.o
- obj-$(CONFIG_RAVE_SP_WATCHDOG) += rave-sp-wdt.o
-diff --git a/drivers/watchdog/hasivo_mcu_wdt.c b/drivers/watchdog/hasivo_mcu_wdt.c
+ config SENSORS_HIH6130
+ 	tristate "Honeywell Humidicon HIH-6130 humidity/temperature sensor"
+ 	depends on I2C
+diff --git a/drivers/hwmon/Makefile b/drivers/hwmon/Makefile
+index f5938615370a..8aa9dea672e4 100644
+--- a/drivers/hwmon/Makefile
++++ b/drivers/hwmon/Makefile
+@@ -97,6 +97,7 @@ obj-$(CONFIG_SENSORS_GSC)	+= gsc-hwmon.o
+ obj-$(CONFIG_SENSORS_GPD)	+= gpd-fan.o
+ obj-$(CONFIG_SENSORS_GPIO_FAN)	+= gpio-fan.o
+ obj-$(CONFIG_SENSORS_GXP_FAN_CTRL) += gxp-fan-ctrl.o
++obj-$(CONFIG_SENSORS_HASIVO_MCU)	+= hasivo-mcu-hwmon.o
+ obj-$(CONFIG_SENSORS_HIH6130)	+= hih6130.o
+ obj-$(CONFIG_SENSORS_HS3001)	+= hs3001.o
+ obj-$(CONFIG_SENSORS_HTU31)	+= htu31.o
+diff --git a/drivers/hwmon/hasivo-mcu-hwmon.c b/drivers/hwmon/hasivo-mcu-hwmon.c
 new file mode 100644
-index 000000000000..2dd093c1488e
+index 000000000000..c8707c8925fe
 --- /dev/null
-+++ b/drivers/watchdog/hasivo_mcu_wdt.c
-@@ -0,0 +1,212 @@
++++ b/drivers/hwmon/hasivo-mcu-hwmon.c
+@@ -0,0 +1,390 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Watchdog driver for the Hasivo switch management MCU
++ * Hardware monitoring driver for the Hasivo switch management MCU
 + *
-+ * The MCU resets the board unless the host pings it. Its firmware has no
-+ * public documentation. The commands below come from the stock switch
-+ * firmware:
++ * The MCU reads two board temperatures and drives the fan by itself. The
++ * host can read the temperatures and pick one of three fan modes: auto,
++ * on or off. There is no tachometer. The fan status register only shows
++ * what the MCU drives, not whether the fan really turns.
 + *
-+ *   arm:     0x4f -> reg 0x09 (unlock), then 0x4f -> reg 0x0a
-+ *   disarm:  0x4f -> reg 0x09 (unlock), then 0x3f -> reg 0x0a
-+ *   ping:    0xee -> reg 0x0b
++ * The registers come from the stock switch firmware:
 + *
-+ * Copyright (C) 2026 Manuel Stocker <mensi@mensi.ch>
++ *   0x01/0x02  CPU temperature: sign (non-zero = negative), degrees C
++ *   0x03/0x04  system temperature: sign, degrees C
++ *   0xfa       fan control: 0x4f = auto, 0x5f = on, 0x40 = off
++ *   0xfb       fan status, what the MCU drives: 0x4f = on in auto mode,
++ *              0x5f = forced on, 0x40 = off
++ *   0xfd       firmware revision, differs between boards
++ *   0xfe       capabilities: bit 6 = fan present, bits 5:0 = sensors
++ *
++ * Other values of 0xfa and 0xfb are not known, so the driver reports them
++ * as an error instead of guessing.
++ *
 + * Copyright (C) 2026 Carlo Szelinsky <github@szelinsky.de>
 + */
 +
 +#include <linux/array_size.h>
 +#include <linux/bitops.h>
++#include <linux/cleanup.h>
 +#include <linux/dev_printk.h>
 +#include <linux/device/devres.h>
 +#include <linux/device-id/platform.h>
++#include <linux/err.h>
 +#include <linux/errno.h>
++#include <linux/hwmon.h>
 +#include <linux/module.h>
-+#include <linux/moduleparam.h>
 +#include <linux/platform_device.h>
 +#include <linux/regmap.h>
-+#include <linux/stringify.h>
 +#include <linux/types.h>
-+#include <linux/watchdog.h>
 +
-+#define HASIVO_WDT_REG_UNLOCK		0x09
-+#define HASIVO_WDT_UNLOCK_MAGIC		0x4f
++#define HASIVO_MCU_REG_CPU_TEMP_SIGN	0x01
++#define HASIVO_MCU_REG_CPU_TEMP		0x02
++#define HASIVO_MCU_REG_SYS_TEMP_SIGN	0x03
++#define HASIVO_MCU_REG_SYS_TEMP		0x04
++#define HASIVO_MCU_REG_FAN_CTRL		0xfa
++#define HASIVO_MCU_REG_FAN_STATUS	0xfb
++#define HASIVO_MCU_REG_REVISION		0xfd
++#define HASIVO_MCU_REG_CAPS		0xfe
 +
-+#define HASIVO_WDT_REG_CMD		0x0a
-+#define HASIVO_WDT_CMD_ARM		0x4f
-+#define HASIVO_WDT_CMD_DISARM		0x3f
++#define HASIVO_MCU_CAPS_FAN		BIT(6)
++#define HASIVO_MCU_CAPS_TEMP		GENMASK(5, 0)
++#define HASIVO_MCU_CAPS_TEMP_NONE	1
++#define HASIVO_MCU_CAPS_TEMP_SYS_ONLY	2
 +
-+#define HASIVO_WDT_REG_PING		0x0b
-+#define HASIVO_WDT_PING_MAGIC		0xee
++#define HASIVO_MCU_FAN_AUTO		0x4f
++#define HASIVO_MCU_FAN_ON		0x5f
++#define HASIVO_MCU_FAN_OFF		0x40
 +
-+/*
-+ * The MCU firmware sets its own reset time, and the host cannot change
-+ * it. The exact value is not known: tests showed 10 to 30 seconds on
-+ * some boards, and it may be shorter on others. The stock firmware pings
-+ * every 2 seconds.
-+ *
-+ * So tell the watchdog core that the hardware needs a ping at least
-+ * every 4 seconds. The core then pings the MCU every 2 seconds, like the
-+ * stock firmware, and provides the timeout that user space asks for.
-+ */
-+#define HASIVO_WDT_TIMEOUT		15
-+#define HASIVO_WDT_HW_HEARTBEAT_MS	4000
-+
-+static unsigned int timeout;
-+module_param(timeout, uint, 0);
-+MODULE_PARM_DESC(timeout, "Watchdog timeout in seconds (default="
-+		 __stringify(HASIVO_WDT_TIMEOUT) ")");
-+
-+static bool nowayout = WATCHDOG_NOWAYOUT;
-+module_param(nowayout, bool, 0);
-+MODULE_PARM_DESC(nowayout,
-+		 "Watchdog cannot be stopped once started (default="
-+		 __stringify(WATCHDOG_NOWAYOUT) ")");
-+
-+struct hasivo_mcu_wdt {
-+	struct regmap *regmap;
-+	struct watchdog_device wdd;
++enum {
++	HASIVO_MCU_TEMP_CPU,
++	HASIVO_MCU_TEMP_SYS,
 +};
 +
-+static int hasivo_mcu_wdt_cmd(struct hasivo_mcu_wdt *wdt, u8 cmd)
++struct hasivo_mcu_hwmon {
++	struct device *dev;
++	struct regmap *regmap;
++	struct device *hwmon;
++	bool shutting_down;
++	bool has_fan;
++	bool has_cpu_temp;
++	bool has_sys_temp;
++};
++
++static int hasivo_mcu_read_temp(struct hasivo_mcu_hwmon *hw, int channel,
++				long *val)
 +{
-+	/*
-+	 * Write unlock and command as one regmap sequence, so that no
-+	 * other user of the MCU can write in between.
-+	 */
-+	const struct reg_sequence seq[] = {
-+		{ HASIVO_WDT_REG_UNLOCK, HASIVO_WDT_UNLOCK_MAGIC },
-+		{ HASIVO_WDT_REG_CMD, cmd },
-+	};
-+
-+	return regmap_multi_reg_write(wdt->regmap, seq, ARRAY_SIZE(seq));
-+}
-+
-+static int hasivo_mcu_wdt_ping(struct watchdog_device *wdd)
-+{
-+	struct hasivo_mcu_wdt *wdt = watchdog_get_drvdata(wdd);
-+
-+	return regmap_write(wdt->regmap, HASIVO_WDT_REG_PING,
-+			    HASIVO_WDT_PING_MAGIC);
-+}
-+
-+static int hasivo_mcu_wdt_start(struct watchdog_device *wdd)
-+{
-+	struct hasivo_mcu_wdt *wdt = watchdog_get_drvdata(wdd);
++	unsigned int sign_reg, temp_reg, sign, new_sign, temp;
 +	int ret;
 +
-+	ret = hasivo_mcu_wdt_cmd(wdt, HASIVO_WDT_CMD_ARM);
++	if (channel == HASIVO_MCU_TEMP_CPU) {
++		sign_reg = HASIVO_MCU_REG_CPU_TEMP_SIGN;
++		temp_reg = HASIVO_MCU_REG_CPU_TEMP;
++	} else {
++		sign_reg = HASIVO_MCU_REG_SYS_TEMP_SIGN;
++		temp_reg = HASIVO_MCU_REG_SYS_TEMP;
++	}
++
++	ret = regmap_read(hw->regmap, sign_reg, &sign);
++	if (ret)
++		return ret;
++	ret = regmap_read(hw->regmap, temp_reg, &temp);
 +	if (ret)
 +		return ret;
 +
 +	/*
-+	 * It is not known whether arming restarts the MCU timer, so ping
-+	 * it as well.
++	 * Sign and value are two registers, and the MCU may update them
++	 * between the reads. So read the sign again. If it changed, read
++	 * the value again as well, like lm90 does.
 +	 */
-+	return hasivo_mcu_wdt_ping(wdd);
++	ret = regmap_read(hw->regmap, sign_reg, &new_sign);
++	if (ret)
++		return ret;
++	if (new_sign != sign) {
++		ret = regmap_read(hw->regmap, temp_reg, &temp);
++		if (ret)
++			return ret;
++	}
++
++	*val = (new_sign ? -(long)temp : (long)temp) * 1000;
++	return 0;
 +}
 +
-+static int hasivo_mcu_wdt_stop(struct watchdog_device *wdd)
++/* Whether the fan runs: in auto mode only the status register knows */
++static int hasivo_mcu_read_pwm(struct hasivo_mcu_hwmon *hw, long *val)
 +{
-+	struct hasivo_mcu_wdt *wdt = watchdog_get_drvdata(wdd);
-+
-+	return hasivo_mcu_wdt_cmd(wdt, HASIVO_WDT_CMD_DISARM);
-+}
-+
-+static void hasivo_mcu_wdt_disarm(void *data)
-+{
-+	struct hasivo_mcu_wdt *wdt = data;
++	unsigned int state;
 +	int ret;
 +
-+	/* nowayout may also have been set at run time, through sysfs */
-+	if (test_bit(WDOG_NO_WAY_OUT, &wdt->wdd.status))
-+		return;
-+
-+	/* If disarming fails, the board will reset soon, so say why */
-+	ret = hasivo_mcu_wdt_cmd(wdt, HASIVO_WDT_CMD_DISARM);
++	ret = regmap_read(hw->regmap, HASIVO_MCU_REG_FAN_CTRL, &state);
 +	if (ret)
-+		dev_warn(wdt->wdd.parent, "failed to disarm watchdog: %d\n",
++		return ret;
++	if (state == HASIVO_MCU_FAN_AUTO) {
++		ret = regmap_read(hw->regmap, HASIVO_MCU_REG_FAN_STATUS,
++				  &state);
++		if (ret)
++			return ret;
++	}
++
++	switch (state) {
++	case HASIVO_MCU_FAN_AUTO:	/* status: on, driven by the MCU */
++	case HASIVO_MCU_FAN_ON:
++		*val = 255;
++		return 0;
++	case HASIVO_MCU_FAN_OFF:
++		*val = 0;
++		return 0;
++	default:
++		return -EIO;
++	}
++}
++
++static umode_t hasivo_mcu_is_visible(const void *data,
++				     enum hwmon_sensor_types type, u32 attr,
++				     int channel)
++{
++	const struct hasivo_mcu_hwmon *hw = data;
++
++	switch (type) {
++	case hwmon_temp:
++		if (channel == HASIVO_MCU_TEMP_CPU && !hw->has_cpu_temp)
++			return 0;
++		if (channel == HASIVO_MCU_TEMP_SYS && !hw->has_sys_temp)
++			return 0;
++		return 0444;
++	case hwmon_pwm:
++		return hw->has_fan ? 0644 : 0;
++	default:
++		return 0;
++	}
++}
++
++static int hasivo_mcu_read(struct device *dev, enum hwmon_sensor_types type,
++			   u32 attr, int channel, long *val)
++{
++	struct hasivo_mcu_hwmon *hw = dev_get_drvdata(dev);
++	unsigned int ctrl;
++	int ret;
++
++	switch (type) {
++	case hwmon_temp:
++		return hasivo_mcu_read_temp(hw, channel, val);
++	case hwmon_pwm:
++		if (attr == hwmon_pwm_input)
++			return hasivo_mcu_read_pwm(hw, val);
++
++		ret = regmap_read(hw->regmap, HASIVO_MCU_REG_FAN_CTRL, &ctrl);
++		if (ret)
++			return ret;
++		switch (ctrl) {
++		case HASIVO_MCU_FAN_AUTO:
++			*val = 2;
++			return 0;
++		case HASIVO_MCU_FAN_ON:
++		case HASIVO_MCU_FAN_OFF:
++			*val = 1;
++			return 0;
++		default:
++			return -EIO;
++		}
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static int hasivo_mcu_read_string(struct device *dev,
++				  enum hwmon_sensor_types type, u32 attr,
++				  int channel, const char **str)
++{
++	*str = channel == HASIVO_MCU_TEMP_CPU ? "CPU" : "System";
++	return 0;
++}
++
++static int hasivo_mcu_write(struct device *dev, enum hwmon_sensor_types type,
++			    u32 attr, int channel, long val)
++{
++	struct hasivo_mcu_hwmon *hw = dev_get_drvdata(dev);
++	unsigned int ctrl;
++	bool known;
++	long pwm;
++	int ret;
++
++	/* Shutdown gave the fan back to the MCU, keep it that way */
++	if (hw->shutting_down)
++		return -ENODEV;
++
++	ret = regmap_read(hw->regmap, HASIVO_MCU_REG_FAN_CTRL, &ctrl);
++	if (ret)
++		return ret;
++	/* An unknown mode can only be left by going back to automatic */
++	known = ctrl == HASIVO_MCU_FAN_AUTO || ctrl == HASIVO_MCU_FAN_ON ||
++		ctrl == HASIVO_MCU_FAN_OFF;
++
++	if (attr == hwmon_pwm_enable) {
++		switch (val) {
++		case 1:
++			if (!known)
++				return -EIO;
++			if (ctrl != HASIVO_MCU_FAN_AUTO)
++				return 0;
++			/* Keep the fan as the MCU drives it right now */
++			ret = hasivo_mcu_read_pwm(hw, &pwm);
++			if (ret)
++				return ret;
++			ctrl = pwm ? HASIVO_MCU_FAN_ON : HASIVO_MCU_FAN_OFF;
++			break;
++		case 2:
++			ctrl = HASIVO_MCU_FAN_AUTO;
++			break;
++		default:
++			return -EINVAL;
++		}
++	} else {
++		if (val < 0 || val > 255)
++			return -EINVAL;
++		if (!known)
++			return -EIO;
++		/* In auto mode the MCU decides */
++		if (ctrl == HASIVO_MCU_FAN_AUTO)
++			return -EBUSY;
++		/* The fan is either on or off */
++		ctrl = val >= 128 ? HASIVO_MCU_FAN_ON : HASIVO_MCU_FAN_OFF;
++	}
++
++	return regmap_write(hw->regmap, HASIVO_MCU_REG_FAN_CTRL, ctrl);
++}
++
++static const struct hwmon_channel_info * const hasivo_mcu_info[] = {
++	HWMON_CHANNEL_INFO(temp,
++			   HWMON_T_INPUT | HWMON_T_LABEL,
++			   HWMON_T_INPUT | HWMON_T_LABEL),
++	HWMON_CHANNEL_INFO(pwm, HWMON_PWM_INPUT | HWMON_PWM_ENABLE),
++	NULL
++};
++
++static const struct hwmon_ops hasivo_mcu_hwmon_ops = {
++	.is_visible = hasivo_mcu_is_visible,
++	.read = hasivo_mcu_read,
++	.read_string = hasivo_mcu_read_string,
++	.write = hasivo_mcu_write,
++};
++
++static const struct hwmon_chip_info hasivo_mcu_chip_info = {
++	.ops = &hasivo_mcu_hwmon_ops,
++	.info = hasivo_mcu_info,
++};
++
++static void hasivo_mcu_fan_auto(void *data)
++{
++	struct hasivo_mcu_hwmon *hw = data;
++	int ret;
++
++	/* If this fails, the fan may stay off, so say so */
++	ret = regmap_write(hw->regmap, HASIVO_MCU_REG_FAN_CTRL,
++			   HASIVO_MCU_FAN_AUTO);
++	if (ret)
++		dev_warn(hw->dev, "failed to set fan to automatic mode: %d\n",
 +			 ret);
 +}
 +
-+static const struct watchdog_info hasivo_mcu_wdt_info = {
-+	.identity	= "Hasivo MCU Watchdog",
-+	.options	= WDIOF_SETTIMEOUT | WDIOF_KEEPALIVEPING |
-+			  WDIOF_MAGICCLOSE,
-+};
-+
-+static const struct watchdog_ops hasivo_mcu_wdt_ops = {
-+	.owner		= THIS_MODULE,
-+	.start		= hasivo_mcu_wdt_start,
-+	.stop		= hasivo_mcu_wdt_stop,
-+	.ping		= hasivo_mcu_wdt_ping,
-+};
-+
-+static int hasivo_mcu_wdt_probe(struct platform_device *pdev)
++static int hasivo_mcu_hwmon_probe(struct platform_device *pdev)
 +{
 +	struct device *dev = &pdev->dev;
-+	struct hasivo_mcu_wdt *wdt;
++	struct hasivo_mcu_hwmon *hw;
++	unsigned int rev, caps, temp;
 +	int ret;
 +
-+	wdt = devm_kzalloc_obj(dev, *wdt);
-+	if (!wdt)
++	hw = devm_kzalloc_obj(dev, *hw);
++	if (!hw)
 +		return -ENOMEM;
 +
-+	wdt->regmap = dev_get_regmap(dev->parent, NULL);
-+	if (!wdt->regmap)
++	hw->dev = dev;
++	hw->regmap = dev_get_regmap(dev->parent, NULL);
++	if (!hw->regmap)
 +		return dev_err_probe(dev, -ENODEV, "no parent regmap\n");
 +
-+	wdt->wdd.info = &hasivo_mcu_wdt_info;
-+	wdt->wdd.ops = &hasivo_mcu_wdt_ops;
-+	wdt->wdd.parent = dev;
-+	wdt->wdd.timeout = HASIVO_WDT_TIMEOUT;
-+	wdt->wdd.max_hw_heartbeat_ms = HASIVO_WDT_HW_HEARTBEAT_MS;
-+	watchdog_init_timeout(&wdt->wdd, timeout, dev);
-+	watchdog_set_drvdata(&wdt->wdd, wdt);
-+	watchdog_set_nowayout(&wdt->wdd, nowayout);
-+	watchdog_stop_on_reboot(&wdt->wdd);
-+	watchdog_stop_on_unregister(&wdt->wdd);
++	/*
++	 * The revision differs between boards, and the stock firmware does
++	 * not check it. Only 0x00 and 0xff are rejected, as they mean that
++	 * the MCU does not answer.
++	 */
++	ret = regmap_read(hw->regmap, HASIVO_MCU_REG_REVISION, &rev);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to read revision\n");
++	if (rev == 0x00 || rev == 0xff)
++		return dev_err_probe(dev, -ENODEV, "MCU does not answer\n");
++
++	ret = regmap_read(hw->regmap, HASIVO_MCU_REG_CAPS, &caps);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to read capabilities\n");
++
++	temp = caps & HASIVO_MCU_CAPS_TEMP;
++	hw->has_fan = caps & HASIVO_MCU_CAPS_FAN;
++	hw->has_sys_temp = temp != HASIVO_MCU_CAPS_TEMP_NONE;
++	hw->has_cpu_temp = hw->has_sys_temp &&
++			   temp != HASIVO_MCU_CAPS_TEMP_SYS_ONLY;
++
++	dev_dbg(dev, "revision 0x%02x, capabilities 0x%02x\n", rev, caps);
++
++	/* Nothing to monitor on this board */
++	if (!hw->has_fan && !hw->has_sys_temp)
++		return -ENODEV;
 +
 +	/*
-+	 * Once the driver is gone, nothing pings the MCU any more. So unless
-+	 * nowayout is set, disarm it when the driver is unbound or when probe
-+	 * fails after arming. Otherwise the board would reset.
++	 * A fan mode set by user space stays in effect after the driver is
++	 * gone, even across a reboot. So a fan that was turned off would
++	 * stay off. Start in automatic mode, as a reboot without shutdown
++	 * may have left another mode. Give control back to the MCU when the
++	 * driver is unbound or the system shuts down.
 +	 */
-+	ret = devm_add_action(dev, hasivo_mcu_wdt_disarm, wdt);
-+	if (ret)
-+		return ret;
++	if (hw->has_fan) {
++		ret = regmap_write(hw->regmap, HASIVO_MCU_REG_FAN_CTRL,
++				   HASIVO_MCU_FAN_AUTO);
++		if (ret)
++			return dev_err_probe(dev, ret,
++					     "failed to set fan mode\n");
 +
-+	/*
-+	 * The MCU is normally already armed when Linux starts, but it cannot
-+	 * tell us whether it is. So arm it here, to be sure. Then mark it as
-+	 * running, so the watchdog core pings it until user space opens the
-+	 * device. If it were only marked as running, nothing would ever arm
-+	 * it.
-+	 */
-+	ret = hasivo_mcu_wdt_start(&wdt->wdd);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to arm watchdog\n");
++		ret = devm_add_action_or_reset(dev, hasivo_mcu_fan_auto, hw);
++		if (ret)
++			return ret;
++	}
 +
-+	set_bit(WDOG_HW_RUNNING, &wdt->wdd.status);
++	platform_set_drvdata(pdev, hw);
 +
-+	return devm_watchdog_register_device(dev, &wdt->wdd);
++	hw->hwmon = devm_hwmon_device_register_with_info(dev, "hasivo_mcu", hw,
++							 &hasivo_mcu_chip_info,
++							 NULL);
++	return PTR_ERR_OR_ZERO(hw->hwmon);
 +}
 +
-+static const struct platform_device_id hasivo_mcu_wdt_id[] = {
-+	{ .name = "hasivo-mcu-wdt" },
++static void hasivo_mcu_hwmon_shutdown(struct platform_device *pdev)
++{
++	struct hasivo_mcu_hwmon *hw = platform_get_drvdata(pdev);
++
++	if (!hw->has_fan)
++		return;
++
++	/* Under the hwmon lock, so that no sysfs write can come after this */
++	guard(hwmon_lock)(hw->hwmon);
++	hw->shutting_down = true;
++	hasivo_mcu_fan_auto(hw);
++}
++
++static const struct platform_device_id hasivo_mcu_hwmon_id[] = {
++	{ .name = "hasivo-mcu-hwmon" },
 +	{ }
 +};
-+MODULE_DEVICE_TABLE(platform, hasivo_mcu_wdt_id);
++MODULE_DEVICE_TABLE(platform, hasivo_mcu_hwmon_id);
 +
-+static struct platform_driver hasivo_mcu_wdt_driver = {
++static struct platform_driver hasivo_mcu_hwmon_driver = {
 +	.driver = {
-+		.name = "hasivo-mcu-wdt",
++		.name = "hasivo-mcu-hwmon",
 +	},
-+	.probe = hasivo_mcu_wdt_probe,
-+	.id_table = hasivo_mcu_wdt_id,
++	.probe = hasivo_mcu_hwmon_probe,
++	.shutdown = hasivo_mcu_hwmon_shutdown,
++	.id_table = hasivo_mcu_hwmon_id,
 +};
-+module_platform_driver(hasivo_mcu_wdt_driver);
++module_platform_driver(hasivo_mcu_hwmon_driver);
 +
-+MODULE_AUTHOR("Manuel Stocker <mensi@mensi.ch>");
 +MODULE_AUTHOR("Carlo Szelinsky <github@szelinsky.de>");
-+MODULE_DESCRIPTION("Hasivo switch management MCU watchdog driver");
++MODULE_DESCRIPTION("Hasivo switch management MCU hwmon driver");
 +MODULE_LICENSE("GPL");
 -- 
 2.43.0
