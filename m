@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798723960;
-	b=LYJN6wzPiwHMykR/3INAIb8z2Md90oEa/MrABNPbVP820HR5V3o7OjbD3f2AJB9N51Ns
-	 oXUVX25lgaIu4ZYWu0Ou2lB6EVQBgLnTAJkQH6+7dd+OC1t5ayCZHPTmCPtkhVguuFy6Z
-	 Xr7ePMlZW6mQbK74ucVt4/h4BTknPEcHIh47bu1TxxaCSJT2Y7Z8WSi8DCVndvP6/Xi1O
-	 nN6LAur5+zzg4ZMn5GbNmAjYADlTBArdnVzVnT0PCwP8QafB6hW/gGuEM6Q3mnAUcwy/P
-	 NSTz7VV5AlGZbLrmKPMJ1PqNN35tuzMDAKCRB4CBu2zV6/nCN92vTSUvIPEmlxGS21w==
+	t=1798723958;
+	b=rmwznbHrvuHtsies26saa9jQRuTzftnHKwfMTr/xXPwUCmhcLnJ553PWinc/XgWz4GUr
+	 jHYiVUDNtCp17sdKB2MeHDGm3WrrwJsmlEYTlQkqe9ur14sXkqAD1uCo+QefolZMvcXGT
+	 z4MbwmzxVZLpWdz8QNlkutr/Kj5cuSQtzOt96UWzdL0dmpHt2+jOoeDol2vOxmDL8hUAw
+	 KmnlL9mXtZsAGuqyIrysz2Ldsl57oh9pcabNqokMU2QxKIA2FouAG7oQ5ICCcykL0/XEO
+	 Pqs7Y8aGwEHKOefvlAlIxFHDD3Jj0tPXro63wo85TjjStT9a0y7bC/LCtWo5Yp9gzJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798723960;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798723958;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=fo+atS3wOVuwfTay9t1YdmZc/ifMXIDi8eXE/SszHL4=;
-	b=KagDM84MG3xzRwOy/JjuVNDQtvEuN1VFdB4gdX1DvG4/8wNoya4pvb3e0inSd/dcV9SC
-	 GxU6oYUbMBrvN8WmCmyuqLdQly0no84YreYRSVNxE5njEplUBdxDSx8vRNdyr9bEkH19P
-	 /fox4gYyyO4gvnva+R3YW2ecoFEfQc1Z8dCp1cJeDMYKsocJTnMHWU+OmovPM+437pkb9
-	 5/fj3aTIplx8gP421YI8faBHhveyvKZhQ/XNpaD3f7sbap76HkaTdlei4zK0p3I4ARdTo
-	 FOrFY/nvUiznk9rZL45kUeqAQj7iPAVLh5AMS8Sy4KWm65tpYifuRkvHYbyxXcF3Wqw==
+	bh=+ZoHzoZo9nD9diu06m/zjB09DFag4c7pMYM8nBXAYfE=;
+	b=lNLiu67TyKIHDaPS6il6oswSQeJS+yAjbnA396azCPxI9E4g+w8mtzWLOzUdvc/d4l+/
+	 bUjZtMYjNRG4HdTBrBMSG3nOZ6TtSuLaK5KFs2HaS5RpkAL4CSNQxU+aduRDJb8SzHUNd
+	 K+LPluitQsZfzSPSQKF92YlhRqmFbk3GhLHTBbTIpSZbMFblq4WJ7GkeeIqlcYi2AUPuk
+	 ufAvkBOxHV+d3MB1tNRXmKnc5youEasWAKYODB7eInOnfBDMQYR5BlBRNCJxRkCXQ782L
+	 jgzs3xpxUtfkNibSwJl5n9p6quF+Q0fB6l+Fz+1k/WkxHk1EOcC4kgbL46O0W6UkizQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=szelinsky.de;
 	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=PSXLujDW;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b="DYKHcr/l";
 	arc=none smtp.remote-ip=85.214.127.56
 Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 224B6606A686;
-	Thu, 31 Dec 2026 13:32:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 224B6606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 571C2606A68E;
+	Thu, 31 Dec 2026 13:32:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 571C2606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=PSXLujDW
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=DYKHcr/l
 Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id 3985CE8351A;
-	Thu, 31 Dec 2026 14:32:33 +0100 (CET)
+	by szelinsky.de (Postfix) with ESMTP id 86A49E835D9;
+	Thu, 31 Dec 2026 14:32:36 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1798723953;
+	s=mail; t=1798723956;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=fo+atS3wOVuwfTay9t1YdmZc/ifMXIDi8eXE/SszHL4=;
-	b=PSXLujDWwjuWk5Vd149OlgKGmmibt+KUNvA3oHDx+lSxRhWJz3b8RyaIJAycNwExXxyFhq
-	mba0Rj3fEteyIzmuI7zo6bNjKW7EakE3NzrszHj+fmaQn0M4Bj5FHmjhcAZdzISJqyjDpu
-	o72yLj7j7ogUTt++GzTRp2P1eRdIc3FEE/qlxzNDosRlgVXJPqM6edujWPHR4K1uGcK0HV
-	0ZNUyAeeiDdHv5ZFTzOwnQsiMbzs1S4V4rR/+8Bjas2uNtY4eRDKGILJ3Fc6e/0l+ngWk0
-	jJBQ1At5PkftZfUhty2UUgXqRWntEteJ25rEjFhJIQBm8W5fOO6XqlFVhneaKA==
+	bh=+ZoHzoZo9nD9diu06m/zjB09DFag4c7pMYM8nBXAYfE=;
+	b=DYKHcr/leEE8LsIcgsqqluPFG9GtcF4aEzMwYMcU4nm565mVlr4FgdpH4YzxrPbqgCFSOA
+	MloG7On2nTl1Tg227slpgvtRUS9kL6k3CzquJWwFvsg+xegh7SrYGkHBK0Kt6GAYFZRqyM
+	EgAVCYRb1TEygil6S8yNPialpwKOW3O3i4nIjbAzPv9aPquoiRAJ9sjMNI554t/qxaAY8j
+	/sz3joYGxorV4ZDV8dcCYRijzIuZUpiy428tKIfFnRpOvCTfZsfQWZVFiuvs0WJpJGQ6iW
+	n9uHpEiv+PlSKbSQTDxLyiQ/8C2kXbbP6bJK/9toamsk9QBfTkbLgKA6bX/3xg==
 X-Virus-Scanned: Debian amavis at szelinsky.de
 Received: from szelinsky.de ([127.0.0.1])
  by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id 2gdJ7-19iegJ; Thu, 31 Dec 2026 14:32:33 +0100 (CET)
+ id lnsIM6vLkL3E; Thu, 31 Dec 2026 14:32:36 +0100 (CET)
 Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
 	by szelinsky.de (Postfix) with ESMTPSA;
-	Thu, 31 Dec 2026 14:32:32 +0100 (CET)
+	Thu, 31 Dec 2026 14:32:35 +0100 (CET)
 From: Carlo Szelinsky <github@szelinsky.de>
 To: Krzysztof Kozlowski <krzk@kernel.org>
 Cc: Lee Jones <lee@kernel.org>,
@@ -71,12 +71,12 @@ Cc: Lee Jones <lee@kernel.org>,
 	linux-hwmon@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/5] dt-bindings: mfd: Add Hasivo switch management MCU
-Date: Thu, 31 Dec 2026 14:32:29 +0100
-Message-ID: <20261231133229.2074049-1-github@szelinsky.de>
+Subject: Re: [PATCH 3/5] mfd: simple-mfd-i2c: Add Hasivo switch management MCU
+Date: Thu, 31 Dec 2026 14:32:33 +0100
+Message-ID: <20261231133233.2074067-1-github@szelinsky.de>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261231-scallop-of-splendid-glamour-8c75bd@quoll>
-References: <20261231-scallop-of-splendid-glamour-8c75bd@quoll>
+In-Reply-To: <20261231-fossa-of-sudden-tranquility-0c18e7@quoll>
+References: <20261231-fossa-of-sudden-tranquility-0c18e7@quoll>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -88,35 +88,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 31, 2026 at 11:42:09AM +0100, Krzysztof Kozlowski wrote:
-> > The functions have no resources of their own, so they get no child
+On Thu, Dec 31, 2026 at 11:43:44AM +0100, Krzysztof Kozlowski wrote:
+> > +config MFD_HASIVO_MGMT_MCU
 >
-> Which functions?
+> Where do you use MFD_HASIVO_MGMT_MCU?
 
-The watchdog, the temperature sensors and the fan control. I will name
-them in v2.
+The watchdog and hwmon drivers in patches 4 and 5 depend on it, and it
+selects MFD_SIMPLE_MFD_I2C. MFD_TN48M_CPLD and MFD_SL28CPLD work the
+same way. I can drop it and let the drivers depend on
+MFD_SIMPLE_MFD_I2C if you prefer.
 
-> > nodes. The MFD driver creates them.
+> > +	tristate "Hasivo switch management MCU"
+> > +	depends on MACH_REALTEK_RTL || COMPILE_TEST
 >
-> Drop, not relevant here.
+> Why does this depend on MACH_REALTEK_RTL? Is this a part of actual SoC?
 
-OK, I will drop it.
-
-> git grep F1100WP-4SX-4XGT gave me zero for F1100WP-4SX-4XGT, so are you
-> sure we have such board DTS? What is your LLM describing here exactly?
-
-Thanks for the hint, my mistake. What I wanted to say: some Hasivo
-boards, like the F1100WP-4SX-4XGT, have only one MCU that is the
-watchdog and also drives the PoE LEDs, and this binding does not cover
-them. But that board is only supported in OpenWrt and does not use this
-binding, so the paragraph does not belong here. I will drop it in v2.
-
-And yes, I used an LLM to help write the commit messages. It speeds
-things up a lot, but it can also make you sloppy ;) Time to read more
-carefully...
-
-> Looks not relevant to this binding.
-
-Agreed, it goes away with the paragraph.
+No, it is not part of the SoC. It is a separate chip on the board. I
+added the dependency only because all the boards I know have a Realtek
+SoC, but that is not a real reason. I will drop it in v2.
 
 Carlo
