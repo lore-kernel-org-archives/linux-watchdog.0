@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702647;
-	b=0xkOM6bfow0Uv0k3b3gL6PsqiBwG8P/eLCAVg2EK/R+6huoDM70oB9ZL+fh+1QLvhdwD
-	 tlFtEaRlFH5miLSmi8f0AhW0lR02UKvrSP1RH8AqLeiAyYUaV8YNRHs7+FlYY2n3w3JlP
-	 A+P8Vm44W2zTD3cNGl3lIeww9HeqYbpHeo1LdR+AdT/UQGmvGaxJlVCoQMidvl9gqIlFR
-	 Bxd612x3rtXjDwQ1UpZgLoB5QxY+5FlTDxy3G2fnN++ZLyWIlL0X9DqkZI07+0CMzYh7U
-	 LrGXHhq9N2Rp85OWwB3nis7b31MzXfUX+/GfoazwSnDGdL1QYlTXUgcS+skZ2EiRbnw==
+	t=1798702959;
+	b=dXM+lSU7IAYEpMnplFTKwHn+pGp7B7PpW2XYAdypKM3NHxNZ15VtjLeHlSapa9hA/9LG
+	 L8aYdYbG1E4aGD2PP1QZruli8oUZ1bwjsL/j+I3wgeUw9UZTWIB5q9DR6wFZcIYdFqcHf
+	 hkzWO2bvXQpdeeG+k+UjOp/1gRmpwrQHT6Yzmr24T93VCjMW3JB5T7em67v0bUkgpAuVx
+	 v4CZ/YCgGDdO4YR60mOSpHjyJuYlfsQHwqeuHvb2sbQ7w2fONbnEXbU/g8xDP/fI3lLjM
+	 /ZKGscUmAsc0DtNUJclMC//qBiwMUhjr3BvKYbqXMTRXggTQZkq4hmhH2C5xzzhOKAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702647;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fVUIZIo5Uhi3elQKpwC/Lktu6JaV2QmFZw9BYRw6f2I=;
-	b=ppHUmpr3rbgSLhqwHyRC+g/MfmwoWEqWjhEtDFAIZzBONMNDX0qH2MWEQ7jI+d9jaF32
-	 i9Ij1Xq46F98GM4SYVeZndp58gpEHMwIa3A2Ts0ZfOmbmI0diGK/RTIEcdoo1mxyFGVWQ
-	 IqVDpEaAwjoyeFbuMpPIZux9C4RNj7Q5O85rP/YkAv2m48aKDMTVyWpLWFyMJEn6iMIQ0
-	 zSoZ9RFgq/2BpsNZvZiApATVLMCRMYQWqit6fwl8jHrtzJBJxzBVIuhYol24aILzD6baV
-	 3d1esNluM4jUPxAz7vUpHW2eSinL8LgswfUoj+g8v458/+HozJYDhVMHp1hZEOuplTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702959;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=booWpEG2r2uZfQ+55Cxf0OcjF7IgAjdIJSW6HwL9/vY=;
+	b=j34XWuHOagV8IUM3EPPpweSbf+gEW76QHE1poBsPdxysExhroIdPvVa0fFp0uoLf0FLj
+	 hox733nTmCaneeXEWp86eeoIWgKwT2p4MpQtckC86KDzibuyhznlmxcVdJMVFAEF7JDvG
+	 DZguNyKQxopfiau4vXuCg1dLN2EniaRI69QGlwOxHBLstvmfdsRX7n6Gnql6Qdli6OuGY
+	 b4GUGfwizNC6RwZuIAr7ZJ/YMCT026a2pKvBUz1poZ7NspOb4xvP8BHOmSYUZ0Uu1xsmf
+	 xWNTFPkUuXTkUiUBetKxE197OMSMM23PVJ4ZOxZliICsWojLLehOG/njyQehzuBD35A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDTj0BIp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQJJY6+9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 055EE606A31F;
-	Thu, 31 Dec 2026 07:37:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9FE7606A31F;
+	Thu, 31 Dec 2026 07:42:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDTj0BIp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A31591F000DC;
-	Thu, 31 Dec 2026 07:37:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQJJY6+9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 142E51F000DB;
+	Thu, 31 Dec 2026 07:42:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798702646;
-	bh=fVUIZIo5Uhi3elQKpwC/Lktu6JaV2QmFZw9BYRw6f2I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KDTj0BIptJtPSge2DcT500yrJfNCeLirT9OtNGwLGyYS8YnZJ2vt/THAI0ZwWg2ps
-	 8QoGo5bzVyUFC2CAqtTR/FNvUL7u5bdgisNrkTn1hklkpdz3vtt6T3jh95RcqJOwSN
-	 mDZ1PFR6BtXOjk797D2B2o+87kkiG7eS2w3AVNL+hu2ACX1Dpuc1eZJtvoxrpMZxi/
-	 5HqGL03WgxSosAIy0r5fTo7VLRI0b7eAdiPxzCXdgylo9NWLlNb+RwVEk5F94VLPir
-	 KFuCVj30anRwcAp2pHr+bfZdSNT/YA53OllmuLtkRT+jUhu/+KZInEUeWLgy1HfJMp
-	 /mfyhJwHqlUZw==
-Date: Thu, 31 Dec 2026 08:37:22 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Anatoliy Oleinikov <admin@wizle.tech>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, 
-	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Robert Marko <robert.marko@sartura.hr>, linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, 
-	Bartosz Golaszewski <brgl@kernel.org>
-Subject: Re: [PATCH v6 1/2] dt-bindings: watchdog: gpio: Describe
- reset-enable GPIOs
-Message-ID: <20261231-calm-impossible-hoatzin-aaf8d0@quoll>
-References: <20261229-gpio-wdt-enable-gpios-v6-0-7a3db5772973@wizle.tech>
- <20261229-gpio-wdt-enable-gpios-v6-1-7a3db5772973@wizle.tech>
+	s=k20260515; t=1798702958;
+	bh=booWpEG2r2uZfQ+55Cxf0OcjF7IgAjdIJSW6HwL9/vY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EQJJY6+9Il2DRlwiI5UuhpSoDaJpSnZmgA3+SjR75i/kLvUzuOhDlFqqAnOphdboP
+	 3KDv+BzPSZWBzSPiKAgXfxWo13nm/jXShF+NNu1jDZZdF29/arTAXEuJAGGX7OtKQK
+	 v3C984kRt0T7ZhvFWWo42YLVnQMp2P7jZ2sxDUdnjvT/syD/FSf24FWTECjShLhlcM
+	 yCMp9+Or+S6E543SRmSffFahoDrZOcI9OfVrZk0xOG6mSoypgbZmBbOSf2Eds7I3nS
+	 z/zXakYeg7ObJ0iuvDs1pGNuBRWzc9fNVOlioi+7I4cfv3Xjl6GQ3RRb7Bc1ZNQ1NI
+	 /wZt/IllosoqQ==
+Message-ID: <sashiko-outbox-293681@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 1/7] watchdog: add touch budget limit to detect
+ touch_nmi_watchdog() livelocks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongyu Xie" <xiehongyu1@kylinos.cn>
+Cc: linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev, virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org, "Oliver
+ Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>, "Michael S.
+ Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261231073111.22366-2-xiehongyu1@kylinos.cn>
+References: <20261231073111.22366-1-xiehongyu1@kylinos.cn>
+ <20261231073111.22366-2-xiehongyu1@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -61,41 +63,86 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261229-gpio-wdt-enable-gpios-v6-1-7a3db5772973@wizle.tech>
+Date: Thu, 31 Dec 2026 07:42:37 +0000
 
-On Tue, Dec 29, 2026 at 10:11:50PM +0000, Anatoliy Oleinikov wrote:
-> Some boards gate the reset output of a GPIO-fed watchdog with GPIOs: it
-> resets the system only while those lines are asserted. The TPV706 on
-> the TP-Link SG2218 switch needs two active-low lines.
-> 
-> Describe them as reset-enable-gpios. They have to stay deasserted until
-> the watchdog is fed, so a gpio-hog cannot drive them.
-> 
-> Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] watchdog: watchdog_hardlockup_consume_touch() resets warned
+  without progress
+--
 
-<form letter>
-This is a friendly reminder during the review process.
+commit efe4dbf1f133ccae96d5b817d641645164ab9777
+Author: Hongyu Xie <xiehongyu1@kylinos.cn>
 
-It looks like you received a tag and forgot to add it.
+watchdog: add touch budget limit to detect touch_nmi_watchdog() livelocks
 
-If you do not know the process, here is a short explanation:
-Please add Acked-by/Reviewed-by/Tested-by tags when posting new
-versions of patchset, under or above your Signed-off-by tag, unless
-patch changed significantly (e.g. new properties added to the DT
-bindings). Tag is "received", when provided in a message replied to you
-on the mailing list. Tools like b4 can help here. However, there's no
-need to repost patches *only* to add the tags. The upstream maintainer
-will do that for tags received on the version they apply.
+This commit adds a per-CPU touch budget limit (watchdog_touch_budget) to
+bound consecutive touch_nmi_watchdog() exemptions without hrtimer
+interrupt progress, along with buddy-mode locking and hotplug teardown
+gating.
 
-Please read:
-https://elixir.bootlin.com/linux/v6.12-rc3/source/Documentation/process/submitting-patches.rst#L577
+> diff --git a/kernel/watchdog.c b/kernel/watchdog.c
+> index b755642605624..130083ae0ba40 100644
+> --- a/kernel/watchdog.c
+> +++ b/kernel/watchdog.c
 
-If a tag was not added on purpose, please state in the patch changelog
-or cover letter why and what changed.
-</form letter>
+[ ... ]
 
-Best regards,
-Krzysztof
+> @@ -164,60 +223,215 @@ EXPORT_SYMBOL(arch_touch_nmi_watchdog);
 
+[ ... ]
+
+> +static bool watchdog_hardlockup_consume_touch(unsigned int cpu)
+> +{
+> +	int hrint =3D atomic_read(&per_cpu(hrtimer_interrupts, cpu));
+> +	unsigned int budget =3D READ_ONCE(sysctl_watchdog_touch_budget);
+> +	unsigned int mthresh =3D READ_ONCE(watchdog_hardlockup_miss_thresh);
+> +	unsigned int consec =3D READ_ONCE(per_cpu(watchdog_hardlockup_touch_con=
+sec, cpu));
+> +	int missed =3D READ_ONCE(per_cpu(hrtimer_interrupts_missed, cpu));
+> +	bool advanced =3D (READ_ONCE(per_cpu(hrtimer_interrupts_saved, cpu)) !=
+=3D hrint);
+> +	bool in_debugger =3D watchdog_kgdb_active();
+> +
+> +	WRITE_ONCE(per_cpu(watchdog_hardlockup_touched, cpu), false);
+> +
+> +	if (watchdog_touch_budget_allow(advanced, &consec, &missed, mthresh,
+> +					budget, in_debugger)) {
+> +		WRITE_ONCE(per_cpu(watchdog_hardlockup_touch_consec, cpu),
+> +			   consec);
+> +		WRITE_ONCE(per_cpu(watchdog_hardlockup_budget_exhausted, cpu),
+> +			   false);
+> +		WRITE_ONCE(per_cpu(watchdog_hardlockup_exhaustion_reported,
+> +				   cpu), false);
+> +		WRITE_ONCE(per_cpu(watchdog_hardlockup_exhausted_budget, cpu),
+> +			   0);
+> +		WRITE_ONCE(per_cpu(watchdog_hardlockup_warned, cpu), false);
+> +		watchdog_hardlockup_update_reset_hrint(cpu, hrint);
+> +		return true;
+> +	}
+
+[Severity: Medium]
+Should watchdog_hardlockup_warned and watchdog_hardlockup_exhaustion_report=
+ed
+only be cleared here when advanced is true?
+
+watchdog_touch_budget_allow() returns true with advanced =3D=3D false under=
+ the
+default watchdog_touch_budget=3D0, during a kgdb session, or while touch bu=
+dget
+remains.  The old watchdog_hardlockup_touched path never cleared
+watchdog_hardlockup_warned.
+
+When hardlockup_panic=3D0, the reporting path can call touch_nmi_watchdog()
+(for example wait_for_lsr() during 8250 serial console output).  Clearing
+watchdog_hardlockup_warned without hrtimer progress lets is_hardlockup()
+re-emit the warning and stack dump in a loop, regressing default budget 0.
+
+Guarding the clears of watchdog_hardlockup_warned and
+watchdog_hardlockup_exhaustion_reported with if (advanced), as done in the
+watchdog_hardlockup_buddy_grace path in watchdog_hardlockup_check(), would
+keep reporting once per stall episode.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231073111.2236=
+6-1-xiehongyu1@kylinos.cn?part=3D1
