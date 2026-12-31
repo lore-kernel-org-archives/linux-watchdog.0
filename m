@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.120.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798761203;
-	b=my/x4BZys5rG1QoIH+slx6rHOdBNWHVsgJmQq18EP9R67yiZAe259R95ZHueY7LYfrzj
-	 w7+9UO9C0jt24T00uuwoc6N0MYQs4xnC6cw97eYvMFhjry49Lm0F6+vC4FdWNbRAAx1Yx
-	 pVNJ9Dib+SCLQ+5Oaq7juBJuONxpyWc9/ydSKwDENEydHbjv7qZCaM20HCpTxclv5CSJj
-	 MAHMF9q+6q/f3V9pPVpd3UKcrN1gT3rvKWN2waiICam6PkIIu3wlHxIQVT7WRax+M4Qza
-	 CKKBrLax+/W+yBw1h5piwRTsUKGE0InbSX3q3L6/mvdaMUb7A3qsVkWT/6XHMD4bfMw==
+	t=1798761276;
+	b=CA/1ItAUc6PFqpBtwDT/XnxiMOveq/vlasUbECpYIiNz8XWR5BQoysIBb5gq9s2bIIR5
+	 E2ui/8BvDquRcm2lMffuigkctIJgh0OdzC3FowfwVDK/qBGfqC/ysjrvFQnSh0LQ9m74G
+	 i1lDFlnDBc4H05JJRrZvJu31m4MjQ08IOkvqVi0QKzqxklxcfXzMjHLhVLDnSCEo1nzJK
+	 hEe21ZOz0Ht1UF4KWNOgvYw71CIYKAmp7SUEYq66LbqdqjNh0VoaYE08/Ci0wzKbZQKfl
+	 t7xg4ycR1ydHK2UC0Vd063P9Ajwsw0ZqqKiRClxiymSJC7OIRuoFpjE7rUkUPGmkTKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798761203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798761276;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8jaGX+8N5wR9gWTaT8JC9rVi9nw32mGW7WyetWDGwtY=;
-	b=bav+fp9WJjfOjr0XymLdDMN2m/MLOu4Zn6UkMAncK78E0A9QX/xZO3uKd7v0pcwqjKiN
-	 p+vrQS0LVfK0CchAM2rGu0eoYUy4Myc2xmSVcLy3sLf4dpqmzuxoV9QUpVcV6iZkW71Rq
-	 tw0vkCsfbIT+BiaGyB8+TjYxJFFh/qPIXTIlFQBBQOXBvDQB2nuUKjaxD0AVF0AbIKMd/
-	 eJU9eYmehbYo83sm3X5Y37wCMHfdUNuP4Z67umcK/vyfdja3MUChsJN7rghV5IO/lhQTg
-	 zoF04RJ4KJc7Jc0diW7+RzYBi54rFFIXlNul7rWiXP2cLHuj5sav0Z0YzM0iFQHBpJg==
+	bh=UJqj2yOMT4wrZY6/SRsaCz9Suobq3aJUixMSOaYdfd0=;
+	b=DQTlH3aeNFoY0EdNmVa12ldyZPrlu1j1WdJ1rekvqlKrujAlpw6FYM/BtLgOQXGnAmh+
+	 L7ewfIPux1nqk6Y9/TLegM0CEOqdF1tlhc3mBQVwrpoDlr48ZjXgn+OCb0GV4tsnr3sLP
+	 kr7A1vZyNAxmrm7gatSbBKT5/vfCBRwVjCIr9xmYKeuTq6aV/MT5YWz/xIje/PQd6oWpV
+	 OO278dO4XUn2yvZy7S9vSXs9wpBkDjAvu0dCGzdmtIBZuf0qbaNENByzHBW1t0dBxbgE/
+	 1wkC/ovb9Ub72nIjic9UJM7Ck0QpUyDWD1CZdjlT3MA5Bd1Hva4yE9OpbaLuYrO0Y9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=erikinkinen.fi;
 	spf=pass smtp.mailfrom=erikinkinen.fi;
@@ -24,19 +24,18 @@ Received: from mail.erikinkinen.fi (mail.erikinkinen.fi [172.234.120.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7582B60A261C;
-	Thu, 31 Dec 2026 23:53:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7582B60A261C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CFAB606A69A;
+	Thu, 31 Dec 2026 23:54:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CFAB606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=erikinkinen.fi
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=erikinkinen.fi
 Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id C2AEB2022E;
-	Thu, 31 Dec 2026 23:53:17 +0000 (UTC)
+	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 18F4C20229;
+	Thu, 31 Dec 2026 23:54:34 +0000 (UTC)
 From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 To: Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Guenter Roeck <linux@roeck-us.net>
 Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Arseniy Velikanov <me@adomerle.pw>,
 	Conor Dooley <conor+dt@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
@@ -47,12 +46,12 @@ Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
 	linux-kernel@vger.kernel.org,
 	linux-mediatek@lists.infradead.org,
 	linux-watchdog@vger.kernel.org
-Subject: [PATCH 5/8] watchdog: mediatek: Add MT6789 support
-Date: Fri,  1 Jan 2027 01:53:05 +0200
-Message-ID: <20261231-mt6789-initial-v1-5-285a59087049@erikinkinen.fi>
+Subject: [PATCH 4/7] dt-bindings: watchdog: mediatek: Add MT6877 watchdog
+Date: Fri,  1 Jan 2027 01:54:22 +0200
+Message-ID: <20261231-mt6877-initial-v1-4-f92ca163cf21@erikinkinen.fi>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261231-mt6789-initial-v1-0-285a59087049@erikinkinen.fi>
-References: <20261231-mt6789-initial-v1-0-285a59087049@erikinkinen.fi>
+In-Reply-To: <20261231-mt6877-initial-v1-0-f92ca163cf21@erikinkinen.fi>
+References: <20261231-mt6877-initial-v1-0-f92ca163cf21@erikinkinen.fi>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -64,52 +63,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The MT6789 connectivity driver asserts the MCU reset by writing
-0x88001000 to WDT_SWSYSRST and releases it with 0x88000000.
+The MT6877 watchdog controls the connectivity and GPU resets in
+separate registers. The MT6589 fallback would select a single reset
+register with a different layout.
 
-Map the connectivity MCU reset to bit 12 and use the existing keyed
-write sequence. Expose only this line so that consumers cannot select
-undocumented bits in the same register.
+Give the MT6877 watchdog its own compatible and define the two reset
+IDs independently of the hardware bit numbers.
 
-Link: https://github.com/HelloVolla/android_kernel_volla_mt6789/blob/0b0e1435e568a4d2b5e9dceef0772bb1bc4786c5/drivers/misc/mediatek/connectivity/common/common_main/platform/mt6789_pos_gen.c#L95-L120
 Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 ---
- drivers/watchdog/mtk_wdt.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml   | 1 +
+ include/dt-bindings/reset/mediatek,mt6877-wdt.h          | 9 +++++++++
+ 2 files changed, 10 insertions(+)
+ create mode 100644 include/dt-bindings/reset/mediatek,mt6877-wdt.h
 
-diff --git a/drivers/watchdog/mtk_wdt.c b/drivers/watchdog/mtk_wdt.c
-index 45d56e8b5ef0..21cede2f362f 100644
---- a/drivers/watchdog/mtk_wdt.c
-+++ b/drivers/watchdog/mtk_wdt.c
-@@ -12,6 +12,7 @@
- #include <dt-bindings/reset/mt2712-resets.h>
- #include <dt-bindings/reset/mediatek,mt6735-wdt.h>
- #include <dt-bindings/reset/mediatek,mt6768-wdt.h>
-+#include <dt-bindings/reset/mediatek,mt6789-wdt.h>
- #include <dt-bindings/reset/mediatek,mt6795-resets.h>
- #include <dt-bindings/reset/mediatek,mt6797-wdt.h>
- #include <dt-bindings/reset/mediatek,mt8167-wdt.h>
-@@ -128,6 +129,15 @@ static const struct mtk_wdt_data mt6768_data = {
- 	.toprgu_sw_rst_num = ARRAY_SIZE(mt6768_toprgu_sw_rst_tb),
- };
- 
-+static const u8 mt6789_toprgu_sw_rst_tb[] = {
-+	[MT6789_TOPRGU_CONN_MCU_RST]	= 12,
-+};
+diff --git a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
+index 55e687b4a6fa..70511c8cbe98 100644
+--- a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
++++ b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
+@@ -27,6 +27,7 @@ properties:
+           - mediatek,mt6795-wdt
+           - mediatek,mt6797-wdt
+           - mediatek,mt6833-wdt
++          - mediatek,mt6877-wdt
+           - mediatek,mt6895-wdt
+           - mediatek,mt7986-wdt
+           - mediatek,mt7988-wdt
+diff --git a/include/dt-bindings/reset/mediatek,mt6877-wdt.h b/include/dt-bindings/reset/mediatek,mt6877-wdt.h
+new file mode 100644
+index 000000000000..f042d4dc8d4c
+--- /dev/null
++++ b/include/dt-bindings/reset/mediatek,mt6877-wdt.h
+@@ -0,0 +1,9 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
 +
-+static const struct mtk_wdt_data mt6789_data = {
-+	.toprgu_sw_rst_tb = mt6789_toprgu_sw_rst_tb,
-+	.toprgu_sw_rst_num = ARRAY_SIZE(mt6789_toprgu_sw_rst_tb),
-+};
++#ifndef _DT_BINDINGS_RESET_MEDIATEK_MT6877_WDT_H_
++#define _DT_BINDINGS_RESET_MEDIATEK_MT6877_WDT_H_
 +
- static const struct mtk_wdt_data mt6795_data = {
- 	.toprgu_sw_rst_num = MT6795_TOPRGU_SW_RST_NUM,
- };
-@@ -654,6 +664,7 @@ static const struct of_device_id mtk_wdt_dt_ids[] = {
- 	{ .compatible = "mediatek,mt6589-wdt", .data = &mt6589_data },
- 	{ .compatible = "mediatek,mt6735-wdt", .data = &mt6735_data },
- 	{ .compatible = "mediatek,mt6768-wdt", .data = &mt6768_data },
-+	{ .compatible = "mediatek,mt6789-wdt", .data = &mt6789_data },
- 	{ .compatible = "mediatek,mt6795-wdt", .data = &mt6795_data },
- 	{ .compatible = "mediatek,mt6797-wdt", .data = &mt6797_data },
- 	{ .compatible = "mediatek,mt6833-wdt" },
++#define MT6877_TOPRGU_CONN_RST			0
++#define MT6877_TOPRGU_MFG_RST			1
++
++#endif /* _DT_BINDINGS_RESET_MEDIATEK_MT6877_WDT_H_ */
