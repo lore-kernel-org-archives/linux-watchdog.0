@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.120.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798761278;
-	b=CJ56gKwI4mcoHs2qB/FtL+TUSm70QC19Wtt5c0iUiVDCu4QUksDhXYzBfuhK+xc8XdhI
-	 +kNz4oBkEdHZCrG3d0ACuS6hgKOWyOHqZ9D4yZtuMfdVzCD6cBHz2F+AV/cSBh/oAiobz
-	 97z+91ZwuuT5ietaJnT1zX8estFQFVJgJkDHgwPYfSJ1sXxbGYwyOD9lB6zb5beMsCwbd
-	 STThrfXZ30mqbZnBsqD6QgWTAlAfkpyZ3Iqi3dXgqFRi2fw2qG6PnCUKOYQw17lTq7k7h
-	 NUXPPcSuaKCAtHLQR3z4eBsl0h3GvpcNwuQepjwlVPTmYmXf6RTL1jieouoQaExydhg==
+	t=1798761281;
+	b=NgDAQPS29kDRz97emup5rbh2EgBdbnBVc8tNao4NJOohzj2u5RKvjo6wrrYDnWfwhQby
+	 S3UxGoYfSXKl1pkCvOw7QllwxGezUVVVVb/WSh96otQHvzNLHKO5ZSl8XRlbiWJr1HyBd
+	 H8Ebns7KzZw4f+s+vLQNiTS+N+uJSocHKVJ2khM2ECizpO6JuWEyjCy/oVH9gqCNZkBGy
+	 DQgt9i3q6G1UdzzGNJKHNWa4HcP4nn81u2TGCsba9pG+sq5xJKUr+Ylv04lO1/VTAflJX
+	 AmmE0hondFIVME9SPhjBXrsjiQpeJ+F7GrY9ksGijRhFcj7/5L5LGc34zoqj+KwSfRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798761278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798761281;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6+uHIAwdnRGl5Vu5sZLsfS30HYlRSHBhD78H5/E5bSE=;
-	b=FFPQR0mIxYrFLXWU3/yqTohu9KT2sFIc/rdcu8prrjI0QZ+3/RTtmkrf0Trrh7WZO7LP
-	 SieHEeIkgmwuJWNksgvex2EeIg+pp2/bK349y0Y5TptMNg7495tzgmZ4SUUagANUx9IhV
-	 ZsFrJqL5CctrqnLHDWriAPJzmBnYmaWZ2fnP+pWkYT3vFGva5Y4+qemGg0cmhf3sGj+M9
-	 PTTWJQabkilekKQs2IW6hrfWGLBJeKZ0f5LbTr6tB0DtSErmPc3fcP3xqpP6UvpYUyMQb
-	 OBfDDl0eBEeWuKlTk9TvrvZhxV3DiiWhqk5R+mkCmIzFM3g+0n4e+Ta73vrZ7FaGG1w==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Ayo6/LnH4Mi2FTOhN+YViNMECJ1MO/SrHF6TCgAI2/Y=;
+	b=08aNt9+MTppKT2Q5trTzSi1IwLR1hkTKGX04XOIN/m4lHbsCCCXJC0P1l0W9p6JW/i5Q
+	 duwqOmt+dMjIN79fnhTRSgtcTHb7qJ5/O/ZbJo32IjzMjeS7TMcMihOuyPigZxd1QLimv
+	 vJhoKiCxVuM0NXjMQWsPfUO0SpkPw7gXfc8/tZ7bl3rLRcoZ06YgE0dkrcasvxQWOYhQK
+	 ywGjCmhpPrg0gSjn2fiT0Q6EueN6JL5aFJnBpI22/YmGRPfj2puhlB/2YTduL5PiuQImz
+	 8JUp1zIiIy+UhieHtFN7ISR0Qbt5SES8LdJ7FMKVkcRFxGNr0Hw0OvTfZeSLiB9laXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=erikinkinen.fi;
 	spf=pass smtp.mailfrom=erikinkinen.fi;
@@ -24,34 +24,36 @@ Received: from mail.erikinkinen.fi (mail.erikinkinen.fi [172.234.120.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6232060A261A;
-	Thu, 31 Dec 2026 23:54:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6232060A261A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57099606A6A7;
+	Thu, 31 Dec 2026 23:54:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57099606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=erikinkinen.fi
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=erikinkinen.fi
 Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 3DD842022B;
-	Thu, 31 Dec 2026 23:54:34 +0000 (UTC)
+	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 78EF820224;
+	Thu, 31 Dec 2026 23:54:33 +0000 (UTC)
 From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Conor Dooley <conor+dt@kernel.org>,
+To: Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jiri Slaby <jirislaby@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
 	Philipp Zabel <p.zabel@pengutronix.de>,
 	Rob Herring <robh@kernel.org>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-mediatek@lists.infradead.org,
+	linux-serial@vger.kernel.org,
 	linux-watchdog@vger.kernel.org
-Subject: [PATCH 5/7] watchdog: mediatek: Add MT6877 support
-Date: Fri,  1 Jan 2027 01:54:23 +0200
-Message-ID: <20261231-mt6877-initial-v1-5-f92ca163cf21@erikinkinen.fi>
+Subject: [PATCH 0/7] arm64: mediatek: Initial MT6877 and Volla Phone Quintus support
+Date: Fri,  1 Jan 2027 01:54:18 +0200
+Message-ID: <20261231-mt6877-initial-v1-0-f92ca163cf21@erikinkinen.fi>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261231-mt6877-initial-v1-0-f92ca163cf21@erikinkinen.fi>
-References: <20261231-mt6877-initial-v1-0-f92ca163cf21@erikinkinen.fi>
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -63,166 +65,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On MT6877 the connectivity reset is at offset 0x200, bit 12, and
-the GPU reset is at offset 0x208, bit 2. A table of bit numbers
-relative to WDT_SWSYSRST cannot describe both registers.
+Dear Maintainers,
 
-Allow a reset ID to select a register, bit and settling time. Keep
-a pointer to the SoC data instead of copying each reset field into
-the device. Preserve the existing single-register paths.
+Please consider this series for initial support for the MediaTek MT6877
+and the Volla Phone Quintus (Algiz). It describes the Cortex-A55 and
+Cortex-A78 cores, PSCI, GICv3, architected timer, watchdog and two
+UARTs.
 
-Replace the high byte with the write key on each banked update.
-Flush the GPU write before waiting 10 us after each edge, as required
-by the vendor GPU reset sequence.
+The board reserves 2 MiB for Arm Trusted Firmware. The Quintus enables
+UART0 as serial0 and leaves UART1 disabled.
 
-Link: https://github.com/HelloVolla/android_kernel_modules_volla_mt6877/blob/27187a69f78f08421d3d1c65e5f1ec24b6ec4fd5/connectivity/conninfra/conn_drv/connv2/platform/mt6877/include/mt6877_consys_reg_offset.h#L56-L57
-Link: https://github.com/HelloVolla/android_kernel_modules_volla_mt6877/blob/27187a69f78f08421d3d1c65e5f1ec24b6ec4fd5/connectivity/conninfra/conn_drv/connv2/platform/mt6877/mt6877_pos.c#L1478-L1484
-Link: https://github.com/xiaomi-mediatek-devs/android_kernel_xiaomi_mt6877/blob/e01b96d7bb9312eb87f88d0fba118c26a0fc3484/drivers/gpu/mediatek/gpufreq/v1/mt6877/mtk_gpufreq_plat.c#L3880-L3894
-Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
----
- drivers/watchdog/mtk_wdt.c | 73 +++++++++++++++++++++++++++-----------
- 1 file changed, 52 insertions(+), 21 deletions(-)
+Booting the board requires the RAM banks and fixed reservations from
+the stock bootloader (LK). The U-Boot revision in [1] preserves no-map
+on these regions. Older builds that pass all reservations through the
+FDT reservation table lose that property.
 
-diff --git a/drivers/watchdog/mtk_wdt.c b/drivers/watchdog/mtk_wdt.c
-index 45d56e8b5ef0..191e6a4df9a8 100644
---- a/drivers/watchdog/mtk_wdt.c
-+++ b/drivers/watchdog/mtk_wdt.c
-@@ -14,6 +14,7 @@
- #include <dt-bindings/reset/mediatek,mt6768-wdt.h>
- #include <dt-bindings/reset/mediatek,mt6795-resets.h>
- #include <dt-bindings/reset/mediatek,mt6797-wdt.h>
-+#include <dt-bindings/reset/mediatek,mt6877-wdt.h>
- #include <dt-bindings/reset/mediatek,mt8167-wdt.h>
- #include <dt-bindings/reset/mt7986-resets.h>
- #include <dt-bindings/reset/mt8183-resets.h>
-@@ -63,6 +64,7 @@
- #define WDT_SWRST_KEY		0x1209
- 
- #define WDT_SWSYSRST		0x18U
-+#define WDT_SWSYS_RST_KEY_MASK	GENMASK(31, 24)
- #define WDT_SWSYS_RST_KEY	0x88000000
- 
- #define WDT_SWSYSRST_EN		0xfc
-@@ -85,13 +87,18 @@ struct mtk_wdt_dev {
- 	struct reset_controller_dev rcdev;
- 	bool disable_wdt_extrst;
- 	bool reset_by_toprgu;
--	bool has_swsysrst_en;
--	const u8 *toprgu_sw_rst_tb;
--	int toprgu_sw_rst_num;
-+	const struct mtk_wdt_data *soc;
-+};
-+
-+struct mtk_wdt_reset {
-+	u16 reg;
-+	u8 bit;
-+	u8 delay_us;
- };
- 
- struct mtk_wdt_data {
- 	const u8 *toprgu_sw_rst_tb;
-+	const struct mtk_wdt_reset *reset_map;
- 	const int toprgu_sw_rst_num;
- 	const bool has_swsysrst_en;
- };
-@@ -157,6 +164,16 @@ static const struct mtk_wdt_data mt6797_data = {
- 	.toprgu_sw_rst_num = ARRAY_SIZE(mt6797_toprgu_sw_rst_tb),
- };
- 
-+static const struct mtk_wdt_reset mt6877_resets[] = {
-+	[MT6877_TOPRGU_CONN_RST] = { .reg = 0x200, .bit = 12 },
-+	[MT6877_TOPRGU_MFG_RST] = { .reg = 0x208, .bit = 2, .delay_us = 10 },
-+};
-+
-+static const struct mtk_wdt_data mt6877_data = {
-+	.reset_map = mt6877_resets,
-+	.toprgu_sw_rst_num = ARRAY_SIZE(mt6877_resets),
-+};
-+
- static const struct mtk_wdt_data mt7629_data = {
- 	.toprgu_sw_rst_num = MT7629_TOPRGU_SW_RST_NUM,
- };
-@@ -242,34 +259,49 @@ static void toprgu_reset_sw_en_unlocked(struct mtk_wdt_dev *data,
- static int toprgu_reset_update(struct reset_controller_dev *rcdev,
- 			       unsigned long id, bool assert)
- {
--	unsigned int tmp;
-+	struct mtk_wdt_dev *data = container_of(rcdev, struct mtk_wdt_dev, rcdev);
-+	const struct mtk_wdt_data *soc = data->soc;
-+	unsigned int reg = WDT_SWSYSRST;
-+	unsigned int delay_us = 0;
- 	unsigned long flags;
--	struct mtk_wdt_dev *data =
--		 container_of(rcdev, struct mtk_wdt_dev, rcdev);
--
--	if (data->toprgu_sw_rst_tb) {
--		if (id >= data->toprgu_sw_rst_num) {
--			dev_err(rcdev->dev, "Invalid reset ID: %lu (>=%u)\n",
--				id, data->toprgu_sw_rst_num);
--			return -EINVAL;
--		}
--		id = data->toprgu_sw_rst_tb[id];
-+	u32 tmp;
-+
-+	if ((soc->reset_map || soc->toprgu_sw_rst_tb) &&
-+	    id >= soc->toprgu_sw_rst_num)
-+		return -EINVAL;
-+
-+	if (soc->reset_map) {
-+		const struct mtk_wdt_reset *rst = &soc->reset_map[id];
-+
-+		reg = rst->reg;
-+		delay_us = rst->delay_us;
-+		id = rst->bit;
-+	} else if (soc->toprgu_sw_rst_tb) {
-+		id = soc->toprgu_sw_rst_tb[id];
- 	}
- 
- 	spin_lock_irqsave(&data->lock, flags);
- 
--	if (assert && data->has_swsysrst_en)
-+	if (assert && soc->has_swsysrst_en)
- 		toprgu_reset_sw_en_unlocked(data, id, true);
- 
--	tmp = readl(data->wdt_base + WDT_SWSYSRST);
-+	tmp = readl(data->wdt_base + reg);
-+	if (soc->reset_map)
-+		tmp &= ~WDT_SWSYS_RST_KEY_MASK;
- 	if (assert)
- 		tmp |= BIT(id);
- 	else
- 		tmp &= ~BIT(id);
- 	tmp |= WDT_SWSYS_RST_KEY;
--	writel(tmp, data->wdt_base + WDT_SWSYSRST);
-+	writel(tmp, data->wdt_base + reg);
-+
-+	if (delay_us) {
-+		/* Flush the write before timing the reset edge. */
-+		readl(data->wdt_base + reg);
-+		udelay(delay_us);
-+	}
- 
--	if (!assert && data->has_swsysrst_en)
-+	if (!assert && soc->has_swsysrst_en)
- 		toprgu_reset_sw_en_unlocked(data, id, false);
- 
- 	spin_unlock_irqrestore(&data->lock, flags);
-@@ -599,9 +631,7 @@ static int mtk_wdt_probe(struct platform_device *pdev)
- 
- 	wdt_data = of_device_get_match_data(dev);
- 	if (wdt_data) {
--		mtk_wdt->toprgu_sw_rst_num = wdt_data->toprgu_sw_rst_num;
--		mtk_wdt->toprgu_sw_rst_tb = wdt_data->toprgu_sw_rst_tb;
--		mtk_wdt->has_swsysrst_en = wdt_data->has_swsysrst_en;
-+		mtk_wdt->soc = wdt_data;
- 
- 		err = toprgu_register_reset_controller(pdev,
- 						       wdt_data->toprgu_sw_rst_num);
-@@ -657,6 +687,7 @@ static const struct of_device_id mtk_wdt_dt_ids[] = {
- 	{ .compatible = "mediatek,mt6795-wdt", .data = &mt6795_data },
- 	{ .compatible = "mediatek,mt6797-wdt", .data = &mt6797_data },
- 	{ .compatible = "mediatek,mt6833-wdt" },
-+	{ .compatible = "mediatek,mt6877-wdt", .data = &mt6877_data },
- 	{ .compatible = "mediatek,mt6895-wdt" },
- 	{ .compatible = "mediatek,mt7629-wdt", .data = &mt7629_data },
- 	{ .compatible = "mediatek,mt7986-wdt", .data = &mt7986_data },
+I checked the identification and cache registers on all eight CPUs.
+CPUs 6 and 7 report part 0xd41 (Cortex-A78). The vendor tree lists
+Cortex-A76 for those two CPUs. The A55s have 128 KiB of L2 each and
+the A78s have 256 KiB each. All eight cores share a 2 MiB L3
+in one DynamIQ cluster.
+
+The series describes the CPU and DSU performance monitors. CPU and
+cluster power-down remain disabled pending firmware verification.
+
+The watchdog patches can be picked up separately. The connectivity
+and GPU resets use different registers on MT6877. The driver maps
+both lines and observes the GPU reset timing. The SoC description
+also includes the watchdog pretimeout interrupt.
+
+The board binding depends on the Volla vendor prefix introduced in
+patch 1 of the MT6763 series [2]. This series adds the DARIA prefix
+because the Volla Phone Quintus and the DARIA bond share the same ODM
+design.
+
+I tested the device tree on the Volla Phone Quintus using an earlier
+build of my staging tree [3]. That tree also supports display, storage
+and input.
+
+The board DTB built with W=1 on next-20261229 with the prefix above and
+passed schema validation.
+
+Kind regards,
+Erik Inkinen
+
+[1] https://github.com/erikinkinen/u-boot/tree/55bbac9da30c3e050a78dee2fb62dbb81d0049e2
+[2] https://lore.kernel.org/r/20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi/
+[3] https://github.com/erikinkinen/linux/tree/b4b37d625975ff8d8d04888a45dfd29c3c993685
+
+Erik Inkinen (7):
+  dt-bindings: vendor-prefixes: Add DARIA
+  dt-bindings: arm: mediatek: Add Volla Phone Quintus
+  dt-bindings: serial: mediatek: Add MT6877 UART
+  dt-bindings: watchdog: mediatek: Add MT6877 watchdog
+  watchdog: mediatek: Add MT6877 support
+  arm64: dts: mediatek: Add initial MT6877 support
+  arm64: dts: mediatek: Add Volla Phone Quintus
+
+ .../devicetree/bindings/arm/mediatek.yaml     |   4 +
+ .../bindings/serial/mediatek,uart.yaml        |   1 +
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ .../bindings/watchdog/mediatek,mtk-wdt.yaml   |   1 +
+ arch/arm64/boot/dts/mediatek/Makefile         |   1 +
+ .../boot/dts/mediatek/mt6877-volla-algiz.dts  |  37 ++
+ arch/arm64/boot/dts/mediatek/mt6877.dtsi      | 423 ++++++++++++++++++
+ drivers/watchdog/mtk_wdt.c                    |  73 ++-
+ .../dt-bindings/reset/mediatek,mt6877-wdt.h   |   9 +
+ 9 files changed, 530 insertions(+), 21 deletions(-)
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt6877-volla-algiz.dts
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt6877.dtsi
+ create mode 100644 include/dt-bindings/reset/mediatek,mt6877-wdt.h
+
+
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+prerequisite-patch-id: e20e502c77977f3c60685053fa604d10b64ddde0
