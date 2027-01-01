@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798841168;
-	b=3LZCRuidWuyvADABb0kTvw2Utasef0L4EhKijEFZwlFaPSocdhhRBH6M7Jr/PODfAojQ
-	 5C0MQEs5GmskSlPQMP+fxbWgHvFBFYGyMMLeiOA7bb0OLcqVKgACrVcf1lpAW9OgCq93B
-	 hiKTVluCvAsfjfZuDXC5Pbfh2/LnL/od3CLVUae23MoWAbl/7fnNoFlHH1969MEmK4QpB
-	 PZdBQWvKjmG+DRT+WsgCJ4FMwARbuoUunZXNVC6kPtBZ2U1LQB7Yg61UYMnXzMKbDJ8Ee
-	 BrGDMaAo5v/WD2xmU6zDzX/SiSu8uLZmwN9GPF4H5aK3IsjexTtUPRSBky5kK/sFMPQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798841168;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4kQSDrJ9Lx6VzMErwbPjh02ZYvyDoe7xI/E73IRbi6U=;
-	b=Co+nG3os1G5e06kdGaXp4JfuQhMYLA/opN1QdFxdm4YVANFMeYm94zKYZ4DMTjfUCzw3
-	 sdKEDa2WjIuj52k+FpB/QoTBZluJHwQHKVKkmzHGXRFVJNO05gEV4UPkxPoO857ztXnDx
-	 4sOtRNUENep4opqayxDQrN038ZQIzcUobDegLssE4CDJeYIbJc9grDC68semtRRQYFI/o
-	 X+fzr8KYOrrSyx3khghY7ip2ejJk764AY7U6lLoPrTWUoeyqKMiha4dnx/9rtVp9qqWxA
-	 sfDduYZ/j1CDIHapewWupx7uqyTL8K3tG+3ZVK160teRgJy5CtDXfQbTMfWourKsAdA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jnlzZCKN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798841957;
+	b=nI4GAenRkOwu4kYKneB24nhMOHJ6dzZQrpffSXBlUsletNcFqmaGKgPHHAJXzW2TuY9C
+	 HS5dbiKqWGKPOrzzReDBPcy1kZTGhjHrTCIEl6CK1OcI4aEdZLoR/iRbjVRk+XFKOEYvY
+	 fxWL78ouhsi6RnyHlSUiZ8abmljyVz1DqNEK4/uKhHZLqZx+fHj6Hx94Hu2Ge82gpqBGP
+	 PRYbJHJA5iobsHLcGI6JGUBnTBHkyTSZFsdreCubReoqKh6+XNDcnVGSDF/SWd6PYediw
+	 UvX2PyXfYrXop+5aSRw9ezmBG1VVO1zdvTiFI61u7hqOBwXT8v3HhmnbQjai3uwhn+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798841957;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=exttqWSUXBg5OQ19KYg6YAqPFCHvo+jtfRAncRp2+Ms=;
+	b=HPlKr4drwcFqfX3DcwvsDJCaBBWfCPFAHhhwBRyxD69+NXSUwiCKMYdhHBsUL/IoMB57
+	 toJc3mAfnKhEC22zWc14pOxyNu/JP89tOmpiPxf1aTKS+piSgvQMknK312Jvupr43hDeX
+	 q4oMe2J85fKPjqAicUlqeA5JRy9Eo2VP7nfn/OI+O5CMowAVcmmI3rmN7uxsxl5XzgIIn
+	 CpN5ALDf6DdrmkWgMXExpmFuuotEWrFGc+iGcBLZZnIcLmAjKfRwkxlT3pYk4pfKNxblo
+	 6I0c83eWCj2L+1L4jT2uSzByhF2Bj/zAzua7Zx/Ed0Wxqw8TYgv6EFim3LJdDclenkQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T90HK3G5;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B38CD606A68B;
-	Fri,  1 Jan 2027 22:06:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FF7B606A6BA;
+	Fri,  1 Jan 2027 22:19:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jnlzZCKN
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798841168;
-	b=rdP+roNHoKW/utEwh/6GUHXqJzS+V7BGXy56GwEDTMLTlYPM1RdQ0KQXTsarb0h/SOSt
-	 eDwHo46W6J60MADi438+wSwF4Uwrd8F9hOt5tNOtyJtNEW7/xSMMnzMKa/SaL+LXF+Lpg
-	 3N7NckqkyXJ2qex8sLEEKVKm/6C5fobjzxbisQ5TxIHTkDYmggNUyNa0OhbPaKUrDMGpk
-	 p9bHhh7/BefHW+uJIuiThjSPwNJkROFsUctG8rW+Ldihtgsb8DxTEzKEkY2a27xJp9V3B
-	 K1egTGf5D6PAeKc7gN0XzMMy0YcT+7QKTs6TWEbErdhQ+K6t6hKCN2m84J49WmCvSlg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798841168;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4kQSDrJ9Lx6VzMErwbPjh02ZYvyDoe7xI/E73IRbi6U=;
-	b=lwNVERB0760mc+6xal+zFEDDXzl110tpe6+Iwihwvp21jvnfu5umfeXzbNIOu9DV5co5
-	 g0yX/Rj3Z4eo7hNLaB5t3+kVWV9G4EVBTu7cUaITBiT5AHFNAKoTHnbZ3KGtvJ/wT2qkf
-	 blNldUsUhGUdf8u17si/6BvGwu2evSMDrg9mDi4UFP+Zaj2rhQ6TuiM4scTzPsnT+rnl0
-	 LWRBd3zUKBRWu9URSqNZjYw1oJd2JdeYvZX6ePVEbrl8LJ3NMZ61sH+AZ/YRqhwr5jWgl
-	 DMq+Ltyg1/8NlOLvsz7RlxQgW4kECg/JXuMSYfIt9fgyA071qiv1zwojevLC0xowUOQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C48F61F000D0;
-	Fri,  1 Jan 2027 22:06:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T90HK3G5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5B681F000D3;
+	Fri,  1 Jan 2027 22:19:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798841168;
-	bh=4kQSDrJ9Lx6VzMErwbPjh02ZYvyDoe7xI/E73IRbi6U=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jnlzZCKNuyvLCYTO00C7CarlXNmAU9pvG+iac0FupfHrAvgs82ggZ0TZXB6injwvE
-	 jrcoRt2DNjrHD8PtweakKPk5/lRYuf3aba/GRNe+PLTD2hxKt1vwoS0Or6/Tg37hHw
-	 uf3d1MxLha/kl4h9ZaHct0AS0J4rRjXLFhv88U8FERKYEWONwzPbKz1L6FDc3T9Uhb
-	 JCIk34rlYTxWnJc6umWc5yAmwJjoGsP5ZSXHsWF+Bhm+TzySWOnYlg6iINEVTiW9zy
-	 MFRYh/dutz+pBjk6FH1SJuEa65pxNR+MZdgSQOAK9ntpHBo+MgAAokg710FBMaHibO
-	 lqP3bt28RciJA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 50A1559345;
-	Fri,  1 Jan 2027 22:06:07 +0000 (UTC)
-From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
-Date: Fri, 01 Jan 2027 22:04:57 +0000
-Subject: [PATCH v7 2/2] watchdog: gpio: Support reset-enable GPIOs
+	s=k20260515; t=1798841956;
+	bh=exttqWSUXBg5OQ19KYg6YAqPFCHvo+jtfRAncRp2+Ms=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=T90HK3G5ENwUqUP+LGdBJ/S5JQ1OlycQuZ5sBpJIH3/UpCm27iD+w6Im9oX+PcFJP
+	 FaV/AmxpB1DGMgShYbyN80Pla0h0a75UruQSuyBKOeG0V/AJnPbaMs+pCoLrt0ytcc
+	 Gb/LaE8GVFyQawcOyPLl6gmgIAcI7tICYzdmP64lrFuq8I7kyt+bXP7seCw0A9iv2C
+	 b4rGCqC4m3OAE3WfzNuPsp0jY0fgZvnamTRQ3TvaUYSnEpJ0ShiyA4pLlcNbMVELtZ
+	 9byWOd0Qn7C++NRPR1h+JHjeMx7wzvHQVTjsE09rl6BB8m7mgtUJdjvk3cHKZGFVpY
+	 C/tKP0LoPkSMA==
+Message-ID: <sashiko-outbox-295059@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 2/2] watchdog: gpio: Support reset-enable GPIOs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anatoliy Oleinikov" <admin@wizle.tech>
+Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20270101-gpio-wdt-enable-gpios-v7-2-9c1e3c7b6673@wizle.tech>
+References: <20270101-gpio-wdt-enable-gpios-v7-0-9c1e3c7b6673@wizle.tech>
+ <20270101-gpio-wdt-enable-gpios-v7-2-9c1e3c7b6673@wizle.tech>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -82,356 +60,191 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-gpio-wdt-enable-gpios-v7-2-9c1e3c7b6673@wizle.tech>
-References: <20270101-gpio-wdt-enable-gpios-v7-0-9c1e3c7b6673@wizle.tech>
-In-Reply-To: <20270101-gpio-wdt-enable-gpios-v7-0-9c1e3c7b6673@wizle.tech>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>, 
- Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Robert Marko <robert.marko@sartura.hr>
-Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Anatoliy Oleinikov <admin@wizle.tech>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798841164; l=9696;
- i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
- bh=+f/lKgqRpP84RAkJMfJgyLlrNxPljSiHr7d0TbwJJIs=;
- b=EWUdZg8xfs/1Gy4QR29B48r2o9BO6DJq0NswHuX1vSCL550qYXk09m17ULOm0IQZ3O52Gdbjs
- xvEAnyow3BGD16LzmMJCwi6UQ5a0VrLowNoHOykWjtaeca3qr6y3Eg9
-X-Developer-Key: i=admin@wizle.tech; a=ed25519;
- pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
-X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
- auth_id=1720
-X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
-Reply-To: admin@wizle.tech
-Content-Transfer-Encoding: 7bit
+Date: Fri, 01 Jan 2027 22:19:16 +0000
 
-From: Anatoliy Oleinikov <admin@wizle.tech>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] watchdog: gpio: gpio_wdt_stop() race leaves WDOG_HW_RUNNING
+  set
+- [Medium] watchdog: gpio: probe configures feed GPIO before
+  reset-enable-gpios
+- [Medium] watchdog: gpio: unbind leaves reset-enable-gpios asserted and
+  armed
+- [Low] watchdog: gpio: probe error path skips reset-enable retry on
+  stop error
+--
 
-Assert the optional reset-enable-gpios once the watchdog is fed, and
-deassert them before it stops. start() asserts them after its first
-feed. A watchdog that runs from probe on, started there or taken over
-from the bootloader, keeps the state of these lines until the first ping
-of the core, as its registration may be deferred and nothing feeds it
-before. With watchdog.handle_boot_enabled=0, it is thus enabled once
-user space opens it.
+commit 05dca3b6025413bbd1610be4b12ba7757ba7794a
+Author: Anatoliy Oleinikov <admin@wizle.tech>
 
-The reboot notifier stops the watchdog without the lock of the core,
-while a ping or another stop may be pending. A driver lock serialises
-the operations. A ping after the stop neither feeds nor enables the
-watchdog, and a second stop does nothing: it must not touch the lines or
-set WDOG_HW_RUNNING once the core has released the device.
+watchdog: gpio: Support reset-enable GPIOs
 
-Check the errors of the GPIO calls, so that the lines are asserted only
-for a watchdog that is really fed. If start() cannot assert all of them,
-it deasserts the others and disables the watchdog again. Do not set
-WDOG_HW_RUNNING in start(), so that a failed start() does not leave it
-set.
+This commit adds support for optional reset-enable-gpios that gate the
+watchdog reset output, asserting them once the watchdog is fed and
+deasserting them before stopping.  It also adds a mutex to serialize
+driver operations against the reboot notifier and checks GPIO call
+errors.
 
-If the lines cannot be deasserted, the watchdog has to be fed on.
-watchdog_stop() clears WDOG_HW_RUNNING before it calls stop(), and
-clears WDOG_ACTIVE and updates its worker only if stop() returns 0. If
-stop() returned the error, the core would feed the watchdog only until
-its timeout expires, and the system would reset. So log the error, set
-WDOG_HW_RUNNING and return 0: the worker of the core then keeps feeding
-the watchdog, as it does with always-running, and the next ping asserts
-all of the lines again. Do not feed it from stop(), as that would ignore
-the minimum interval between two feeds, which only the core tracks.
+> diff --git a/drivers/watchdog/gpio_wdt.c b/drivers/watchdog/gpio_wdt.c
+> index 4f4f9e9a70312..975e36be5b9fc 100644
+> --- a/drivers/watchdog/gpio_wdt.c
+> +++ b/drivers/watchdog/gpio_wdt.c
 
-If the registration fails, nothing feeds the watchdog any more, but the
-core or user space may have done so before the failure. Deassert the
-lines if a ping or start() has asserted them, and disable the watchdog
-if it runs, unless it was taken over from the bootloader. The core has
-removed the device and its worker by then, so this needs no lock.
+[ ... ]
 
-On the TP-Link SG2218 switch (RTL8382M), the GPIO controller registers
-seconds before gpio_wdt probes, after the switch and its PHYs. A
-gpio-hog would arm the TPV706 there long before its first ping.
+>  static int gpio_wdt_stop(struct watchdog_device *wdd)
+>  {
+>  	struct gpio_wdt_priv *priv =3D watchdog_get_drvdata(wdd);
+> +	int ret;
+> =20
+> -	if (!priv->always_running) {
+> -		gpio_wdt_disable(priv);
+> -	} else {
+> +	guard(mutex)(&priv->lock);
+> +
+> +	/* The core and the reboot notifier may both stop the watchdog */
+> +	if (!priv->running)
+> +		return 0;
+> +
+> +	if (priv->always_running) {
+> +		set_bit(WDOG_HW_RUNNING, &wdd->status);
+> +		return 0;
+> +	}
+> +
+> +	/*
+> +	 * The core has cleared WDOG_HW_RUNNING, and after an error it would fe=
+ed
+> +	 * the watchdog only until the timeout. Set the bit again and return 0,=
+ so
+> +	 * that the worker of the core keeps feeding it.
+> +	 */
+> +	ret =3D gpio_wdt_set_reset_enable(priv, false);
+> +	if (ret) {
+> +		dev_err(wdd->parent, "cannot deassert the reset-enable GPIOs: %d\n", r=
+et);
+>  		set_bit(WDOG_HW_RUNNING, &wdd->status);
+> +		return 0;
+>  	}
+> =20
+> +	priv->running =3D false;
+> +	gpio_wdt_disable(priv);
+> +
+>  	return 0;
+>  }
 
-Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
----
- drivers/watchdog/gpio_wdt.c | 180 ++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 164 insertions(+), 16 deletions(-)
+[Severity: Medium]
+Can a race between watchdog_reboot_notifier() and watchdog_stop() leave
+WDOG_HW_RUNNING set after the hardware watchdog is disabled?
 
-diff --git a/drivers/watchdog/gpio_wdt.c b/drivers/watchdog/gpio_wdt.c
-index 4f4f9e9a70312..975e36be5b9fc 100644
---- a/drivers/watchdog/gpio_wdt.c
-+++ b/drivers/watchdog/gpio_wdt.c
-@@ -9,6 +9,7 @@
- #include <linux/err.h>
- #include <linux/gpio/consumer.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/platform_device.h>
- #include <linux/property.h>
- #include <linux/stringify.h>
-@@ -31,12 +32,54 @@ enum {
- struct gpio_wdt_priv {
- 	struct gpio_desc	*gpiod;
- 	struct gpio_desc	*reset_from_wdt;
-+	struct gpio_descs	*reset_enable;
-+	struct mutex		lock;	/* the reboot notifier stops without the core's lock */
-+	bool			running;
-+	bool			reset_enabled;
- 	bool			state;
- 	bool			always_running;
- 	unsigned int		hw_algo;
- 	struct watchdog_device	wdd;
- };
- 
-+static int gpio_wdt_set_reset_enable(struct gpio_wdt_priv *priv, bool value)
-+{
-+	struct gpio_descs *lines = priv->reset_enable;
-+	unsigned int i;
-+	int err, ret = 0;
-+
-+	if (!lines)
-+		return 0;
-+
-+	if (value) {
-+		for (i = 0; i < lines->ndescs; i++) {
-+			ret = gpiod_direction_output(lines->desc[i], 1);
-+			if (ret)
-+				goto err_deassert;
-+		}
-+		priv->reset_enabled = true;
-+		return 0;
-+	}
-+
-+	/* Even if a line fails, the next ping has to assert all of them again */
-+	priv->reset_enabled = false;
-+
-+	/* Drive all lines even if one fails, and report the first error */
-+	for (i = 0; i < lines->ndescs; i++) {
-+		err = gpiod_direction_output(lines->desc[i], 0);
-+		if (err && !ret)
-+			ret = err;
-+	}
-+
-+	return ret;
-+
-+err_deassert:
-+	while (i--)
-+		gpiod_direction_output(lines->desc[i], 0);
-+
-+	return ret;
-+}
-+
- static void gpio_wdt_disable(struct gpio_wdt_priv *priv)
- {
- 	/* Eternal ping */
-@@ -47,62 +90,142 @@ static void gpio_wdt_disable(struct gpio_wdt_priv *priv)
- 		gpiod_direction_input(priv->gpiod);
- }
- 
--static int gpio_wdt_ping(struct watchdog_device *wdd)
-+static int gpio_wdt_feed(struct gpio_wdt_priv *priv)
- {
--	struct gpio_wdt_priv *priv = watchdog_get_drvdata(wdd);
-+	int ret;
- 
- 	switch (priv->hw_algo) {
- 	case HW_ALGO_TOGGLE:
- 		/* Toggle output pin */
-+		ret = gpiod_set_value_cansleep(priv->gpiod, !priv->state);
-+		if (ret)
-+			return ret;
- 		priv->state = !priv->state;
--		gpiod_set_value_cansleep(priv->gpiod, priv->state);
- 		break;
- 	case HW_ALGO_LEVEL:
- 		/* Pulse */
--		gpiod_set_value_cansleep(priv->gpiod, 1);
-+		ret = gpiod_set_value_cansleep(priv->gpiod, 1);
-+		if (ret)
-+			return ret;
- 		udelay(1);
--		gpiod_set_value_cansleep(priv->gpiod, 0);
--		break;
-+		return gpiod_set_value_cansleep(priv->gpiod, 0);
- 	}
- 	return 0;
- }
- 
--static int gpio_wdt_start(struct watchdog_device *wdd)
-+static int gpio_wdt_ping(struct watchdog_device *wdd)
- {
- 	struct gpio_wdt_priv *priv = watchdog_get_drvdata(wdd);
-+	int ret;
-+
-+	guard(mutex)(&priv->lock);
-+
-+	/* The reboot notifier may have stopped the watchdog under a pending ping */
-+	if (!priv->running)
-+		return 0;
-+
-+	ret = gpio_wdt_feed(priv);
-+	if (ret)
-+		return ret;
-+
-+	/* A watchdog running since probe is enabled once the core feeds it */
-+	if (!priv->reset_enabled)
-+		return gpio_wdt_set_reset_enable(priv, true);
-+
-+	return 0;
-+}
-+
-+static int gpio_wdt_run(struct gpio_wdt_priv *priv)
-+{
-+	int ret;
- 
- 	priv->state = 0;
--	gpiod_direction_output(priv->gpiod, priv->state);
-+	ret = gpiod_direction_output(priv->gpiod, priv->state);
-+	if (ret)
-+		return ret;
-+
-+	ret = gpio_wdt_feed(priv);
-+	if (ret) {
-+		gpio_wdt_disable(priv);
-+		return ret;
-+	}
- 
--	set_bit(WDOG_HW_RUNNING, &wdd->status);
-+	priv->running = true;
- 
--	return gpio_wdt_ping(wdd);
-+	return 0;
-+}
-+
-+static int gpio_wdt_start(struct watchdog_device *wdd)
-+{
-+	struct gpio_wdt_priv *priv = watchdog_get_drvdata(wdd);
-+	int ret;
-+
-+	guard(mutex)(&priv->lock);
-+
-+	ret = gpio_wdt_run(priv);
-+	if (ret)
-+		return ret;
-+
-+	ret = gpio_wdt_set_reset_enable(priv, true);
-+	if (ret) {
-+		priv->running = false;
-+		gpio_wdt_disable(priv);
-+	}
-+
-+	return ret;
- }
- 
- /* Take over a running watchdog without changing the GPIO level */
- static int gpio_wdt_adopt(struct gpio_wdt_priv *priv)
- {
- 	int level = gpiod_get_value_cansleep(priv->gpiod);
-+	int ret;
- 
- 	if (level < 0)
- 		return level;
- 
- 	priv->state = level;
-+	ret = gpiod_direction_output(priv->gpiod, priv->state);
-+	if (ret)
-+		return ret;
-+
-+	priv->running = true;
- 	set_bit(WDOG_HW_RUNNING, &priv->wdd.status);
- 
--	return gpiod_direction_output(priv->gpiod, priv->state);
-+	return 0;
- }
- 
- static int gpio_wdt_stop(struct watchdog_device *wdd)
- {
- 	struct gpio_wdt_priv *priv = watchdog_get_drvdata(wdd);
-+	int ret;
- 
--	if (!priv->always_running) {
--		gpio_wdt_disable(priv);
--	} else {
-+	guard(mutex)(&priv->lock);
-+
-+	/* The core and the reboot notifier may both stop the watchdog */
-+	if (!priv->running)
-+		return 0;
-+
-+	if (priv->always_running) {
-+		set_bit(WDOG_HW_RUNNING, &wdd->status);
-+		return 0;
-+	}
-+
-+	/*
-+	 * The core has cleared WDOG_HW_RUNNING, and after an error it would feed
-+	 * the watchdog only until the timeout. Set the bit again and return 0, so
-+	 * that the worker of the core keeps feeding it.
-+	 */
-+	ret = gpio_wdt_set_reset_enable(priv, false);
-+	if (ret) {
-+		dev_err(wdd->parent, "cannot deassert the reset-enable GPIOs: %d\n", ret);
- 		set_bit(WDOG_HW_RUNNING, &wdd->status);
-+		return 0;
- 	}
- 
-+	priv->running = false;
-+	gpio_wdt_disable(priv);
-+
- 	return 0;
- }
- 
-@@ -171,6 +294,14 @@ static int gpio_wdt_probe(struct platform_device *pdev)
- 		priv->wdd.bootstatus = val ? WDIOF_CARDRESET : 0;
- 	}
- 
-+	/* A running watchdog keeps the state of these lines until it is fed */
-+	priv->reset_enable = devm_gpiod_get_array_optional(dev, "reset-enable",
-+							   priv->always_running ?
-+							   GPIOD_ASIS : GPIOD_OUT_LOW);
-+	if (IS_ERR(priv->reset_enable))
-+		return dev_err_probe(dev, PTR_ERR(priv->reset_enable),
-+				     "failed to get reset-enable-gpios\n");
-+
- 	ret = device_property_read_u32(dev, "hw_margin_ms", &hw_margin);
- 	if (ret)
- 		return ret;
-@@ -188,6 +319,10 @@ static int gpio_wdt_probe(struct platform_device *pdev)
- 			return -EINVAL;
- 	}
- 
-+	ret = devm_mutex_init(dev, &priv->lock);
-+	if (ret)
-+		return ret;
-+
- 	watchdog_set_drvdata(&priv->wdd, priv);
- 
- 	priv->wdd.info		= &gpio_wdt_ident;
-@@ -207,10 +342,23 @@ static int gpio_wdt_probe(struct platform_device *pdev)
- 		if (ret)
- 			return ret;
- 	} else if (priv->always_running) {
--		gpio_wdt_start(&priv->wdd);
-+		/* Not enabled before the core feeds it, as registration may be deferred */
-+		ret = gpio_wdt_run(priv);
-+		if (ret)
-+			return ret;
-+		set_bit(WDOG_HW_RUNNING, &priv->wdd.status);
-+	}
-+
-+	ret = devm_watchdog_register_device(dev, &priv->wdd);
-+	if (ret) {
-+		/* Nothing feeds the watchdog any more, so it must not stay armed */
-+		if (priv->reset_enabled)
-+			gpio_wdt_set_reset_enable(priv, false);
-+		if (priv->running && !adopt)
-+			gpio_wdt_disable(priv);
- 	}
- 
--	return devm_watchdog_register_device(dev, &priv->wdd);
-+	return ret;
- }
- 
- static const struct of_device_id gpio_wdt_dt_ids[] = {
+watchdog_reboot_notifier() calls wdd->ops->stop() without holding
+wd_data->lock.  If gpio_wdt_set_reset_enable(priv, false) fails
+transiently on the reboot notifier path while watchdog_stop() is waiting
+on priv->lock, the error path sets WDOG_HW_RUNNING again without
+wd_data->lock and leaves priv->running true:
 
--- 
-2.47.3
+CPU0 (watchdog_stop)            CPU1 (watchdog_reboot_notifier)
+clear_bit(WDOG_HW_RUNNING, ...)
+gpio_wdt_stop()
+                                gpio_wdt_stop()
+                                  lock(&priv->lock)
+  lock(&priv->lock) [blocks]
+                                  gpio_wdt_set_reset_enable(false) fails
+                                  set_bit(WDOG_HW_RUNNING, ...) <-- clobbers
+                                  unlock(&priv->lock)
+  gpio_wdt_set_reset_enable(false) succeeds
+  priv->running =3D false
+  gpio_wdt_disable(priv)
+  unlock(&priv->lock)
 
+Back in watchdog_stop(), returning 0 does not clear WDOG_HW_RUNNING
+again, leaving it set while priv->running is false.  watchdog_release()
+then skips module_put() and put_device(), and any later watchdog_start()
+routes to gpio_wdt_ping() and silently fails to start the hardware.
 
+[ ... ]
+
+> @@ -171,6 +294,14 @@ static int gpio_wdt_probe(struct platform_device *pd=
+ev)
+>  		priv->wdd.bootstatus =3D val ? WDIOF_CARDRESET : 0;
+>  	}
+> =20
+> +	/* A running watchdog keeps the state of these lines until it is fed */
+> +	priv->reset_enable =3D devm_gpiod_get_array_optional(dev, "reset-enable=
+",
+> +							   priv->always_running ?
+> +							   GPIOD_ASIS : GPIOD_OUT_LOW);
+> +	if (IS_ERR(priv->reset_enable))
+> +		return dev_err_probe(dev, PTR_ERR(priv->reset_enable),
+> +				     "failed to get reset-enable-gpios\n");
+
+[Severity: Medium]
+Should priv->reset_enable be requested before priv->gpiod in
+gpio_wdt_probe()?
+
+When always-running is not set, priv->gpiod has already been configured
+as GPIOD_IN or GPIOD_OUT_LOW before this call deasserts
+reset-enable-gpios.  If reset-enable-gpios is initially asserted,
+reconfiguring the feed GPIO first can cause a spurious edge or drive the
+active-counting level while the reset output is still gated on.
+
+If devm_gpiod_get_array_optional() returns -EPROBE_DEFER, priv->gpiod is
+also left reconfigured across the deferred probe.  Because
+priv->always_running is already read earlier, acquiring
+priv->reset_enable before priv->gpiod avoids both issues.
+
+[ ... ]
+
+> @@ -207,10 +342,23 @@ static int gpio_wdt_probe(struct platform_device *p=
+dev)
+>  		if (ret)
+>  			return ret;
+>  	} else if (priv->always_running) {
+> -		gpio_wdt_start(&priv->wdd);
+> +		/* Not enabled before the core feeds it, as registration may be deferr=
+ed */
+> +		ret =3D gpio_wdt_run(priv);
+> +		if (ret)
+> +			return ret;
+> +		set_bit(WDOG_HW_RUNNING, &priv->wdd.status);
+> +	}
+> +
+> +	ret =3D devm_watchdog_register_device(dev, &priv->wdd);
+> +	if (ret) {
+> +		/* Nothing feeds the watchdog any more, so it must not stay armed */
+> +		if (priv->reset_enabled)
+> +			gpio_wdt_set_reset_enable(priv, false);
+
+[Severity: Low]
+Can this skip deasserting reset-enable-gpios if a prior gpio_wdt_stop()
+failed during registration cleanup?
+
+gpio_wdt_set_reset_enable(priv, false) clears priv->reset_enabled even
+when deasserting a line fails, so that the next ping asserts all lines
+again.
+
+If userspace arms the watchdog during registration and a later failure
+calls watchdog_stop() with a transient deassertion error,
+priv->reset_enabled is already false here.  This path then skips the
+retry before gpio_wdt_disable(), leaving reset-enable-gpios asserted.
+
+> +		if (priv->running && !adopt)
+> +			gpio_wdt_disable(priv);
+>  	}
+
+[Severity: Medium]
+Does unbinding the device leave reset-enable-gpios asserted while
+nothing feeds the watchdog?
+
+This teardown only runs when devm_watchdog_register_device() fails.  On
+unbind, devm_watchdog_unregister_device() cancels the ping worker
+without stopping the hardware, because WDOG_STOP_ON_UNREGISTER is unset
+and gpio_wdt_driver has no .remove callback.
+
+Devres then releases the GPIOs without changing their output levels,
+leaving reset-enable-gpios asserted until hw_margin_ms expires and
+resets the system.  A devm_add_action_or_reset() action registered
+before devm_watchdog_register_device() would handle both paths.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-gpio-wdt-e=
+nable-gpios-v7-0-9c1e3c7b6673@wizle.tech?part=3D2
