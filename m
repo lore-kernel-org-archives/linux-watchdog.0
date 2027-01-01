@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.120.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798761363;
-	b=n0MP+J3j1nONhAtLEF2ashCyctv4Kg1qplbr2gm22vt5BLzhD4VaHMBfKD7qpU4SWgvB
-	 Q59+72hmiF0BnL3tk+4sifKeaoPbW74pKSLf/RT+WUP5urdszLwQkxqdAc6NOdecTkddL
-	 Tym3SQHHXPVTJZ4jl4dGSPDyV7+3SpHNNCUWSHQTNFdKGiQbVg76096VHAhgBXoEkmzOc
-	 nSzJsKt4UT66cZZLSCEjIG6sTFGV7IP2f39/4I/geyFoRUt9aAMk6Ixwvua4iOXr8JhW4
-	 vj+IPxG6K0ebZEehfyY44tRhvExy8pMFrW324TN27w4oMBmwrOTIRnaj8qpGK9aC+ow==
+	t=1798800279;
+	b=yU7jaCd7dAsoS54RXG7aTtCb6uqdo4qSH+Ubdr/mQSZkmpYH+wGZJwJ9lRlvQfWoyUQz
+	 ziFMk7+Om7wHvWmEEw2OS8VwRtQkvYCqSnpOR4LPy5NrVzvm2xowjB4XTK1LOHduXEgt8
+	 WtpnEE85AQ7dj4qkrSOAUOV41U15kVPvGQqMdHg64mr6VUcIZwpfSRQ9CxK23+yTbojtB
+	 /NWsnDiziu50quCKqmXHPN+VGXN3drDp1Oo0qvcV6KYl5j91C2RIWhsJ1MFtRtyQIDE3B
+	 t62+71ZX9zlNf0TueBKSYymH9VCQWLbwUL6u481vy2mg2ALEjUd7OWXk+AK4wSP779g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798761363;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=n+c0j0gjyifgo0tuyLnohHWNhwER819ftON9XKDIgB0=;
-	b=wHfmoWisPjOMjB0omPxGLYJqpj3ZAq16muP4iAdVOCFfot/usGGfZseXI/Erg04LJmzN
-	 PP1wFK6J74btIBdFP6de5Wp/hOb7d+iq5AlJFTADQmfOcrONrnbfeP+F+zjvECDz3nwjF
-	 mAxXPp+vMqQ1bCRT3vTjPuNaJS2CQdM1rvBlz23An4RN3QMNQ92htVlNa8FgVVqEWHSfK
-	 3oHqCTlzG5lIDobIXnOcQofPKLp1a4P/xzBUDKC81v/KjxLsulz7f6X6BczBY9ESixel6
-	 tFikdjqeP2XuDRy4Ee1ijIVssGdmij7GFivey+5fN6fvBuImExr9T//ypc9BDAv0O4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798800279;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pN3ZltXyabOfjA9lUCzDMQxEqHh9trhVTVBLci0Yam4=;
+	b=dpvk2yXvT75f5sogIPMzyq7cN5ZTMpnKsCpJ28ekEfe+3JocpNdh77+Z0pmW/lFj3pl1
+	 tpHWNnJfFJMWPGzp1vm6kEXYxNHkxDm8DBhYdnKRQHKBOg86+Le+MR3AsVa+GCHAzFK8i
+	 Ge3E7CSiahoDdeSjluRTeO4J0jYqgyVASSSy3+fqL7tqN08z9NBpufJPuLhDMkDQ1RhO+
+	 DkR9Doj7m55ArJlgO0tNTWqze6smXb3ymke7sPurgnE0Iwagad6rxz4gdOv0qhIOcu+lO
+	 8uAx00mAiVtCrvpi4JXaByKGk2UQRk9Jxx2R8A3Xw+RCiQ2hBI31nH40wt/ppGzZ9cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=erikinkinen.fi;
-	spf=pass smtp.mailfrom=erikinkinen.fi;
-	arc=none smtp.remote-ip=172.234.120.78
-Received: from mail.erikinkinen.fi (mail.erikinkinen.fi [172.234.120.78])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="cAc/Jjwc";
+	arc=none smtp.remote-ip=79.135.106.121
+Received: from mail-106121.protonmail.ch (mail-106121.protonmail.ch [79.135.106.121])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D4260A2605;
-	Thu, 31 Dec 2026 23:55:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0D4260A2605
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=erikinkinen.fi
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=erikinkinen.fi
-Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id A46B020227;
-	Thu, 31 Dec 2026 23:55:57 +0000 (UTC)
-From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-To: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Igor Belwon <igor.belwon@mentallysanemainliners.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-serial@vger.kernel.org,
-	linux-watchdog@vger.kernel.org
-Subject: [PATCH 0/6] arm64: mediatek: Initial MT6878 and Volla Phone Plinius support
-Date: Fri,  1 Jan 2027 01:55:43 +0200
-Message-ID: <20261231-mt6878-initial-v1-0-6f23e4566dd1@erikinkinen.fi>
-X-Mailer: git-send-email 2.98.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6F1606A684
+	for <linux-watchdog@vger.kernel.org>; Fri,  1 Jan 2027 10:44:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E6F1606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cAc/Jjwc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798800277; x=1799059477;
+	bh=pN3ZltXyabOfjA9lUCzDMQxEqHh9trhVTVBLci0Yam4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=cAc/JjwcAa4iJsLw+jmmUvE3ox0C0DI5oVTjKF5BNn1qjrE2CfaGW4yt5wmLozZh/
+	 4RHBNJo+ZTBhtQMLQuYmQuPzM4ePTfmZfhF8yalSjhJQcTtXT57tvcrlti5dWZvaC4
+	 Y2jJ9uvoYu2j2RXg6KHzcXFoSBKHcHbVZICdZPvhqBQsuTiUf5cosGy0JSDihW5qHs
+	 rN1fxnZ6CIC56JP6pGPY7o2ZL3UWTBufz+Hh3vOPivLTiQg3JbFNGk/os/DzXvIFfX
+	 Hrs70EDIFCLhXz/6EPZU1jotOsvxG6Z9gj9NdOL2pB+K98SwBxlL4wv3U5ewvV6SXc
+	 HX09h0D70o1Bg==
+Date: Fri, 01 Jan 2027 10:44:28 +0000
+To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Conor Dooley <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Guenter Roeck <linux@roeck-us.net>, Jiri Slaby <jirislaby@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Radu Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>, Sean Wang <sean.wang@mediatek.com>, Thomas Gleixner <tglx@kernel.org>, Wim Van Sebroeck <wim@linux-watchdog.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-serial@vger.kernel.org, linux-watchdog@vger.kernel.org
+Subject: Re: [PATCH 00/10] arm64: mediatek: Initial MT6763 and Volla Phone support
+Message-ID: <6hP7cxdaGqn4ueQr8los38kypwxBIhDS77Mc9NCaHtRRIf45QUQM5ddq3EMe5IVWo9aYgmnNQlY1Mtjfa-GxAbjoTDArFDxT6yTV1doDwZo=@protonmail.com>
+In-Reply-To: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
+References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: ec6f3d1e585e1cc942fa494dd2c94bbd2707fe29
 X-Mailing-List: linux-watchdog@vger.kernel.org
 List-Id: <linux-watchdog.vger.kernel.org>
 List-Post: <mailto:linux-watchdog@vger.kernel.org>
@@ -63,77 +64,63 @@ List-Unsubscribe: <mailto:linux-watchdog+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-watchdog+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Dear Maintainers,
+On Friday, January 1st, 2027 at 1:46 AM, Erik Inkinen <erik.inkinen@erikink=
+inen.fi> wrote:
 
-Please consider this series for initial support for the MediaTek MT6878
-and the Volla Phone Plinius (Ansuz). It describes the CPU topology,
-PSCI, GICv3, architected timer, watchdog and three UARTs.
+> Dear Maintainers,
+>=20
+> Please consider this series for initial support for the MediaTek MT6763,
+> the Volla Phone (Yggdrasil) and the Volla Phone X (Yggdrasil X). The two
+> phones use the MT6763V. Each board reserves 256 KiB for Arm Trusted
+> Firmware.
+>=20
+> Both boards require a bootloader that passes the RAM size and fixed
+> firmware reservations to Linux. The U-Boot revision in [1] imports
+> these from the stock bootloader (LK) and preserves no-map. Older
+> builds that supply only the RAM size can leave firmware memory
+> available for allocation.
 
-The CPU types and addresses follow the MIDR and MPIDR values read on the
-Plinius. The first four CPUs are Cortex-A55s and the other four are
-Cortex-A78s. The Plinius enables UART0 as serial0 and leaves UART1
-and UART2 disabled.
+What kind of older builds?
 
-The board reserves 2 MiB for Arm Trusted Firmware. Booting this DTB
-requires a bootloader that passes the RAM banks and fixed firmware
-reservations to Linux. The U-Boot revision in [1] imports these from
-the stock bootloader (LK) and preserves no-map. Direct BL33 entry
-bypasses LK and requires a separate, complete reservation map.
+> The SoC description includes both Cortex-A53 clusters. On the original
+> Volla Phone, the first four CPUs came online with PSCI, but CPU_ON
+> stalled when starting the second cluster. The stock firmware needs an
+> additional cluster power-up operation. The Volla Phone X uses a different
+> firmware call for this operation. Both board descriptions initially
+> expose only the first cluster. Feedback on this restriction would be
+> particularly welcome.
 
-I read the cache registers on each CPU. The A55s have 64 KiB of L2
-each and the A78s have 256 KiB each. All eight cores share a 2 MiB L3
-in one DynamIQ cluster.
-On the staging kernel, Linux registered the two CPU PMUs and the DSU
-PMU, and the idle counters recorded CPU power-down on both CPU types.
+Consider using custom TF-A firmware to have proper PSCI.
 
-Patches 3 and 4 can go through the watchdog tree. They add watchdog
-timeout and system restart support. On MT6878, the system power manager
-controls reset for the connectivity power domain. The individual radios
-have separate reset controls within that domain. I could not verify any
-subsystem reset assignments in the Top Reset Generation Unit (TOPRGU),
-so the watchdog node omits #reset-cells.
+> Roman Vivchar reported related PSCI limitations on MT6768 [2]. SMP
+> startup worked there, but entering CPU idle caused RCU stalls and taking
+> a CPU offline required an additional SiP call to power down the core.
+>=20
+> The first two patches register the Volla and Gigaset vendor prefixes
+> used by several boards. The watchdog binding can go through the
+> watchdog tree. The MT6768 fallback lets the existing driver handle
+> all twelve subsystem resets on MT6763.
+>=20
+> I tested both device trees on hardware using an earlier build of my
+> staging tree [3]. Both phones boot from eMMC with working displays,
+> touchscreens and USB networking. The staging kernel uses additional
+> firmware calls to bring all eight CPUs online. With the new CPU
+> description on the original phone, Linux reported a separate 512 KiB
+> L2 cache for each cluster. I also verified PMU overflow interrupts on
+> all eight CPUs.
+>=20
+> On the original Volla Phone, I also tested dual-SIM operation, LTE data,
+> Wi-Fi, Bluetooth audio and both front and rear cameras. Incoming GSM
+> and VoLTE calls woke the phone from deep suspend, with two-way audio
+> after resume. The additional firmware calls and peripheral drivers are
+> outside the scope of this initial series.
 
-The board binding depends on the Volla and Gigaset vendor prefixes
-introduced in patches 1 and 2 of the MT6763 series [2].
+It would be great if you could mention the difference between Volla
+Phone and Volla Phone X. As far as I understand, the only difference
+is memory type?
 
-I tested the device tree on the Volla Phone Plinius using an earlier
-build of my staging tree [3]. That tree also supports display, storage
-and input.
-
-The board DTB built with W=1 on next-20261229 with the prerequisites
-above and passed schema validation.
-
-Kind regards,
-Erik Inkinen
-
-[1] https://github.com/erikinkinen/u-boot/tree/55bbac9da30c3e050a78dee2fb62dbb81d0049e2
-[2] https://lore.kernel.org/r/20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi/
-[3] https://github.com/erikinkinen/linux/tree/b4b37d625975ff8d8d04888a45dfd29c3c993685
-
-Erik Inkinen (5):
-  dt-bindings: arm: mediatek: Add Volla Phone Plinius
-  dt-bindings: serial: mediatek: Add MT6878 UART
-  dt-bindings: watchdog: mediatek: Add MT6878 watchdog
-  watchdog: mediatek: Add MT6878 support
-  arm64: dts: mediatek: Add Volla Phone Plinius
-
-Igor Belwon (1):
-  arm64: dts: mediatek: Add initial MT6878 support
-
- .../devicetree/bindings/arm/mediatek.yaml     |   4 +
- .../bindings/serial/mediatek,uart.yaml        |   1 +
- .../bindings/watchdog/mediatek,mtk-wdt.yaml   |   1 +
- arch/arm64/boot/dts/mediatek/Makefile         |   1 +
- .../boot/dts/mediatek/mt6878-volla-ansuz.dts  |  37 ++
- arch/arm64/boot/dts/mediatek/mt6878.dtsi      | 452 ++++++++++++++++++
- drivers/watchdog/mtk_wdt.c                    |   1 +
- 7 files changed, 497 insertions(+)
- create mode 100644 arch/arm64/boot/dts/mediatek/mt6878-volla-ansuz.dts
- create mode 100644 arch/arm64/boot/dts/mediatek/mt6878.dtsi
-
-
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
-prerequisite-patch-id: e20e502c77977f3c60685053fa604d10b64ddde0
-prerequisite-patch-id: 5c5f77adbf428ab1d7f7d3ed4c6b37aadff03562
+Best regards,
+Roman
